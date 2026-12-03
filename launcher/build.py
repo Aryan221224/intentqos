@@ -33,7 +33,7 @@ PARTS = [  # part, file name, icon
     ("stop", "Stop IntentQoS", "stop"),
 ]
 SKIP_PREFIX = ("launcher/", "dist/", "docs/img/", "docs/console-replay.html", "results/replay.json", "results/runs/", "ml/data/",
-               "models/flowclf.joblib", ".github/")
+               "models/flowclf.joblib", ".github/", "showcase/", "site/")
 TEXT = (".py", ".sh", ".toml", ".html", ".json", ".txt", ".md", ".service", ".c", ".conf", ".init", ".config")
 
 

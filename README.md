@@ -10,6 +10,10 @@ responsive while downloads and backups keep moving. A person can say "prioritise
 the next hour" and get a time-limited, budgeted lease. Every automated change is bounded, verified,
 logged and reversible, and an independent watchdog restores a safe state if the engine fails.
 
+**See it running, nothing to install: [IntentQoS Live](https://aryan221224.github.io/intentqos/)**: every UI of the
+system (router console, household app, operator fleet console, home kit) in your browser, on recordings of the real
+software, with a tour of what is new. What is real and what is simulated there is stated on the page.
+
 **Reviewing this project? Start with [`docs/JUDGES.md`](docs/JUDGES.md)** (five minutes).
 
 **New in 2.0** ([`docs/INNOVATIONS.md`](docs/INNOVATIONS.md) has what each one does, what was measured, and
@@ -52,7 +56,7 @@ help, account and the Hindi home screen in the app. All taken from the running l
 | **Real router and devices** (home kit) | One program per device: `IntentQoS Operator Console.exe` on the operator laptop, `IntentQoS Router Setup.exe` installs onto the GL.iNet/OpenWrt router over SSH, `IntentQoS Test Kit.exe` measures off vs on, `IntentQoS 4G Bridge.exe` for the failover test, the phone scans a QR code. They pair with a PIN and run as one system. [`docs/KIT.md`](docs/KIT.md) (build: `python3 kit/build.py`) |
 | **Windows 10/11** (WSL 2) | Double-click `dist/IntentQoS Demo (all three).exe`, or one part: `IntentQoS Gateway.exe`, `IntentQoS Operator Console.exe`, `SampleNet Home App.exe`. `Stop IntentQoS.exe` stops everything. First start installs into WSL in about a minute. [`launcher/README.md`](launcher/README.md) |
 | **Linux** (root) | `sudo scripts/stack.sh up`, then http://localhost:8090/ (gateway), http://localhost:8088/ops/ (operator), http://localhost:8088/app/ (subscriber). `sudo scripts/stack.sh down` |
-| **Nothing installed** | Open [`docs/console-replay.html`](docs/console-replay.html): the gateway console replaying a recorded session, labelled as a replay |
+| **Nothing installed** | Open [IntentQoS Live](https://aryan221224.github.io/intentqos/): every UI on recordings of the real software (`scripts/build_showcase.py`); or [`docs/console-replay.html`](docs/console-replay.html), the gateway console alone |
 
 In the lab the gateway is real (the engine shapes real traffic in an emulated home network) and the
 fleet around it is **1 real gateway plus 240 simulated homes** that speak the same signed protocol and
