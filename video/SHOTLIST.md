@@ -46,7 +46,7 @@ Everything from the 5 Dec list stands (settings, OBS, camera, privacy rules, nam
 | C05 | Router console, Prioritise page, right after B4 | 20 s | 8 s |
 | C06 | Router console, Experience page, during an "on" part | 30 s | 4 s |
 | **C06b** | **Router console, Traffic page, during an "on" part: hover one flow's class and confidence, open its menu (do not change anything)** | **30 s** | **4 s** |
-| C07 | Terminal: `ssh root@192.168.50.1` (log in off camera), then `uname -a; cat /etc/openwrt_release; ps w \| grep intentqos; tc -s qdisc show dev eth0` | 30 s | 8 s |
+| C07 | Terminal: `ssh root@<router address>` (the address Router Setup shows: 192.168.1.1 on the college setup, unless it moved the router to 192.168.50.1; log in off camera), then `uname -a; cat /etc/openwrt_release; ps w \| grep intentqos; tc -s qdisc show dev eth0` | 30 s | 8 s |
 | C08 | Operator Console fleet view, hover your home | 30 s | 13 s |
 | C09 | Router console, System page: Engine overhead, during a test | 20 s | 3 s |
 | B1–B6 | Bench pan, ports, Phone B, boost on Phone A, **cable pull (clap first)**, Phone B tethering | as in the 5 Dec list | 36 s in all |

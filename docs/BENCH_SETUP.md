@@ -4,6 +4,8 @@ The IntentQoS bench for the Round 2 video and the Phase 1 tests: a Banana Pi Ope
 an Android phone plugged into the router as its 4G backup, one operator laptop, and the household's devices.
 One double-click on the operator laptop brings it all up. Wiring diagram: [`img/bench-wiring.png`](img/bench-wiring.png).
 
+**On the college Wi-Fi:** the line is shared into the router by a laptop; see [`img/bench-wiring-college.png`](img/bench-wiring-college.png) and `video/SHOTLIST.md` ("The line").
+
 ```
 Fibre ─▶ ISP router ─LAN 1─(A)─▶ 2.5G WAN ┐                     ┌─ 1G LAN ─(B)─▶ switch ─(C)─▶ Laptop A (Start)
                                           │ Banana Pi OpenWrt One│                       ├─(D)─▶ work-call laptop

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>IntentQoS bench: college Wi-Fi edition</title>
+<style>
+  :root { --fibre:#d6a21e; --inet:#2f6fd6; --home:#16907a; --g4:#e2622a; --usb:#7a4fd8; --pwr:#d63c3c; --wifi:#16907a;
+          --ink:#16212b; --mut:#5b6b7a; --line:#d9e0e7; --card:#fff; --bg:#f6f8fa; --navy:#12263a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 2000px; background: #fff; font-family: Inter, "DejaVu Sans", sans-serif; color: var(--ink); }
+  .page { padding: 34px 40px 40px; }
+  h1 { margin: 0; font-size: 40px; letter-spacing: -.3px; }
+  .sub { color: var(--mut); font-size: 19px; margin: 8px 0 18px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 26px; font-size: 16px; align-items: center; margin-bottom: 20px; }
+  .lg { display: flex; align-items: center; gap: 8px; }
+  .sw { width: 38px; height: 0; border-top: 4px solid; }
+  .sw.d { border-top-style: dashed; }
+  .sw.dot { border-top-style: dotted; border-top-width: 5px; }
+  .pill { display: inline-block; background: #ffe7a8; color: #7a5200; border-radius: 10px; padding: 1px 9px; font-size: 13px; font-weight: 600; }
+  .pill.new { background: #ffd2c2; color: #8a2a0a; }
+  .letter { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 14px; }
+  .cols { display: grid; grid-template-columns: 600px 560px 1fr; gap: 22px; }
+  .zone { background: var(--bg); border: 1.5px solid var(--line); border-radius: 18px; padding: 18px; position: relative; }
+  .zone h2 { margin: 0 0 14px; font-size: 18px; letter-spacing: 1px; color: #44525f; }
+  .card { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+  .card h3 { margin: 0 0 6px; font-size: 21px; display: flex; align-items: center; gap: 10px; }
+  .card p { margin: 4px 0; font-size: 15.5px; color: #33414e; line-height: 1.35; }
+  .card .warn { color: #b3471a; font-weight: 600; }
+  .card.hl { border: 2.5px solid var(--g4); background: #fff8f4; }
+  .card.w { border: 2.5px solid var(--inet); background: #f5f9ff; }
+  .card.a { border: 2.5px solid #8c74d8; background: #f8f5ff; }
+  .router { background: var(--navy); color: #fff; border-radius: 18px; padding: 20px 22px; border: 4px solid #f2a900; }
+  .router h3 { margin: 0; font-size: 30px; }
+  .router .spec { color: #c9d6e2; font-size: 16px; margin: 6px 0 14px; }
+  .runs { border: 2px solid #f2a900; border-radius: 12px; padding: 12px 14px; font-size: 15.5px; line-height: 1.45; }
+  .runs b { color: #f2a900; font-size: 19px; }
+  .ports { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+  .port { background: #e9eff5; color: var(--ink); border-radius: 9px; padding: 8px 4px; text-align: center; font-size: 15px; font-weight: 700; }
+  .port span { display: block; font-weight: 400; font-size: 12.5px; color: #4d5c69; margin-top: 2px; }
+  .port.wan { outline: 4px solid var(--inet); }
+  .port.usb { outline: 4px solid var(--usb); }
+  .port.pwr { outline: 4px solid var(--pwr); }
+  .port.lan { outline: 4px solid var(--home); }
+  .flow { font-size: 15px; color: var(--mut); margin: 4px 0 12px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th { text-align: left; color: #44525f; font-size: 14px; padding: 8px 8px; background: #eef2f6; }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .bottom { display: grid; grid-template-columns: 1.55fr 1fr; gap: 22px; margin-top: 22px; }
+  .box { border: 1.5px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .box h2 { margin: 0 0 10px; font-size: 18px; letter-spacing: 1px; color: #44525f; }
+  .box li { font-size: 15.5px; margin: 5px 0; line-height: 1.35; }
+  .kv { display: grid; grid-template-columns: 250px 1fr; gap: 5px 12px; font-size: 15.5px; }
+  .kv div:nth-child(odd) { font-weight: 700; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; background: #eef2f6; padding: 1px 5px; border-radius: 5px; }
+  .arrow { text-align: center; font-size: 15px; color: var(--mut); margin: -4px 0 10px; }
+</style></head>
+<body><div class="page">
+  <h1>IntentQoS test bench: college Wi-Fi edition</h1>
+  <div class="sub">The college Wi-Fi is the main line: Laptop W logs in and shares it over cable A into the router's WAN. An Android phone on the router's USB is the 4G backup. One double-click on Laptop A (Ubuntu) brings it all up. Letters match the cable list.</div>
+  <div class="legend">
+    <span class="lg"><span class="sw dot" style="border-color:var(--inet)"></span>College Wi-Fi (radio)</span>
+    <span class="lg"><span class="sw" style="border-color:var(--inet)"></span>Ethernet, main line</span>
+    <span class="lg"><span class="sw" style="border-color:var(--home)"></span>Ethernet, home side</span>
+    <span class="lg"><span class="sw d" style="border-color:var(--g4)"></span>4G radio</span>
+    <span class="lg"><span class="sw" style="border-color:var(--usb)"></span>USB (phone's 4G into the router)</span>
+    <span class="lg"><span class="sw" style="border-color:var(--pwr)"></span>Power</span>
+    <span class="lg"><span class="sw dot" style="border-color:var(--wifi)"></span>Router Wi-Fi "IntentQoS"</span>
+    <span class="lg"><span class="pill new">new</span> changed for college Wi-Fi</span>
+    <span class="lg"><span class="pill">optional</span> realism; tests run without it</span>
+  </div>
+
+  <div class="cols">
+    <!-- INTERNET SIDE -->
+    <div class="zone">
+      <h2>INTERNET SIDE</h2>
+      <div class="card">
+        <h3>📶 College Wi-Fi <span class="pill new">new</span></h3>
+        <p>The main line. Shared by the campus: speed changes during the day, so film at a quiet hour.</p>
+        <p>Login (portal or username) is done on Laptop W, never on the test devices.</p>
+      </div>
+      <div class="arrow">⋮ Wi-Fi ⋮</div>
+      <div class="card w">
+        <h3>💻 Laptop W · the line-sharing laptop <span class="pill new">new</span></h3>
+        <p>Ubuntu (any laptop with Wi-Fi and an Ethernet port or USB-Ethernet adapter).</p>
+        <p><b>Runs:</b> nothing from the kit. NetworkManager shares its Wi-Fi to its Ethernet port:</p>
+        <p><code>nmcli con add type ethernet ifname ETH con-name college-share ipv4.method shared ipv6.method disabled</code> then <code>nmcli con up college-share</code></p>
+        <p class="warn">Plugged into power, awake, lid open, sleep off: if it sleeps, the main line dies.</p>
+        <p>Cable A from its Ethernet port to the router's 2.5G WAN. Hands the router 10.42.0.x.</p>
+      </div>
+      <div class="arrow">↓ cable <span class="letter" style="background:var(--inet)">A</span> into the router's 2.5G WAN (pull this end on camera)</div>
+      <div class="card hl">
+        <h3>📱 Phone B · Android · the 4G backup</h3>
+        <p>SIM with mobile data ON · USB tethering ON (Settings › Hotspot &amp; tethering) · <b>Wi-Fi OFF</b></p>
+        <p>Cable <span class="letter" style="background:var(--usb)">U</span> (a data cable, not charge-only) into the router's USB-A port. Nothing installed.</p>
+      </div>
+      <div class="card">
+        <h3>Check the college network first</h3>
+        <p>On Laptop W: <code>ping -c5 1.1.1.1</code> · <code>ping -c5 8.8.8.8</code> · <code>dig @1.1.1.1 example.com +short</code> · a bufferbloat test.</p>
+        <p class="warn">Ping blocked? Stop: the line measurement and the failover watcher use ping.</p>
+      </div>
+    </div>
+
+    <!-- THE ROUTER -->
+    <div class="zone">
+      <h2>THE ROUTER</h2>
+      <div class="router">
+        <h3>Banana Pi OpenWrt One</h3>
+        <div class="spec">MediaTek MT7981B · 2 × Cortex-A53 1.3 GHz · 1 GB RAM · Wi-Fi 6 · OpenWrt (Linux)<br>3 antennas: screw on before powering up</div>
+        <div class="runs"><b>IntentQoS runs here</b><br>
+          Installed by Router Setup over SSH, nothing to copy:<br>
+          · <b style="font-size:15.5px">engine</b>: recognises traffic, measures the line, shapes with Linux tc, router console :8080<br>
+          · <b style="font-size:15.5px">capture helper</b> · <b style="font-size:15.5px">watchdog</b> (safe state) · <b style="font-size:15.5px">agent</b> (to the console)<br>
+          · <b style="font-size:15.5px">failover watcher</b>: main line → Phone B's 4G after 3 s without answers, back after 10 s<br>
+          · Wi-Fi "IntentQoS", WPA2/WPA3, country IN</div>
+        <div class="ports">
+          <div class="port wan">2.5G WAN<span>cable A · main line</span></div>
+          <div class="port usb">USB-A<span>cable U · Phone B</span></div>
+          <div class="port pwr">USB-C power<span>cable P · 12/15 V PD</span></div>
+          <div class="port lan">1G LAN<span>cable B · home</span></div>
+        </div>
+      </div>
+      <div style="height:14px"></div>
+      <div class="card">
+        <h3>🔌 USB-C PD power adapter</h3>
+        <p>Must list 12 V and 15 V outputs (45 W+ laptop type). Cable <span class="letter" style="background:var(--pwr)">P</span> into USB-C <b>power</b>, not the console port.</p>
+      </div>
+      <div class="card hl">
+        <h3>Failover: automatic, nothing to touch</h3>
+        <p>No answer through the main line for 3 s → the whole home moves to Phone B's 4G and the shaper follows it. Back after 10 s of answers, no flapping.</p>
+        <p>On camera: <code>failover = pull</code> in the settings file, then pull cable A out of the router when the Test Kit asks.</p>
+      </div>
+    </div>
+
+    <!-- HOME SIDE -->
+    <div class="zone">
+      <h2>HOME SIDE: THE HOUSEHOLD INTENTQOS MANAGES</h2>
+      <div class="card a">
+        <h3>💻 Laptop A · operator + tests · Ubuntu 24.04</h3>
+        <p><b>Runs:</b> the Linux kit. Double-click <code>intentqos-start</code>, which opens in order:</p>
+        <p>· <b>Operator Console</b> (fleet view, phone app, pairing: ports 8443, 8088, 8446, UDP 8447, 47815)<br>
+           · <b>Router Setup</b> (installs IntentQoS on the router, Wi-Fi, 4G backup, pairs it)<br>
+           · <b>Test Kit</b> (each test IntentQoS off, then on; the failover test; the report)</p>
+        <p>Also OBS Studio (screen recording) and a terminal. Cable <span class="letter" style="background:var(--home)">C</span> from the switch.</p>
+        <p class="warn">Never on the college Wi-Fi itself: its test traffic would skip IntentQoS.</p>
+      </div>
+      <div class="row2">
+        <div class="card">
+          <h3>🔀 5-port switch <span class="pill">optional</span></h3>
+          <p>Port 1 ← cable <span class="letter" style="background:var(--home)">B</span> from the router's LAN. Ports 2–4 → C, D, E. No switch: cable B straight to Laptop A.</p>
+        </div>
+        <div class="card">
+          <h3>📱 Phone A · household app</h3>
+          <p>Joins Wi-Fi "IntentQoS", scans the console's QR code, Add to Home screen. For the "Boost my work call" shot.</p>
+        </div>
+        <div class="card">
+          <h3>💻 Work-call laptop <span class="pill">optional</span></h3>
+          <p>A real Meet or Teams call. Cable <span class="letter" style="background:var(--home)">D</span> or the router's Wi-Fi.</p>
+        </div>
+        <div class="card">
+          <h3>🖥 Download + backup PC <span class="pill">optional</span></h3>
+          <p>A big download and a cloud backup during the call. Cable <span class="letter" style="background:var(--home)">E</span> or Wi-Fi.</p>
+        </div>
+        <div class="card">
+          <h3>📺 TVs / game <span class="pill">optional</span></h3>
+          <p>Streams and an online game on the router's Wi-Fi, for the "everyone" test's realism.</p>
+        </div>
+        <div class="card">
+          <h3>🎥 Camera phone + guide screen</h3>
+          <p>A third phone films the bench and the presenter. Any laptop or tablet plays the presenter's guide video.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="box">
+      <h2>CABLE LIST</h2>
+      <table>
+        <tr><th>Cable</th><th>Type</th><th>From</th><th>To</th><th>Length</th><th>Note</th></tr>
+        <tr><td><span class="letter" style="background:var(--inet)">A</span></td><td>Ethernet Cat6</td><td><b>Laptop W</b> · Ethernet (or USB-Ethernet)</td><td>OpenWrt One · 2.5G WAN</td><td>1–2 m</td><td>The main line. Pull the router end on camera</td></tr>
+        <tr><td><span class="letter" style="background:var(--home)">B</span></td><td>Ethernet Cat6</td><td>OpenWrt One · 1G LAN</td><td>Switch · port 1</td><td>1 m</td><td>No switch: to Laptop A</td></tr>
+        <tr><td><span class="letter" style="background:var(--home)">C</span></td><td>Ethernet Cat6</td><td>Switch · port 2</td><td>Laptop A · Ethernet</td><td>2 m</td><td>Laptop A must be on this side</td></tr>
+        <tr><td><span class="letter" style="background:var(--home)">D</span></td><td>Ethernet Cat6</td><td>Switch · port 3</td><td>Work-call laptop</td><td>2 m</td><td>Optional; Wi-Fi also works</td></tr>
+        <tr><td><span class="letter" style="background:var(--home)">E</span></td><td>Ethernet Cat6</td><td>Switch · port 4</td><td>Download PC</td><td>2 m</td><td>Optional; Wi-Fi also works</td></tr>
+        <tr><td><span class="letter" style="background:var(--pwr)">P</span></td><td>USB-C to USB-C, power</td><td>PD adapter</td><td>OpenWrt One · USB-C power</td><td>1 m</td><td>12/15 V PD; not the console port</td></tr>
+        <tr><td><span class="letter" style="background:var(--usb)">U</span></td><td>USB data cable</td><td>Phone B · USB</td><td>OpenWrt One · USB-A</td><td>1 m</td><td>Must carry data, not charge-only</td></tr>
+      </table>
+    </div>
+    <div class="box">
+      <h2>ADDRESSES</h2>
+      <div class="kv">
+        <div>Laptop W (sharing)</div><div>10.42.0.1 (NetworkManager's shared network)</div>
+        <div>Router WAN, normal</div><div>10.42.0.x, from Laptop W</div>
+        <div>Router WAN, on 4G</div><div>Phone B's tethering network (Android picks it)</div>
+        <div>Router home network</div><div>192.168.1.1; Router Setup moves it to 192.168.50.1 only if the main line also uses 192.168.1.x. <b>Use the address Router Setup shows.</b></div>
+        <div>Home devices</div><div>192.168.1.x (or .50.x), from the router</div>
+        <div>Router console</div><div>http://&lt;router address&gt;:8080</div>
+      </div>
+      <h2 style="margin-top:16px">BEFORE YOU PRESS RECORD</h2>
+      <ul>
+        <li>College network checked: pings and DNS answer; Laptop W awake on power.</li>
+        <li><code>plan_down</code>/<code>plan_up</code> = 80 % of the speed measured on Laptop W today.</li>
+        <li>Phone B: tethering on, Wi-Fi off; the Start checklist shows 4G backup green.</li>
+        <li>Router fixes of 8 Dec installed (see the steps); after a failover take, no <code>metric 3</code> route left.</li>
+        <li>Every test device on "IntentQoS" Wi-Fi or the switch, never the college Wi-Fi.</li>
+        <li>Film: screen-record Laptop A and Phone A; the camera phone films the bench.</li>
+      </ul>
+    </div>
+  </div>
+</div></body></html>
