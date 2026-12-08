@@ -81,6 +81,35 @@ chmod +x intentqos-* apply-router-fixes.sh
 
 All five programs must sit in the same folder as `IntentQoS Kit Settings.txt`.
 
+## 2b. Rehearsing on Windows instead (not for filming)
+
+The brief asks for Linux, so film with Laptop A on Ubuntu. To rehearse on a Windows laptop, the same programs are
+published for Windows in [`laptop-a-windows/`](https://github.com/Aryan221224/intentqos/tree/bench-kit/laptop-a-windows).
+In **Windows PowerShell** (paste the lines one by one, or all together):
+
+```powershell
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+$ProgressPreference = "SilentlyContinue"
+New-Item -ItemType Directory -Force "$HOME\IntentQoS-Kit" | Out-Null
+Set-Location "$HOME\IntentQoS-Kit"
+$B = "https://github.com/Aryan221224/intentqos/raw/bench-kit/laptop-a-windows"
+$files = "IntentQoS Start.exe", "IntentQoS Operator Console.exe", "IntentQoS Router Setup.exe", "IntentQoS Test Kit.exe", "IntentQoS Kit Settings.txt", "Filming day.txt", "apply-router-fixes.ps1", "SHA256SUMS.txt"
+foreach ($f in $files) { Invoke-WebRequest -UseBasicParsing -Uri ($B + "/" + [uri]::EscapeDataString($f)) -OutFile $f; Write-Host "downloaded $f" }
+Get-Content SHA256SUMS.txt | ForEach-Object { $h, $n = $_ -split "  ", 2; if (Test-Path $n) { if ((Get-FileHash $n -Algorithm SHA256).Hash -eq $h.ToUpper()) { "OK   $n" } else { "BAD  $n" } } }
+Unblock-File *
+notepad "IntentQoS Kit Settings.txt"
+```
+
+Then double-click **IntentQoS Start.exe** in that folder (File Explorer: your user folder › IntentQoS-Kit). Once the
+router is installed, the fixes:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\apply-router-fixes.ps1 192.168.1.1
+```
+
+Use **one** settings file: if you rehearse on Windows and film on Ubuntu, copy the filled-in
+`IntentQoS Kit Settings.txt` from the Windows folder to the Ubuntu one, so both use the same router and Wi-Fi passwords.
+
 ## 3. How the modules connect
 
 | From (device · module) | To (device · module) | How | What for |
