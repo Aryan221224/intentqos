@@ -1,0 +1,97 @@
+# Filming runbook for the local session (Laptop A)
+
+Read `CLAUDE.md` first (the bench, the rules). This file is the video side. The human is filming the bench with a camera
+phone and recording this screen with OBS; **you run the software side, watch everything, cue the human, and keep a
+timestamped log** so the cloud session can cut the footage. Source documents: `video/SHOTLIST.md` (the shot list and the
+presenter script), `video/edl.json` (the cut), `docs/DEVICES_AND_SOFTWARE.md`. Fetch them from
+github.com/Aryan221224/intentqos (branch main).
+
+## What the video must prove (organisers: TELIPORT Season 4, Case Study 3)
+3-minute MP4 under 50 MB, showing the **solution working** and the **presenter**, **on Linux** (this laptop and the router's
+OpenWrt; no Windows on screen). The story: a full line makes calls stutter; one double-click sets IntentQoS up on a real router;
+the same tests IntentQoS off then on flatten the delay; "boost my work call" from the phone; the main line is cut (cable A
+pulled) and the phone's 4G takes over by itself; Linux underneath; an operator's fleet view. Every number spoken must come from
+the Test Kit report, so **accuracy of what you log matters more than speed**.
+
+## What is on screen vs. what you may do
+- **The one on-screen double-click is the human's.** The video claims "one double-click sets it all up", so for the filming take
+  the human double-clicks `intentqos-start` in Files (or runs it) on camera. **You do not launch Start for the take.**
+  You may run it for a **rehearsal** beforehand.
+- **Nothing secret on screen, ever.** Keep this chat/session window, the settings file, router password, router key, PIN and Wi-Fi
+  password **off the recorded screen** (the human should keep this session on a phone or another display). Never `cat` the
+  settings file; show it only with the secrets masked. Tell the human if a secret was ever visible and at what time.
+- Browser zoom 125 %, one browser (Brave), bookmarks bar hidden (Ctrl+Shift+B), no other tabs, Do Not Disturb on, dock auto-hide,
+  plain wallpaper, cursor highlight. You may propose `gsettings` commands for notifications/dock (ask first).
+
+## Preflight (read-only first, then ask before changing anything)
+1. Everything in `CLAUDE.md` task 1-3: network, router health through the API, WARP off, Wi-Fi off, `ip route get 8.8.8.8` via
+   `192.168.1.1 dev eno1`.
+2. **Phone B on the router's USB-A port**, tethering on: `ssh root@192.168.1.1 'ip route; ifstatus iq4g | head'` must show the phone's
+   default route with metric 20. The Start checklist "4G backup" row green.
+3. **The 8 Dec router fixes applied** and the reflector list set (`CLAUDE.md` task 4). **No stale route**:
+   `ssh root@192.168.1.1 "ip route | grep 'metric 3'"` must print nothing.
+4. **Settings for the take** (ask first, then edit with `sed`, never print the file): `tests = call, game, everyone`,
+   `test_seconds = 30`, `failover = pull`, `plan_down = 8`, `plan_up = 40`; probes start as
+   `INTENTQOS_TEST_ENDPOINTS='{"probe":["8.8.8.8:53","9.9.9.9:53"]}'` (tell the human to start Start with that set).
+5. **OBS** (read-only check of `~/.config/obs-studio`): 1920x1080 base and output, 30 fps, MKV (auto-remux to MP4), source
+   "Screen Capture (PipeWire)" of the whole screen, desktop audio and microphone **muted**. Disk space for ~20 GB.
+6. **Quiet-hour check:** ask the human for a fresh Waveform bufferbloat result (grade and speeds) just before filming; the college
+   line changes through the day. If `plan_down` should change (80 % of measured download), change it before the take.
+7. Camera readiness is the human's: tell them the cue list below and confirm they have a second person or a tripod.
+
+## The main take (one unbroken OBS file: `C01_C03`)
+You cannot see the camera; **cue the human in this chat in plain, short lines and say what you see**. Write every event to
+`~/IntentQoS-Kit/film-log.jsonl` (one JSON object per line: `{"t": "<UTC ISO8601 with milliseconds>", "event": "...", "detail": "..."}`).
+Use the machine clock (`date -u +%FT%T.%3NZ`); NTP-sync check first (`timedatectl`). Events to log: preflight done, OBS recording
+started (and its file name, afterwards `ffprobe` creation time), human double-click (first line in `logs/start.log`), each Start
+checklist row turning green, Test Kit started, **each test's start and the OFF to ON switch** (from the Test Kit's status file and
+log in `~/.local/share/intentqos/`), the failover test start, the **moment it asks for the cable pull**, the **moment the router's
+gateway changes** (poll `ip route` on the router every second: `ssh root@192.168.1.1 'ip route'`, or the API's `failover` block), the
+moment of return to the main line, the report written.
+
+Cue sequence (say each cue once, clearly, in capitals at the start of the line):
+1. `CUE 1: CAMERA B2 and B3 NOW` (router ports, Phone B tethering). Wait for the human to say done.
+2. `CUE 2: START OBS RECORDING` (or start it yourself with `obs --startrecording --minimize-to-tray` if the human allows). Log it.
+3. `CUE 3: DOUBLE-CLICK intentqos-start ON CAMERA` (human). From here do not touch the keyboard on this screen.
+4. While the checklist runs: `CUE 4: CAMERA B1 (bench pan)` once the router row is green.
+5. During the Test Kit tests: monitor (below). Warn at once if engine CPU stays near 100 %, a red error shows, or the delay chart
+   is flat at ~3 ms (probes not applied).
+6. **Before the failover step** (as soon as the Test Kit reaches it; it records ~20 s on the main line first):
+   `CUE 5: CAMERA ON THE WAN PORT, ROLLING, CLAP ONCE, HOLD`. Log "clap expected".
+7. When the Test Kit asks: `CUE 6: PULL CABLE A OUT OF THE ROUTER'S 2.5G WAN PORT NOW` (log the time you said it and the
+   time the router's route changes: that difference is the failover time shown in the video).
+8. `CUE 7: CAMERA B6: PHONE B SCREEN, 10 SECONDS`.
+9. When the Test Kit says the test is over: `CUE 8: PLUG CABLE A BACK IN`. Then verify the main line returns, and
+   that **no `metric 3` route is left**.
+10. `CUE 9: STOP OBS RECORDING` once the results table is on screen and has been held ~5 s.
+
+## Monitoring during the take (read-only)
+`KEY=$(ssh root@192.168.1.1 cat /etc/intentqos/admin.key)` (never print it), then every ~5 s
+`curl -s -H "Authorization: Bearer $KEY" http://192.168.1.1:8080/api/state | python3 -m json.tool`. Track: engine CPU
+(`proc.cpu_pct`), shaper rates down/up, queue delay and grade, `failover.state`, errors. Also `ssh root@192.168.1.1 'logread -e intentqos | tail -20'`.
+Note anything that would look bad on camera (red banners, "blind" estimator, flapping rates) and tell the human **before** they
+decide to keep the take.
+
+## After the take
+1. Copy the report: `cp ~/Documents/IntentQoS\ Reports/IntentQoS-test-*.{html,json} ~/IntentQoS-Kit/footage/` (newest only).
+2. **Extract the numbers for the script** from the report's JSON (inspect its structure; `kit/testkit.go` in the repo defines it) and give
+   them as a block the human can paste to the cloud session: call p99 delay OFF and ON and the percentage drop; game p99 OFF/ON;
+   everyone p99 OFF/ON; the failover time in seconds (pull to 4G); engine CPU during "everyone"; the test seconds; the date.
+   Only report numbers that are in the report. If a result is worse with IntentQoS on, say so plainly.
+3. Write `~/IntentQoS-Kit/footage/MANIFEST.txt`: each file with duration (`ffprobe`), size, and which clip ID it is
+   (C01_C03, C02, C04..C09, B1..B7, P_take1..), plus `film-log.jsonl`. List missing clips.
+4. Restore for the next take: cable A in, `ip route` normal, no `metric 3` route, settings back to rehearsal values if the human
+   wants, Start closed cleanly.
+
+## The other screen clips (after the main take)
+Set each screen up, tell the human what to click, log the time. Clip IDs and what they show are in `video/SHOTLIST.md`:
+C02 Router Setup "ready/paired" tab; C04 the report scrolled; C05 router console Prioritise page right after the boost on Phone A;
+C06 and C06b router console Experience and Traffic pages during an "on" part (re-run the tests); C07 terminal:
+`ssh root@192.168.1.1` (login off camera), then `uname -a; cat /etc/openwrt_release; ps w | grep intentqos; tc -s qdisc show dev eth0`
+(check the real WAN device name first with `ip -br link`); C08 Operator Console fleet view (https://localhost:8443/ops/);
+C09 router console System page "Engine overhead". Open pages with `brave-browser --app=URL` where possible.
+
+## Hand-over to the cloud session
+The human uploads the clips, `film-log.jsonl`, the report files and your numbers block to the cloud chat; the cloud session logs the
+in-points into `video/edl.json`, fills `video/numbers.json`, and builds the cut with `video/assemble.py`.
+Do not commit footage, logs or secrets to the public repo.
