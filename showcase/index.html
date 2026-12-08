@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IntentQoS Live</title>
+<meta name="description" content="The whole IntentQoS system, running in your browser: the real router, household, phone, operator and home-kit UIs on recordings of the real software. Team Mistral Knights, Bennett University, TELIPORT Season 4, Case Study 3.">
+<link rel="icon" href="app-icon-192.png">
+<script>window.IQ_SHOW = {page: "hub", noChrome: true};</script>
+<script src="iq-sim.js"></script>
+<style>
+@font-face{font-family:"Barlow";src:url(fonts/barlow-400.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-500.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-600.woff) format("woff");font-weight:600 700;font-display:swap}
+@font-face{font-family:"Barlow SC";src:url(fonts/barlow-sc-600.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow SC";src:url(fonts/barlow-sc-500.woff) format("woff");font-weight:500;font-display:swap}
+:root{
+  --paper:#F3F4F1; --panel:#FFFFFF; --ink:#17202B; --ink2:#4E5A68; --rule:#D9DDE2; --track:#E7EAEE; --navy:#1B2140; --accent:#E8971F;
+  --intent:#7D66E6; --voice:#12976A; --video:#2F78E0; --besteffort:#C98500; --bulk:#D24C7C; --ok:#1F8550; --alert:#C2361D;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#11161D; --panel:#19222D; --ink:#E6ECF2; --ink2:#A3AFBD; --rule:#2B3542; --track:#232D39; --navy:#0C1020; --accent:#F2A93B;
+  --intent:#A792FF; --voice:#34C98E; --video:#5AA2FF; --besteffort:#EDB04A; --bulk:#F06F9B; --ok:#41CF8E; --alert:#FF7059; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#11161D; --panel:#19222D; --ink:#E6ECF2; --ink2:#A3AFBD; --rule:#2B3542; --track:#232D39; --navy:#0C1020; --accent:#F2A93B;
+  --intent:#A792FF; --voice:#34C98E; --video:#5AA2FF; --besteffort:#EDB04A; --bulk:#F06F9B; --ok:#41CF8E; --alert:#FF7059; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Barlow",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Barlow SC","Barlow",system-ui,sans-serif;font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,30px)}
+h3{font-size:19px}
+p{margin:0}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+/* top bar */
+.top{background:var(--navy);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px}
+.mark svg{flex:none}
+.top .team{font-size:14px;opacity:.82}
+.top .sp{flex:1}
+.top a.btn{border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 12px;text-decoration:none;font-size:14px;font-weight:500}
+.top a.btn:hover{background:rgba(255,255,255,.1)}
+/* opening */
+.open{padding-block:42px 18px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:end}
+.open h1{font-size:clamp(34px,5vw,54px)}
+.open .lede{font-size:19px;margin-top:14px;max-width:62ch}
+.open .real{border-left:3px solid var(--accent);padding:4px 0 4px 14px;font-size:15px;color:var(--ink2);max-width:52ch}
+.open .real b{color:var(--ink)}
+/* the home right now */
+.live{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;margin-top:22px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:14px}
+.home{padding:20px 22px}
+.home-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.home-head .sp{flex:1}
+.clock{font-family:"Barlow SC",sans-serif;font-size:15px;color:var(--ink2)}
+.clock b{color:var(--ink);font-size:20px}
+.story{margin:14px 0 6px;position:relative;height:38px}
+.story .bar{position:absolute;left:0;right:0;top:15px;height:8px;border-radius:4px;background:var(--track);overflow:hidden}
+.story .fill{position:absolute;left:0;top:0;bottom:0;background:var(--accent);width:0}
+.story .tick{position:absolute;top:9px;width:2px;height:20px;background:var(--ink2);opacity:.55}
+.story .tick.on{background:var(--accent);opacity:1}
+.now{font-size:21px;font-weight:600;min-height:32px}
+.now small{font-weight:400;font-size:15px;color:var(--ink2);margin-left:6px}
+.gauges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 16px}
+.g{border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.g b{display:block;font-family:"Barlow SC",sans-serif;font-size:26px;line-height:1.1}
+.g span{font-size:13px;color:var(--ink2)}
+.grade-A\+,.grade-A{color:var(--ok)}.grade-B{color:var(--besteffort)}.grade-C,.grade-D,.grade-F{color:var(--alert)}
+.devs{display:grid;gap:6px}
+.dev{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14.5px}
+.dev .nm{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dev .nm small{display:block;font-weight:400;color:var(--ink2);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dev .meter{height:12px;border-radius:3px;background:var(--track);position:relative;overflow:hidden}
+.dev .meter i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;transition:width .6s ease}
+.dev .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2);font-size:13.5px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.lease{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px dashed var(--intent);font-size:14.5px;display:none}
+.lease b{color:var(--intent)}
+.phone{padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.phone .frame{width:272px;height:540px;border-radius:34px;border:9px solid #0d111b;background:#0d111b;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.phone iframe{width:100%;height:100%;border:0;border-radius:25px;background:#fff}
+.phone p{font-size:13.5px;text-align:center;color:var(--ink2);max-width:28ch}
+/* sections */
+section.s{padding-block:46px 8px}
+.s .intro{max-width:70ch;margin-top:8px;color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.card{display:flex;flex-direction:column;text-decoration:none;overflow:hidden;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card .shot{aspect-ratio:16/10;background:var(--track);border-bottom:1px solid var(--rule);overflow:hidden}
+.card .shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.card .body{padding:14px 16px 16px;display:grid;gap:6px}
+.card .where{font-size:12.5px;font-weight:600;color:var(--accent);letter-spacing:.02em}
+.card .try{font-size:14px;color:var(--ink2)}
+.card .try b{color:var(--ink);font-weight:500}
+.group{margin-top:26px}
+.group h3{display:flex;gap:10px;align-items:baseline}
+.group h3 small{font-family:"Barlow",sans-serif;font-weight:400;font-size:15px;color:var(--ink2)}
+/* innovations */
+.inno{display:grid;gap:12px;margin-top:20px}
+.row{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1.4fr) auto;gap:16px;align-items:center;padding:16px 18px}
+.row .n{font-family:"Barlow SC",sans-serif;font-size:30px;color:var(--accent);line-height:1}
+.row h3{font-size:18px}
+.row .what{font-size:15px;color:var(--ink2);margin-top:3px}
+.row .look{font-size:14.5px}
+.row .look b{font-weight:600}
+.go{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;text-decoration:none;border-radius:9px;padding:9px 14px;font-weight:500;font-size:14.5px;white-space:nowrap}
+.go:hover{background:#2a3366}
+:root[data-theme="dark"] .go{background:#2a3366}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .go{background:#2a3366}}
+.go.alt{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+/* real vs simulated */
+.truth{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.truth th,.truth td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.truth th{font-size:13px;color:var(--ink2);font-weight:600}
+.truth td:first-child{font-weight:600;white-space:nowrap}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;border-radius:999px;padding:1px 9px;border:1px solid}
+.pill.real{color:var(--ok);border-color:var(--ok)}.pill.rec{color:var(--video);border-color:var(--video)}.pill.sim{color:var(--besteffort);border-color:var(--besteffort)}.pill.next{color:var(--ink2);border-color:var(--rule)}
+.tw{overflow-x:auto}
+.ev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.ev a{padding:16px;text-decoration:none;display:grid;gap:4px}
+.ev a b{font-size:16.5px}
+.ev a span{font-size:14px;color:var(--ink2)}
+footer{margin-top:56px;background:var(--navy);color:#fff}
+footer .wrap{padding-block:26px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:14.5px}
+footer .sp{flex:1}
+footer button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:980px){
+  .open{grid-template-columns:1fr;gap:18px;padding-top:30px}
+  .live{grid-template-columns:1fr}
+  .phone{display:none}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row{grid-template-columns:36px minmax(0,1fr);}
+  .row .look,.row .links{grid-column:2}
+  .links{justify-content:flex-start}
+  .ev{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .cards,.ev{grid-template-columns:1fr}
+  .gauges{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dev{grid-template-columns:112px minmax(0,1fr) 74px;font-size:14px}
+  .top .team{display:none}
+}
+@media (prefers-reduced-motion: reduce){.dev .meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#2a3366"/><path d="M8 19c3-6 13-6 16 0 M11 15.5c2.5-3.5 7.5-3.5 10 0" stroke="#F2A93B" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="16" cy="22" r="2.2" fill="#fff"/></svg>IntentQoS Live</a>
+  <span class="team">Team Mistral Knights · Bennett University · TELIPORT Season 4, Case Study 3</span>
+  <span class="sp"></span>
+  <a class="btn" href="https://github.com/Aryan221224/intentqos" target="_blank" rel="noopener">Source code on GitHub</a>
+</div></header>
+
+<main>
+<div class="wrap">
+  <div class="open">
+    <div>
+      <h1>The whole IntentQoS system, running in your browser</h1>
+      <p class="lede">IntentQoS keeps calls and games smooth on a busy home line by shaping traffic on the home router. Every screen here is the real user interface from our repository: the router console, the household app, the operator's fleet console and the home kit. Click anything; nothing to install.</p>
+    </div>
+    <p class="real"><b>What you are looking at.</b> The servers are replaced by recordings of the real software, played back in this page: the router engine on our Linux test lab, the operator controller with a simulated fleet of 240 homes, and the kit programs from the run on real OpenWrt firmware. What you change here stays in this browser. <a href="#truth">What is real and what is simulated</a></p>
+  </div>
+
+  <div class="live" id="home">
+    <div class="panel home" aria-live="off">
+      <div class="home-head"><h2>The home right now</h2><span class="sp"></span>
+        <span class="clock" id="clock">second <b>–</b> of the recorded evening</span></div>
+      <div class="story" id="story" aria-hidden="true"><div class="bar"><div class="fill" id="fill"></div></div></div>
+      <p class="now" id="now">Loading the recording…</p>
+      <div class="gauges">
+        <div class="g"><b id="g-grade">–</b><span>delay grade under load</span></div>
+        <div class="g"><b id="g-down">–</b><span>download shaped to (Mbit/s)</span></div>
+        <div class="g"><b id="g-up">–</b><span>upload shaped to (Mbit/s)</span></div>
+        <div class="g"><b id="g-est">–</b><span>what the line estimator sees</span></div>
+      </div>
+      <div class="devs" id="devs"></div>
+      <div class="lease" id="lease"></div>
+      <div class="legend"><span><i style="background:var(--intent)"></i>Prioritised (a lease)</span><span><i style="background:var(--voice)"></i>Voice and games</span>
+        <span><i style="background:var(--video)"></i>Video calls</span><span><i style="background:var(--besteffort)"></i>Best effort (TV, web)</span><span><i style="background:var(--bulk)"></i>Bulk downloads and backups</span></div>
+      <p class="small muted" style="margin-top:12px">A 150-second evening recorded from the IntentQoS engine on our namespace testbed (100/20 Mbit/s fibre with a bloated modem), looping on your clock. Every page of this showcase plays the same second.</p>
+    </div>
+    <div class="panel phone">
+      <div class="frame"><iframe src="phone-app.html" title="The household app, live" loading="lazy"></iframe></div>
+      <p>The household app on Asha's phone, live. Tap <b>Boost</b> or type a request in your own words; the router views above and in the console pick it up.</p>
+    </div>
+  </div>
+</div>
+
+<section class="s" id="parts"><div class="wrap">
+  <h2>Open any part of the system</h2>
+  <p class="intro">Three places, one system: the router in the home and the people who use it, the operator who runs a fleet of homes, and the kit that installs and tests it in a real home in a few clicks.</p>
+
+  <div class="group" id="router"><h3>In the home <small>the router and the household</small></h3>
+    <div class="cards">
+      <a class="panel card" href="router-console.html#monitor"><div class="shot"><img src="img/router-console.jpg" alt="Router console, Monitor view" loading="lazy"></div><div class="body">
+        <span class="where">ON THE ROUTER · ENGINEER VIEW</span><h3>Router console</h3>
+        <p class="try"><b>Try:</b> Monitor's channel strips per class, Traffic (every flow and its class, with the model's confidence), Link (the estimator), Policy (why each change happened), Experiments (A/B runs).</p></div></a>
+      <a class="panel card" href="router-console.html#home"><div class="shot"><img src="img/household-view.jpg" alt="Household view on the router" loading="lazy"></div><div class="body">
+        <span class="where">ON THE ROUTER · HOUSEHOLD VIEW</span><h3>Household view</h3>
+        <p class="try"><b>Try:</b> the grade in plain words, who is online, and the box to ask in your own words, in English or Hinglish: <i>“Living-room TV ko 10 baje tak priority do”</i>.</p></div></a>
+      <a class="panel card" href="phone-app.html" id="phone"><div class="shot"><img src="img/phone-app.jpg" alt="Household app on a phone" loading="lazy"></div><div class="body">
+        <span class="where">ON THE PHONE · PWA</span><h3>Household app</h3>
+        <p class="try"><b>Try:</b> accept the boost offer during the call, boost a device for an hour, pause the kids' TV, set a weekday schedule, switch to Hindi.</p></div></a>
+    </div>
+  </div>
+
+  <div class="group" id="operator"><h3>The operator <small>the ISP's NOC and support</small></h3>
+    <div class="cards">
+      <a class="panel card" href="operator-console.html#overview"><div class="shot"><img src="img/operator-overview.jpg" alt="Operator fleet overview" loading="lazy"></div><div class="body">
+        <span class="where">FLEET OVERVIEW</span><h3>Operator fleet console</h3>
+        <p class="try"><b>Try:</b> the open incident: 31 homes on one OLT slowed at once, so the fault is upstream of the homes, not in them.</p></div></a>
+      <a class="panel card" href="operator-console.html#rollouts"><div class="shot"><img src="img/operator-rollouts.jpg" alt="Signed, staged rollouts" loading="lazy"></div><div class="body">
+        <span class="where">SIGNED, STAGED ROLLOUTS</span><h3>Guarded rollouts</h3>
+        <p class="try"><b>Try:</b> rollout 1, an experimental model halted at its 5 % canary and rolled back on its own; rollout 2, a good model advancing.</p></div></a>
+      <a class="panel card" href="operator-console.html#home/1"><div class="shot"><img src="img/operator-home.jpg" alt="One home in the operator console" loading="lazy"></div><div class="body">
+        <span class="where">ONE HOME · SUPPORT</span><h3>One home, from the NOC</h3>
+        <p class="try"><b>Try:</b> Asha's home (the real lab gateway): what adds delay, the diagnosis, and <b>Open live console</b> to see her router.</p></div></a>
+    </div>
+  </div>
+
+  <div class="group" id="kit"><h3>The home kit <small>install and test in a real home, every step one double-click</small></h3>
+    <div class="cards">
+      <a class="panel card" href="router-setup.html"><div class="shot"><img src="img/router-setup.jpg" alt="Router Setup" loading="lazy"></div><div class="body">
+        <span class="where">ANY LAPTOP ON THE ROUTER</span><h3>Router Setup</h3>
+        <p class="try"><b>Watch:</b> it finds the router, signs in, counts down five seconds and installs IntentQoS on OpenWrt 25.12.6, with the real install steps.</p></div></a>
+      <a class="panel card" href="test-kit.html"><div class="shot"><img src="img/test-kit.jpg" alt="Test Kit" loading="lazy"></div><div class="body">
+        <span class="where">THE TEST LAPTOP</span><h3>Test Kit</h3>
+        <p class="try"><b>Watch:</b> five tests, IntentQoS off then on, replayed sample by sample from a real run on the emulated router; the results are shown as measured, the worse ones too.</p></div></a>
+      <a class="panel card" href="operator-console-start.html"><div class="shot"><img src="img/kit-console.jpg" alt="Kit console" loading="lazy"></div><div class="body">
+        <span class="where">THE OPERATOR LAPTOP</span><h3>Operator Console and 4G Bridge</h3>
+        <p class="try"><b>Watch:</b> the console starts by itself and lists the paired router and the test reports, with a QR code: scan it with your phone to open the household app.</p></div></a>
+    </div>
+    <p class="small muted" style="margin-top:12px">Also in the kit: the <a href="4g-bridge.html">4G Bridge</a>, which shares a phone's 4G with the router's WAN port for the failover test.</p>
+  </div>
+</div></section>
+
+<section class="s" id="new"><div class="wrap">
+  <h2>What is new, and where to see each one</h2>
+  <p class="intro">Five technical contributions, built on credited open designs (CAKE, cake-autorate, qosify, CoDel, pping, IETF QoO). Each row opens the exact screen where it shows, and says what to look for.</p>
+  <div class="inno">
+    <div class="panel row"><span class="n">1</span><div><h3>A classifier that knows when it is unsure</h3><p class="what">Calibrated random forests on 27 header statistics with conformal prediction sets; when unsure, the rules decide.</p></div>
+      <p class="look">In <b>Traffic</b>, each flow shows its class and who decided: <i>model</i>, or <i>model (unsure, kept its class)</i>. <b>System</b> shows the model card: 99.3 % right vs 66.9 % for rules.</p>
+      <div class="links"><a class="go" href="router-console.html#traffic">See it</a></div></div>
+    <div class="panel row"><span class="n">2</span><div><h3>A patient line estimator</h3><p class="what">One-way delay probes, never speed tests; each cut waits for the queue to drain, and a drain probe tells a full buffer from a longer path.</p></div>
+      <p class="look">At second 60 the line drops to 20/5 Mbit/s. In <b>Link</b>, watch the estimator cut, hold and settle within seconds; the story bar above shows when.</p>
+      <div class="links"><a class="go" href="router-console.html#link">See it</a></div></div>
+    <div class="panel row"><span class="n">3</span><div><h3>Safe by construction</h3><p class="what">Floors first, a shield that bounds every plan, read-back with roll-back, and a separate watchdog that restores a safe plan if the engine dies.</p></div>
+      <p class="look"><b>Policy</b> lists every change with its reason and the shield's checks; <b>System</b> shows the watchdog and the kernel state read back.</p>
+      <div class="links"><a class="go" href="router-console.html#policy">See it</a></div></div>
+    <div class="panel row"><span class="n">4</span><div><h3>A boost is a lease, not a toggle</h3><p class="what">Time-bound, budgeted boosts whose assurance is re-checked every 0.5 s; refused or degraded with a reason, never a blank failure.</p></div>
+      <p class="look">In the phone app, boost a device or type <i>“keep the study desktop smooth for 45 minutes”</i>. Ask for faster downloads on three devices at once to see a refusal and its reason: boosts may use at most 60 % of the line.</p>
+      <div class="links"><a class="go" href="phone-app.html#boost">See it</a><a class="go alt" href="router-console.html#home">On the router</a></div></div>
+    <div class="panel row"><span class="n">5</span><div><h3>Evidence by construction</h3><p class="what">A seeded four-arm testbed: no QoS, static QoS, IntentQoS with rules and with ML; 10 runs per arm, two-sided Mann-Whitney tests, one command.</p></div>
+      <p class="look"><b>Experiments</b> in the console shows the A/B results with every seeded run; the full evaluation report has all 160 runs per profile.</p>
+      <div class="links"><a class="go" href="router-console.html#experiments">See it</a><a class="go alt" href="reports/evaluation.html">Report</a></div></div>
+  </div>
+  <div class="group"><h3>And on the operator's side</h3>
+    <div class="inno">
+      <div class="panel row"><span class="n">+</span><div><h3>Faults located, not just counted</h3><p class="what">Alerts from many homes are correlated by OLT and PON: one incident, its scope, and whether the fault is in the home or upstream.</p></div>
+        <p class="look"><b>Incidents</b>: GN-OLT-07, 31 of 31 homes slowed at once, so the problem is upstream of the homes.</p>
+        <div class="links"><a class="go" href="operator-console.html#incidents">See it</a></div></div>
+      <div class="panel row"><span class="n">+</span><div><h3>Rollouts that stop themselves</h3><p class="what">Signed models and configs go out 5 %, 25 %, 100 %, with an always-valid sequential test (mSPRT) as the guardrail.</p></div>
+        <p class="look">Rollout 1 halted at 5 %: delay p95 35.1 ms vs 5.9 ms on the other homes (p = 0.002), and rolled back automatically.</p>
+        <div class="links"><a class="go" href="operator-console.html#rollouts">See it</a></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" id="truth"><div class="wrap">
+  <h2>What is real, and what is simulated here</h2>
+  <p class="intro">The interfaces are the real ones. What sits behind them in this showcase is said plainly below, and the same in our slides.</p>
+  <div class="tw"><table class="truth">
+    <thead><tr><th>Part</th><th>In this showcase</th><th>Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><td>Every screen</td><td><span class="pill real">real</span> the pages from the repository, unchanged apart from file paths</td><td><code>intentqos/web</code>, <code>controller/web</code>, <code>kit/web</code></td></tr>
+      <tr><td>Router engine</td><td><span class="pill rec">recorded</span> 150 seconds of the real engine, looping</td><td>The engine on our Linux namespace testbed: emulated fibre line, devices and household; real Linux shaping and real TCP traffic (<code>results/replay.json</code>)</td></tr>
+      <tr><td>Operator controller</td><td><span class="pill rec">recorded</span> the real controller's answers, recorded on 3 Dec 2026</td><td>The real controller with a <b>simulated fleet</b> of 240 homes speaking the real agent protocol; the incident and both rollouts happened live in that run</td></tr>
+      <tr><td>Home-kit programs</td><td><span class="pill rec">recorded</span> install steps, router facts and Test Kit samples from a real run</td><td>The full-system test on the official OpenWrt 25.12.6 image in a virtual machine sized like a MediaTek MT7981B (<code>results-systemsim</code>)</td></tr>
+      <tr><td>Your clicks</td><td><span class="pill sim">simulated</span> leases, pauses, schedules, acknowledgements</td><td>Applied in this browser on top of the recordings; the plain-language parser is a line-for-line port of the router's own (<code>intentqos/nlintent.py</code>)</td></tr>
+      <tr><td>Physical router</td><td><span class="pill next">next</span> not in this showcase</td><td>Our Banana Pi OpenWrt One (same MT7981B chip) is ordered; its first run is the Phase 1 test in December</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted" style="margin-top:12px">Not proven yet: the p95/p99 tails on firmware, because the emulated router was CPU-bound at 24 Mbit/s. Tested so far: 139 unit tests with CI on GitHub (3 jobs), 160 seeded lab runs per profile, and the real OpenWrt 25.12.6 firmware end to end in a VM (8 defects found and fixed).</p>
+</div></section>
+
+<section class="s" id="evidence"><div class="wrap">
+  <h2>The evidence behind it</h2>
+  <div class="ev">
+    <a class="panel" href="reports/evaluation.html"><b>Evaluation report</b><span>Four arms, 10 seeded runs each, four scenarios; medians and Mann-Whitney tests.</span></a>
+    <a class="panel" href="reports/IntentQoS-test-2026-11-24_0327.html"><b>A real Test Kit report</b><span>From the run on OpenWrt 25.12.6: delay with IntentQoS off and on, every sample.</span></a>
+    <a class="panel" href="https://github.com/Aryan221224/intentqos/blob/main/results-systemsim/REPORT.md" target="_blank" rel="noopener"><b>Full-system emulation</b><span>Every program on real OpenWrt firmware: what ran, what broke, the 8 fixes.</span></a>
+    <a class="panel" href="https://github.com/Aryan221224/intentqos" target="_blank" rel="noopener"><b>Source code</b><span>MIT licence. Run it yourself: <code>sudo scripts/stack.sh up</code>, or one double-click on Windows.</span></a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>IntentQoS · Team Mistral Knights, Bennett University · Tata Elxsi TELIPORT Season 4, Case Study 3</span><span class="sp"></span>
+  <button type="button" id="reset">Reset the showcase</button>
+</div></footer>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const TIN = {voip: "voice", gaming: "voice", video: "video", streaming: "besteffort", web: "besteffort", bulk: "bulk"};
+const EST = {bloat: "queue building: rate cut", high: "busy, delay low: probing up", low: "light load", idle: "idle", blind: "no probe replies: holding", drain: "draining the queue", static: "fixed rate"};
+let marksDrawn = false;
+function cls(d) {
+  if (d.intent) return "intent";
+  const l = Object.entries(d.labels || {}).sort((a, b) => b[1] - a[1])[0];
+  return l ? TIN[l[0]] || "besteffort" : "besteffort";
+}
+async function tick() {
+  let s;
+  try { s = await window.IQ_LIVE.engState(); } catch (e) { $("now").textContent = "The recording did not load. Reload the page."; return; }
+  const {R, i, f} = s, n = R.frames.length;
+  if (!marksDrawn) {
+    $("story").insertAdjacentHTML("beforeend", (R.marks || []).map((m) => `<span class="tick" data-i="${m.i}" style="left:${(m.i / n * 100).toFixed(2)}%" title="${esc(m.what)}"></span>`).join(""));
+    marksDrawn = true;
+  }
+  document.querySelectorAll("#story .tick").forEach((t) => t.classList.toggle("on", +t.dataset.i <= i));
+  $("fill").style.width = (i / (n - 1) * 100).toFixed(1) + "%";
+  $("clock").innerHTML = `second <b>${i + 1}</b> of ${n}, recorded evening`;
+  let last = null; for (const m of R.marks || []) if (m.i <= i) last = m;
+  const ago = last ? i - last.i : 0;
+  $("now").innerHTML = last ? `${esc(last.what[0].toUpperCase() + last.what.slice(1))}<small>${ago ? ago + " s ago" : "now"}</small>` : "A quiet evening, so far";
+  const g = (f.grade && f.grade.overall) || {};
+  $("g-grade").textContent = g.grade || "–"; $("g-grade").className = "grade-" + (g.grade || "");
+  $("g-down").textContent = (f.estimator.down.rate_kbit / 1000).toFixed(1);
+  $("g-up").textContent = (f.estimator.up.rate_kbit / 1000).toFixed(1);
+  $("g-est").textContent = f.estimator.down.state || "–"; $("g-est").title = EST[f.estimator.down.state] || "";
+  const top = Math.max(20000, ...f.devices.map((d) => d.kbps_dn || 0));
+  $("devs").innerHTML = f.devices.slice().sort((a, b) => a.ip.localeCompare(b.ip, undefined, {numeric: true})).map((d) => {
+    const c = cls(d), w = Math.min(100, (d.kbps_dn || 0) / top * 100);
+    return `<div class="dev"><span class="nm">${esc(d.name)}<small>${esc(d.paused ? "paused" : d.activity || "")}</small></span>
+      <span class="meter"><i style="width:${w.toFixed(1)}%;background:var(--${c})"></i></span><span class="val">${((d.kbps_dn || 0) / 1000).toFixed(1)} Mbit/s</span></div>`;
+  }).join("");
+  const ls = (f.intents || []).filter((x) => x.status === "active");
+  $("lease").style.display = ls.length ? "block" : "none";
+  $("lease").innerHTML = ls.map((x) => `<b>Lease:</b> ${esc(x.label)} for ${esc((f.devices.find((d) => d.ip === x.target) || {}).name || x.target)}, ${Math.round(x.remaining_s / 60)} min left · assurance: ${esc(x.assurance)}`).join("<br>");
+}
+tick(); setInterval(tick, 1000);
+$("reset").onclick = () => window.IQ_LIVE.reset();
+</script>
+</body>
+</html>

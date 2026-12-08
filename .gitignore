@@ -33,3 +33,6 @@ kit/*.syso
 
 # systemsim build output
 systemsim/wifiemu
+
+# IntentQoS Live build output (scripts/build_showcase.py)
+/site/
