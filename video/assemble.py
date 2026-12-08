@@ -157,7 +157,7 @@ class Build:
     def captions(self, guide: bool) -> str:
         def ts(t: float) -> str:
             return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
-        size, align, ml, mr, mv = (54, 8, 80, 80, 60) if guide else (40, 1, 60, 560, 86)
+        size, align, ml, mr, mv = (54, 5, 80, 600, 60) if guide else (40, 1, 60, 560, 86)
         head = (f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 0\n\n[V4+ Styles]\n"
                 "Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, "
                 "Shadow, Alignment, MarginL, MarginR, MarginV\n"
