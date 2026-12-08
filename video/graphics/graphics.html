@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IntentQoS video graphics</title>
+<style>
+  /* Deck style: Times New Roman bold titles (Liberation Serif is metric-compatible), Calibri text (Carlito).
+     Colours in one place: change them here to match the deck. */
+  :root { --navy: #12263a; --ink: #0f1b26; --accent: #f2a900; --good: #2fb37a; --bad: #e0574a; --paper: #ffffff;
+          --muted: #9fb3c8; --title: "Times New Roman", "Liberation Serif", serif; --text: Calibri, Carlito, sans-serif; }
+  html, body { margin: 0; width: 1920px; height: 1080px; background: transparent; overflow: hidden; }
+  body { font-family: var(--text); color: var(--paper); }
+  .g { display: none; position: absolute; inset: 0; }
+  .g.show { display: block; }
+  .panel { position: absolute; background: rgba(18, 38, 58, .94); border-radius: 18px; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+  h1, h2, h3 { font-family: var(--title); font-weight: 700; margin: 0; }
+  .accent { color: var(--accent); }
+  .muted { color: var(--muted); }
+  .blank { color: var(--bad); }
+  /* keep-clear zone of the presenter box: right 26 %, bottom 42 % (x >= 1420, y >= 626) */
+
+  /* G0 title card: full screen behind the presenter box */
+  #G0 { background: linear-gradient(135deg, #0d1c2b 0%, #12263a 55%, #1b3a57 100%); }
+  #G0 .wrap { position: absolute; left: 120px; top: 230px; width: 1250px; }
+  #G0 h1 { font-size: 118px; letter-spacing: 1px; }
+  #G0 .tag { font-size: 44px; margin-top: 22px; line-height: 1.25; }
+  #G0 .meta { font-size: 30px; margin-top: 60px; color: var(--muted); line-height: 1.5; }
+  #G0 .bar { width: 160px; height: 8px; background: var(--accent); margin: 34px 0 0; border-radius: 4px; }
+
+  /* G1 lower third (sits left of the presenter box) */
+  #G1 .panel { left: 60px; top: 760px; width: 1250px; height: 190px; border-left: 12px solid var(--accent); }
+  #G1 h2 { position: absolute; left: 44px; top: 34px; font-size: 62px; }
+  #G1 .sub { position: absolute; left: 46px; top: 118px; font-size: 36px; color: var(--muted); }
+
+  /* G2 bench legend: a strip across the top, in the pan's left-to-right order */
+  #G2 .panel { left: 40px; top: 36px; width: 1840px; height: 112px; display: flex; align-items: center; justify-content: space-around; padding: 0 20px; box-sizing: border-box; }
+  #G2 .item { text-align: center; font-size: 27px; line-height: 1.15; }
+  #G2 .item b { display: block; font-size: 31px; color: var(--accent); }
+  #G2 .arrow { font-size: 34px; color: var(--muted); }
+
+  /* result cards: top-left, never under the presenter box */
+  .card { left: 60px; top: 60px; width: 1300px; padding: 40px 50px 36px; box-sizing: border-box; }
+  .card h2 { font-size: 52px; margin-bottom: 26px; }
+  .row { display: flex; align-items: baseline; font-size: 36px; margin: 16px 0; white-space: nowrap; }
+  .row .k { width: 600px; color: var(--muted); white-space: normal; line-height: 1.15; }
+  .row .v { font-size: 50px; font-weight: 700; }
+  .row .arrow { margin: 0 18px; color: var(--muted); }
+  .on { color: var(--good); }
+  .off { color: var(--bad); }
+  .foot { font-size: 26px; color: var(--muted); margin-top: 24px; }
+  .badge { display: inline-block; font-size: 24px; padding: 6px 14px; border-radius: 8px; background: var(--accent); color: var(--ink); font-weight: 700; margin-bottom: 18px; }
+  .badge.emu { background: #ffd8a8; }
+
+  /* G4 Tata Elxsi fit */
+  #G4 .flow { display: flex; align-items: center; gap: 22px; font-size: 36px; margin: 20px 0 30px; }
+  #G4 .box { padding: 18px 26px; border: 3px solid var(--accent); border-radius: 12px; }
+  #G4 li { font-size: 34px; margin: 10px 0; }
+
+  /* G5 end card (full screen) */
+  #G5 { background: linear-gradient(135deg, #0d1c2b 0%, #12263a 60%, #1b3a57 100%); }
+  #G5 .wrap { position: absolute; left: 120px; top: 210px; width: 1260px; }
+  #G5 h1 { font-size: 110px; }
+  #G5 .promise { font-size: 46px; margin-top: 26px; line-height: 1.3; }
+  #G5 .meta { font-size: 32px; margin-top: 64px; color: var(--muted); line-height: 1.55; }
+
+  /* small overlays: badges, labels, timer, speed */
+  .pill { position: absolute; font-size: 28px; padding: 10px 20px; border-radius: 10px; background: rgba(18,38,58,.92); }
+  #LIVE .pill { left: 40px; top: 1010px; font-size: 24px; padding: 8px 16px; }
+  #EMU .pill { left: 40px; top: 1010px; font-size: 24px; padding: 8px 16px; background: rgba(120, 70, 0, .92); }
+  .lab { left: 40px; top: 36px; font-size: 34px; border-left: 8px solid var(--accent); }
+  .speed { right: 560px; top: 36px; font-size: 34px; background: var(--accent); color: var(--ink); font-weight: 700; }
+  #OFF .pill, #ONL .pill { left: 40px; top: 120px; font-size: 40px; font-weight: 700; }
+  #OFF .pill { background: rgba(160, 40, 30, .92); }
+  #ONL .pill { background: rgba(20, 120, 80, .92); }
+</style>
+</head>
+<body>
+<!-- G0: title card -->
+<div class="g" id="G0"><div class="wrap">
+  <h1>IntentQoS</h1>
+  <div class="tag">An intent-aware QoS engine for the home router:<br><span class="accent">smooth when the line is full, online when the fibre fails.</span></div>
+  <div class="bar"></div>
+  <div class="meta">Tata Elxsi TELIPORT Season 4 · Case Study 3<br>{team} · {institute}</div>
+</div></div>
+
+<!-- G1: lower third -->
+<div class="g" id="G1"><div class="panel"><h2>{presenter_name}</h2><div class="sub">{team} · {institute}</div></div></div>
+
+<!-- G2: bench legend -->
+<div class="g" id="G2"><div class="panel">
+  <div class="item"><b>ISP router</b>fibre, 100 Mbit/s</div><div class="arrow">→</div>
+  <div class="item"><b>Cable A</b>internet in</div><div class="arrow">→</div>
+  <div class="item"><b>OpenWrt One</b>Linux · IntentQoS</div><div class="arrow">+</div>
+  <div class="item"><b>Phone B</b>4G backup, USB</div><div class="arrow">→</div>
+  <div class="item"><b>Switch</b>home LAN</div><div class="arrow">→</div>
+  <div class="item"><b>Laptop A</b>Ubuntu 24.04</div>
+</div></div>
+
+<!-- G3: results card, from the Test Kit report -->
+<div class="g" id="G3"><div class="panel card">
+  <span class="badge">Measured on our home line · {filming_date}</span>
+  <h2>Same line, same load: IntentQoS off → on</h2>
+  <div class="row"><span class="k">Call delay p99 (backup uploading)</span><span class="v off">{call_off_ms} ms</span><span class="arrow">→</span><span class="v on">{call_on_ms} ms</span></div>
+  <div class="row"><span class="k">Game delay p99 (downloads running)</span><span class="v off">{game_off_ms} ms</span><span class="arrow">→</span><span class="v on">{game_on_ms} ms</span></div>
+  <div class="row"><span class="k">Whole household at once</span><span class="v off">{everyone_off_ms} ms</span><span class="arrow">→</span><span class="v on">{everyone_on_ms} ms</span></div>
+  <div class="foot">Test Kit report, {test_seconds} s per arm. p99 = the worst 1 % of call-sized packets.</div>
+</div></div>
+
+<!-- G6: AI vs deterministic rules (the brief asks for it); emulated lab, labelled -->
+<div class="g" id="G6"><div class="panel card">
+  <span class="badge emu">Emulated lab · medians of 10 seeded runs · results/REPORT.md</span>
+  <h2>The ML classifier vs our deterministic rules</h2>
+  <div class="row"><span class="k">TV rebuffering after the line drops</span><span class="v off">18 s</span><span class="arrow">→</span><span class="v on">3.1 s</span></div>
+  <div class="row"><span class="k">Page load during a big download (p95)</span><span class="v off">142 ms</span><span class="arrow">→</span><span class="v on">76 ms</span></div>
+  <div class="row"><span class="k">Game delay p99 (rules win here)</span><span class="v on">27 ms</span><span class="arrow">vs</span><span class="v off">45 ms</span></div>
+  <div class="foot">Header-only features: packet sizes and timing. No payload is read. The model abstains when unsure.</div>
+</div></div>
+
+<!-- G4: why it fits Tata Elxsi -->
+<div class="g" id="G4"><div class="panel card">
+  <h2>From a home router to an operator's fleet</h2>
+  <div class="flow"><span class="box">OpenWrt package</span><span class="muted">→</span><span class="box">RDK-B gateways</span><span class="muted">via Tata Elxsi's OpenWrt-to-RDK-B Migration Accelerator</span></div>
+  <ul>
+    <li>Per-home quality reported to one fleet view, for an operator view such as iCX</li>
+    <li>TR-181 data model · signed, staged config and model rollouts</li>
+    <li>Linux traffic control (CAKE / HTB) and nftables: open and inspectable</li>
+  </ul>
+  <div class="foot">"Can reach", not "runs on": RDK-B is the path, not something we have run.</div>
+</div></div>
+
+<!-- G5: end card -->
+<div class="g" id="G5"><div class="wrap">
+  <h1>IntentQoS</h1>
+  <div class="promise">One click to set up.<br>Smooth when the line is full.<br><span class="accent">Online when the fibre fails.</span></div>
+  <div class="meta">{team} · {institute}<br>{repo_url}</div>
+</div></div>
+
+<!-- badges and labels -->
+<div class="g" id="LIVE"><div class="pill">LIVE · our bench · OpenWrt One (Linux) + Ubuntu 24.04</div></div>
+<div class="g" id="EMU"><div class="pill">EMULATED lab result, labelled as the brief requires</div></div>
+<div class="g" id="S1"><div class="pill lab">Brief scenario 1 · bulk traffic during a video call</div></div>
+<div class="g" id="S2"><div class="pill lab">Brief scenario 2 · the WAN capacity drops: fibre → 4G</div></div>
+<div class="g" id="S3"><div class="pill lab">Brief scenario 3 · the whole household at once</div></div>
+<div class="g" id="INTENT"><div class="pill lab">Temporary intent · "Boost my work call"</div></div>
+<div class="g" id="CLASS"><div class="pill lab">Every flow: class + confidence · one-click correction</div></div>
+<div class="g" id="LINUX"><div class="pill lab">The router's own shell: Linux, OpenWrt, IntentQoS, CAKE</div></div>
+<div class="g" id="X4"><div class="pill speed">4× speed</div></div>
+<div class="g" id="X8"><div class="pill speed">8× speed</div></div>
+<div class="g" id="OFF"><div class="pill">IntentQoS OFF</div></div>
+<div class="g" id="ONL"><div class="pill">IntentQoS ON</div></div>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const id = q.get("g") || "G0";
+  const nums = JSON.parse(decodeURIComponent(q.get("n") || "%7B%7D"));
+  document.querySelectorAll(".g").forEach(el => {
+    el.innerHTML = el.innerHTML.replace(/\{(\w+)\}/g, (_, k) =>
+      (nums[k] !== undefined && String(nums[k]).trim() !== "") ? String(nums[k]) : `<span class="blank">[${k}]</span>`);
+  });
+  document.getElementById(id).classList.add("show");
+  document.title = "ready";
+</script>
+</body>
+</html>

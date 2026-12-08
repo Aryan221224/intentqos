@@ -1,0 +1,4 @@
+# the team's footage and every build output stay out of git (large, and may show private screens)
+footage/*
+!footage/.keep
+build/

@@ -1,0 +1,19 @@
+{
+  "_help": "Fill these from the Test Kit report (C03/C04) before the final build. Leave a value empty and the graphics show [BLANK] so nothing unmeasured reaches the video.",
+  "presenter_name": "",
+  "leader_first_name": "",
+  "team": "Team Mistral Knights",
+  "institute": "Bennett University",
+  "filming_date": "",
+  "call_off_ms": "",
+  "call_on_ms": "",
+  "call_drop_pct": "",
+  "game_off_ms": "",
+  "game_on_ms": "",
+  "everyone_off_ms": "",
+  "everyone_on_ms": "",
+  "failover_s": "",
+  "test_seconds": "30",
+  "engine_cpu_pct": "",
+  "repo_url": "github.com/Aryan221224/intentqos"
+}

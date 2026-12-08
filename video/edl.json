@@ -1,0 +1,81 @@
+{
+  "_help": "The cut, as data. Times are seconds. Each segment's sources play in order and must add up to the segment's dur. A source: clip (file stem in footage/, e.g. C01_C03), in (seconds into that file; null until the footage is logged), dur (seconds in the video), speed (1 = real time), stand_in (an image used when the clip is not there yet, shown with a PLACEHOLDER banner). Overlays: graphic id from graphics.html, from/to within the segment. say: the presenter's lines; {name} fields come from numbers.json.",
+  "fps": 30,
+  "presenter": {"clip": "P_take1", "offset": null, "box": [1433, 632, 453, 423], "fullframe_segments": []},
+  "segments": [
+    {"id": "pain", "dur": 10,
+     "sources": [{"clip": "C01_C03", "in": null, "dur": 10, "speed": 1, "what": "call test, IntentQoS OFF: the delay chart spiking",
+                  "stand_in": "results-systemsim/screens/30-testkit-run-live-03.jpg"}],
+     "overlays": [{"g": "LIVE", "from": 0, "to": 10}, {"g": "OFF", "from": 0, "to": 10}],
+     "say": "Every home knows this moment. Someone starts a backup, and your video call freezes. On our line, a call's worst delays reach {call_off_ms} milliseconds."},
+
+    {"id": "who", "dur": 10,
+     "sources": [{"graphic": "G0", "dur": 10}],
+     "overlays": [{"g": "G1", "from": 1, "to": 9}],
+     "say": "I'm {presenter_name}, from {team} at {institute}. This is IntentQoS: a home router that keeps what matters smooth, by itself."},
+
+    {"id": "bench", "dur": 15,
+     "sources": [{"clip": "B1", "in": null, "dur": 8, "speed": 1, "what": "bench pan, ending still on the whole desk", "stand_in": "docs/img/bench-wiring.png"},
+                 {"clip": "B2", "in": null, "dur": 4, "speed": 1, "what": "router ports close-up"},
+                 {"clip": "B3", "in": null, "dur": 3, "speed": 1, "what": "Phone B, USB tethering on"}],
+     "overlays": [{"g": "LIVE", "from": 0, "to": 15}, {"g": "G2", "from": 3, "to": 8}],
+     "say": "This is our real bench. An OpenWrt One router, running Linux, sits between our fibre and the home. An Android phone on its USB port is the backup internet. The laptop runs Ubuntu."},
+
+    {"id": "one-click", "dur": 17,
+     "sources": [{"clip": "C01_C03", "in": null, "dur": 12, "speed": 8, "what": "double-click on intentqos-start, checklist turning green",
+                  "stand_in": "docs/img/kit-operator-console.png"},
+                 {"clip": "C02", "in": null, "dur": 5, "speed": 1, "what": "Router Setup: Ready, installed and paired",
+                  "stand_in": "results-systemsim/screens/14-router-setup-5-result.jpg"}],
+     "overlays": [{"g": "LIVE", "from": 0, "to": 17}, {"g": "X8", "from": 0, "to": 12}],
+     "say": "Setting it up takes one double-click. IntentQoS Start installs the engine on the router, pairs it, finds the phone's 4G and starts the tests. Nothing to type."},
+
+    {"id": "proof", "dur": 40,
+     "sources": [{"clip": "C01_C03", "in": null, "dur": 7, "speed": 4, "what": "call test OFF", "stand_in": "results-systemsim/screens/30-testkit-run-live-03.jpg"},
+                 {"clip": "C01_C03", "in": null, "dur": 7, "speed": 4, "what": "call test ON", "stand_in": "results-systemsim/screens/30-testkit-run-live-10.jpg"},
+                 {"clip": "C01_C03", "in": null, "dur": 8, "speed": 4, "what": "game test OFF then ON", "stand_in": "results-systemsim/screens/30-testkit-run-live-10.jpg"},
+                 {"clip": "C01_C03", "in": null, "dur": 6, "speed": 4, "what": "everyone test OFF then ON", "stand_in": "results-systemsim/screens/30-testkit-run-live-10.jpg"},
+                 {"clip": "C06", "in": null, "dur": 4, "speed": 1, "what": "router console Experience: quality per app", "stand_in": "docs/img/gateway-experience.png"},
+                 {"clip": "C06b", "in": null, "dur": 4, "speed": 1, "what": "router console Traffic: class and confidence per flow", "stand_in": "docs/img/gateway-traffic.png"},
+                 {"clip": "C01_C03", "in": null, "dur": 4, "speed": 1, "what": "Test Kit results table", "stand_in": "results-systemsim/screens/30-testkit-run-result.jpg"}],
+     "overlays": [{"g": "LIVE", "from": 0, "to": 40}, {"g": "S1", "from": 0, "to": 14}, {"g": "OFF", "from": 0, "to": 7},
+                  {"g": "ONL", "from": 7, "to": 14}, {"g": "X4", "from": 0, "to": 28}, {"g": "S3", "from": 22, "to": 28},
+                  {"g": "CLASS", "from": 32, "to": 36}, {"g": "G3", "from": 36, "to": 40}],
+     "say": "Now the proof, on our own line. Every test runs twice: IntentQoS off, then on. With a backup uploading flat out, a call's delay climbs to {call_off_ms} milliseconds. Switched on, IntentQoS measures the line's real capacity, shapes just below it, and sorts every flow into a class without reading any payload, so the call never queues behind the upload: {call_on_ms} milliseconds, {call_drop_pct} percent lower. The game test, and the whole household at once, tell the same story. Every flow shows its class and the model's confidence, and one click corrects it."},
+
+    {"id": "ai-vs-rules", "dur": 8,
+     "sources": [{"clip": "C04", "in": null, "dur": 8, "speed": 1, "what": "the report, scrolling", "stand_in": "results-systemsim/screens/30-testkit-run-result.jpg"}],
+     "overlays": [{"g": "G6", "from": 0, "to": 8}, {"g": "EMU", "from": 0, "to": 8}],
+     "say": "Where we use a model, we test it against fixed rules. In our lab, TVs rebuffered three seconds instead of eighteen."},
+
+    {"id": "intent", "dur": 16,
+     "sources": [{"clip": "B4", "in": null, "dur": 8, "speed": 1, "what": "thumb boosts Laptop A in the household app", "stand_in": "docs/img/app-boost.png"},
+                 {"clip": "C05", "in": null, "dur": 8, "speed": 1, "what": "router console: Active priorities", "stand_in": "docs/img/gateway-household.png"}],
+     "overlays": [{"g": "LIVE", "from": 0, "to": 16}, {"g": "INTENT", "from": 0, "to": 16}],
+     "say": "People think in moments, not packets. In the household app I boost my laptop for a work call. The router turns that into a timed priority, checks it is delivered, and ends it by itself."},
+
+    {"id": "failover", "dur": 26,
+     "sources": [{"clip": "B5", "in": null, "dur": 10, "speed": 1, "what": "hand pulls cable A, holds it up", "stand_in": "docs/img/bench-wiring.png"},
+                 {"clip": "C01_C03", "in": null, "dur": 10, "speed": 1, "what": "Test Kit failover part, in sync with the pull", "stand_in": "results-systemsim/screens/40-testkit-failover-on-02.jpg"},
+                 {"clip": "B6", "in": null, "dur": 3, "speed": 1, "what": "Phone B: tethering icon, data arrows"},
+                 {"clip": "C01_C03", "in": null, "dur": 3, "speed": 1, "what": "back on the fibre after 10 s of answers", "stand_in": "results-systemsim/screens/40-testkit-failover-result-on.jpg"}],
+     "overlays": [{"g": "LIVE", "from": 0, "to": 26}, {"g": "S2", "from": 0, "to": 26}],
+     "timer": {"from": 3, "to": 20, "label": "on 4G after"},
+     "say": "Now the worst case: the fibre dies. I pull the cable. In {failover_s} seconds the router moves the whole home to the phone's 4G, and the shaper recalculates for the new line instead of letting a queue build. When the fibre has answered for ten seconds, it comes back by itself."},
+
+    {"id": "linux", "dur": 11,
+     "sources": [{"clip": "C07", "in": null, "dur": 8, "speed": 1, "what": "router shell: uname, openwrt_release, ps, tc qdisc"},
+                 {"clip": "C09", "in": null, "dur": 3, "speed": 1, "what": "router console System: engine overhead", "stand_in": "docs/img/gateway-monitor.png"}],
+     "overlays": [{"g": "LIVE", "from": 0, "to": 11}, {"g": "LINUX", "from": 0, "to": 8}],
+     "say": "Everything you saw runs on Linux: OpenWrt on the router, IntentQoS on Linux traffic control. If the engine ever crashes, a watchdog restores a safe state."},
+
+    {"id": "operator", "dur": 13,
+     "sources": [{"clip": "C08", "in": null, "dur": 13, "speed": 1, "what": "Operator Console fleet view", "stand_in": "docs/img/ops-overview.png"}],
+     "overlays": [{"g": "LIVE", "from": 0, "to": 8}, {"g": "G4", "from": 7, "to": 13}],
+     "say": "For an operator, every home reports its quality to one fleet view, and our OpenWrt package can reach RDK-B gateways through Tata Elxsi's Migration Accelerator."},
+
+    {"id": "close", "dur": 12,
+     "sources": [{"graphic": "G5", "dur": 12}],
+     "overlays": [],
+     "say": "IntentQoS. One click to set up, smooth when the line is full, online when the fibre fails. Thank you."}
+  ]
+}

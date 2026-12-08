@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""Build the Round 2 video from video/edl.json, video/numbers.json and the clips in video/footage/.
+
+    python3 video/assemble.py              # draft: missing clips become marked placeholders (an animatic)
+    python3 video/assemble.py --guide      # the same, with the script in large type: play it while recording
+                                           #   the presenter, so the take lines up with the cut
+    python3 video/assemble.py --final      # the submission: every clip, in-point and number must be there
+
+Output in video/build/. The final file is named as the organisers ask (LeaderFirstName_TeamName_InstituteName.mp4),
+H.264 + AAC, 1920x1080, 30 fps, two-pass encoded to about 45 MB, and checked to be under 50 MB and 3:00.
+Needs ffmpeg, node with Playwright (graphics) and the Carlito and Liberation Serif fonts.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+W, H = 1920, 1080
+LIMIT_BYTES = 50 * 1024 * 1024
+TARGET_BYTES = 45 * 1024 * 1024
+MAX_SECONDS = 180
+
+
+def sh(args: list[str]) -> None:
+    r = subprocess.run(args, capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit(f"command failed: {' '.join(args[:12])} ...\n{r.stderr[-2000:]}")
+
+
+def font(name: str) -> str:
+    return subprocess.run(["fc-match", "-f", "%{file}", name], capture_output=True, text=True).stdout.strip()
+
+
+def fill(text: str, nums: dict) -> str:
+    return re.sub(r"\{(\w+)\}", lambda m: str(nums.get(m.group(1)) or f"[{m.group(1)}]"), text)
+
+
+def find_clip(stem: str) -> str | None:
+    for ext in (".mp4", ".mov", ".mkv", ".MP4", ".MOV", ".m4v", ".webm"):
+        p = os.path.join(HERE, "footage", stem + ext)
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def esc(t: str) -> str:
+    """drawtext text escaping."""
+    return t.replace("\\", "\\\\").replace(":", "\\:").replace("'", "’").replace("%", "\\%")
+
+
+class Build:
+    def __init__(self, args):
+        self.a = args
+        self.edl = json.load(open(os.path.join(HERE, "edl.json")))
+        self.nums = {k: v for k, v in json.load(open(os.path.join(HERE, "numbers.json"))).items() if not k.startswith("_")}
+        self.out = os.path.join(HERE, "build")
+        self.tmp = os.path.join(self.out, "tmp")
+        self.gfx = os.path.join(self.out, "graphics")
+        os.makedirs(self.tmp, exist_ok=True)
+        self.fps = self.edl.get("fps", 30)
+        self.sans = font("Carlito:bold")
+        self.problems: list[str] = []
+
+    # ------------------------------------------------------------------ graphics
+    def graphics(self) -> None:
+        sh(["node", os.path.join(HERE, "graphics", "render.js"), os.path.join(HERE, "numbers.json"), self.gfx])
+        blanks = json.load(open(os.path.join(self.gfx, "blanks.json")))
+        used = {o["g"] for s in self.edl["segments"] for o in s["overlays"]} | \
+               {src["graphic"] for s in self.edl["segments"] for src in s["sources"] if "graphic" in src}
+        for g in sorted(used):
+            if blanks.get(g):
+                self.problems.append(f"graphic {g} has blanks: {' '.join(blanks[g])} (fill numbers.json)")
+
+    # ------------------------------------------------------------------ pieces
+    def piece(self, src: dict, path: str) -> None:
+        dur = float(src["dur"])
+        vf_fit = (f"scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=0x0d1c2b,"
+                  f"setsar=1,fps={self.fps},format=yuv420p")
+        common = ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-t", f"{dur}", path]
+        if "graphic" in src:
+            sh(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color=c=0x0d1c2b:s={W}x{H}:r={self.fps}",
+                "-loop", "1", "-i", os.path.join(self.gfx, src["graphic"] + ".png"),
+                "-filter_complex", f"[0][1]overlay=format=auto,{vf_fit}"] + common)
+            return
+        clip = find_clip(src["clip"])
+        if clip and src.get("in") is not None:
+            speed = float(src.get("speed", 1))
+            sh(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{float(src['in'])}", "-t", f"{dur * speed + 1}", "-i", clip,
+                "-vf", f"setpts=PTS/{speed},{vf_fit},tpad=stop_mode=clone:stop_duration={dur}"] + common)
+            return
+        why = "not filmed yet" if not clip else "in-point not set in edl.json"
+        self.problems.append(f"{src['clip']} ({src.get('what', '')}): {why}")
+        label = esc(f"PLACEHOLDER · {src['clip']}: {src.get('what', '')}")
+        banner = (f"drawbox=x=0:y=ih/2-60:w=iw:h=120:color=0xb0301f@0.85:t=fill,"
+                  f"drawtext=fontfile={self.sans}:text='{label}':fontcolor=white:fontsize=44:x=(w-tw)/2:y=h/2-24")
+        stand = src.get("stand_in")
+        if stand and os.path.exists(os.path.join(ROOT, stand)):
+            sh(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", os.path.join(ROOT, stand),
+                "-vf", f"{vf_fit},eq=brightness=-0.08,{banner}"] + common)
+        else:
+            sh(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color=c=0x26323e:s={W}x{H}:r={self.fps}",
+                "-vf", f"{banner},format=yuv420p"] + common)
+
+    # ------------------------------------------------------------------ segments
+    def segment(self, i: int, seg: dict) -> str:
+        total = sum(float(s["dur"]) for s in seg["sources"])
+        if abs(total - seg["dur"]) > 0.01:
+            sys.exit(f"segment {seg['id']}: sources add up to {total} s, not {seg['dur']} s")
+        parts = []
+        for j, src in enumerate(seg["sources"]):
+            p = os.path.join(self.tmp, f"s{i:02d}_{j}.mp4")
+            self.piece(src, p)
+            parts.append(p)
+        lst = os.path.join(self.tmp, f"s{i:02d}.txt")
+        with open(lst, "w") as f:
+            f.writelines(f"file '{p}'\n" for p in parts)
+        base = os.path.join(self.tmp, f"s{i:02d}_base.mp4")
+        sh(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", base])
+        inputs, chain, last = ["-i", base], [], "0:v"
+        for k, o in enumerate(seg["overlays"]):
+            inputs += ["-loop", "1", "-i", os.path.join(self.gfx, o["g"] + ".png")]
+            chain.append(f"[{last}][{k + 1}:v]overlay=format=auto:enable='between(t,{o['from']},{o['to']})'[v{k}]")
+            last = f"v{k}"
+        if seg.get("timer"):
+            tm = seg["timer"]
+            T = self.nums.get("failover_s")
+            label = esc(tm.get("label", ""))
+            if T:
+                T = float(T)
+                e = "min(t-%s\\,%s)" % (tm["from"], T)          # seconds since the pull, stopping at T
+                secs = "%{eif\\:trunc(" + e + ")\\:d}"
+                tenth = "%{eif\\:mod(trunc(" + e + "*10)\\,10)\\:d}"
+                txt = (f"drawtext=fontfile={self.sans}:fontsize=60:fontcolor=white:box=1:boxcolor=0x12263a@0.92:"
+                       f"boxborderw=24:x=60:y=140:text='{label} {secs}.{tenth} s':"
+                       f"enable='between(t,{tm['from']},{tm['to']})'")
+            else:
+                txt = (f"drawtext=fontfile={self.sans}:fontsize=60:fontcolor=0xe0574a:box=1:boxcolor=0x12263a@0.92:"
+                       f"boxborderw=24:x=60:y=140:text='{label} [failover_s]':enable='between(t,{tm['from']},{tm['to']})'")
+            chain.append(f"[{last}]{txt}[vt]")
+            last = "vt"
+        out = os.path.join(self.tmp, f"seg{i:02d}.mp4")
+        if not chain:
+            shutil.copy(base, out)
+            return out
+        sh(["ffmpeg", "-y", "-loglevel", "error"] + inputs + ["-filter_complex", ";".join(chain), "-map", f"[{last}]",
+            "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-t", str(seg["dur"]), out])
+        return out
+
+    # ------------------------------------------------------------------ captions
+    def captions(self, guide: bool) -> str:
+        def ts(t: float) -> str:
+            return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
+        size, align, ml, mr, mv = (54, 8, 80, 80, 60) if guide else (40, 1, 60, 560, 86)
+        head = (f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 0\n\n[V4+ Styles]\n"
+                "Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, "
+                "Shadow, Alignment, MarginL, MarginR, MarginV\n"
+                f"Style: Default,Carlito,{size},&H00FFFFFF,&H00000000,&H99000000,1,3,3,0,{align},{ml},{mr},{mv}\n\n"
+                "[Events]\nFormat: Layer, Start, End, Style, Text\n")
+        lines, t0 = [], 0.0
+        for k, seg in enumerate(self.edl["segments"]):
+            text = fill(seg["say"], self.nums)
+            sents = [s for s in re.split(r"(?<=[.!?])\s+", text) if s]
+            words = [len(s.split()) for s in sents]
+            t = t0
+            for s, n in zip(sents, words):
+                d = seg["dur"] * n / max(1, sum(words))
+                body = s if not guide else f"{{\\fs36}}Segment {k} · {seg['id']} · {seg['dur']} s\\N{{\\fs54}}{s}"
+                lines.append(f"Dialogue: 0,{ts(t)},{ts(t + d)},Default,{body}")
+                t += d
+            t0 += seg["dur"]
+        path = os.path.join(self.tmp, "guide.ass" if guide else "captions.ass")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(head + "\n".join(lines) + "\n")
+        return path
+
+    # ------------------------------------------------------------------ the whole cut
+    def run(self) -> None:
+        a = self.a
+        self.graphics()
+        segs = [self.segment(i, s) for i, s in enumerate(self.edl["segments"])]
+        total = sum(s["dur"] for s in self.edl["segments"])
+        lst = os.path.join(self.tmp, "all.txt")
+        with open(lst, "w") as f:
+            f.writelines(f"file '{p}'\n" for p in segs)
+        timeline = os.path.join(self.tmp, "timeline.mp4")
+        sh(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", timeline])
+
+        pr = self.edl["presenter"]
+        bx, by, bw, bh = pr["box"]
+        take = find_clip(pr["clip"])
+        inputs = ["-i", timeline]
+        if take and pr.get("offset") is not None:
+            inputs += ["-ss", str(pr["offset"]), "-t", str(total), "-i", take]
+            full = "+".join(f"between(t,{s},{e})" for s, e in self._fullframe_spans()) or "0"
+            v = (f"[1:v]scale={bw - 8}:{bh - 8}:force_original_aspect_ratio=increase,crop={bw - 8}:{bh - 8},"
+                 f"pad={bw}:{bh}:4:4:color=white[box];"
+                 f"[1:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}[ff];"
+                 f"[0:v][box]overlay={bx}:{by}:enable='not({full})'[v1];[v1][ff]overlay=0:0:enable='{full}'[v2]")
+            amap = ["-map", "1:a"]
+        else:
+            self.problems.append("presenter take not there or its offset not set: a placeholder box and no sound")
+            v = (f"[0:v]drawbox=x={bx}:y={by}:w={bw}:h={bh}:color=0x3a4652@1:t=fill,"
+                 f"drawbox=x={bx}:y={by}:w={bw}:h={bh}:color=white:t=4,"
+                 f"drawtext=fontfile={self.sans}:text='PRESENTER':fontcolor=white:fontsize=46:"
+                 f"x={bx}+({bw}-tw)/2:y={by}+{bh}-90[v2]")
+            inputs += ["-f", "lavfi", "-t", str(total), "-i", "anullsrc=r=48000:cl=stereo"]
+            amap = ["-map", "1:a"]
+        subs = self.captions(guide=a.guide)
+        v += f";[v2]subtitles='{subs}':fontsdir=/usr/share/fonts[vout]"
+        name = self._name()
+        out = os.path.join(self.out, name)
+        if not a.final:
+            sh(["ffmpeg", "-y", "-loglevel", "error"] + inputs + ["-filter_complex", v, "-map", "[vout]"] + amap +
+               ["-c:v", "libx264", "-preset", "medium", "-crf", "26", "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
+                "-movflags", "+faststart", "-t", str(total), out])
+        else:
+            if self.problems:
+                sys.exit("not ready for the final build:\n  " + "\n  ".join(self.problems))
+            vk = int(TARGET_BYTES * 8 / total / 1000) - 128
+            passlog = os.path.join(self.tmp, "pass")
+            base = ["-filter_complex", v, "-map", "[vout]"] + amap + ["-c:v", "libx264", "-preset", "slow", "-b:v", f"{vk}k",
+                                                                       "-t", str(total), "-passlogfile", passlog]
+            sh(["ffmpeg", "-y", "-loglevel", "error"] + inputs + base + ["-pass", "1", "-an", "-f", "mp4", os.devnull])
+            sh(["ffmpeg", "-y", "-loglevel", "error"] + inputs + base + ["-pass", "2", "-c:a", "aac", "-b:a", "128k",
+                                                                          "-ar", "48000", "-movflags", "+faststart", out])
+        self._check(out, total)
+        if self.problems:
+            print("DRAFT, not ready to submit:\n  " + "\n  ".join(self.problems))
+
+    def _fullframe_spans(self):
+        spans, t = [], 0
+        for s in self.edl["segments"]:
+            if s["id"] in self.edl["presenter"].get("fullframe_segments", []):
+                spans.append((t, t + s["dur"]))
+            t += s["dur"]
+        return spans
+
+    def _name(self) -> str:
+        if self.a.guide:
+            return "guide_for_presenter.mp4"
+        if not self.a.final:
+            return "draft_animatic.mp4"
+        clean = lambda s: re.sub(r"[^A-Za-z0-9]+", "", s.title())   # noqa: E731
+        first = (self.nums.get("leader_first_name") or "").strip()
+        if not first:
+            sys.exit("set leader_first_name in numbers.json (the organisers' file name: Leader's First Name_Team Name_Institute Name)")
+        return f"{clean(first)}_{clean(self.nums['team'])}_{clean(self.nums['institute'])}.mp4"
+
+    def _check(self, path: str, total: float) -> None:
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration,size", "-of", "json", path],
+                           capture_output=True, text=True)
+        f = json.loads(r.stdout)["format"]
+        dur, size = float(f["duration"]), int(f["size"])
+        ok = dur <= MAX_SECONDS and size < LIMIT_BYTES
+        print(f"{path}\n  {dur:.1f} s, {size / 1024 / 1024:.1f} MB: "
+              f"{'within the organisers limits (MP4, under 50 MB, 3 min)' if ok else 'OVER THE LIMITS'}")
+        if not ok and self.a.final:
+            sys.exit(1)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--final", action="store_true", help="the submission: refuses placeholders and blanks")
+    ap.add_argument("--guide", action="store_true", help="the script in large type, to record the presenter against")
+    Build(ap.parse_args()).run()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

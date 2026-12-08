@@ -1,5 +1,8 @@
 # Round 2 video: full design (not produced yet)
 
+> **Superseded (8 Dec 2026)** by [`video/SHOTLIST.md`](../video/SHOTLIST.md), the bench edition made after the router
+> arrived. Kept for the reasoning on the organisers' rules and the claims table.
+
 TELIPORT Season 4, Case Study 3 (Adaptive QoS Engine for Mixed Home Broadband Traffic). This is the complete plan for
 the 3-minute video: what the organiser requires, what the judges score, the timeline, every clip to record and how,
 the presenter script word for word, the overlays, and the export settings. Nothing here has been recorded yet.
