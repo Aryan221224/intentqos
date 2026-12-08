@@ -19,7 +19,7 @@
                  {"clip": "B2", "in": null, "dur": 4, "speed": 1, "what": "router ports close-up"},
                  {"clip": "B3", "in": null, "dur": 3, "speed": 1, "what": "Phone B, USB tethering on"}],
      "overlays": [{"g": "LIVE", "from": 0, "to": 15}, {"g": "G2", "from": 3, "to": 8}],
-     "say": "This is our real bench. An OpenWrt One router, running Linux, sits between our fibre and the home. An Android phone on its USB port is the backup internet. The laptop runs Ubuntu."},
+     "say": "This is our real bench. An OpenWrt One router, running Linux, sits between the college network and the home. An Android phone on its USB port is the backup internet. The laptop runs Ubuntu."},
 
     {"id": "one-click", "dur": 17,
      "sources": [{"clip": "C01_C03", "in": null, "dur": 12, "speed": 8, "what": "double-click on intentqos-start, checklist turning green",
@@ -57,10 +57,10 @@
      "sources": [{"clip": "B5", "in": null, "dur": 10, "speed": 1, "what": "hand pulls cable A, holds it up", "stand_in": "docs/img/bench-wiring.png"},
                  {"clip": "C01_C03", "in": null, "dur": 10, "speed": 1, "what": "Test Kit failover part, in sync with the pull", "stand_in": "results-systemsim/screens/40-testkit-failover-on-02.jpg"},
                  {"clip": "B6", "in": null, "dur": 3, "speed": 1, "what": "Phone B: tethering icon, data arrows"},
-                 {"clip": "C01_C03", "in": null, "dur": 3, "speed": 1, "what": "back on the fibre after 10 s of answers", "stand_in": "results-systemsim/screens/40-testkit-failover-result-on.jpg"}],
+                 {"clip": "C01_C03", "in": null, "dur": 3, "speed": 1, "what": "back on the main line after 10 s of answers", "stand_in": "results-systemsim/screens/40-testkit-failover-result-on.jpg"}],
      "overlays": [{"g": "LIVE", "from": 0, "to": 26}, {"g": "S2", "from": 0, "to": 26}],
      "timer": {"from": 3, "to": 20, "label": "on 4G after"},
-     "say": "Now the worst case: the fibre dies. I pull the cable. In {failover_s} seconds the router moves the whole home to the phone's 4G, and the shaper recalculates for the new line instead of letting a queue build. When the fibre has answered for ten seconds, it comes back by itself."},
+     "say": "Now the worst case: the main line dies. I pull the cable. In {failover_s} seconds the router moves the whole home to the phone's 4G, and the shaper recalculates for the new line instead of letting a queue build. When the main line has answered for ten seconds, it comes back by itself."},
 
     {"id": "linux", "dur": 11,
      "sources": [{"clip": "C07", "in": null, "dur": 8, "speed": 1, "what": "router shell: uname, openwrt_release, ps, tc qdisc"},
@@ -76,6 +76,6 @@
     {"id": "close", "dur": 12,
      "sources": [{"graphic": "G5", "dur": 12}],
      "overlays": [],
-     "say": "IntentQoS. One click to set up, smooth when the line is full, online when the fibre fails. Thank you."}
+     "say": "IntentQoS. One click to set up, smooth when the line is full, online when the main line fails. Thank you."}
   ]
 }

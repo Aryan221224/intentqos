@@ -78,7 +78,7 @@
 <!-- G0: title card -->
 <div class="g" id="G0"><div class="wrap">
   <h1>IntentQoS</h1>
-  <div class="tag">An intent-aware QoS engine for the home router:<br><span class="accent">smooth when the line is full, online when the fibre fails.</span></div>
+  <div class="tag">An intent-aware QoS engine for the home router:<br><span class="accent">smooth when the line is full, online when the main line fails.</span></div>
   <div class="bar"></div>
   <div class="meta">Tata Elxsi TELIPORT Season 4 · Case Study 3<br>{team} · {institute}</div>
 </div></div>
@@ -88,8 +88,8 @@
 
 <!-- G2: bench legend -->
 <div class="g" id="G2"><div class="panel">
-  <div class="item"><b>ISP router</b>fibre, 100 Mbit/s</div><div class="arrow">→</div>
-  <div class="item"><b>Cable A</b>internet in</div><div class="arrow">→</div>
+  <div class="item"><b>College Wi-Fi</b>via Laptop W</div><div class="arrow">→</div>
+  <div class="item"><b>Cable A</b>main line in</div><div class="arrow">→</div>
   <div class="item"><b>OpenWrt One</b>Linux · IntentQoS</div><div class="arrow">+</div>
   <div class="item"><b>Phone B</b>4G backup, USB</div><div class="arrow">→</div>
   <div class="item"><b>Switch</b>home LAN</div><div class="arrow">→</div>
@@ -98,7 +98,7 @@
 
 <!-- G3: results card, from the Test Kit report -->
 <div class="g" id="G3"><div class="panel card">
-  <span class="badge">Measured on our home line · {filming_date}</span>
+  <span class="badge">Measured on our college network · {filming_date}</span>
   <h2>Same line, same load: IntentQoS off → on</h2>
   <div class="row"><span class="k">Call delay p99 (backup uploading)</span><span class="v off">{call_off_ms} ms</span><span class="arrow">→</span><span class="v on">{call_on_ms} ms</span></div>
   <div class="row"><span class="k">Game delay p99 (downloads running)</span><span class="v off">{game_off_ms} ms</span><span class="arrow">→</span><span class="v on">{game_on_ms} ms</span></div>
@@ -131,7 +131,7 @@
 <!-- G5: end card -->
 <div class="g" id="G5"><div class="wrap">
   <h1>IntentQoS</h1>
-  <div class="promise">One click to set up.<br>Smooth when the line is full.<br><span class="accent">Online when the fibre fails.</span></div>
+  <div class="promise">One click to set up.<br>Smooth when the line is full.<br><span class="accent">Online when the main line fails.</span></div>
   <div class="meta">{team} · {institute}<br>{repo_url}</div>
 </div></div>
 
@@ -139,7 +139,7 @@
 <div class="g" id="LIVE"><div class="pill">LIVE · our bench · OpenWrt One (Linux) + Ubuntu 24.04</div></div>
 <div class="g" id="EMU"><div class="pill">EMULATED lab result, labelled as the brief requires</div></div>
 <div class="g" id="S1"><div class="pill lab">Brief scenario 1 · bulk traffic during a video call</div></div>
-<div class="g" id="S2"><div class="pill lab">Brief scenario 2 · the WAN capacity drops: fibre → 4G</div></div>
+<div class="g" id="S2"><div class="pill lab">Brief scenario 2 · the WAN capacity drops: main line → 4G</div></div>
 <div class="g" id="S3"><div class="pill lab">Brief scenario 3 · the whole household at once</div></div>
 <div class="g" id="INTENT"><div class="pill lab">Temporary intent · "Boost my work call"</div></div>
 <div class="g" id="CLASS"><div class="pill lab">Every flow: class + confidence · one-click correction</div></div>
