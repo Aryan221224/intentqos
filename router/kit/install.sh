@@ -1,19 +1,31 @@
 #!/bin/sh
 # IntentQoS router installer: OpenWrt 21.02 or newer, prplOS, GL.iNet firmware (opkg or apk).
+# Reference router: Banana Pi OpenWrt One (MediaTek MT7981B, board "openwrt,one").
 #
 #   sh install.sh [--down 100] [--up 100] [--controller https://IP:8443 --claim CODE --pubkey HEX --ca FILE]
 #                 [--serial S] [--no-deps] [--no-start] [--keep-offload] [--no-qos-map]
+#                 [--wifi-ssid NAME --wifi-key PASSWORD [--wifi-country IN]] [--no-4g]
+#
+# --no-4g: do not set up the 4G backup line (an Android phone's USB tethering on the router's USB port).
+#
+# --wifi-*: turn the router's Wi-Fi on with this name and password when it is not set up yet (a new OpenWrt
+# router ships with its radios off). Wi-Fi that already has a password is left as it is.
 #
 # Run from the unpacked payload directory (IntentQoS Router Setup does this over SSH). Safe to run again:
 # an existing configuration is kept and only the options given on the command line change.
-# Machine-readable lines start with IQ-STEP / IQ-WARN / IQ-FAIL / IQ-RESULT.
+# Machine-readable lines start with IQ-STEP / IQ-WARN / IQ-FAIL / IQ-RESULT, and IQ-FIRMWARE when the router's
+# firmware itself is the problem (its package feed has no kernel modules for it: update the firmware).
 
 set -u
+# The laptop's SSH session may drop half-way (Router Setup closed, Wi-Fi reloaded, the laptop asleep): finish anyway,
+# so the router is never left with IntentQoS stopped. Lines for a gone session are dropped; the log keeps them.
+trap '' HUP PIPE
 HERE=$(cd "$(dirname "$0")" && pwd)
 LOG=/tmp/intentqos-install.log
 VER=$(cat "$HERE/VERSION" 2>/dev/null || echo "?")
 STATE=/etc/intentqos
-DOWN="" UP="" CTL="" CLAIM="" PUBKEY="" CA="" SERIAL="" DEPS=1 START=1 OFFLOAD=1 QOSMAP=1
+DOWN="" UP="" CTL="" CLAIM="" PUBKEY="" CA="" SERIAL="" DEPS=1 START=1 OFFLOAD=1 QOSMAP=1 BACKUP4G=1
+WSSID="" WKEY="" WCC=""
 
 say()  { echo "IQ-STEP $*"; echo "$(date '+%F %T') $*" >> "$LOG"; }
 warn() { echo "IQ-WARN $*"; echo "$(date '+%F %T') WARN $*" >> "$LOG"; }
@@ -32,6 +44,10 @@ while [ $# -gt 0 ]; do
 		--no-start) START=0 ;;
 		--keep-offload) OFFLOAD=0 ;;
 		--no-qos-map) QOSMAP=0 ;;
+		--no-4g) BACKUP4G=0 ;;
+		--wifi-ssid) WSSID=$2; shift ;;
+		--wifi-key) WKEY=$2; shift ;;
+		--wifi-country) WCC=$2; shift ;;
 		*) fail "unknown option $1" ;;
 	esac
 	shift
@@ -60,12 +76,35 @@ case "$(uname -m)" in
 	*) fail "unsupported CPU $(uname -m)" ;;
 esac
 [ -f "$HERE/bin/iq-capture.$ARCH" ] || fail "payload has no capture helper for $ARCH"
-say "router: $FW, CPU $ARCH, packages: $PM"
+BOARD=$(cat /tmp/sysinfo/board_name 2>/dev/null)
+MODEL=$(cat /tmp/sysinfo/model 2>/dev/null)
+[ -n "$MODEL" ] || MODEL=$(tr -d '\0' < /proc/device-tree/model 2>/dev/null)
+case "$BOARD" in
+	openwrt,one) MODEL="Banana Pi OpenWrt One" ;;
+esac
+say "router: ${MODEL:-unknown model}${BOARD:+ ($BOARD)}, $FW, CPU $ARCH, packages: $PM"
 
 # ---------------------------------------------------------------- 2. dependencies
 pm_update() { if [ "$PM" = apk ]; then apk update >>"$LOG" 2>&1; else opkg update >>"$LOG" 2>&1; fi; }
 pm_has()    { if [ "$PM" = apk ]; then apk info -e "$1" >/dev/null 2>&1; else opkg status "$1" 2>/dev/null | grep -q "^Status:.* installed"; fi; }
 pm_add()    { if [ "$PM" = apk ]; then apk add "$@" >>"$LOG" 2>&1; else opkg install "$@" >>"$LOG" 2>&1; fi; }
+# can this package be installed from the feed, with every dependency? (dry run: nothing changes)
+pm_can()    { if [ "$PM" = apk ]; then apk add --simulate "$1" >>"$LOG" 2>&1; else opkg install --noaction "$1" >>"$LOG" 2>&1; fi; }
+# kernel modules come from a feed built for this exact kernel. Release candidates and development snapshots
+# lose theirs (early OpenWrt One units shipped with 24.10.0-rc2), so say so instead of a bare "not found".
+# did the feed's package lists download? (a userland package resolves) Tells "no internet or DNS on the router"
+# apart from "this firmware's kernel-module feed is gone", which look the same to opkg and apk
+feed_ok() {
+	for q in $MISSING jq; do case "$q" in kmod-*) continue ;; esac; pm_can "$q" && return 0; done
+	return 1
+}
+feed_fail() {
+	fail "the router could not download its package lists from $(sed -En 's#.*(https?://[^/ ]*).*#\1#p' /etc/opkg/distfeeds.conf /etc/apk/repositories.d/distfeeds.list 2>/dev/null | head -1): its internet connection or DNS is not working (see $LOG). Check that its WAN port is cabled to the internet router, then run Router Setup again"
+}
+firmware_fail() {
+	echo "IQ-FIRMWARE ${DISTRIB_RELEASE:-?}"
+	fail "this router's firmware (OpenWrt ${DISTRIB_RELEASE:-?}) cannot install the kernel modules IntentQoS needs: its package feed has none for this kernel. Update the router to the current OpenWrt release (Router Setup does it with one click), then install again"
+}
 
 NEED="python3-light python3-codecs python3-email python3-urllib python3-openssl python3-logging kmod-sched-core tc-full"
 command -v nft >/dev/null 2>&1 || NEED="$NEED nftables"
@@ -78,6 +117,7 @@ if [ "$DEPS" = 1 ]; then
 		[ "${FREE:-0}" -lt 22000 ] && fail "not enough free flash: ${FREE} KB free, about 22000 KB needed for Python and tc"
 		say "installing:$MISSING (a few minutes on a router)"
 		pm_update || warn "package list update reported errors (see $LOG)"
+		case "$MISSING" in *kmod-sched-core*) pm_can kmod-sched-core || { feed_ok && firmware_fail; feed_fail; } ;; esac
 		for p in $MISSING; do
 			pm_add "$p" || {
 				# tc-full and tc-tiny are alternatives on older releases: swap them
@@ -87,6 +127,7 @@ if [ "$DEPS" = 1 ]; then
 				elif [ "$p" = nftables ]; then
 					pm_add nftables-json || pm_add nftables-nojson || fail "could not install nftables (see $LOG)"
 				else
+					case "$p" in kmod-*) pm_can "$p" || { feed_ok && firmware_fail; feed_fail; } ;; esac
 					fail "could not install $p: check the router's internet connection (see $LOG)"
 				fi
 			}
@@ -111,7 +152,7 @@ cp -R "$HERE/files/." / || fail "could not copy files (flash full?)"
 # device-identity hook (/etc/hotplug.d/dhcp/90-intentqos) runs on the next lease (DNS/DHCP pause for ~1 s)
 [ -x /etc/init.d/dnsmasq ] && /etc/init.d/dnsmasq reload >/dev/null 2>&1
 cp "$HERE/bin/iq-capture.$ARCH" /usr/sbin/iq-capture
-chmod 0755 /usr/sbin/iq-capture /etc/init.d/intentqos /usr/sbin/intentqos-uci /usr/sbin/intentqos-ctl \
+chmod 0755 /usr/sbin/iq-capture /etc/init.d/intentqos /usr/sbin/intentqos-uci /usr/sbin/intentqos-ctl /etc/hotplug.d/net/30-intentqos-4g \
 	/usr/lib/intentqos/uninstall.sh
 cp "$HERE/VERSION" /usr/lib/intentqos/VERSION
 say "files installed to /usr/lib/intentqos"
@@ -189,12 +230,62 @@ if [ "$OFFLOAD" = 1 ]; then
 	[ -d /sys/module/shortcut_fe ] && warn "Shortcut-FE acceleration is loaded: turn it off in the router's admin panel if shaping has no effect"
 fi
 
+# ---------------------------------------------------------------- 5a. Wi-Fi on (a new router ships with it off)
+WIFI_RELOAD=0 WIFI_SET=0 WIFI_NOW=""
+if [ -n "$WSSID" ] && [ -f /etc/config/wireless ]; then
+	RADIOS=$(uci -q show wireless | sed -n 's/^wireless\.\([^.=]*\)=wifi-device$/\1/p')
+	APS=$(uci -q show wireless | sed -n 's/^wireless\.\([^.=]*\)=wifi-iface$/\1/p')
+	# set up already? an access point that is on, on a radio that is on, with a password
+	for sec in $APS; do
+		[ "$(uci -q get "wireless.$sec.mode")" = ap ] || continue
+		[ "$(uci -q get "wireless.$sec.disabled")" = 1 ] && continue
+		r=$(uci -q get "wireless.$sec.device")
+		[ "$(uci -q get "wireless.$r.disabled")" = 1 ] && continue
+		case "$(uci -q get "wireless.$sec.encryption")" in ""|none|owe) continue ;; esac
+		WIFI_NOW=$(uci -q get "wireless.$sec.ssid")
+		break
+	done
+	if [ -z "$RADIOS" ]; then
+		warn "this router has no Wi-Fi radios configured: Wi-Fi left as it is"
+	elif [ -n "$WIFI_NOW" ]; then
+		say "Wi-Fi is already set up (\"$WIFI_NOW\"): left as it is"
+	else
+		ENC=psk2 ENCNAME="WPA2"
+		if hostapd -vsae >/dev/null 2>&1 || wpad -vsae >/dev/null 2>&1; then ENC=sae-mixed ENCNAME="WPA2/WPA3"; fi
+		# not saved for uninstall: the household's Wi-Fi stays on if IntentQoS is removed
+		BANDS=""
+		for r in $RADIOS; do
+			uci set "wireless.$r.disabled=0"
+			[ -n "$WCC" ] && uci set "wireless.$r.country=$WCC"
+			b=$(uci -q get "wireless.$r.band"); [ -n "$b" ] || b=$(uci -q get "wireless.$r.hwmode")
+			case "$b" in 2g|11g|11b|11n) BANDS="$BANDS 2.4" ;; 5g|11a) BANDS="$BANDS 5" ;; 6g) BANDS="$BANDS 6" ;; *) BANDS="$BANDS ?" ;; esac
+			ap=""
+			for sec in $APS; do
+				[ "$(uci -q get "wireless.$sec.device")" = "$r" ] && [ "$(uci -q get "wireless.$sec.mode")" = ap ] && { ap=$sec; break; }
+			done
+			if [ -z "$ap" ]; then
+				ap=$(uci add wireless wifi-iface)
+				uci set "wireless.$ap.device=$r"
+				uci set "wireless.$ap.mode=ap"
+			fi
+			uci set "wireless.$ap.network=lan"
+			uci set "wireless.$ap.ssid=$WSSID"
+			uci set "wireless.$ap.encryption=$ENC"
+			uci set "wireless.$ap.key=$WKEY"
+			uci set "wireless.$ap.disabled=0"
+		done
+		uci commit wireless
+		WIFI_RELOAD=1 WIFI_SET=1 WIFI_NOW=$WSSID
+		BANDS=$(echo $BANDS | sed 's/ / and /g')
+		say "Wi-Fi on: \"$WSSID\" ($BANDS GHz, $ENCNAME${WCC:+, country $WCC}); it comes up a few seconds after setup finishes"
+	fi
+fi
+
 # ---------------------------------------------------------------- 5b. Wi-Fi: DSCP -> access category (QoS Map Set)
 # IntentQoS marks calls EF, video AF41 and bulk CS1. The QoS Map Set tells the access point (and phones that
 # support it) which Wi-Fi access category each DSCP goes to. Current OpenWrt already sets a default map (RFC 8325
 # with the RFC 8622 update, where CS1 is best effort); IntentQoS's map follows RFC 8325's table, where CS1 is
 # background, so its bulk marks also yield on the air. The old value is saved and put back on uninstall.
-WIFI_RELOAD=0
 if [ "$QOSMAP" = 1 ] && [ -f /etc/config/wireless ]; then
 	MAP=$(python3 -c 'import sys; sys.path.insert(0, "/usr/lib/intentqos"); from intentqos.wifi import qos_map_set; print(qos_map_set())' 2>>"$LOG")
 	if [ -n "$MAP" ]; then
@@ -211,6 +302,64 @@ if [ "$QOSMAP" = 1 ] && [ -f /etc/config/wireless ]; then
 			uci commit wireless
 			say "Wi-Fi QoS map set (DSCP to access category, RFC 8325); Wi-Fi reloads a few seconds after setup finishes"
 		fi
+	fi
+fi
+
+# ---------------------------------------------------------------- 5c. 4G backup line: a phone's USB tethering
+# An Android phone on the router's USB port with USB tethering on appears as a USB network device (RNDIS, NCM or
+# CDC Ethernet). It becomes interface iq4g (DHCP from the phone, metric 20) in the firewall's wan zone, below the
+# fibre (metric 10). IntentQoS's failover watcher moves the internet to it when the fibre stops answering, and
+# back. Everything changed here is listed in saved-settings and undone by uninstall.
+BACKUP_NOTE="off"
+if [ "$BACKUP4G" = 1 ] && [ -f /etc/config/network ] && [ -f /etc/config/firewall ]; then
+	USBNET_OK=1
+	if [ "$DEPS" = 1 ]; then
+		for p in kmod-usb-net-rndis kmod-usb-net-cdc-ncm kmod-usb-net-cdc-ether; do
+			pm_has "$p" || pm_add "$p" || { USBNET_OK=0; warn "could not install $p: a phone's USB tethering may not work as the 4G backup (see $LOG)"; }
+		done
+	fi
+	[ -f "$SAVED" ] || : > "$SAVED"
+	NWCH=0
+	if [ -z "$(uci -q get network.iq4g)" ]; then
+		uci set network.iq4g=interface
+		uci set network.iq4g.proto=dhcp
+		uci set network.iq4g.device=usb0
+		uci set network.iq4g.metric=20
+		uci set network.iq4g.intentqos=1                 # ours: uninstall deletes it
+		grep -q "^network.iq4g=" "$SAVED" || echo "network.iq4g=__created__" >> "$SAVED"
+		NWCH=1
+	fi
+	if [ -z "$(uci -q get network.wan.metric)" ]; then
+		uci set network.wan.metric=10
+		grep -q "^network.wan.metric=" "$SAVED" || echo "network.wan.metric=__unset__" >> "$SAVED"
+		NWCH=1
+	fi
+	ZONE=""
+	for z in $(uci -q show firewall | sed -n "s/^firewall\.\([^.=]*\)\.name='\?wan'\?$/\1/p"); do ZONE=$z; break; done
+	if [ -n "$ZONE" ]; then
+		if ! uci -q get "firewall.$ZONE.network" | tr ' ' '\n' | grep -qx iq4g; then
+			uci add_list "firewall.$ZONE.network=iq4g"
+			grep -q "^firewall-list.$ZONE.network=iq4g" "$SAVED" || echo "firewall-list.$ZONE.network=iq4g" >> "$SAVED"
+			uci commit firewall
+			/etc/init.d/firewall reload >>"$LOG" 2>&1
+		fi
+	else
+		warn "no firewall zone named wan: the 4G backup line is not in a firewall zone (NAT will not work on it)"
+	fi
+	if [ "$NWCH" = 1 ]; then
+		uci commit network
+		/etc/init.d/network reload >>"$LOG" 2>&1
+	fi
+	sleep 3
+	if [ -n "$(ubus call network.interface.iq4g status 2>/dev/null | jsonfilter -e '@.up' 2>/dev/null | grep true)" ]; then
+		BACKUP_NOTE="connected"
+		say "4G backup line ready: a phone is connected by USB tethering; failover is automatic"
+	elif [ "$USBNET_OK" = 1 ]; then
+		BACKUP_NOTE="waiting"
+		say "4G backup line set up: plug an Android phone into the router's USB port and turn on USB tethering (Settings > Hotspot & tethering); failover is automatic"
+	else
+		BACKUP_NOTE="no-drivers"
+		warn "4G backup line set up, but the USB tethering drivers did not install: run Router Setup again (it installs them) once the router has internet"
 	fi
 fi
 
@@ -233,4 +382,6 @@ SER=$(uci -q get intentqos.agent.serial)
 if [ "$WIFI_RELOAD" = 1 ]; then          # after the result: setup may be running over this Wi-Fi
 	( sleep 5; wifi reload ) >/dev/null 2>&1 </dev/null &
 fi
-echo "IQ-RESULT {\"ok\":true,\"version\":\"$VER\",\"firmware\":\"$FW\",\"arch\":\"$ARCH\",\"python\":\"$PYV\",\"lan\":\"$LAN\",\"wan\":\"$WAN\",\"lan_ip\":\"$LANIP\",\"subnet\":\"$NET/$LEN\",\"console\":\"http://$LANIP:8080/\",\"key\":\"$KEY\",\"agent\":\"$(uci -q get intentqos.agent.enabled)\",\"serial\":\"$SER\",\"new_config\":$NEWCFG}"
+# IQ-RESULT is JSON: a Wi-Fi name or model with a quote or backslash must not break it (Router Setup reads it)
+jesc() { printf '%s' "$1" | tr -d '"\\' | tr -d '\000-\037'; }
+echo "IQ-RESULT {\"ok\":true,\"version\":\"$VER\",\"firmware\":\"$(jesc "$FW")\",\"arch\":\"$ARCH\",\"python\":\"$PYV\",\"lan\":\"$LAN\",\"wan\":\"$WAN\",\"lan_ip\":\"$LANIP\",\"subnet\":\"$NET/$LEN\",\"console\":\"http://$LANIP:8080/\",\"key\":\"$KEY\",\"agent\":\"$(uci -q get intentqos.agent.enabled)\",\"serial\":\"$SER\",\"new_config\":$NEWCFG,\"board\":\"$(jesc "$BOARD")\",\"model\":\"$(jesc "$MODEL")\",\"wifi\":\"$(jesc "$WIFI_NOW")\",\"wifi_set\":$WIFI_SET,\"backup4g\":\"$BACKUP_NOTE\"}"

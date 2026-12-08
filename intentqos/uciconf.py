@@ -71,6 +71,7 @@ def to_config(u: dict, root: str = DEFAULT_ROOT) -> dict:
         "outcome": {"enabled": e.get("outcome", "1") == "1"},
         "identity": {"dhcp_hook_path": "/tmp/intentqos/dhcp.jsonl"},
         "cellular": {"enabled": e.get("cellular", "0") == "1"},
+        "failover": {"enabled": e.get("failover", "1") == "1"},
         "api": {"listen": e.get("api_listen", "192.168.1.1:8080"),
                 "require_auth": e.get("require_auth", "1") == "1",      # on by default on a router
                 "key_file": "/etc/intentqos/admin.key"},

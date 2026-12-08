@@ -60,6 +60,7 @@ def build(out_dir: str) -> str:
     add("files/etc/init.d/intentqos", os.path.join(OWRT, "intentqos.init"), mode=0o755)
     # device identity: dnsmasq calls this on every DHCP lease with the client's requested options (fingerprint)
     add("files/etc/hotplug.d/dhcp/90-intentqos", os.path.join(KIT, "files", "etc", "hotplug.d", "dhcp", "90-intentqos"), mode=0o755)
+    add("files/etc/hotplug.d/net/30-intentqos-4g", os.path.join(KIT, "files", "etc", "hotplug.d", "net", "30-intentqos-4g"), mode=0o755)
     add("files/usr/sbin/intentqos-uci", os.path.join(OWRT, "intentqos-uci"), mode=0o755)
     add("files/usr/sbin/intentqos-ctl", os.path.join(KIT, "files", "usr", "sbin", "intentqos-ctl"), mode=0o755)
 

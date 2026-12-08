@@ -6,10 +6,17 @@
 team_pin        = @PIN@     # the same 6 digits on every laptop: the console uses them, the other programs pair with them
 plan_down       = 100        # your internet plan, Mbit/s (from the ISP bill), download
 plan_up         = 100        #   and upload
-router_address  =            # leave empty: Router Setup finds the router (GL.iNet 192.168.8.1, OpenWrt 192.168.1.1)
+router_address  =            # leave empty: Router Setup finds the router (Banana Pi OpenWrt One: 192.168.1.1)
 router_user     = root
-router_password =            # optional: GL.iNet admin panel password. Router Setup also remembers it after the first sign-in
+router_password = @ROUTER_PASSWORD@   # the router's admin password. A new OpenWrt One has none: Router Setup sets this one.
+                             #   If your router already has a password, write that one here instead
+wifi_name       = IntentQoS    # the router's Wi-Fi. A new OpenWrt One has it off: Router Setup turns it on with
+wifi_password   = @WIFI_PASSWORD@     #   this name and password (8 to 63 characters, made fresh for this kit)
+wifi_country    = IN
 auto            = yes        # yes: every program starts its job by itself. no: everything by hand, as before
 tests           = call, game, everyone   # Test Kit tests, in order: call, game, everyone, rpm, home
 test_seconds    = 30         # seconds per measurement (each test runs twice: IntentQoS off, then on)
-failover        = yes        # after the tests: the fibre -> 4G failover test (IntentQoS on, one cable move)
+failover        = yes        # after the tests: the fibre -> 4G failover test (IntentQoS on). yes: with the phone on the
+                             #   router's USB the router cuts its fibre side by itself (nothing to touch); without
+                             #   it, one cable move to the 4G Bridge laptop. pull: you pull the WAN cable out of the
+                             #   router when asked (for the camera). no: skip it

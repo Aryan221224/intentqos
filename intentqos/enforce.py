@@ -274,6 +274,18 @@ class Backend:
         for dev in self.devs.values():
             run(["tc", "qdisc", "del", "dev", dev, "root"], check=False)
 
+    def move_up(self, dev: str) -> str:
+        """The internet now goes out through `dev` (a failover to the backup line, or back): the upload shaper
+        leaves the old device; the caller sets it up again on the new one. Returns the old device."""
+        old = self.devs["up"]
+        run(["tc", "qdisc", "del", "dev", old, "root"], check=False)
+        self.wan = self.devs["up"] = dev
+        if hasattr(self, "kinds"):
+            self.kinds["up"] = "cake"            # the backup line has one queue: plain CAKE
+        if hasattr(self, "_leaf_limits"):
+            self._leaf_limits.pop("up", None)
+        return old
+
     def priority(self, tin: int) -> str: ...
 
     def probe_priority(self) -> str:
@@ -778,6 +790,17 @@ class Enforcer:
         except TcError as e:
             self.emit("rollback", f"rollback failed ({e})", "error")
             raise
+
+    def switch_up(self, dev: str, shaping: bool = True) -> str:
+        """Move the upload shaper to the device the internet now goes through. With `shaping` off (a no-QoS
+        test window) only the device changes; the window's end sets everything up on the new one."""
+        old = self.backend.move_up(dev)
+        if shaping and self.applied:
+            self.backend.setup(self.applied)    # replace: the download tree is rebuilt in place, upload on `dev`
+            if getattr(self.marker, "offload_ok", False):
+                self.marker.setup()             # the offload flowtable names the WAN device
+        self.emit("enforce", f"upload shaping moved from {old} to {dev}", "info")
+        return old
 
     def changes_last_minute(self) -> int:
         t = time.monotonic()

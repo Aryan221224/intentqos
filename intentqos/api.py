@@ -393,6 +393,11 @@ def make_handler(eng):
                                                           str(body.get("by", "operator"))[:40]))
                 except (TypeError, ValueError) as e:
                     return self._send(400, {"error": str(e)})
+            if u.path == "/api/failover-drill":
+                try:
+                    return self._send(200, eng.failover_drill(float(body.get("seconds", 0))))
+                except (TypeError, ValueError) as e:
+                    return self._send(400, {"error": str(e)})
             if u.path == "/api/automation":
                 eng.set_paused(bool(body.get("paused")), str(body.get("requester", "operator"))[:40])
                 return self._send(200, {"paused": eng.paused})

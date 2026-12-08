@@ -153,3 +153,38 @@ The user excluded login and security fixes. These findings from the review are s
    plan B (an Ubuntu laptop as the gateway, `hwtest/README.md`). Run a Waveform bufferbloat test on the line first;
    measure engine CPU and IPv6 on day 1.
 4. The security items in section 5, if the user asks for them.
+
+## 9. December update: the OpenWrt One bench (8 Dec 2026)
+
+The bench work (Banana Pi OpenWrt One, phone on the router's USB as the 4G backup, IntentQoS Start) was done in another
+session that never pushed it. What reached GitHub, and how:
+
+- **Router side, recovered from the shipped kit.** The router payload embedded in `intentqos-router-setup` (Linux kit,
+  built 5 Dec) was extracted and mapped back to the repo: `intentqos/failover.py` (new), `api.py`, `config.py`,
+  `daemon.py`, `enforce.py`, `uciconf.py`, `router/kit/install.sh`, `router/kit/files/usr/lib/intentqos/uninstall.sh`,
+  `router/kit/files/etc/hotplug.d/net/30-intentqos-4g` (new; now also added by `router/build_payload.py`). Every other
+  router file in the payload was byte-identical to this branch, so the kit was built on top of this session's work.
+- **Not recovered: the Go source of the kit programs** (IntentQoS Start, Router Setup's password/Wi-Fi/192.168.50.1
+  steps and drill, the Test Kit's failover drill and combined report, the 4G-aware Filming day sheet), the failover
+  tests that session wrote, `systemsim/openwrt-one/` and the evidence of its reports. Only that session has them. When
+  it pushes, expect conflicts on the router files above: keep the fixes listed below.
+- **Docs added:** `docs/BENCH_SETUP.md`, `results-systemsim/openwrt-one/FAILOVER.md` and `ONE_CLICK.md`,
+  `docs/img/bench-wiring.png`.
+
+Bugs fixed on top of the recovered code:
+
+1. **Stuck on 4G after an engine restart mid-failover** (`failover.py`, `_clean_stale`): the watcher's own route
+   (metric 3) outlived a killed engine and the new one never removed it, so the home stayed on the phone's 4G with the
+   fibre fine. Leftover metric-3 routes (IPv4 and IPv6) are removed when the watcher starts. Command checked on a live
+   kernel.
+2. **IPv6 was not failed over** (`_add_override6`): only IPv4 routes moved. Now IPv6 goes through the phone when the
+   phone gives IPv6, else it is made unreachable while on 4G so devices fall back to IPv4 at once (instead of hanging
+   on a dead fibre path, and instead of a drill measuring an IPv4/IPv6 mix). Untouched when there is no IPv6 internet.
+3. **Installer result JSON** (`install.sh`, `jesc`): a Wi-Fi name or model with `"` or `\` broke Router Setup's result.
+4. **Different secrets per platform** (`kit/build.py`, `kit_secrets`): each platform drew its own PIN (and, in the
+   bench session's builder, its own router and Wi-Fi passwords), so the Windows and Linux kits of one build disagreed
+   and a router set up with one refused the other. Now one set per build; `--reuse-settings FILE` keeps an existing
+   settings file's values. The settings template now has the router and Wi-Fi lines.
+
+Tests: `tests/test_failover.py` (7: outage, hold-down, drill, no backup line, stale routes, IPv6 both ways). Suite:
+146 Python tests pass; Go kit tests pass.

@@ -204,6 +204,14 @@ DEFAULTS: dict = {
         "require_auth": False,         # True on a real router: every /api call needs the router key or a session
         "key_file": "",                # the router key (created 0600 on first start when require_auth is on)
     },
+    "failover": {
+        "enabled": True,               # fibre -> backup line (a phone's USB tethering on the home kit); does nothing
+                                       # while the router has no second default route
+        "interval_s": 1.0,             # one probe through the fibre device per interval
+        "fail_after_s": 3.0,           # no answer for this long -> internet through the backup line
+        "recover_after_s": 10.0,       # answers again for this long -> back on the fibre (hold-down)
+        "max_drill_s": 300.0,          # longest drill the Test Kit may ask for
+    },
     "watchdog": {
         "heartbeat_path": "/run/intentqos/heartbeat.json",
         "timeout_s": 8.0,              # shaping stays in place while the engine is slow; a trip drops every flow

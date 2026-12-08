@@ -1,0 +1,16 @@
+#!/bin/sh
+# IntentQoS: an Android phone's USB tethering is the router's 4G backup line (interface iq4g, set up by the
+# installer). Phones show up as usb0 most of the time; when one appears under another name, point iq4g at it.
+[ "$ACTION" = add ] || exit 0
+DEV=${INTERFACE:-$DEVICENAME}
+[ -n "$DEV" ] || exit 0
+[ "$(uci -q get network.iq4g.intentqos)" = 1 ] || exit 0
+DRV=$(basename "$(readlink -f "/sys/class/net/$DEV/device/driver" 2>/dev/null)" 2>/dev/null)
+case "$DRV" in rndis_host|cdc_ncm|cdc_ether|ipheth) ;; *) exit 0 ;; esac
+if [ "$(uci -q get network.iq4g.device)" != "$DEV" ]; then
+	uci set network.iq4g.device="$DEV"
+	uci commit network
+	logger -t intentqos "4G backup line: phone tethering on $DEV"
+	/etc/init.d/network reload
+fi
+ifup iq4g

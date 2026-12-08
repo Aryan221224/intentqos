@@ -36,6 +36,7 @@ from .features import recent_rates
 from .camara import QoDSessions
 from .cellular import CellularCeiling
 from .experience import ExperienceTracker
+from .failover import Failover
 from .identity import Identity
 from .intents import IntentManager
 from .metrics import Events, History, demand_normalised_jain
@@ -79,6 +80,8 @@ class Engine:
         self.backend = choose_backend(cfg, self.lan, self.wan)
         self.marker = FlowMarker(self.backend, cfg, I["lan_subnets"])
         self.enforcer = Enforcer(self.backend, self.marker, self.emit)
+        self.wan_primary = self.wan                          # the fibre; self.wan follows the active line
+        self.failover = Failover(cfg, self.wan_primary, self.emit)
         self.xp = ExperienceTracker(cfg)                     # how each app is doing (header-only)
         self.locator = BottleneckLocator(cfg)                # Wi-Fi, line or upstream, per device
         self.identity = Identity(cfg, os.path.join(state_dir, "identity.json"))   # device types from DHCP and MAC
@@ -158,6 +161,10 @@ class Engine:
 
     def stop(self, state: str | None = None) -> None:
         self.running = False
+        try:
+            self.failover.stop()                    # our override route goes; the kernel's own routes stay
+        except Exception:  # noqa: BLE001
+            pass
         self.capture.stop()
         if self.estimator.prober:
             self.estimator.prober.stop()
@@ -259,6 +266,7 @@ class Engine:
 
     def tick(self, now: float) -> None:
         with self.lock:
+            self._watch_failover(now)              # routing, not QoS: also during a no-QoS test window
             if self.bypass_until is not None:
                 if time.time() < self.bypass_until:
                     self._heartbeat()              # alive and deliberately not shaping: the watchdog stays quiet
@@ -294,6 +302,28 @@ class Engine:
                 self.prev_stats = self.prev_t = None
                 self.emit("engine", f"no-QoS test window ended ({who}): shaping restored", "info")
             return {"bypass": self.bypass_until is not None, "until": self.bypass_until, "by": self.bypass_by}
+
+    def _watch_failover(self, now: float) -> None:
+        """Fibre -> backup line and back: the watcher decides the route, the upload shaper follows it."""
+        try:
+            self.failover.tick(now)
+            act = self.failover.active_dev()
+        except Exception as e:  # noqa: BLE001 -- a failing watcher must not stop the engine
+            self.emit("failover", f"failover watcher error ({type(e).__name__}: {e})", "error")
+            return
+        backup = self.failover.backup["dev"] if self.failover.backup else None
+        if not act or act == self.wan or act not in (self.wan_primary, backup):
+            return                                  # only ever the fibre or the backup line, never a VPN etc.
+        self.enforcer.switch_up(act, shaping=self.bypass_until is None)
+        self.wan = act
+        self.prev_stats = self.prev_t = None        # counters of another device: start the rate window again
+
+    def failover_drill(self, seconds: float) -> dict:
+        with self.lock:
+            if seconds and self.failover.backup is None:
+                return {"ok": False, "error": "no backup line: plug the phone into the router's USB port and turn "
+                                              "on USB tethering", **self.failover.status()}
+            return {"ok": True, **self.failover.drill(seconds)}
 
     def _wan_gateway(self) -> str | None:
         """The WAN's default gateway from /proc/net/route (cheap: no process, no netlink)."""
@@ -668,6 +698,7 @@ class Engine:
             "t": wall, "version": __version__, "uptime_s": round(wall - self.t_start, 1),
             "config": {"backend": self.backend.name, "leaf": getattr(self.backend, "leaf", None),
                        "lan": self.lan, "wan": self.wan, "wan_gateway": getattr(self, "_wan_gw", None),
+                       "wan_primary": self.wan_primary,
                        "nominal_down_mbit": self.cfg["link"]["down_mbit"], "nominal_up_mbit": self.cfg["link"]["up_mbit"],
                        "classifier": self.classifier.mode, "estimator": self.estimator.enabled,
                        "adaptive_shares": self.cfg["policy"]["adaptive_shares"],
@@ -675,6 +706,7 @@ class Engine:
                        "max_changes_per_minute": self.cfg["policy"]["max_changes_per_minute"],
                        "safe_fraction": self.cfg["policy"]["safe_fraction"]},
             "estimator": self.estimator.info(),
+            "failover": self.failover.status(),
             "plan": {d: {"rate": round(p["rate"]), "guarantee": {TIN_NAMES[k]: round(v) for k, v in p["guarantee"].items()}}
                      for d, p in plan.items()},
             "tins": self.tin_view,

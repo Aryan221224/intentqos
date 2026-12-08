@@ -184,12 +184,37 @@ def build(goos: str, goarch: str, outdir: str, ico: dict, rsrc: str | None) -> N
             os.remove(syso)
 
 
-def add_kit_files(outdir: str, crlf: bool) -> None:
-    """The settings file (a fresh team PIN per build, so one zip = one team) and the filming-day sheet."""
+def _secret(n: int = 3) -> str:
+    """xxxx-xxxx-xxxx from letters and digits that read unambiguously (typed from a printout if ever needed)."""
     import secrets
-    pin = f"{secrets.randbelow(900000) + 100000}"
+    a = "abcdefghjkmnpqrstuvwxyz23456789"
+    return "-".join("".join(secrets.choice(a) for _ in range(4)) for _ in range(n))
+
+
+def kit_secrets(reuse: str | None = None) -> dict:
+    """One set of secrets for the whole build: every platform's kit (Windows and Linux) gets the SAME team PIN,
+    router password and Wi-Fi password. Before, each platform drew its own, so a router set up with the Windows kit
+    refused the Linux kit's password and the phones were on the other Wi-Fi. `reuse` = an existing
+    'IntentQoS Kit Settings.txt': keep its values, so a rebuilt kit still matches a router that is already set up."""
+    import secrets
+    out = {"PIN": f"{secrets.randbelow(900000) + 100000}", "ROUTER_PASSWORD": _secret(), "WIFI_PASSWORD": _secret()}
+    if reuse:
+        keys = {"team_pin": "PIN", "router_password": "ROUTER_PASSWORD", "wifi_password": "WIFI_PASSWORD"}
+        with open(reuse, encoding="utf-8-sig") as f:
+            for ln in f:
+                k, _, v = ln.partition("=")
+                v = v.split("#", 1)[0].strip()
+                if k.strip() in keys and v:
+                    out[keys[k.strip()]] = v
+    return out
+
+
+def add_kit_files(outdir: str, crlf: bool, sec: dict) -> None:
+    """The settings file (one set of secrets per build, so one build = one team) and the filming-day sheet."""
     for name in sorted(os.listdir(os.path.join(HERE, "dist-files"))):
-        text = open(os.path.join(HERE, "dist-files", name), encoding="utf-8").read().replace("@PIN@", pin)
+        text = open(os.path.join(HERE, "dist-files", name), encoding="utf-8").read()
+        for k, v in sec.items():
+            text = text.replace(f"@{k}@", v)
         if crlf:
             text = text.replace("\r\n", "\n").replace("\n", "\r\n")
         with open(os.path.join(outdir, name), "w", encoding="utf-8", newline="") as f:
@@ -209,7 +234,10 @@ def kit_zip() -> None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", choices=sorted(PLATFORMS), action="append")
+    ap.add_argument("--reuse-settings", metavar="FILE",
+                    help="keep the team PIN and passwords of this 'IntentQoS Kit Settings.txt' (a router already set up)")
     a = ap.parse_args()
+    sec = kit_secrets(a.reuse_settings)
     os.makedirs(EMBED, exist_ok=True)
     p = payload()
     print("router payload:", p)
@@ -219,7 +247,7 @@ def main() -> int:
     for plat in a.only or list(PLATFORMS):
         for goos, goarch, sub in PLATFORMS[plat]:
             build(goos, goarch, os.path.join(DIST, sub), ico, rsrc)
-            add_kit_files(os.path.join(DIST, sub), crlf=goos == "windows")
+            add_kit_files(os.path.join(DIST, sub), crlf=goos == "windows", sec=sec)
     if "windows" in (a.only or list(PLATFORMS)):
         kit_zip()
     with open(os.path.join(DIST, "SHA256SUMS.txt"), "w") as f:
