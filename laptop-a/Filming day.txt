@@ -1,0 +1,63 @@
+INTENTQOS: FILMING DAY
+======================
+
+First: unzip. Right-click the zip -> Extract All, and run the programs from the extracted folder (a program
+started from inside the zip cannot see its settings file).
+
+What you need (full guide with the wiring diagram: docs/BENCH_SETUP.md)
+  * Router: Banana Pi OpenWrt One, its 3 antennas screwed on, powered from a USB-C PD adapter that lists 12 V
+    and 15 V outputs (cable P into the router's USB-C power port, not the console port).
+  * Cable A: ISP router LAN 1 -> router 2.5G WAN.
+  * Cable B: router 1G LAN -> a switch (or straight to Laptop A). Switch -> Laptop A and any wired devices.
+  * Phone B (Android, SIM with mobile data): its USB cable into the router's USB-A port, USB tethering ON,
+    Wi-Fi OFF. This is the router's 4G backup line.
+  * Phone A: any phone, for the household app on camera.
+  * Laptop A: this folder (the programs AND "IntentQoS Kit Settings.txt").
+  Every test device on the router's Wi-Fi or its LAN, never on the ISP router's Wi-Fi.
+
+THE DAY BEFORE: REHEARSAL (gets every one-time Windows prompt out of the way)
+  1. Open "IntentQoS Kit Settings.txt" in Notepad. Put in your plan speeds. Save.
+  2. Wire everything as above. Power the router; wait 2 minutes.
+  3. Laptop A: double-click IntentQoS Start. It starts the Operator Console, then Router Setup, then the Test
+     Kit, each in its own window, and ticks off a checklist.
+       - "Windows protected your PC": More info -> Run anyway. (Once per laptop.)
+       - "Do you want to allow this app to make changes": Yes. (Firewall rules for the console, once.)
+       - A router with a test version of OpenWrt first asks to update its firmware: press
+         "Update the router's firmware" in the Router Setup window (about 10 minutes; do not unplug the router).
+  4. When the checklist says "Household app": on Phone A, join the "IntentQoS" Wi-Fi, scan the QR code on the
+     Operator Console window, browser menu -> Add to Home screen.
+  5. The Test Kit runs by itself: each test with IntentQoS off, then on, then the failover test (the router cuts
+     its fibre side and the phone's 4G takes over; nothing to touch). The report opens at the end.
+  If all of this ran once without a prompt you did not expect, you are ready to film.
+
+FILMING (each take: one double-click, nothing typed, no Windows prompt)
+  1. Phone B plugged into the router, USB tethering on.
+  2. Laptop A: double-click IntentQoS Start. On a retake nothing is reinstalled.
+  3. Film: the Start checklist, the household app on Phone A ("Boost my work call"), the Test Kit's live chart,
+     the failover, the report, the router console (http://192.168.50.1:8080/ or http://192.168.1.1:8080/),
+     the Operator Console's fleet view.
+  Cable-pull shot: put "failover = pull" in the settings file. When the Test Kit asks, pull cable A out of the
+  router's WAN port on camera; the phone's 4G takes over by itself. Plug it back afterwards.
+
+Retakes: close the windows and double-click IntentQoS Start again.
+
+LINUX ON SCREEN (the brief asks for the solution on Linux): the router already runs Linux (OpenWrt). For the video,
+run Laptop A on Ubuntu 24.04 with the Linux programs (intentqos-start and the others: the same kit, same settings
+file; chmod +x them once). Add a 10 s shot of the router's own shell:
+  ssh root@192.168.50.1   (password: router_password in the settings file), then
+  uname -a; cat /etc/openwrt_release; ps w | grep intentqos; tc -s qdisc show dev eth0
+
+If something is not right (IntentQoS Start says which step stopped, and "Try again" picks up from there)
+  * 4G backup not green: Phone B unlocked, USB tethering on, Wi-Fi off; try another USB cable (some only charge).
+  * Router step waiting: look at the Router Setup window, it says what it needs.
+  * Router Setup cannot find the router after it moved it: unplug and plug in Laptop A's cable, then press
+    Try again.
+  * "No difference measured": check plan_down / plan_up; keep the rest of the home off the line.
+  * A program says a port is in use: close the program it names, or restart the laptop.
+  * Logs: %LOCALAPPDATA%\IntentQoS\logs\
+
+iPHONE INSTEAD OF ANDROID? Plug it into a second laptop with "IntentQoS 4G Bridge"; the failover test then asks you
+to move cable A from the ISP router to that laptop's Ethernet port.
+
+NO ROUTER? Use the "IntentQoS Linux Lab (no router)" folder instead: the same IntentQoS engine on Linux
+(Windows Subsystem for Linux), with an emulated home network. See its "Start here.txt".
