@@ -137,3 +137,8 @@ Use **one** settings file: if you rehearse on Windows and film on Ubuntu, copy t
 4. Laptop A, once: `sh apply-router-fixes.sh <router address>` (the address Router Setup showed: 192.168.1.1 here).
 5. Phone A: join "IntentQoS", scan the console's QR code, Add to Home screen.
 6. Film as in `video/SHOTLIST.md`.
+
+## 9 Dec 2026: failover start-rate fix
+`laptop-a/apply-failover-start-fix.sh` puts the fixed engine on a router that is already set up (four files; settings kept):
+`sh apply-failover-start-fix.sh` on Laptop A, router password once. Router Setup (Linux and Windows) and
+`router/intentqos-router-2.0.0.tar.gz` were rebuilt with the fix, so a fresh install gets it too.
