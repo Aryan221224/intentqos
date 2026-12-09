@@ -5,6 +5,7 @@
     python3 video/assemble.py --guide      # the same, with the script in large type: play it while recording
                                            #   the presenter, so the take lines up with the cut
     python3 video/assemble.py --final      # the submission: every clip, in-point and number must be there
+    python3 video/assemble.py --preview    # same cut, much faster to encode, to check timing and layout
 
 Output in video/build/. The final file is named as the organisers ask (LeaderFirstName_TeamName_InstituteName.mp4),
 H.264 + AAC, 1920x1080, 30 fps, two-pass encoded to about 45 MB, and checked to be under 50 MB and 3:00.
@@ -13,6 +14,7 @@ Needs ffmpeg, node with Playwright (graphics) and the Carlito and Liberation Ser
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -26,6 +28,10 @@ W, H = 1920, 1080
 LIMIT_BYTES = 50 * 1024 * 1024
 TARGET_BYTES = 45 * 1024 * 1024
 MAX_SECONDS = 180
+# The presenter's voice is the soundtrack: rumble off, gentle noise reduction, EBU R128 loudness (-16 LUFS suits
+# phones and laptops), a short fade at the end. Override with "audio_filter" in edl.json's presenter block, or
+# --raw-audio to leave the sound exactly as recorded.
+AUDIO_FILTER = "highpass=f=80,afftdn=nr=10:nf=-35,loudnorm=I=-16:TP=-1.5:LRA=11"
 
 
 def sh(args: list[str]) -> None:
@@ -63,10 +69,13 @@ class Build:
         self.out = os.path.join(HERE, "build")
         self.tmp = os.path.join(self.out, "tmp")
         self.gfx = os.path.join(self.out, "graphics")
+        self.cache = os.path.join(self.out, "cache")
         os.makedirs(self.tmp, exist_ok=True)
+        os.makedirs(self.cache, exist_ok=True)
         self.fps = self.edl.get("fps", 30)
         self.sans = font("Carlito:bold")
         self.problems: list[str] = []
+        self.preset, self.crf = ("ultrafast", "24") if getattr(args, "preview", False) else ("veryfast", "16")
 
     # ------------------------------------------------------------------ graphics
     def graphics(self) -> None:
@@ -78,25 +87,62 @@ class Build:
             if blanks.get(g):
                 self.problems.append(f"graphic {g} has blanks: {' '.join(blanks[g])} (fill numbers.json)")
 
+    # ------------------------------------------------------------------ cache
+    # Every piece and every finished segment is cached under build/cache/, keyed by what went into it (the spec, the
+    # encode settings, the source file's size and modification time, the graphics' content). Changing one in-point or one
+    # label re-encodes only what depends on it; the second build of an unchanged cut takes seconds.
+    def _fp(self, path: str) -> str:
+        st = os.stat(path)
+        return f"{path}:{st.st_size}:{st.st_mtime_ns}"
+
+    def _gfx_hash(self, g: str) -> str:
+        with open(os.path.join(self.gfx, g + ".png"), "rb") as f:
+            return hashlib.sha1(f.read()).hexdigest()
+
+    def _cached(self, prefix: str, spec) -> tuple[str, bool]:
+        key = hashlib.sha1(json.dumps(spec, sort_keys=True, default=str).encode()).hexdigest()[:20]
+        path = os.path.join(self.cache, f"{prefix}_{key}.mp4")
+        return path, os.path.exists(path) and os.path.getsize(path) > 0
+
     # ------------------------------------------------------------------ pieces
-    def piece(self, src: dict, path: str) -> None:
+    def piece(self, src: dict) -> str:
+        """Encode one source span; returns its (cached) file."""
+        clip = find_clip(src["clip"]) if "clip" in src else None
+        stand = os.path.join(ROOT, src["stand_in"]) if src.get("stand_in") else None
+        spec = {"src": src, "preset": self.preset, "crf": self.crf, "fps": self.fps, "W": W, "H": H,
+                "clip": self._fp(clip) if clip else None,
+                "gfx": self._gfx_hash(src["graphic"]) if "graphic" in src else None,
+                "stand": self._fp(stand) if stand and os.path.exists(stand) else None}
+        path, hit = self._cached("p", spec)
+        if hit:
+            if not (clip and src.get("in") is not None) and "graphic" not in src:
+                self._note_placeholder(src, clip)
+            return path
+        tmp_out = path[:-4] + ".tmp.mp4"
+        self._piece(src, tmp_out, clip)
+        os.replace(tmp_out, path)
+        return path
+
+    def _note_placeholder(self, src: dict, clip) -> None:
+        why = "not filmed yet" if not clip else "in-point not set in edl.json"
+        self.problems.append(f"{src['clip']} ({src.get('what', '')}): {why}")
+
+    def _piece(self, src: dict, path: str, clip) -> None:
         dur = float(src["dur"])
         vf_fit = (f"scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=0x0d1c2b,"
                   f"setsar=1,fps={self.fps},format=yuv420p")
-        common = ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-t", f"{dur}", path]
+        common = ["-an", "-c:v", "libx264", "-preset", self.preset, "-crf", self.crf, "-t", f"{dur}", path]
         if "graphic" in src:
             sh(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color=c=0x0d1c2b:s={W}x{H}:r={self.fps}",
                 "-loop", "1", "-i", os.path.join(self.gfx, src["graphic"] + ".png"),
                 "-filter_complex", f"[0][1]overlay=format=auto,{vf_fit}"] + common)
             return
-        clip = find_clip(src["clip"])
         if clip and src.get("in") is not None:
             speed = float(src.get("speed", 1))
             sh(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{float(src['in'])}", "-t", f"{dur * speed + 1}", "-i", clip,
                 "-vf", f"setpts=PTS/{speed},{vf_fit},tpad=stop_mode=clone:stop_duration={dur}"] + common)
             return
-        why = "not filmed yet" if not clip else "in-point not set in edl.json"
-        self.problems.append(f"{src['clip']} ({src.get('what', '')}): {why}")
+        self._note_placeholder(src, clip)
         label = esc(f"PLACEHOLDER · {src['clip']}: {src.get('what', '')}")
         banner = (f"drawbox=x=0:y=ih/2-60:w=iw:h=120:color=0xb0301f@0.85:t=fill,"
                   f"drawtext=fontfile={self.sans}:text='{label}':fontcolor=white:fontsize=44:x=(w-tw)/2:y=h/2-24")
@@ -113,17 +159,26 @@ class Build:
         total = sum(float(s["dur"]) for s in seg["sources"])
         if abs(total - seg["dur"]) > 0.01:
             sys.exit(f"segment {seg['id']}: sources add up to {total} s, not {seg['dur']} s")
-        parts = []
-        for j, src in enumerate(seg["sources"]):
-            p = os.path.join(self.tmp, f"s{i:02d}_{j}.mp4")
-            self.piece(src, p)
-            parts.append(p)
+        parts = [self.piece(src) for src in seg["sources"]]
+        used = [o["g"] for o in seg["overlays"]]
+        spec = {"seg": {k: v for k, v in seg.items() if k != "say"}, "parts": parts, "preset": self.preset, "crf": self.crf,
+                "gfx": [self._gfx_hash(g) for g in used], "failover_s": self.nums.get("failover_s") if seg.get("timer") else None}
+        out, hit = self._cached("seg", spec)
+        if hit:
+            return out
         lst = os.path.join(self.tmp, f"s{i:02d}.txt")
         with open(lst, "w") as f:
             f.writelines(f"file '{p}'\n" for p in parts)
         base = os.path.join(self.tmp, f"s{i:02d}_base.mp4")
         sh(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", base])
         inputs, chain, last = ["-i", base], [], "0:v"
+        # blur a region of the footage (a password, key or PIN that slipped into a frame). edl.json: on the segment,
+        # "blur": [{"x": 1100, "y": 300, "w": 500, "h": 60, "from": 4.0, "to": 7.5}] in 1920x1080 pixels, seconds
+        # from the segment's start. Applied before the graphics, so cards and labels stay sharp.
+        for n, bl in enumerate(seg.get("blur", [])):
+            chain.append(f"[{last}]split[a{n}][b{n}];[b{n}]crop={bl['w']}:{bl['h']}:{bl['x']}:{bl['y']},boxblur=24:3[c{n}];"
+                         f"[a{n}][c{n}]overlay={bl['x']}:{bl['y']}:enable='between(t,{bl['from']},{bl['to']})'[bl{n}]")
+            last = f"bl{n}"
         for k, o in enumerate(seg["overlays"]):
             inputs += ["-loop", "1", "-i", os.path.join(self.gfx, o["g"] + ".png")]
             chain.append(f"[{last}][{k + 1}:v]overlay=format=auto:enable='between(t,{o['from']},{o['to']})'[v{k}]")
@@ -145,12 +200,13 @@ class Build:
                        f"boxborderw=24:x=60:y=140:text='{label} [failover_s]':enable='between(t,{tm['from']},{tm['to']})'")
             chain.append(f"[{last}]{txt}[vt]")
             last = "vt"
-        out = os.path.join(self.tmp, f"seg{i:02d}.mp4")
+        tmp_out = out[:-4] + ".tmp.mp4"
         if not chain:
-            shutil.copy(base, out)
-            return out
-        sh(["ffmpeg", "-y", "-loglevel", "error"] + inputs + ["-filter_complex", ";".join(chain), "-map", f"[{last}]",
-            "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-t", str(seg["dur"]), out])
+            shutil.copy(base, tmp_out)
+        else:
+            sh(["ffmpeg", "-y", "-loglevel", "error"] + inputs + ["-filter_complex", ";".join(chain), "-map", f"[{last}]",
+                "-an", "-c:v", "libx264", "-preset", self.preset, "-crf", self.crf, "-t", str(seg["dur"]), tmp_out])
+        os.replace(tmp_out, out)
         return out
 
     # ------------------------------------------------------------------ captions
@@ -199,11 +255,18 @@ class Build:
         if take and pr.get("offset") is not None:
             inputs += ["-ss", str(pr["offset"]), "-t", str(total), "-i", take]
             full = "+".join(f"between(t,{s},{e})" for s, e in self._fullframe_spans()) or "0"
-            v = (f"[1:v]scale={bw - 8}:{bh - 8}:force_original_aspect_ratio=increase,crop={bw - 8}:{bh - 8},"
+            have = self._duration(take) - float(pr["offset"])
+            if have < total - 0.3:
+                self.problems.append(f"the presenter take has {have:.1f} s after its offset, the cut needs {total:.1f} s: "
+                                     "retime the segments in edl.json to the speech, or record a longer take")
+            # phones record variable frame rate: normalise it so the box neither stutters nor drifts
+            v = (f"[1:v]fps={self.fps},split[p1][p2];"
+                 f"[p1]scale={bw - 8}:{bh - 8}:force_original_aspect_ratio=increase,crop={bw - 8}:{bh - 8},"
                  f"pad={bw}:{bh}:4:4:color=white[box];"
-                 f"[1:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}[ff];"
+                 f"[p2]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}[ff];"
                  f"[0:v][box]overlay={bx}:{by}:enable='not({full})'[v1];[v1][ff]overlay=0:0:enable='{full}'[v2]")
             amap = ["-map", "1:a"]
+            af = [] if a.raw_audio else ["-af", pr.get("audio_filter", AUDIO_FILTER) + f",afade=t=out:st={total - 0.4}:d=0.4"]
         else:
             self.problems.append("presenter take not there or its offset not set: a placeholder box and no sound")
             v = (f"[0:v]drawbox=x={bx}:y={by}:w={bw}:h={bh}:color=0x3a4652@1:t=fill,"
@@ -212,14 +275,15 @@ class Build:
                  f"x={bx}+({bw}-tw)/2:y={by}+{bh}-90[v2]")
             inputs += ["-f", "lavfi", "-t", str(total), "-i", "anullsrc=r=48000:cl=stereo"]
             amap = ["-map", "1:a"]
+            af = []
         subs = self.captions(guide=a.guide)
         v += f";[v2]subtitles='{subs}':fontsdir=/usr/share/fonts[vout]"
         name = self._name()
         out = os.path.join(self.out, name)
         if not a.final:
             sh(["ffmpeg", "-y", "-loglevel", "error"] + inputs + ["-filter_complex", v, "-map", "[vout]"] + amap +
-               ["-c:v", "libx264", "-preset", "medium", "-crf", "26", "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
-                "-movflags", "+faststart", "-t", str(total), out])
+               ["-c:v", "libx264", "-preset", "ultrafast" if a.preview else "medium", "-crf", "30" if a.preview else "26",
+                "-c:a", "aac", "-b:a", "128k", "-ar", "48000"] + af + ["-movflags", "+faststart", "-t", str(total), out])
         else:
             if self.problems:
                 sys.exit("not ready for the final build:\n  " + "\n  ".join(self.problems))
@@ -229,10 +293,48 @@ class Build:
                                                                        "-t", str(total), "-passlogfile", passlog]
             sh(["ffmpeg", "-y", "-loglevel", "error"] + inputs + base + ["-pass", "1", "-an", "-f", "mp4", os.devnull])
             sh(["ffmpeg", "-y", "-loglevel", "error"] + inputs + base + ["-pass", "2", "-c:a", "aac", "-b:a", "128k",
-                                                                          "-ar", "48000", "-movflags", "+faststart", out])
+                                                                          "-ar", "48000"] + af + ["-movflags", "+faststart", out])
         self._check(out, total)
         if self.problems:
             print("DRAFT, not ready to submit:\n  " + "\n  ".join(self.problems))
+
+    @staticmethod
+    def _duration(path: str) -> float:
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                           capture_output=True, text=True)
+        try:
+            return float(r.stdout.strip())
+        except ValueError:
+            return 0.0
+
+    def _qa(self, path: str, total: float) -> None:
+        """What a reviewer would check by eye and by ear: stream facts, loudness, and a contact sheet of 12 frames
+        (build/qa_sheet.png) to look at for the presenter box, overlays, blanks and any secret on screen."""
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,codec_name,width,height,avg_frame_rate,pix_fmt",
+                            "-of", "json", path], capture_output=True, text=True)
+        st = json.loads(r.stdout).get("streams", [])
+        v = next((x for x in st if x["codec_type"] == "video"), {})
+        au = next((x for x in st if x["codec_type"] == "audio"), None)
+        print(f"  video {v.get('codec_name')} {v.get('width')}x{v.get('height')} {v.get('avg_frame_rate')} {v.get('pix_fmt')}; "
+              f"audio {au['codec_name'] if au else 'NONE'}")
+        if au:
+            m = subprocess.run(["ffmpeg", "-nostats", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"],
+                               capture_output=True, text=True).stderr
+            i = re.findall(r"I:\s+(-?[\d.]+) LUFS", m)
+            pk = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", m)
+            if i:
+                print(f"  loudness {i[-1]} LUFS (target -16), true peak {pk[-1] if pk else '?'} dBFS (keep under -1)")
+        frames = []
+        for k in range(12):
+            f = os.path.join(self.tmp, f"qa{k:02d}.png")
+            sh(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{total * (k + 0.5) / 12:.2f}", "-i", path, "-frames:v", "1",
+                "-vf", "scale=480:270", f])
+            frames.append(f)
+        sheet = os.path.join(self.out, "qa_sheet.png")
+        lay = "|".join(f"{(k % 4) * 480}_{(k // 4) * 270}" for k in range(12))
+        sh(["ffmpeg", "-y", "-loglevel", "error"] + [x for f in frames for x in ("-i", f)] +
+           ["-filter_complex", f"xstack=inputs=12:layout={lay}", sheet])
+        print(f"  contact sheet: {sheet}")
 
     def _fullframe_spans(self):
         spans, t = [], 0
@@ -259,16 +361,23 @@ class Build:
         f = json.loads(r.stdout)["format"]
         dur, size = float(f["duration"]), int(f["size"])
         ok = dur <= MAX_SECONDS and size < LIMIT_BYTES
-        print(f"{path}\n  {dur:.1f} s, {size / 1024 / 1024:.1f} MB: "
-              f"{'within the organisers limits (MP4, under 50 MB, 3 min)' if ok else 'OVER THE LIMITS'}")
+        verdict = "within the organisers' limits (MP4, under 50 MB, 3 min)" if ok else "OVER THE LIMITS"
+        if not self.a.final and (size >= LIMIT_BYTES):
+            verdict = "a draft encode: only --final targets 50 MB (two-pass); the length is what to check here"
+        print(f"{path}\n  {dur:.1f} s, {size / 1024 / 1024:.1f} MB: {verdict}")
+        if not self.a.final and dur > MAX_SECONDS:
+            print("  TOO LONG: the organisers allow 3 minutes")
         if not ok and self.a.final:
             sys.exit(1)
+        self._qa(path, total)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--final", action="store_true", help="the submission: refuses placeholders and blanks")
     ap.add_argument("--guide", action="store_true", help="the script in large type, to record the presenter against")
+    ap.add_argument("--preview", action="store_true", help="fast, low-quality encode to check timing and layout")
+    ap.add_argument("--raw-audio", action="store_true", help="do not clean or loudness-normalise the presenter's sound")
     Build(ap.parse_args()).run()
     return 0
 
