@@ -5,7 +5,7 @@ const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
 
-const IDS = ["G0", "G1", "G2", "G3", "G4", "G5", "G6", "LIVE", "EMU", "S1", "S2", "S3", "INTENT", "CLASS", "LINUX",
+const IDS = ["G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "LIVE", "EMU", "S1", "S2", "S3", "INTENT", "CLASS", "LINUX",
              "X4", "X8", "OFF", "ONL"];
 
 (async () => {

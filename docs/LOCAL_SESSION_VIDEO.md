@@ -160,3 +160,27 @@ what needs no footage (5, and the fallbacks below).
 
 After the fixes: `--preview`, read `qa_sheet.png` plus frames at each changed timestamp, then the privacy sweep again on the new clips
 (the boost and setup screens show device names and the router console), then `--final`, and give the human the list of what changed.
+
+## 10. NO RE-SHOOT (the team's decision, 9 Dec 2026): fix the review with the footage you have
+There is no time to film again. Section 9's "re-shot clip" steps do not apply; do this instead, with the existing clips only. Lead
+with what went well, measured: the off → on results (G3, from the report), the 2.0 s switch to 4G, the boost being made. Every number
+still comes from the report or is on a card labelled EMULATED. Never invent or alter a measured number.
+
+1. **Boost (1:54-2:00).** Keep making the boost on Phone A and the time limit. The "Not meeting its goal: estimated latency 147 ms"
+   box must not show: zoom C05 onto the boost and its limit with the status out of frame, or end C05 before the box appears, and
+   remove the highlight around that box. If the voice says "checked live", that stays true.
+2. **Failover (2:06-2:20).** Keep the pull (B5), the timer stopping at the switch (`failover_s` from the report) and the phone (B6).
+   Cut the 4G console footage right after the switch, before the delay climbs and before the grade-D frame (2:16). Fill the rest of the
+   segment with the new card **G7** (emulated: the delay after the switch with the engine fix made after filming), plus the `EMU` pill, over
+   a calm frame or as a graphic source: `{"graphic": "G7", "dur": N}`. If the presenter says the 4G delay rose, keep it: G7 then shows it
+   fixed. If the voice says something G7 contradicts, tell the human.
+3. **CPU card (2:30-2:42).** If the Test Kit report holds an engine CPU figure (look in its JSON), put it on the card as `engine_cpu_pct`
+   and say where it is from. If not, retitle the card "Header-only sensing; shaping is CAKE in the Linux kernel" and show no number.
+4. **Setup (0:34-0:46).** `C01_C03` is one unbroken recording that starts before the double-click on IntentQoS Start: use that stretch
+   as one source at `"speed"` 4 (or 6/8 to fit) with the `clock` timer from section 9 item 4, instead of the stills. Remove the old `X8`
+   badge. If C01_C03 does not hold the whole run unbroken, keep the stills and say "set up in one run of about N minutes" only if the
+   film log shows N.
+5. **Tiny text** (1:12-1:26, 1:38-1:46, 2:22, 2:44): zooms as in section 9 item 5.
+
+Then: `--preview`, check `qa_sheet.png` and frames at every changed time, the privacy sweep on any newly visible area, `--final`, and give
+the human the change list. The deck must carry the same numbers; G7 may go on a slide only with its EMULATED label.
