@@ -20,6 +20,9 @@ python3 video/assemble.py --final     # the submission, refused until every clip
 Every build writes `build/qa_sheet.png` (12 frames to look at), prints stream facts and loudness, and caches encoded pieces under
 `build/cache/` so a second build only re-encodes what changed. The presenter's sound is denoised and normalised to -16 LUFS
 (`--raw-audio` to skip). `edl.json` segments accept a `blur` list to hide a secret that slipped into a frame.
+A source accepts `"zoom": {"x": 0, "y": 300, "w": 1280}` (1.5x onto that area, so small text reads) and `"speed"`; a segment's
+`"timer"` is the failover timer by default, or `{"kind": "clock", "speed": 4, ...}` for a running clock of real time over a
+sped-up clip (proof that it is one continuous run).
 `docs/LOCAL_SESSION_VIDEO.md` is the full brief for the session that assembles the real video on the machine holding the footage.
 
 Needs ffmpeg, node with Playwright, and the fonts Carlito and Liberation Serif (`apt install fonts-crosextra-carlito fonts-liberation`).

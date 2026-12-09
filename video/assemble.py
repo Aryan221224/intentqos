@@ -140,7 +140,7 @@ class Build:
         if clip and src.get("in") is not None:
             speed = float(src.get("speed", 1))
             sh(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{float(src['in'])}", "-t", f"{dur * speed + 1}", "-i", clip,
-                "-vf", f"setpts=PTS/{speed},{vf_fit},tpad=stop_mode=clone:stop_duration={dur}"] + common)
+                "-vf", f"setpts=PTS/{speed},{vf_fit}{self._zoom(src)},tpad=stop_mode=clone:stop_duration={dur}"] + common)
             return
         self._note_placeholder(src, clip)
         label = esc(f"PLACEHOLDER · {src['clip']}: {src.get('what', '')}")
@@ -153,6 +153,21 @@ class Build:
         else:
             sh(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color=c=0x26323e:s={W}x{H}:r={self.fps}",
                 "-vf", f"{banner},format=yuv420p"] + common)
+
+    def _zoom(self, src: dict) -> str:
+        """Zoom into part of a screen so small text reads: "zoom": {"x": 0, "y": 300, "w": 1280} on a source, in the
+        1920x1080 frame as it would be without the zoom (the qa_sheet / frame grabs). The height follows from 16:9;
+        the box is moved inside the frame if it pokes out. 1.5x (w 1280) keeps a 1080p recording sharp; past 2x
+        (w 960) text gets soft. The zoom holds for the whole source: split the source to zoom partway through.
+        Blur regions and overlays are placed on the zoomed picture."""
+        z = src.get("zoom")
+        if not z:
+            return ""
+        w = int(min(W, max(480, float(z["w"])))) // 2 * 2
+        h = int(round(w * H / W)) // 2 * 2
+        x = int(min(max(0, float(z.get("x", 0))), W - w))
+        y = int(min(max(0, float(z.get("y", 0))), H - h))
+        return f",crop={w}:{h}:{x}:{y},scale={W}:{H}:flags=lanczos,setsar=1"
 
     # ------------------------------------------------------------------ segments
     def segment(self, i: int, seg: dict) -> str:
@@ -187,7 +202,17 @@ class Build:
             tm = seg["timer"]
             T = self.nums.get("failover_s")
             label = esc(tm.get("label", ""))
-            if T:
+            if tm.get("kind") == "clock":
+                # a running clock of real time over a sped-up clip ("speed" = the source's speed-up, "start" = real
+                # seconds already gone at "from"): proves one continuous run, e.g. the one-program setup at 4x
+                e = "(t-%s)*%s+%s" % (tm["from"], float(tm.get("speed", 1)), float(tm.get("start", 0)))
+                mins = "%{eif\\:trunc((" + e + ")/60)\\:d}"
+                secs = "%{eif\\:mod(trunc(" + e + ")\\,60)\\:d\\:2}"
+                sp = f"  ({float(tm.get('speed', 1)):g}x)" if float(tm.get("speed", 1)) != 1 else ""
+                txt = (f"drawtext=fontfile={self.sans}:fontsize=60:fontcolor=white:box=1:boxcolor=0x12263a@0.92:"
+                       f"boxborderw=24:x=60:y=140:text='{label} {mins}\\:{secs}{esc(sp)}':"
+                       f"enable='between(t,{tm['from']},{tm['to']})'")
+            elif T:
                 T = float(T)
                 e = "min(t-%s\\,%s)" % (tm["from"], T)          # seconds since the pull, stopping at T
                 secs = "%{eif\\:trunc(" + e + ")\\:d}"

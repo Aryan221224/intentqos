@@ -791,10 +791,14 @@ class Enforcer:
             self.emit("rollback", f"rollback failed ({e})", "error")
             raise
 
-    def switch_up(self, dev: str, shaping: bool = True) -> str:
+    def switch_up(self, dev: str, shaping: bool = True, plan: dict | None = None) -> str:
         """Move the upload shaper to the device the internet now goes through. With `shaping` off (a no-QoS
-        test window) only the device changes; the window's end sets everything up on the new one."""
+        test window) only the device changes; the window's end sets everything up on the new one. `plan` (the
+        same policy at the new line's starting rates) replaces the applied one, so the new line is never shaped
+        at the old line's rate, not even for one tick, and a rollback does not put that rate back either."""
         old = self.backend.move_up(dev)
+        if plan is not None and self.applied is not None:
+            self.applied = self.last_good = plan
         if shaping and self.applied:
             self.backend.setup(self.applied)    # replace: the download tree is rebuilt in place, upload on `dev`
             if getattr(self.marker, "offload_ok", False):

@@ -127,3 +127,36 @@ C08 Operator Console fleet view, C09 engine overhead; camera clips **B1** bench 
 - If something in the footage contradicts the script (the numbers, a failed failover, a visible error), **stop and tell the human plainly** with the evidence;
   do not paper over it. Honest, accurate beats polished.
 - Ask the human for what only they know: the leader's first name, the presenter's name, the filming date, which take, the deadline, deck colours/logo.
+
+## 9. Fixes from the first review of the cut (9 Dec 2026)
+A review of the first full cut (timestamps are in that cut) asked for five changes. Do them in this order. New footage for 1, 2, 4
+and the CPU figure comes from the filming session's re-shoot (`docs/LOCAL_SESSION_FILMING.md`, last section); until it arrives, do
+what needs no footage (5, and the fallbacks below).
+
+1. **The boost reads as a failure (1:54-2:00).** The highlighted box says "Not meeting its goal: estimated latency 147 ms" while
+   the voice says the priority is checked live. With the re-shot B4/C05 (status "Working"), use those. Without them: zoom (below)
+   onto the part of C05 that shows the boost and its time limit and keep the status box out of frame, or cut C05 short before the
+   box shows; never show "Not meeting its goal" under a claim that it works.
+2. **The failover ends on the weak part (2:06-2:20).** Use `C10_failover.mp4` (taken after the engine fix): the pull (B5), the timer,
+   the phone (B6), the console on 4G. Take `failover_s` from the new report. If the presenter's line in this segment talks about the delay
+   rising on 4G, it no longer matches: tell the human; the clean fix is a new presenter take of the whole script (the final uses one
+   continuous take); splicing one re-recorded segment needs an audio crossfade and shows a jump in the presenter box: ask first.
+   If the new take still shows the 4G delay rising past ~200 ms, stop and tell the human with the frames.
+3. **"Light on the router's CPU" has no number (2:30-2:42).** With the new C09 and `engine_cpu_pct` filled in from the filming session's
+   readings, show the figure on the card and zoom C09 onto the Engine overhead panel. Without a figure, retitle the card to what is shown:
+   "Header-only sensing; shaping is CAKE in the Linux kernel" and claim no CPU number.
+4. **The one-program setup is still images (0:34-0:46).** Replace the stills with `C11_setup.mp4` as one source at `"speed": 4` and a
+   running clock, so the judges see one run:
+   `"timer": {"kind": "clock", "from": 0, "to": 17, "speed": 4, "start": 0, "label": "IntentQoS Start, one run"}` on the segment
+   (`start` = real seconds already gone at the segment's first frame if the clip's in-point is after the double-click). The clip must fit:
+   17 s at 4x covers 68 s of real time; if the run took longer, use 6x or 8x (and set the timer's `speed` to match), or two sources (the
+   start and the end) with the clock continuing (`start` of the second = its real time). Remove the old "8x speed" badge overlay (`X8`)
+   from this segment: the clock shows the speed.
+5. **Tiny text (1:12-1:26 classifier table, 1:38-1:46, 2:22, 2:44).** Zoom 1.5x onto the highlighted area: on the source,
+   `"zoom": {"x": X, "y": Y, "w": 1280}`, where X, Y is the top-left of the area in the 1920x1080 frame as it is without zoom (read it off a
+   frame grab). Height follows from 16:9; past 2x (w under 960) text goes soft. The zoom holds for the whole source: to zoom partway,
+   split the source into two with the second one's `in` moved on. Highlight boxes and blur regions are placed on the zoomed picture:
+   move them (a point at (px, py) moves to ((px - X) * 1920 / w, (py - Y) * 1920 / w)), and keep the zoomed area clear of the presenter box.
+
+After the fixes: `--preview`, read `qa_sheet.png` plus frames at each changed timestamp, then the privacy sweep again on the new clips
+(the boost and setup screens show device names and the router console), then `--final`, and give the human the list of what changed.

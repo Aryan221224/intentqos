@@ -314,9 +314,37 @@ class Engine:
         backup = self.failover.backup["dev"] if self.failover.backup else None
         if not act or act == self.wan or act not in (self.wan_primary, backup):
             return                                  # only ever the fibre or the backup line, never a VPN etc.
-        self.enforcer.switch_up(act, shaping=self.bypass_until is None)
+        to_backup = act != self.wan_primary
+        e, fo = self.estimator, self.cfg.get("failover", {})
+        if not to_backup and e.on_backup:
+            # leaving the 4G line: remember what it carried, so the next failover starts near it
+            self.backup_learned = {d.name: min(d.rate, d.bloat_rate or d.rate) for d in (e.down, e.up)}
+        start = None
+        if to_backup:
+            learned = getattr(self, "backup_learned", None)
+            keep = float(fo.get("backup_learned_keep", 0.8))
+            start = ({k: v * keep for k, v in learned.items()} if learned else
+                     {"down": float(fo.get("backup_start_down_mbit", 6.0)) * 1000,
+                      "up": float(fo.get("backup_start_up_mbit", 2.0)) * 1000})
+        # restart the estimator now, not when the gateway watcher notices a second later: until then the new
+        # line would be shaped at the old one's rate, and a phone's 4G buffer fills in that second
+        e.path_changed(now, f"failover to {act}" if to_backup else f"back on {act}", start_kbit=start,
+                       backup=to_backup)
+        self.enforcer.switch_up(act, shaping=self.bypass_until is None, plan=self._rescaled(e.down.rate, e.up.rate))
         self.wan = act
+        self._wan_gw = self._wan_gateway()          # already handled: the gateway watcher must not reset again
         self.prev_stats = self.prev_t = None        # counters of another device: start the rate window again
+
+    def _rescaled(self, down_kbit: float, up_kbit: float) -> dict | None:
+        """The applied policy at new rates: each class keeps its share of the line."""
+        a = self.enforcer.applied
+        if not a:
+            return None
+        out = {}
+        for d, r in (("down", down_kbit), ("up", up_kbit)):
+            k = r / a[d]["rate"] if a[d]["rate"] else 1.0
+            out[d] = {**a[d], "rate": r, "guarantee": {t: v * k for t, v in a[d]["guarantee"].items()}}
+        return out
 
     def failover_drill(self, seconds: float) -> dict:
         with self.lock:

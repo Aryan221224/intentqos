@@ -188,3 +188,23 @@ Bugs fixed on top of the recovered code:
 
 Tests: `tests/test_failover.py` (7: outage, hold-down, drill, no backup line, stale routes, IPv6 both ways). Suite:
 146 Python tests pass; Go kit tests pass.
+
+## 10. Failover start rate on the 4G backup (9 Dec 2026)
+Found from the first cut of the video: after the cable pull the 4G delay rose to ~2 s. Cause, three parts: on the switch the upload
+shaper was set up on the phone's line at the main line's rate; the estimator restarted only when the gateway watcher noticed (~1 s
+later), at 30 % of the plan (10.8 Mbit/s on the bench's 40 Mbit/s upload, more than a phone's 4G upload); and the blind back-off could
+not go below that same 30 % when the phone's full buffer silenced the probes. A first sample taken on a full buffer also became the
+new delay baseline, so the queue then looked normal.
+- `daemon._watch_failover` restarts the estimator at the switch itself, at `failover.backup_start_up_mbit` / `_down_mbit`
+  (2 / 6 Mbit/s, never above the plan-based restart), or at 0.8x what the 4G line carried the last time; the shaper on the new
+  device is set up at those rates from the first packet (`Enforcer.switch_up(plan=...)`, also the rollback point); the gateway
+  watcher does not reset a second time.
+- `estimator.on_backup`: on the backup line the blind back-off may go down to `min_kbit`.
+- A fluid model of the bench (college line, then a phone with a 2 s buffer, upload saturated) gives: before, the upload queue at
+  ~2 s for the whole 40 s on 4G (2-4 Mbit/s up) and 27 s above 100 ms at 8 Mbit/s; after, a peak of 57-75 ms, never above 100 ms,
+  and the rate climbing to the line's speed within ~6 s. Tests: `tests/test_failover_estimator.py::BackupStart`.
+- Bench: `scripts/bench/apply-failover-start-fix.sh` (four files, settings kept, old files restored if the engine does not import).
+  The kit programs (Router Setup embeds the router package) were rebuilt on the bench-kit branch.
+- Also: the bench scripts' `pgrep -f intentqos.daemon` matched its own command line (always "engine running"); now `[i]ntentqos`.
+- Video toolkit: `zoom` per source, a `clock` timer for sped-up clips; review fixes for the two local sessions at the end of
+  `docs/LOCAL_SESSION_FILMING.md` and `docs/LOCAL_SESSION_VIDEO.md`.

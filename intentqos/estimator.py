@@ -279,6 +279,7 @@ class CapacityEstimator:
         self.blind = False
         self.samples_total = 0
         self.decisions = 0
+        self.on_backup = False                   # the internet goes through the backup line (a phone's 4G)
 
     def start(self) -> None:
         if not self.enabled:
@@ -424,7 +425,9 @@ class CapacityEstimator:
                 # from fibre to a phone's 4G left the shaper at the fibre rate; the 4G modem's 300 ms buffer filled,
                 # the probes timed out, and holding the rate kept it full for ~40 s. So: loaded and blind -> back
                 # off (towards what actually got through), every 2 s, down to a floor; idle and blind -> hold.
-                floor = max(d.min, d.base * e.get("blind_floor_fraction", 0.3))
+                # (on the backup line the plan's share is no floor at all: 30 % of a 40 Mbit/s fibre plan is
+                # 12 Mbit/s, more than many phones' 4G upload, so the back-off has to be free to go to d.min)
+                floor = d.min if self.on_backup else max(d.min, d.base * e.get("blind_floor_fraction", 0.3))
                 if d.load >= e.get("blind_backoff_load", 0.5) and now >= d.hold_decrease_until and d.rate > floor:
                     target = min(d.rate, d.base) * (1.0 - e.get("blind_backoff", 0.3))
                     if d.achieved > 0:
@@ -513,10 +516,18 @@ class CapacityEstimator:
                                        f"rate {old / 1000:.1f} -> {d.rate / 1000:.1f} Mbit/s", "info")
         return self.down.rate, self.up.rate
 
-    def path_changed(self, now: float, why: str) -> None:
+    def path_changed(self, now: float, why: str, start_kbit: dict | None = None,
+                     backup: bool | None = None) -> None:
         """The WAN path changed under us (another gateway: the cable moved to a 4G bridge, or back). The old
         baselines describe the old path and the old rate its capacity: forget both, restart low and let load
-        find the new capacity (bloat cuts, load-driven increases)."""
+        find the new capacity (bloat cuts, load-driven increases).
+
+        `start_kbit` ({"down", "up"}) lowers the restart further: the failover watcher passes a phone-safe rate
+        for the 4G backup, because the plan-based restart (30 % of a fibre plan) can still be more than a phone's
+        4G upload, and its buffer then holds seconds of queue. `backup` says whether the new path is the backup
+        line (None: unchanged)."""
+        if backup is not None:
+            self.on_backup = bool(backup)
         if not self.enabled:
             return
         self.baseline.clear()
@@ -525,6 +536,8 @@ class CapacityEstimator:
         frac = self.e.get("path_change_fraction", 0.3)
         for d in (self.down, self.up):
             d.rate = max(d.min, d.base * frac)
+            if start_kbit and start_kbit.get(d.name):
+                d.rate = max(d.min, min(d.rate, float(start_kbit[d.name])))
             d.bloat_rate = None
             d.streak = 0
             d.deltas.clear()
@@ -540,6 +553,7 @@ class CapacityEstimator:
             return {"rate_kbit": round(d.rate), "achieved_kbit": round(d.achieved), "load": round(d.load, 3),
                     "state": d.state, "delay_delta_ms": round(d.delta, 2), "rebaselines": d.rebaselines, "jitter_ms": round(d.jitter, 2), "min_kbit": round(d.min),
                     "max_kbit": round(d.max), "base_kbit": round(d.base), "nominal_kbit": round(d.nominal)}
-        return {"enabled": self.enabled, "blind": self.blind, "down": dd(self.down), "up": dd(self.up),
+        return {"enabled": self.enabled, "blind": self.blind, "on_backup": self.on_backup,
+                "down": dd(self.down), "up": dd(self.up),
                 "baselines_ms": {f"{k[0]}/{k[1]}": round(v, 2) for k, v in self.baseline.items()},
                 "reflectors": self.prober.info() if self.prober else {}, "samples": self.samples_total}

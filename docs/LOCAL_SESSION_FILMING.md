@@ -95,3 +95,44 @@ C09 router console System page "Engine overhead". Open pages with `brave-browser
 The human uploads the clips, `film-log.jsonl`, the report files and your numbers block to the cloud chat; the cloud session logs the
 in-points into `video/edl.json`, fills `video/numbers.json`, and builds the cut with `video/assemble.py`.
 Do not commit footage, logs or secrets to the public repo.
+
+## Re-shoot after the first review of the cut (9 Dec 2026)
+A review of the first full cut found four things only new footage fixes. Do them in this order, one at a time, logging each in
+`film-log.jsonl` like the main take. Do **not** re-shoot anything else: the main take's numbers (call, game, everyone) stay.
+
+**0. Install the engine fix first** (the 4G delay rose to ~2 s after the switch: the engine shaped the phone's line at the main
+line's rate, then at 10.8 Mbit/s, more than a phone's 4G upload carries; now it starts the 4G line at 2 Mbit/s up and climbs
+with load). Ask the human, then on Laptop A:
+`curl -fsSL https://raw.githubusercontent.com/Aryan221224/intentqos/main/scripts/bench/apply-failover-start-fix.sh -o ~/IntentQoS-Kit/apply-failover-start-fix.sh && sh ~/IntentQoS-Kit/apply-failover-start-fix.sh`
+(asks for the router password once). It must print `fix installed`, `engine running`, `no leftover failover route`. It copies four
+engine files and keeps the router's settings; if the new engine does not start it puts the old files back by itself.
+
+**1. Failover again (replaces the failover part of `C01_C03`, and B5/B6).** Settings (ask first, edit with `sed`):
+`tests = call` (the shortest test: the Test Kit needs one before the failover), `failover = pull`, everything else as the main take.
+Same cues as the main take: CUE 2 (OBS, new file `C10_failover.mp4`), Start the Test Kit, CUE 5 (camera on the WAN port, clap),
+CUE 6 (pull), CUE 7 (B6, phone screen), CUE 8 (plug back), CUE 9. While on 4G, watch `/api/state` every 2 s: `failover.state`
+must be `backup`, `estimator.on_backup` `true`, `estimator.up.rate_kbit` starting near 2000 and climbing, `estimator.up.delay_delta_ms`
+staying low (under ~60). **Tell the human at once** if the delay delta passes 200 ms or the estimator goes `blind`: that take is no
+better than the old one. Afterwards give the failover time (pull to 4G) from the new report: it replaces `failover_s`.
+Restore `tests = call, game, everyone` afterwards.
+
+**2. The boost again (replaces B4 and C05).** The boost's own check adds the delay the router measures *beyond* itself (the
+college network) to its queue and compares that with a 100 ms goal; in the first cut it said "Not meeting its goal: estimated
+latency 147 ms" because the college network was busy, which reads as a failed boost. So: film it when the college line is quiet
+(fresh Waveform result, grade B or better). Before rolling, with nothing running, `estimator.down.delay_delta_ms` must sit under
+~15 ms for a minute. Start a real video call on Phone A (it needs traffic, or the boost says "Waiting for traffic"), make the
+boost on camera (B4), then open the router console's Prioritise page (C05) and record only once `/api/state` `intents[0].assurance`
+is `satisfied` ("Working"); hold 8 s. If it will not go green within a minute, stop and tell the human; do not film a red one.
+
+**3. One-program setup as one continuous clip (replaces C02's stills).** The cut jumped from "Looking on this network..." to all green.
+Record the whole IntentQoS Start run unbroken (`C11_setup.mp4`, OBS from before the double-click to the last green row, no cuts,
+no window changes); the video session speeds it up 4x with a running clock. This re-runs Start on the installed bench: that is fine
+(Start finds the router installed and paired) but **check first** that Start will not re-install or re-flash anything on this run
+(read its log of the last run); if it would, ask the human.
+
+**4. Engine overhead (C09) with the number.** The "Light on the router's CPU" card had no figure. During the `everyone` part of a
+Test Kit run (or the failover take above), record the router console System page, "Engine overhead" panel, for 10 s, and note
+`proc.cpu_pct` from `/api/state` at the same moments (several readings: give the range). That figure becomes `engine_cpu_pct`.
+
+Hand over `C10_failover.mp4`, `C11_setup.mp4`, the new B4/B5/B6/C05/C09 clips, the new report and the updated `film-log.jsonl` the same way
+as before, with a numbers block: failover time, the CPU range, and the boost's estimated latency as shown.

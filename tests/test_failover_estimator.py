@@ -171,3 +171,88 @@ class IdentityAcrossReboot(unittest.TestCase):
         with open(hook, "a") as f:
             f.write(line(201, "iPhone")[-10:])
         self.assertIn("192.168.8.201", ident.refresh())
+
+
+class BackupStart(unittest.TestCase):
+    """A failover from a fast plan (40 Mbit/s up) to a phone's 4G: the bench video showed the 4G delay near 2 s
+    after the switch. The new line was shaped at the fibre's rate until the gateway watcher reset the estimator a
+    second later, at 30 % of the plan (12 Mbit/s, above many phones' 4G upload), and the blind back-off could not
+    go below that either."""
+
+    def test_start_kbit_lowers_the_restart_and_never_raises_it(self):
+        e, _ = est()
+        e.path_changed(1.0, "failover", start_kbit={"down": 6000, "up": 2000}, backup=True)
+        self.assertEqual((e.down.rate, e.up.rate), (6000.0, 2000.0))
+        self.assertTrue(e.on_backup)
+        e.path_changed(2.0, "failover", start_kbit={"down": 90000, "up": 90000}, backup=True)
+        self.assertAlmostEqual(e.down.rate, max(e.down.min, 0.3 * e.down.base))
+        e.path_changed(3.0, "back on the fibre", backup=False)
+        self.assertFalse(e.on_backup)
+
+    def test_blind_backoff_on_the_backup_goes_below_the_plan_share(self):
+        c = load_config(None)
+        c["link"]["down_mbit"], c["link"]["up_mbit"] = 8, 40
+        e = CapacityEstimator(c, lambda *a: None, prober=None)
+        e.enabled = True
+        e.path_changed(0.0, "failover", backup=True)          # no start: 30 % of 36 Mbit/s = 10.8
+        e.last_sample_t = 0.0
+        for i in range(60):                                    # 12 s silent and loaded
+            e.tick(5.0 + i * 0.2, e.down.rate, e.up.rate)
+        self.assertLess(e.up.rate, 0.3 * e.up.base * 0.5)
+        self.assertGreaterEqual(e.up.rate, e.up.min)
+
+    def test_engine_switch_starts_the_phone_line_safe_and_remembers_it(self):
+        from intentqos.daemon import Engine
+        c = load_config(None)
+        c["link"]["down_mbit"], c["link"]["up_mbit"] = 8, 40
+        e = CapacityEstimator(c, lambda *a: None, prober=None)
+        e.enabled = True
+        switched = []
+
+        class Fo:
+            backup = {"dev": "usb0", "gw": "192.168.42.129"}
+            act = "usb0"
+
+            def tick(self, now):
+                pass
+
+            def active_dev(self):
+                return self.act
+
+        class Enf:
+            applied = {d: {"rate": r, "guarantee": {0: 0.1 * r, 1: 0.9 * r}} for d, r in (("down", 7200.0),
+                                                                                         ("up", 36000.0))}
+
+            def switch_up(self, dev, shaping=True, plan=None):
+                switched.append((dev, plan))
+                self.applied = plan
+
+        class Fake:
+            cfg, estimator, failover, enforcer = c, e, Fo(), Enf()
+            wan = wan_primary = "eth1"
+            bypass_until = None
+            _rescaled = Engine._rescaled
+
+            def _wan_gateway(self):
+                return "192.168.42.129" if self.wan == "usb0" else "192.168.137.1"
+
+            def emit(self, *a):
+                pass
+
+        f = Fake()
+        Engine._watch_failover(f, 10.0)
+        dev, plan = switched[-1]
+        self.assertEqual(dev, "usb0")
+        # up: the phone-safe 2 Mbit/s; down: the plan share (30 % of 7.2) is already below the phone default
+        self.assertEqual((plan["down"]["rate"], plan["up"]["rate"]), (2160.0, 2000.0))
+        self.assertAlmostEqual(plan["up"]["guarantee"][1], 0.9 * 2000)      # each class keeps its share
+        self.assertEqual(f._wan_gw, "192.168.42.129")                       # the gateway watcher stays quiet
+        self.assertTrue(e.on_backup)
+        e.up.rate, e.up.bloat_rate = 5000.0, None                           # what the 4G line carried
+        f.failover.act = "eth1"
+        Engine._watch_failover(f, 40.0)
+        self.assertFalse(e.on_backup)
+        self.assertEqual(f.backup_learned["up"], 5000.0)
+        f.failover.act = "usb0"
+        Engine._watch_failover(f, 80.0)
+        self.assertAlmostEqual(switched[-1][1]["up"]["rate"], 4000.0)       # 0.8 x what it learned last time

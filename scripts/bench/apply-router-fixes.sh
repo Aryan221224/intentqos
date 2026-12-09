@@ -19,6 +19,6 @@ echo "3/4 restarting IntentQoS on the router"
 ssh "root@$ROUTER" '/etc/init.d/intentqos restart'
 echo "4/4 checking"
 ssh "root@$ROUTER" 'grep -q _clean_stale /usr/lib/intentqos/intentqos/failover.py && echo "  fix installed" || echo "  FIX NOT INSTALLED"
-  sleep 5; pgrep -f intentqos.daemon >/dev/null && echo "  engine running" || echo "  ENGINE NOT RUNNING: logread -e intentqos"
+  sleep 5; pgrep -f "[i]ntentqos.daemon" >/dev/null && echo "  engine running" || echo "  ENGINE NOT RUNNING: logread -e intentqos"
   ip route | grep -q "metric 3" && echo "  a failover route is active (fine during a failover test)" || echo "  no leftover failover route"'
 rm -f "$TMP"

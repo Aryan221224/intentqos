@@ -211,6 +211,10 @@ DEFAULTS: dict = {
         "fail_after_s": 3.0,           # no answer for this long -> internet through the backup line
         "recover_after_s": 10.0,       # answers again for this long -> back on the fibre (hold-down)
         "max_drill_s": 300.0,          # longest drill the Test Kit may ask for
+        "backup_start_up_mbit": 2.0,   # the shaper's first rates on the backup line: a phone's 4G upload is often
+        "backup_start_down_mbit": 6.0, # below 5 Mbit/s and its buffer holds seconds, so start where it cannot fill;
+                                       # load lifts the rates within seconds. Never above the plan-based restart.
+        "backup_learned_keep": 0.8,    # later failovers start at this share of the rates last learned on the line
     },
     "watchdog": {
         "heartbeat_path": "/run/intentqos/heartbeat.json",
