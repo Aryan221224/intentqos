@@ -1,0 +1,34 @@
+#!/bin/sh
+# measured line speeds from IntentQoS, 2026-12-30 09:53; the circuit id is the account number
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200003 --max-download-bandwidth 18 --max-upload-bandwidth 10
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200014 --max-download-bandwidth 18 --max-upload-bandwidth 10
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200025 --max-download-bandwidth 105 --max-upload-bandwidth 50
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200032 --max-download-bandwidth 400 --max-upload-bandwidth 200
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200036 --max-download-bandwidth 35 --max-upload-bandwidth 20
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200044 --max-download-bandwidth 35 --max-upload-bandwidth 20
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200046 --max-download-bandwidth 105 --max-upload-bandwidth 50
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200053 --max-download-bandwidth 35 --max-upload-bandwidth 20
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200086 --max-download-bandwidth 35 --max-upload-bandwidth 20
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200097 --max-download-bandwidth 18 --max-upload-bandwidth 10
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200099 --max-download-bandwidth 35 --max-upload-bandwidth 20
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200121 --max-download-bandwidth 18 --max-upload-bandwidth 10
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200132 --max-download-bandwidth 18 --max-upload-bandwidth 10
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200133 --max-download-bandwidth 35 --max-upload-bandwidth 20
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200136 --max-download-bandwidth 35 --max-upload-bandwidth 20
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200144 --max-download-bandwidth 35 --max-upload-bandwidth 20
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200151 --max-download-bandwidth 35 --max-upload-bandwidth 20
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200157 --max-download-bandwidth 35 --max-upload-bandwidth 20
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200164 --max-download-bandwidth 350 --max-upload-bandwidth 200
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200169 --max-download-bandwidth 35 --max-upload-bandwidth 20
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200171 --max-download-bandwidth 20 --max-upload-bandwidth 10
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200182 --max-download-bandwidth 105 --max-upload-bandwidth 50
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200183 --max-download-bandwidth 35 --max-upload-bandwidth 20
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200186 --max-download-bandwidth 18 --max-upload-bandwidth 10
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200193 --max-download-bandwidth 35 --max-upload-bandwidth 20
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200197 --max-download-bandwidth 18 --max-upload-bandwidth 10
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200205 --max-download-bandwidth 35 --max-upload-bandwidth 20
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200206 --max-download-bandwidth 35 --max-upload-bandwidth 20
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200210 --max-download-bandwidth 35 --max-upload-bandwidth 20
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200218 --max-download-bandwidth 18 --max-upload-bandwidth 10
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200225 --max-download-bandwidth 350 --max-upload-bandwidth 200
+/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id SN-200236 --max-download-bandwidth 35 --max-upload-bandwidth 20

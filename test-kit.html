@@ -150,7 +150,11 @@ async function poll() {
   const extra = (r, side) => [r[side + "_p50"] != null ? `p50 ${esc(r[side + "_p50"])}` : "",
     r[side + "_call_qoo"] != null ? `call ${esc(r[side + "_call_qoo"])} · game ${esc(r[side + "_game_qoo"])}` : "",
     r[side + "_rpm"] != null && !/RPM/.test(r.metric || "") ? `RPM ${esc(r[side + "_rpm"])}` : ""].filter(Boolean).join(" · ");
-  $("res").innerHTML = (l.results || []).map(r => `<tr><td>${esc(r.name)}<br><span class="small muted">${esc(r.metric || "")}</span></td>
+  // a failover row compares before and after the switch, both with IntentQoS on: say so in the cells, no colour
+  const fo = r => r.change === "before → after";
+  $("res").innerHTML = (l.results || []).map(r => fo(r) ? `<tr><td>${esc(r.name)}<br><span class="small muted">${esc(r.metric || "")}</span></td>
+    <td><span class="small muted">on the fibre</span> <b>${esc(r.off)} ms</b></td><td><span class="small muted">on 4G</span> <b>${esc(r.on)} ms</b></td>
+    <td>${esc(r.change)}</td><td class="small"></td></tr>` : `<tr><td>${esc(r.name)}<br><span class="small muted">${esc(r.metric || "")}</span></td>
     <td><b>${esc(r.off)}${r.off === "—" ? "" : unit(r)}</b> <span class="small muted">${extra(r, "off")}</span></td>
     <td><b style="color:${tone(r)}">${esc(r.on)}${unit(r)}</b> <span class="small muted">${extra(r, "on")}</span></td><td>${esc(r.change)}</td>
     <td class="small">${esc(r.off_tput || "")}${r.on_tput ? " / " + esc(r.on_tput) : ""}</td></tr>`).join("");
@@ -193,6 +197,15 @@ async function auto() {
   if (S.scenario_ids && S.scenario_ids.length)
     document.querySelectorAll("#scen input").forEach(el => { el.checked = S.scenario_ids.includes(el.value); });
   if (!S.auto) return;
+  // 0. with a team PIN, pair with the console even when this laptop already knows the router: reports go to it
+  if (S.team_pin && $("key").value.trim()) {
+    for (let i = 0; i < 6; i++) {
+      try { await pairNow(); break; } catch (e) {
+        if (/wrong PIN|locked/i.test(e.message)) break;
+        banner('<span class="spin"></span> Pairing with the Operator Console…'); await sleep(4000);
+      }
+    }
+  }
   // 1. router and key: from this laptop's profile, or by pairing with the team PIN (the console knows the router)
   for (let i = 0; !connected; i++) {
     if (!$("key").value.trim()) {
@@ -220,9 +233,16 @@ async function auto() {
   if (hint) banner(hint, "warn");
   // 3. failover (one cable move, IntentQoS on)
   if (S.failover) {
-    if (!await countdown("Failover test (fibre → 4G): get ready to move the WAN cable", 8)) return;
-    banner('<span class="spin"></span> Failover test running: move the cable when asked; the test notices the move by itself.');
-    await begin("/api/failover", {router: $("rip").value.trim(), key: $("key").value.trim(), qos: "on"});
+    // how the fibre goes away: the router's own drill when a phone is its 4G backup, a pulled cable (failover =
+    // pull), or the cable moved to the 4G Bridge laptop
+    let b = {};
+    try { b = await api(`/api/backup?router=${encodeURIComponent($("rip").value.trim())}&key=${encodeURIComponent($("key").value.trim())}`); } catch (e) { b = {}; }
+    const how = !b.present ? ["get ready to move the WAN cable", "move the cable when asked; the test notices the move by itself."]
+      : S.failover_pull ? ["get ready to pull the WAN cable out of the router", "pull the cable out of the router's WAN port when asked; the phone's 4G takes over by itself."]
+      : ["the router cuts its fibre side by itself, nothing to touch", "the router switches to the phone's 4G by itself and back afterwards."];
+    if (!await countdown(`Failover test (fibre → 4G): ${how[0]}`, 8)) return;
+    banner(`<span class="spin"></span> Failover test running: ${how[1]}`);
+    await begin("/api/failover", {router: $("rip").value.trim(), key: $("key").value.trim(), qos: "on", with_tests: true});
     l = await finished();
     if (l.error) { banner(`The failover test stopped: ${esc(l.error)}`, "bad"); return; }
   }

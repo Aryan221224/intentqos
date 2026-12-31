@@ -64,6 +64,7 @@ th{color:var(--text-2);font-weight:500}
     <h2>Pairing PIN</h2>
     <div class="pinv" id="pin">······</div>
     <div class="muted small">Router Setup and the Test Kit fill it in by themselves from <b>IntentQoS Kit Settings.txt</b> (team_pin); without that file, type it when they ask (then a new PIN is made each time the console starts).</div>
+    <div id="locked" hidden style="margin-top:12px"><b>Pairing is locked.</b> Many wrong PINs were tried on this network. If that was not you, change the PIN in the settings file first. <button id="allow" type="button" style="margin-top:8px">Allow pairing</button></div>
     <div class="small muted" style="margin-top:10px">This laptop on the home network: <span class="mono" id="addrs">…</span></div>
   </section>
   <section class="card phone">
@@ -125,6 +126,7 @@ async function refresh() {
   let st;
   try { st = await j("GET", "/v1/kit/status"); } catch (e) { $("devs").innerHTML = `<div class="empty">Console not answering: ${esc(e.message)}</div>`; return; }
   $("pin").textContent = (st.pin || "").replace(/(\d{3})(\d{3})/, "$1 $2");
+  $("locked").hidden = !st.pairing_locked;
   $("addrs").textContent = st.addresses.join(", ");
   const app = st.app_urls[0]; $("appurl").textContent = app; $("appurl").href = app;
   qr((st.app_link_urls && st.app_link_urls[0]) || app);   // scanning signs the phone in (link valid 15 min)
@@ -162,6 +164,7 @@ $("hsave").onclick = async () => {
   try { await j("POST", "/v1/kit/household", {name: $("hname").value, phone: $("hph").value}); $("hmsg").textContent = "Saved. Sign in to the app with the new number."; }
   catch (e) { $("hmsg").textContent = e.message; }
 };
+$("allow").onclick = () => j("POST", "/v1/kit/allow-pairing", {}).then(refresh, e => { $("allow").textContent = e.message; });
 refresh(); setInterval(refresh, 3000);
 // IntentQoS Operator Console keeps running while this window is open (it stops when the window is closed)
 const hb = (location.hash.match(/hb=(\d+)/) || [])[1];
