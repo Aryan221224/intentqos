@@ -1,21 +1,26 @@
-# IntentQoS
+# IntentQoS 2.1
+
+[![Tests](https://github.com/Aryan221224/intentqos/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Aryan221224/intentqos/actions/workflows/ci.yml)
+[![Version 2.1.0](https://img.shields.io/badge/version-2.1.0-1d5fbf)](https://github.com/Aryan221224/intentqos/releases/tag/v2.1.0)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-2e7d32)](LICENSE)
 
 **An intent-aware, adaptive QoS engine for mixed home broadband traffic, packaged the way an ISP
-would ship it.** Tata Elxsi TELIPORT Season 4, Case Study 3.
+would ship it.** Tata Elxsi TELIPORT Season 4, Case Study 3. Version 2.1.0, 31 December 2026.
 
 IntentQoS runs on the home router. It recognises traffic from packet *sizes and timing only*
 (nothing is decrypted, no payload byte is parsed), measures the real capacity of the line from how
-delay behaves under load, and reshapes the link every half second so calls and games stay
+delay behaves under load, and reshapes the link several times a second so calls and games stay
 responsive while downloads and backups keep moving. A person can say "prioritise my work call for
 the next hour" and get a time-limited, budgeted lease. Every automated change is bounded, verified,
 logged and reversible, and an independent watchdog restores a safe state if the engine fails.
 
-**See it running, nothing to install: [IntentQoS Live](https://aryan221224.github.io/intentqos/)**: every UI of the
-system (router console, household app, operator fleet console, home kit) in your browser, on recordings of the real
-software, with a tour of what is new. What is real and what is simulated there is stated on the page.
+| [**Live demo**](https://aryan221224.github.io/intentqos/) | [**For reviewers**](docs/JUDGES.md) | [**Drawings**](docs/atlas/README.md) | [**Results**](results-2.1/REPORT.md) | [**What is new**](docs/INNOVATIONS.md) |
+|---|---|---|---|---|
+| Every screen in your browser, on recordings of the real software | Start here: five minutes | 153 drawings of every part: architecture, flows, states, graphs | Eleven scenarios against no QoS, SQM, cake-autorate and version 2.0 | Every idea, where it comes from, what was measured, what is unproven |
 
-**Reviewing this project? Start with [`docs/JUDGES.md`](docs/JUDGES.md)** (five minutes). **Rather look than read?** The
-[drawings](docs/atlas/README.md) show every part: architecture, flows, states, and graphs of what was measured.
+![Delay of a call around the moment the line falls from 100 to 20 Mbit/s: without QoS, with SQM and with IntentQoS 2.0 it passes a second, with cake-autorate it is high for three seconds, with IntentQoS 2.1 it stays near 10 ms](docs/img/result-falling-line.png)
+
+![The router's console in version 2.1: grade A+, seven classes for downloads and uploads, with a call, a game, three TVs, a download and a backup running](docs/img/gateway-monitor.png)
 
 **New in 2.1** ([`docs/INNOVATIONS.md`](docs/INNOVATIONS.md) has every item, where the idea comes from, what was measured
 and what is still unproven):
@@ -59,15 +64,20 @@ and what is still unproven):
 
 </details>
 
-![Gateway console, Experience view](docs/img/gateway-experience.png)
+### The screens of 2.1
 
-| Gateway console (on the router) | Operator console (at the ISP) | Subscriber app (on the phone) |
+| Household app (on the phone) | The same in Hindi | Operator console (at the ISP) |
 |---|---|---|
-| ![Gateway console, Monitor](docs/img/gateway-monitor.png) | ![Operator console, fleet overview](docs/img/ops-overview.png) | ![Subscriber app, home](docs/img/app-home.png) |
+| ![Household app, home](docs/img/app-home.png) | ![Household app, home, in Hindi](docs/img/app-home-hi.png) | ![Operator console, fleet overview](docs/img/ops-overview.png) |
 
-More screens in [`docs/img/`](docs/img/): the gateway's Traffic, Link, Policy, Experiments and
-Household views; a home, incidents, rollouts and reports in the operator console; devices, boost,
-help, account and the Hindi home screen in the app. All taken from the running lab, not mock-ups.
+| "Why was it slow?" | The line, as the router measures it | One home, as support sees it |
+|---|---|---|
+| ![Router console, Why](docs/img/gateway-why.png) | ![Router console, Link](docs/img/gateway-link.png) | ![Operator console, one home](docs/img/ops-home.png) |
+
+All 31 screens are in [`docs/img/`](docs/img/): the router's Monitor, Why, Experience, Traffic, Link, Health, Policy, Prioritise,
+Experiments, System and Household views; the operator's overview, incidents, alerts, homes, rollouts, reports and tickets; the
+app's home, devices, boost, help and account; the four programs of the home kit. They show version 2.1.0 and were taken from
+[IntentQoS Live](https://aryan221224.github.io/intentqos/), which runs the real pages on recordings of the running system. The day behind Why and Health is an example that the engine worked out from pretended traffic; the kit's pages replay the full-system run of November.
 
 ## Run it
 
