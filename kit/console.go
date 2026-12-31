@@ -574,58 +574,6 @@ func writePEM(path, typ string, der []byte, mode os.FileMode) error {
 	return os.WriteFile(path, pem.EncodeToMemory(&pem.Block{Type: typ, Bytes: der}), mode)
 }
 
-// ------------------------------------------------------------------ Windows firewall
-
-const fwRule = "IntentQoS-Operator-Console" // no spaces: netsh parses name=... itself
-
-func firewallRulesPresent(python string) bool {
-	for _, n := range []string{fwRule, fwRule + "-LabUDP", fwRule + "-App1", fwRule + "-App2"} { // older installs lack some: add once
-		cmd := exec.Command("netsh", "advfirewall", "firewall", "show", "rule", "name="+n)
-		hideWindow(cmd)
-		if cmd.Run() != nil {
-			return false
-		}
-	}
-	// the Python runtime moves when the console is updated: its rule must name the current one
-	cmd := exec.Command("netsh", "advfirewall", "firewall", "show", "rule", "name="+fwRule+"-App2", "verbose")
-	hideWindow(cmd)
-	out, _ := cmd.Output()
-	return strings.Contains(strings.ToLower(string(out)), strings.ToLower(python))
-}
-
-func addFirewallRules(httpsPort, appPort int, programs []string) error {
-	del := exec.Command("netsh", "advfirewall", "firewall", "delete", "rule", "name="+fwRule) // re-adding: no duplicates
-	hideWindow(del)
-	_ = del.Run()
-	for _, n := range []string{"-Discovery", "-Lab", "-LabUDP", "-App1", "-App2", "-App3"} {
-		d := exec.Command("netsh", "advfirewall", "firewall", "delete", "rule", "name="+fwRule+n)
-		hideWindow(d)
-		_ = d.Run()
-	}
-	rules := [][]string{
-		{"name=" + fwRule, "dir=in", "action=allow", "protocol=TCP", fmt.Sprintf("localport=%d,%d", httpsPort, appPort), "remoteip=localsubnet", "profile=any"},
-		{"name=" + fwRule + "-Discovery", "dir=in", "action=allow", "protocol=UDP", fmt.Sprintf("localport=%d", discoveryPort), "remoteip=localsubnet", "profile=any"},
-		{"name=" + fwRule + "-Lab", "dir=in", "action=allow", "protocol=TCP", fmt.Sprintf("localport=%d", labHTTPSPort), "remoteip=localsubnet", "profile=any"},
-		{"name=" + fwRule + "-LabUDP", "dir=in", "action=allow", "protocol=UDP", fmt.Sprintf("localport=%d", labUDPPort), "remoteip=localsubnet", "profile=any"},
-	}
-	for i, p := range programs {
-		// a Cancel on Windows' own prompt leaves a "block" rule for the program, and block wins over allow
-		d := exec.Command("netsh", "advfirewall", "firewall", "delete", "rule", "name=all", "dir=in", "program="+p)
-		hideWindow(d)
-		_ = d.Run()
-		rules = append(rules, []string{"name=" + fmt.Sprintf("%s-App%d", fwRule, i+1), "dir=in", "action=allow", "program=" + p,
-			"enable=yes", "profile=any"})
-	}
-	for _, r := range rules {
-		cmd := exec.Command("netsh", append([]string{"advfirewall", "firewall", "add", "rule"}, r...)...)
-		hideWindow(cmd)
-		if out, err := cmd.CombinedOutput(); err != nil {
-			return fmt.Errorf("netsh: %v %s", err, out)
-		}
-	}
-	return nil
-}
-
 // ------------------------------------------------------------------ helpers
 
 func tailFile(p string, n int) string {

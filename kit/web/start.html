@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IntentQoS Start</title><link rel="stylesheet" href="/kit.css"><link rel="icon" href="/icon.png">
+<style>
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:grid;grid-template-columns:28px 1fr;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.chk li:last-child{border-bottom:0}
+.chk .ico{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--sunken);color:var(--text-2)}
+.chk .done .ico{background:var(--ok-soft);color:var(--ok)} .chk .failed .ico{background:var(--bad-soft);color:var(--bad)}
+.chk .warn .ico,.chk .todo .ico{background:var(--warn-soft);color:var(--warn)} .chk .working .ico{background:var(--act-soft);color:var(--act)}
+.chk b{font-size:14.5px} .chk .det{grid-column:2;font-size:13px;color:var(--text-2)}
+.chk .failed .det{color:var(--bad)}
+</style></head>
+<body>
+<header><img src="/icon.png" alt=""><b>IntentQoS Start</b><span class="sub">brings the whole bench up, one program after another</span></header>
+<main>
+  <div id="top" class="note" style="margin-bottom:12px"><span class="spin"></span> Starting…</div>
+  <section class="card"><ul class="chk" id="steps"></ul>
+    <div class="row hidden" id="retryrow" style="margin-top:12px"><button id="retry">Try again</button></div>
+  </section>
+  <p class="small muted">Each program opens its own window. Keep this window and the Operator Console open while you film or test.</p>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+setInterval(() => fetch("/hb").catch(() => {}), 3000); fetch("/hb");
+const ICON = {done: "✓", failed: "!", warn: "!", todo: "→", working: "", waiting: "·"};
+async function refresh() {
+  try {
+    const s = await (await fetch("/api/state")).json();
+    $("steps").innerHTML = s.steps.map((x, i) => `<li class="${x.state}"><span class="ico">${x.state === "working" ? '<span class="spin"></span>' : (ICON[x.state] || i + 1)}</span>
+      <b>${esc(x.title)}</b>${x.detail ? `<span class="det">${esc(x.detail)}</span>` : ""}</li>`).join("");
+    $("retryrow").classList.toggle("hidden", !s.failed);
+    const top = $("top");
+    if (s.failed) { top.className = "note bad"; top.textContent = "Stopped at a step that needs you: see below, fix it, then press Try again."; }
+    else if (s.done) { top.className = "note ok"; top.textContent = "The bench is up. The tests run in the Test Kit window; the report opens there at the end."; }
+    else { top.className = "note"; top.innerHTML = '<span class="spin"></span> Bringing the bench up…'; }
+  } catch (e) { /* the program is closing */ }
+}
+$("retry").onclick = async () => { await fetch("/api/retry", {method: "POST"}); refresh(); };
+refresh(); setInterval(refresh, 1000);
+</script>
+</body></html>

@@ -1,0 +1,24 @@
+INTENTQOS KIT ON UBUNTU (Laptop A for the video: the brief asks for the solution on Linux)
+==========================================================================================
+
+Tested target: Ubuntu 24.04 desktop. The router itself runs Linux too (OpenWrt).
+
+Once, after copying this folder to the laptop:
+  1. Open a terminal in this folder and run:   chmod +x intentqos-*
+  2. Open "IntentQoS Kit Settings.txt" in the Text Editor: plan speeds, router password, Wi-Fi. Save.
+  3. Plug Laptop A into the router's LAN (switch) or join the router's Wi-Fi. Phone B on the router's
+     USB-A port, USB tethering on, Wi-Fi off.
+
+Every take (one action, nothing typed):
+  ./intentqos-start          (or double-click intentqos-start in Files: right-click > Run as a Program)
+
+IntentQoS Start opens the Operator Console, Router Setup and the Test Kit in your browser, each as its own
+tab, and ticks off its checklist. A retake reinstalls nothing. Close the tabs and run it again for another take.
+
+No Windows windows on screen: everything shown is Firefox or Chrome on Ubuntu, plus the router's shell:
+  ssh root@192.168.50.1      (password: router_password in the settings file)
+  uname -a; cat /etc/openwrt_release; ps w | grep intentqos; tc -s qdisc show dev eth0
+
+Logs: ~/.local/share/intentqos/logs/
+Ubuntu's firewall (ufw) is off by default; if you turned it on: sudo ufw allow 8443/tcp
+The rest of "Filming day.txt" applies as written (ignore the Windows prompts and the Windows log path).

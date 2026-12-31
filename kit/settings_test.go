@@ -94,3 +94,40 @@ func TestUnblockSiblingsNoPanic(t *testing.T) {
 	_ = os.WriteFile(filepath.Join(d, "IntentQoS Test Kit.exe"), []byte("x"), 0o644)
 	unblockIn(d)
 }
+
+func TestParseSettingsWifi(t *testing.T) {
+	s := parseSettings([]byte("wifi_name = IntentQoS Home\nwifi_password = gold-mango-42\nwifi_country = in\n"))
+	if s.WifiName != "IntentQoS Home" || s.WifiPassword != "gold-mango-42" || s.WifiCountry != "IN" || len(s.Warnings) != 0 {
+		t.Fatalf("got %+v", s)
+	}
+	if d := parseSettings(nil); d.WifiCountry != "IN" {
+		t.Errorf("default country: %q", d.WifiCountry)
+	}
+	bad := parseSettings([]byte("wifi_password = short\nwifi_name = a'b\nwifi_country = IND\nrouter_password = ok\n"))
+	if bad.WifiPassword != "" || bad.WifiName != "" || bad.WifiCountry != "IN" || len(bad.Warnings) != 3 {
+		t.Errorf("bad values must be ignored with a warning each: %+v", bad)
+	}
+	if j := (Settings{WifiName: "x"}).settingsJSON(); j["wifi_name"] != "" {
+		t.Error("a Wi-Fi name without a password must not be offered")
+	}
+}
+
+// The settings file that ships in every kit must parse cleanly once kit/build.py has filled it in.
+func TestShippedSettingsTemplate(t *testing.T) {
+	b, err := os.ReadFile("dist-files/IntentQoS Kit Settings.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := strings.NewReplacer("@PIN@", "123456", "@ROUTER_PASSWORD@", "abcd-efgh-jkmn", "@WIFI_PASSWORD@", "pqrs-tuvw-xyz2").Replace(string(b))
+	if strings.Contains(s, "@") && strings.Contains(strings.SplitN(s, "#", 2)[0], "@") {
+		t.Fatal("a placeholder was left in the template")
+	}
+	got := parseSettings([]byte(s))
+	if len(got.Warnings) != 0 {
+		t.Fatalf("warnings: %v", got.Warnings)
+	}
+	if got.TeamPIN != "123456" || got.RouterPassword != "abcd-efgh-jkmn" || got.WifiName != "IntentQoS" ||
+		got.WifiPassword != "pqrs-tuvw-xyz2" || got.WifiCountry != "IN" || !got.Auto {
+		t.Errorf("got %+v", got)
+	}
+}

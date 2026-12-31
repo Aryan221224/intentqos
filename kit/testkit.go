@@ -63,7 +63,22 @@ func newRouter(ip, key string) *router {
 }
 
 func (r *router) call(method, path string, body, out any) error {
-	return callJSON(r.c, method, "http://"+r.IP+":8080"+path, r.Key, body, out)
+	err := callRouter(r.c, method, "http://"+r.IP+":8080"+path, r.Key, body, out)
+	var ae *apiError
+	if errors.As(err, &ae) && ae.Code == 401 { // our key ended or the router was set up again: ask the console for a new one, once
+		p := loadProfile()
+		if e := p.renewRouterKeys(true); e != nil {
+			logf("the router refused the key, and the console gave no new one: %v", e)
+			return err
+		}
+		for _, x := range p.Routers {
+			if x.LanIP == r.IP && x.Key != "" && x.Key != r.Key {
+				r.Key = x.Key
+				return callRouter(r.c, method, "http://"+r.IP+":8080"+path, r.Key, body, out)
+			}
+		}
+	}
+	return err
 }
 
 // bypass opens or closes the router's no-QoS test window. A router whose CPU is busy (the end of a loaded
@@ -592,6 +607,7 @@ func tput(a arm) string {
 
 type foRun struct {
 	QoS     string   `json:"qos"`
+	Method  string   `json:"method,omitempty"` // drill | cable pulled | cable moved
 	Samples []sample `json:"samples"`
 	SwitchT float64  `json:"switch_t"`
 	Before  arm      `json:"before"`
@@ -634,6 +650,34 @@ func (r *router) gateway() string {
 	return wanGateway(st)
 }
 
+// backupLine reports the router's 4G backup line (an Android phone's USB tethering on the router), if any.
+func (r *router) backupLine() (bool, string) {
+	var st map[string]any
+	if r.call("GET", "/api/state", nil, &st) != nil {
+		return false, ""
+	}
+	fo, _ := st["failover"].(map[string]any)
+	b, _ := fo["backup"].(map[string]any)
+	if b == nil {
+		return false, ""
+	}
+	dev, _ := b["dev"].(string)
+	return true, dev
+}
+
+// drill asks the router to act as if the fibre had failed for `seconds` (0 ends it).
+func (r *router) drill(seconds float64) error {
+	var res map[string]any
+	if err := r.call("POST", "/api/failover-drill", map[string]any{"seconds": seconds}, &res); err != nil {
+		return err
+	}
+	if ok, _ := res["ok"].(bool); !ok {
+		msg, _ := res["error"].(string)
+		return errors.New(msg)
+	}
+	return nil
+}
+
 func runFailover(ctx context.Context, rt *router, qos string, ep endpoints, before, after time.Duration, auto bool) (foRun, error) {
 	if qos == "off" {
 		if err := rt.bypass(true, (before+after).Minutes()+1); err != nil {
@@ -658,17 +702,45 @@ func runFailover(ctx context.Context, rt *router, qos string, ep endpoints, befo
 			}
 		})
 	}
-	gw0 := rt.gateway() // the fibre's gateway: when the router reports another one, the cable has moved
+	gw0 := rt.gateway() // the fibre's gateway: when the router reports another one, the internet has moved
+	// How the fibre goes away: the router's own drill when a phone is its 4G backup (nothing to touch), a pulled
+	// cable when the settings ask for one (for the camera), or the cable moved to the 4G Bridge laptop.
+	has4g, dev4g := rt.backupLine()
+	run.Method = "cable moved"
+	if has4g {
+		run.Method = "drill"
+		if loadSettings().FailoverPull {
+			run.Method = "cable pulled"
+		}
+		logf("failover: the router has a 4G backup line (%s); method: %s", dev4g, run.Method)
+	}
 	s1, d1, u1 := measure(ctx, ep, 6, 4, before, t0, onS, nil)
 	run.Before = arm{QoS: qos, Samples: s1, DownMbps: d1, UpMbps: u1}
 	stats(&run.Before)
-	L.set(func(l *live) {
-		l.Phase = "Failover test: move the cable now"
-		l.Waiting = "Move the router's WAN cable from the ISP router to the 4G Bridge laptop now, the test notices the move by itself (or press “Cable moved”)."
-	})
+	switch run.Method {
+	case "drill":
+		L.set(func(l *live) { l.Phase = "Failover test: the router cuts its fibre side now (drill)"; l.Waiting = "" })
+		if err := rt.drill(after.Seconds() + 30); err != nil {
+			return run, fmt.Errorf("the router did not start the failover drill: %v", err)
+		}
+		defer func() { _ = rt.drill(0) }()
+	case "cable pulled":
+		L.set(func(l *live) {
+			l.Phase = "Failover test: pull the cable now"
+			l.Waiting = "Pull the WAN cable out of the router's 2.5G WAN port now; the phone on the router's USB takes over. The test notices by itself."
+		})
+	default:
+		L.set(func(l *live) {
+			l.Phase = "Failover test: move the cable now"
+			l.Waiting = "Move the router's WAN cable from the ISP router to the 4G Bridge laptop now, the test notices the move by itself (or press “Cable moved”)."
+		})
+	}
 	if !auto {
 		tick := time.NewTicker(time.Second)
 		limit := time.After(5 * time.Minute)
+		if run.Method == "drill" {
+			limit = time.After(30 * time.Second)
+		}
 	wait:
 		for {
 			select {
@@ -679,10 +751,13 @@ func runFailover(ctx context.Context, rt *router, qos string, ep endpoints, befo
 				return run, ctx.Err()
 			case <-limit:
 				tick.Stop()
+				if run.Method == "drill" {
+					return run, errors.New("the router did not switch to the phone's 4G within 30 s: check that the phone is plugged into the router's USB port with USB tethering on")
+				}
 				return run, errors.New("the cable was not moved within 5 minutes")
 			case <-tick.C:
 				if g := rt.gateway(); gw0 != "" && g != "" && g != gw0 {
-					logf("failover: the router's WAN gateway changed %s -> %s: the cable has moved", gw0, g)
+					logf("failover: the router's WAN gateway changed %s -> %s (%s)", gw0, g, run.Method)
 					break wait
 				}
 			}
@@ -714,6 +789,18 @@ type report struct {
 	Version   string           `json:"version"`
 }
 
+// testsDone: the last tests run in this window, so a hands-off failover test right after them goes in the same report.
+type testsDone struct {
+	router string
+	res    []scenarioResult
+	t      time.Time
+}
+
+var (
+	lastMu    sync.Mutex
+	lastTests testsDone
+)
+
 func buildReport(rt string, res []scenarioResult, fo []foRun, started time.Time) report {
 	r := report{Router: rt, Machine: machineName(), Started: started, Results: res, Failover: fo, Version: version,
 		Note: "Delay = reply time of small UDP packets (DNS queries to the public resolvers 1.1.1.1, 8.8.8.8 and 9.9.9.9, " +
@@ -731,7 +818,7 @@ func buildReport(rt string, res []scenarioResult, fo []foRun, started time.Time)
 		}
 	}
 	for _, f := range fo {
-		r.Scenarios = append(r.Scenarios, map[string]any{"name": "Fibre → 4G failover (" + f.QoS + ")", "metric": "delay p99 after the switch (ms)",
+		r.Scenarios = append(r.Scenarios, map[string]any{"name": "Fibre → 4G failover (" + f.QoS + strings.TrimSuffix(", "+f.Method, ", ") + ")", "metric": "delay p99 after the switch (ms)",
 			"off": f.Before.P99, "on": f.After.P99, "change": "before → after"})
 	}
 	switch {
@@ -845,7 +932,7 @@ func chartSVG(off, on []sample, mark float64) template.HTML {
 	dots(off, "#9AA5B1")
 	dots(on, "#1C7C52")
 	if mark > 0 {
-		fmt.Fprintf(&b, `<line x1="%.1f" x2="%.1f" y1="14" y2="%.0f" stroke="#C25A0C" stroke-dasharray="4 3"/><text x="%.1f" y="12" font-size="10" fill="#C25A0C">cable moved to 4G</text>`,
+		fmt.Fprintf(&b, `<line x1="%.1f" x2="%.1f" y1="14" y2="%.0f" stroke="#C25A0C" stroke-dasharray="4 3"/><text x="%.1f" y="12" font-size="10" fill="#C25A0C">fibre → 4G</text>`,
 			x(mark), x(mark), H-22, x(mark)+4)
 	}
 	b.WriteString(`</svg>`)
@@ -903,12 +990,16 @@ func pairTestkit(consoleAddr, pin string) (*Profile, error) {
 		Token   string       `json:"token"`
 		Routers []RouterInfo `json:"routers"`
 		CA      string       `json:"ca_pem"`
+		Lab     *LabInfo     `json:"lab"`
 	}
-	body := map[string]any{"pin": strings.ReplaceAll(pin, " ", ""), "role": "testkit", "name": "Test Kit on " + machineName(), "machine": machineName()}
-	if err := callJSON(consoleClient(""), "POST", strings.TrimRight(ci.HTTPS, "/")+"/v1/kit/pair", "", body, &r); err != nil {
+	body := map[string]any{"role": "testkit", "name": "Test Kit on " + machineName(), "machine": machineName()}
+	if err := pairWithConsole(ci.HTTPS, pin, body, &r); err != nil {
 		return nil, fmt.Errorf("pairing failed: %v", err)
 	}
 	prof := loadProfile()
+	if r.Lab != nil { // from the authenticated answer, not from the unauthenticated discovery
+		ci.Lab = r.Lab
+	}
 	prof.Console, prof.TestToken, prof.ConsoleCA = ci, r.Token, r.CA
 	for _, rt := range r.Routers {
 		prof.upsertRouter(rt)
@@ -943,6 +1034,9 @@ func runPart(args []string) {
 	})
 	app.Mux.HandleFunc("/api/profile", func(w http.ResponseWriter, r *http.Request) {
 		p := loadProfile()
+		if err := p.renewRouterKeys(false); err != nil {
+			logf("router keys not renewed: %v", err)
+		}
 		writeJSON(w, 200, map[string]any{"console": p.Console, "paired": p.TestToken != "", "routers": p.Routers,
 			"scenarios": scenarios, "consoles": discoverConsoles(1200 * time.Millisecond), "gateways": defaultGateways()})
 	})
@@ -1025,12 +1119,20 @@ func runPart(args []string) {
 			if err != nil {
 				return err
 			}
+			lastMu.Lock()
+			lastTests = testsDone{router: o.Router, res: res, t: t}
+			lastMu.Unlock()
 			return finish(buildReport(o.Router, res, nil, t))
 		})
+	})
+	app.Mux.HandleFunc("/api/backup", func(w http.ResponseWriter, r *http.Request) {
+		ok, dev := newRouter(r.URL.Query().Get("router"), r.URL.Query().Get("key")).backupLine()
+		writeJSON(w, 200, map[string]any{"present": ok, "dev": dev})
 	})
 	app.Mux.HandleFunc("/api/failover", func(w http.ResponseWriter, r *http.Request) {
 		var o struct {
 			Router, Key, QoS string
+			WithTests        bool `json:"with_tests"` // hands-off run: one report with the tests just run and the failover
 		}
 		if err := readJSON(r, &o); err != nil {
 			errJSON(w, err)
@@ -1042,7 +1144,15 @@ func runPart(args []string) {
 			if err != nil {
 				return err
 			}
-			return finish(buildReport(o.Router, nil, []foRun{run}, t))
+			var res []scenarioResult
+			lastMu.Lock()
+			if o.WithTests && lastTests.router == o.Router && time.Since(lastTests.t) < 30*time.Minute {
+				res, t = lastTests.res, lastTests.t
+			}
+			lastMu.Unlock()
+			rep := buildReport(o.Router, res, []foRun{run}, t)
+			L.set(func(l *live) { l.Results = rep.Scenarios }) // the results table: the tests (if any) and the failover
+			return finish(rep)
 		})
 	})
 	app.Mux.HandleFunc("/api/moved", func(w http.ResponseWriter, r *http.Request) {
@@ -1126,6 +1236,9 @@ func cliTestkit(rip, key, pin, console string, secs int, scen string, failover, 
 		fmt.Printf("paired with the Operator Console at %s; routers: %d\n", p.Console.IP, len(p.Routers))
 	}
 	prof := loadProfile()
+	if err := prof.renewRouterKeys(false); err != nil {
+		logf("router keys not renewed: %v", err)
+	}
 	if rip == "" && len(prof.Routers) > 0 {
 		rip = prof.Routers[len(prof.Routers)-1].LanIP
 	}

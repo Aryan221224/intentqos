@@ -5,9 +5,9 @@
     python3 kit/build.py --only windows  # one platform
 
 Output
-  dist/kit/windows/  IntentQoS Operator Console.exe, IntentQoS Router Setup.exe, IntentQoS Test Kit.exe,
-                     IntentQoS 4G Bridge.exe
-  dist/kit/linux/    intentqos-console, intentqos-router-setup, intentqos-testkit, intentqos-4g-bridge (x86-64)
+  dist/kit/windows/  IntentQoS Start.exe (the one double-click on the operator laptop), IntentQoS Operator Console.exe,
+                     IntentQoS Router Setup.exe, IntentQoS Test Kit.exe, IntentQoS 4G Bridge.exe (iPhone fallback)
+  dist/kit/linux/    intentqos-start, intentqos-console, intentqos-router-setup, intentqos-testkit, intentqos-4g-bridge
   dist/kit/macos/    the same for Apple silicon and Intel (console uses the system Python 3.11+)
   dist/kit/router/   intentqos-router-<version>.tar.gz (what Router Setup installs; also for manual installs)
 
@@ -18,7 +18,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import io
 import os
 import shutil
 import subprocess
@@ -35,13 +34,20 @@ from intentqos import __version__  # noqa: E402
 CACHE = os.path.join(HERE, ".cache")
 EMBED = os.path.join(HERE, "embed")
 DIST = os.path.join(ROOT, "dist", "kit")
-PBS = "https://github.com/astral-sh/python-build-standalone/releases/download/20260610/cpython-3.12.13+20260610-{}-install_only_stripped.tar.gz"
+PBS_RELEASE, PBS_PYTHON = "20261215", "3.12.16"
+PBS = ("https://github.com/astral-sh/python-build-standalone/releases/download/" + PBS_RELEASE
+       + "/cpython-" + PBS_PYTHON + "+" + PBS_RELEASE + "-{}-install_only_stripped.tar.gz")
 PY_TARGETS = {("windows", "amd64"): "x86_64-pc-windows-msvc", ("linux", "amd64"): "x86_64-unknown-linux-gnu"}
+PBS_SHA256 = {  # from the SHA256SUMS file of the same release; a changed archive stops the build
+    "x86_64-pc-windows-msvc": "51ce1061f62891598a63d3adefd55d4e6381ac82f2d2dbc7fe352511789831da",
+    "x86_64-unknown-linux-gnu": "482ab7e324d42b0701f9ae88a8a86e9591b84a9a89d69e91d760796474609aad",
+}
 PARTS = {  # tag: (Windows name, Unix name)
     "console": ("IntentQoS Operator Console", "intentqos-console"),
     "router": ("IntentQoS Router Setup", "intentqos-router-setup"),
     "testkit": ("IntentQoS Test Kit", "intentqos-testkit"),
     "bridge": ("IntentQoS 4G Bridge", "intentqos-4g-bridge"),
+    "start": ("IntentQoS Start", "intentqos-start"),
 }
 PLATFORMS = {
     "windows": [("windows", "amd64", "windows")],
@@ -92,8 +98,18 @@ def app_zip() -> None:
     print("app.zip", os.path.getsize(os.path.join(EMBED, "app.zip")) // 1024, "KiB")
 
 
+def verified(path: str, sha256: str) -> str:
+    """The downloaded file, only if it is exactly the one that was reviewed."""
+    with open(path, "rb") as f:
+        got = hashlib.file_digest(f, "sha256").hexdigest()
+    if got != sha256:
+        os.replace(path, path + ".bad")
+        raise SystemExit(f"{os.path.basename(path)} is not the expected file (SHA-256 {got}, expected {sha256}); kept as .bad")
+    return path
+
+
 def python_zip(goos: str, goarch: str) -> str:
-    out = os.path.join(CACHE, f"python-{goos}-{goarch}.zip")
+    out = os.path.join(CACHE, f"python-{PBS_PYTHON}-{PBS_RELEASE}-{goos}-{goarch}.zip")
     if os.path.exists(out):
         return out
     trip = PY_TARGETS.get((goos, goarch))
@@ -101,10 +117,11 @@ def python_zip(goos: str, goarch: str) -> str:
         open(out, "wb").close()          # macOS: the console uses the system Python
         return out
     os.makedirs(CACHE, exist_ok=True)
-    tgz = os.path.join(CACHE, f"cpython-{trip}.tar.gz")
+    tgz = os.path.join(CACHE, f"cpython-{PBS_PYTHON}-{PBS_RELEASE}-{trip}.tar.gz")
     if not os.path.exists(tgz):
         print("downloading", PBS.format(trip))
         urllib.request.urlretrieve(PBS.format(trip), tgz)
+    verified(tgz, PBS_SHA256[trip])
     kept = 0
     with tarfile.open(tgz) as tf, zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for m in tf.getmembers():
@@ -142,7 +159,8 @@ def icons() -> dict:
     """One .ico per program (Windows), drawn from the app icon with a coloured corner mark."""
     from PIL import Image, ImageDraw
     base = Image.open(os.path.join(ROOT, "controller", "web", "pwa", "icon-512.png")).convert("RGBA")
-    colours = {"console": (36, 89, 196), "router": (28, 124, 82), "testkit": (194, 90, 12), "bridge": (142, 124, 235)}
+    colours = {"console": (36, 89, 196), "router": (28, 124, 82), "testkit": (194, 90, 12), "bridge": (142, 124, 235),
+               "start": (245, 183, 0)}
     out = {}
     os.makedirs(CACHE, exist_ok=True)
     for part, col in colours.items():
@@ -231,6 +249,20 @@ def kit_zip() -> None:
     print("kit zip:", out, os.path.getsize(out) // 1024 // 1024, "MiB")
 
 
+def kit_tgz() -> None:
+    """dist/kit/IntentQoS-Kit-Linux.tar.gz: the same folder for Ubuntu (the laptop filmed for the video), with its
+    start-here note; the programs keep their execute bit."""
+    src = os.path.join(DIST, "linux")
+    extra = os.path.join(HERE, "dist-files-linux")
+    for name in sorted(os.listdir(extra)):
+        shutil.copyfile(os.path.join(extra, name), os.path.join(src, name))
+    out = os.path.join(DIST, "IntentQoS-Kit-Linux.tar.gz")
+    with tarfile.open(out, "w:gz", compresslevel=9) as t:
+        for name in sorted(os.listdir(src)):
+            t.add(os.path.join(src, name), f"IntentQoS Kit/{name}")
+    print("kit tgz:", out, os.path.getsize(out) // 1024 // 1024, "MiB")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", choices=sorted(PLATFORMS), action="append")
@@ -250,10 +282,13 @@ def main() -> int:
             add_kit_files(os.path.join(DIST, sub), crlf=goos == "windows", sec=sec)
     if "windows" in (a.only or list(PLATFORMS)):
         kit_zip()
+    if "linux" in (a.only or list(PLATFORMS)):
+        kit_tgz()
+    run([sys.executable, os.path.join(ROOT, "scripts", "sbom.py"), os.path.join(DIST, "parts-list.cdx.json")])
     with open(os.path.join(DIST, "SHA256SUMS.txt"), "w") as f:
         for dp, _, fn in sorted(os.walk(DIST)):
             for x in sorted(fn):
-                if x == "SHA256SUMS.txt" or x.endswith(".zip"):
+                if x == "SHA256SUMS.txt" or x.endswith((".zip", "-Linux.tar.gz")):
                     continue
                 fp = os.path.join(dp, x)
                 f.write(f"{hashlib.sha256(open(fp, 'rb').read()).hexdigest()}  {os.path.relpath(fp, DIST)}\n")

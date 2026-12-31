@@ -30,7 +30,7 @@ import (
 
 const discoveryPort = 47815
 
-var version = "2.0.0"
+var version = "2.1.0"
 
 // ------------------------------------------------------------------ folders and logging
 
@@ -147,10 +147,38 @@ func (p *Profile) save() error {
 	return os.Rename(tmp, profilePath())
 }
 
+// needsRenewal: there is no key, or it is a test key with less than two days left (they last a week).
+func needsRenewal(key string, now time.Time) bool {
+	e := keyExpiry(key)
+	return key == "" || (!e.IsZero() && e.Before(now.Add(48*time.Hour)))
+}
+
+// renewRouterKeys asks the paired console for fresh test keys when one of ours is about to end (or `force`).
+func (p *Profile) renewRouterKeys(force bool) error {
+	need := force || len(p.Routers) == 0
+	for _, r := range p.Routers {
+		need = need || needsRenewal(r.Key, time.Now())
+	}
+	if !need || p.Console == nil || p.TestToken == "" {
+		return nil
+	}
+	var rs []RouterInfo
+	c := consoleClient(p.ConsoleCA)
+	c.Timeout = 6 * time.Second
+	if err := callJSON(c, "GET", strings.TrimRight(p.Console.HTTPS, "/")+"/v1/kit/routers", p.TestToken, nil, &rs); err != nil {
+		return err
+	}
+	for _, r := range rs {
+		p.upsertRouter(r)
+	}
+	return p.save()
+}
+
 func (p *Profile) upsertRouter(r RouterInfo) {
 	for i := range p.Routers {
 		if p.Routers[i].Serial == r.Serial || (r.LanIP != "" && p.Routers[i].LanIP == r.LanIP) {
-			if r.Key == "" {
+			// a test key from the console does not replace a router key this laptop already has (Router Setup saved it)
+			if r.Key == "" || (!keyExpiry(r.Key).IsZero() && p.Routers[i].Key != "" && keyExpiry(p.Routers[i].Key).IsZero()) {
 				r.Key = p.Routers[i].Key
 			}
 			p.Routers[i] = r
@@ -263,17 +291,11 @@ func uniq(xs []string) []string {
 
 // ------------------------------------------------------------------ HTTPS to the console
 
-// consoleClient trusts the console's own CA once we have it (from pairing); before pairing it accepts the
-// console's certificate (the 6-digit PIN authenticates the pairing) and pins the CA it returns.
+// consoleClient trusts only the console's own CA, which pairing returned (kit/pair.go). Without one it trusts nothing.
 func consoleClient(caPEM string) *http.Client {
-	cfg := &tls.Config{MinVersion: tls.VersionTLS12}
-	if caPEM != "" {
-		pool := x509.NewCertPool()
-		pool.AppendCertsFromPEM([]byte(caPEM))
-		cfg.RootCAs = pool
-	} else {
-		cfg.InsecureSkipVerify = true //nolint:gosec // pairing: the PIN authenticates; the returned CA is pinned
-	}
+	pool := x509.NewCertPool()
+	pool.AppendCertsFromPEM([]byte(caPEM))
+	cfg := &tls.Config{MinVersion: tls.VersionTLS12, RootCAs: pool}
 	return &http.Client{Timeout: 20 * time.Second, Transport: &http.Transport{TLSClientConfig: cfg, Proxy: nil}}
 }
 
@@ -362,8 +384,8 @@ func (a *App) Serve() (string, error) {
 	return a.URL, nil
 }
 
-// localOnly refuses requests that did not come from this machine or that carry a foreign Origin (so a
-// web page in another tab cannot drive the program).
+// localOnly serves only this program's own page: not other computers, not a web page from the internet that points its
+// own name at 127.0.0.1 (DNS rebinding), and not requests sent by pages of other sites or other local programs.
 func localOnly(h http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		host, _, _ := net.SplitHostPort(r.RemoteAddr)
@@ -371,9 +393,17 @@ func localOnly(h http.Handler) http.Handler {
 			http.Error(w, "local only", 403)
 			return
 		}
-		if o := r.Header.Get("Origin"); o != "" && r.URL.Path != "/hb" && !strings.HasPrefix(o, "http://127.0.0.1:") {
-			http.Error(w, "foreign origin", 403)
+		if !strings.HasPrefix(r.Host, "127.0.0.1:") && !strings.HasPrefix(r.Host, "localhost:") {
+			http.Error(w, "local name only", 403)
 			return
+		}
+		// the kit page of the console sends its heartbeat (/hb) from another port; following a link to "/" is harmless
+		if r.URL.Path != "/hb" && !(r.URL.Path == "/" && r.Method == "GET") {
+			o, site := r.Header.Get("Origin"), r.Header.Get("Sec-Fetch-Site")
+			if (o != "" && o != "http://"+r.Host) || (site != "" && site != "same-origin" && site != "none") {
+				http.Error(w, "foreign origin", 403)
+				return
+			}
 		}
 		h.ServeHTTP(w, r)
 	})
@@ -558,4 +588,34 @@ func savedPassword(host string) (string, bool) {
 		return "", false
 	}
 	return string(b), true
+}
+
+// ------------------------------------------------------------------ status files (read by IntentQoS Start)
+
+// Status is what a program tells IntentQoS Start about its job: working, ready or failed.
+type Status struct {
+	State   string  `json:"state"`
+	Message string  `json:"message,omitempty"`
+	Router  string  `json:"router,omitempty"`
+	T       float64 `json:"t"`
+}
+
+func statusPath(part string) string { return filepath.Join(dataDir(""), "status-"+part+".json") }
+
+// announce writes this program's status for IntentQoS Start (best effort: a failure only loses the hint).
+func announce(part, state, msg, router string) {
+	b, _ := json.Marshal(Status{State: state, Message: msg, Router: router, T: float64(time.Now().UnixNano()) / 1e9})
+	tmp := statusPath(part) + ".tmp"
+	if os.WriteFile(tmp, b, 0o600) == nil {
+		_ = os.Rename(tmp, statusPath(part))
+	}
+}
+
+func readStatus(part string) (Status, bool) {
+	var s Status
+	b, err := os.ReadFile(statusPath(part))
+	if err != nil || json.Unmarshal(b, &s) != nil {
+		return s, false
+	}
+	return s, true
 }

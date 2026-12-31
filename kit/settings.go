@@ -22,10 +22,14 @@ type Settings struct {
 	RouterAddress  string
 	RouterUser     string
 	RouterPassword string
+	WifiName       string // the router's Wi-Fi, set up by Router Setup when the router has none yet
+	WifiPassword   string
+	WifiCountry    string // two letters (IN): the radio rules the router follows
 	PlanDown       float64
 	PlanUp         float64
 	Auto           bool
 	Failover       bool
+	FailoverPull   bool // failover = pull: the person pulls the WAN cable out of the router (for the camera)
 	Tests          []string
 	TestSeconds    int
 	Path           string
@@ -95,7 +99,7 @@ func yes(v string) (bool, bool) {
 }
 
 func parseSettings(b []byte) Settings {
-	s := Settings{RouterUser: "root"}
+	s := Settings{RouterUser: "root", WifiCountry: "IN"}
 	for n, ln := range strings.Split(strings.ReplaceAll(decodeText(b), "\r\n", "\n"), "\n") {
 		if i := strings.Index(ln, "#"); i >= 0 {
 			ln = ln[:i]
@@ -132,7 +136,39 @@ func parseSettings(b []byte) Settings {
 				s.RouterUser = v
 			}
 		case "router_password":
+			if strings.ContainsAny(v, "\n\r") {
+				bad("must be on one line")
+				continue
+			}
 			s.RouterPassword = v
+		case "wifi_name":
+			if v == "" {
+				continue
+			}
+			if len(v) > 32 || strings.ContainsAny(v, `"'\$`+"`") {
+				bad("must be 1 to 32 characters, without quotes, \\, $ or `")
+				continue
+			}
+			s.WifiName = v
+		case "wifi_password":
+			if v == "" {
+				continue
+			}
+			if len(v) < 8 || len(v) > 63 || strings.ContainsAny(v, `"'\$`+"`") || !printableASCII(v) {
+				bad("must be 8 to 63 letters, digits or symbols, without quotes, \\, $ or `")
+				continue
+			}
+			s.WifiPassword = v
+		case "wifi_country":
+			if v == "" {
+				continue
+			}
+			v = strings.ToUpper(v)
+			if len(v) != 2 || v[0] < 'A' || v[0] > 'Z' || v[1] < 'A' || v[1] > 'Z' {
+				bad("must be a two-letter country code, like IN")
+				continue
+			}
+			s.WifiCountry = v
 		case "plan_down", "plan_up":
 			if v == "" {
 				continue
@@ -149,6 +185,10 @@ func parseSettings(b []byte) Settings {
 			}
 		case "auto", "failover":
 			if v == "" {
+				continue
+			}
+			if k == "failover" && strings.EqualFold(v, "pull") {
+				s.Failover, s.FailoverPull = true, true
 				continue
 			}
 			t, ok := yes(v)
@@ -185,9 +225,23 @@ func parseSettings(b []byte) Settings {
 	return s
 }
 
-// settingsJSON is what a program's page sees: everything except the password.
+func printableASCII(v string) bool {
+	for _, r := range v {
+		if r < 0x20 || r > 0x7e {
+			return false
+		}
+	}
+	return true
+}
+
+// settingsJSON is what a program's page sees: everything except the router password. (The Wi-Fi password is
+// shown, because Router Setup puts it on the router and the household needs it.)
 func (s Settings) settingsJSON() map[string]any {
+	if s.WifiName != "" && s.WifiPassword == "" {
+		s.WifiName = "" // a name without a password cannot be used
+	}
 	return map[string]any{"found": s.Found, "path": s.Path, "team_pin": s.TeamPIN, "router_address": s.RouterAddress,
 		"router_user": s.RouterUser, "has_password": s.RouterPassword != "", "plan_down": s.PlanDown, "plan_up": s.PlanUp,
-		"auto": s.Auto, "failover": s.Failover, "tests": s.Tests, "test_seconds": s.TestSeconds, "warnings": s.Warnings}
+		"wifi_name": s.WifiName, "wifi_password": s.WifiPassword, "wifi_country": s.WifiCountry,
+		"auto": s.Auto, "failover": s.Failover, "failover_pull": s.FailoverPull, "tests": s.Tests, "test_seconds": s.TestSeconds, "warnings": s.Warnings}
 }
