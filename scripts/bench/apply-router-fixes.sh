@@ -4,7 +4,7 @@
 # Run it on Laptop A (on the router's LAN), once, after the first IntentQoS Start has installed the router.
 # It asks for the router password (router_password in the kit settings file) a few times.
 #
-# Fixes (docs/HANDOFF.md section 9): a restarted engine no longer leaves the home stuck on the phone's 4G, and IPv6
+# Fixes (the 8 December failover fixes): a restarted engine no longer leaves the home stuck on the phone's 4G, and IPv6
 # fails over too. Retakes do not reinstall the router, so the fix stays.
 set -e
 ROUTER=${1:-192.168.1.1}

@@ -6,7 +6,8 @@
 Every UI is the real page from this repository with showcase/iq-sim.js loaded first. That script answers the
 page's API calls in place of the servers, from recordings of the real software:
 
-  router engine   results/replay.json (150 s of the engine on the namespace testbed, scripts/record_replay.py)
+  router engine   results/replay.json (150 s of the engine on the namespace testbed, and an example day behind it that the
+                  engine computed from pretended traffic: scripts/record_replay.py)
   controller      showcase/data/controller.json (the real controller and its simulated fleet, scripts/record_showcase.py)
   home kit        results-systemsim/evidence (the full-system run on OpenWrt 25.12.6: install log, Test Kit reports)
 
@@ -16,13 +17,14 @@ Pages serves at https://aryan221224.github.io/intentqos/.
 from __future__ import annotations
 
 import argparse
-import base64
 import json
 import os
 import re
 import shutil
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [ROOT, os.path.join(ROOT, "scripts")]
 SC = os.path.join(ROOT, "showcase")
 EVID = os.path.join(ROOT, "results-systemsim", "evidence")
 
@@ -43,9 +45,11 @@ REWRITE = [
     ('href="/app/manifest.webmanifest', 'href="app-manifest.webmanifest'), ('"/app/sw.js', '"app-sw.js'),
     ('src="/kit/qrcode.js', 'src="vendor/qrcode.js'), ('href="/ops/home-console.html?gw=', 'href="router-console.html?gw='),
     ('href="/ops/#home/', 'href="operator-console.html#home/'), ('href="/ops/"', 'href="operator-console.html"'),
+    ('href="/v1/export/libreqos"', 'href="data/libreqos-overrides.sh" download'),
     ('href="/app/"', 'href="phone-app.html"'), ('"/app/"', '"phone-app.html"'), ('href="/kit.css', 'href="kit.css'),
     ('href="/icon.png', 'href="icon.png'), ('src="/icon.png', 'src="icon.png'),
 ]
+MEASURED = "results-2.1"                                    # the comparison with SQM, cake-autorate and the version before
 REPORTS = {  # real Test Kit reports from the full-system run, as the kit console and the Test Kit list them
     "run": "IntentQoS-test-2026-11-24_0327",
     "failover": "IntentQoS-test-2026-11-24_1354",
@@ -83,35 +87,43 @@ def page(src: str, pid: str, tour: str, extra_head: str = "") -> str:
     return html
 
 
+def words() -> dict:
+    """The word lists of the router's question box, so that the demo understands what the router understands."""
+    from intentqos import nlintent as N
+    from intentqos import questions as Q
+    out = {k: getattr(Q, k).pattern for k in ("HI", "WHY", "DOWN", "PAUSE", "WHO", "DATA", "LOADS", "FAST", "OKAY", "WILL")}
+    return {**out, "RESUME": N.RESUME.pattern, "WHAT": Q.WHAT, "LABEL": Q.LABEL, "EXAMPLES": Q.EXAMPLES, "KIND_HI": Q.KIND_HI,
+            **{k: getattr(N, k) for k in ("HINDI", "HINDI_SCRIPT", "NUMBERS", "WORDS", "WHOLE", "WHOLE_NAME", "REALTIME_WORDS", "FILM_WORDS", "THROUGHPUT_WORDS", "WISH", "DEMAND")}}
+
+
+def engine_js() -> str:
+    rec = json.loads(read("results/replay.json"))
+    rec["words"] = words()
+    return "window.IQ_REC=" + json.dumps(rec, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/") + ";"
+
+
 def console_page(out: str) -> str:
     """The router console with the engine recording embedded (its own replay mode), on the shared wall clock."""
     rec = json.loads(read("results/replay.json"))
-    rec["force"] = True
-    rec["description"] = (f"Recorded {rec.get('recorded', '')} on the namespace testbed: a video call, an ISO download, a backup, "
-                          "three TVs and a game; the link drops to 20/5 Mbit/s, a work call is prioritised, and the link recovers.")
     figs = {}
     for f in (rec.get("experiments") or {}).get("figures", []):
-        p = os.path.join(ROOT, f)
-        if os.path.exists(p):
-            with open(p, "rb") as fh:
-                figs[f] = "data:image/png;base64," + base64.b64encode(fh.read()).decode()
-    rec["figures"] = figs
+        if os.path.exists(os.path.join(ROOT, f)):
+            copy(f, out, f"reports/{os.path.basename(f)}")
+            figs[f] = f"reports/{os.path.basename(f)}"
+    from build_replay import about
     html = page("intentqos/web/console.html", "console", "router")
-    data = json.dumps(rec, separators=(",", ":")).replace("</", "<\\/")
-    html = html.replace('<script>\n"use strict";', f"<script>window.IQ_REPLAY={data};</script>\n<script>\n\"use strict\";", 1)
-    # plain-language requests in the recording: the same parser as the router (a port of intentqos/nlintent.py in iq-sim.js)
-    hook = ('async function replaySend(method, path, body) {\n'
-            '  if (method === "POST" && path === "/api/intents/parse" && window.IQ_PARSE) {\n'
-            '    const devs = {}; for (const d of (S.state && S.state.devices) || []) devs[d.ip] = devName(d.ip);\n'
-            '    const p = window.IQ_PARSE(String((body || {}).text || ""), devs, "192.168.50.10");\n'
-            '    if (!p.ok) return {status: 400, data: p};\n'
-            '    if (!body.confirm) return {status: 200, data: p};\n'
-            '    const r = await replaySend("POST", "/api/intents", {...p.request});\n'
-            '    return {status: r.status, data: {...r.data, understood: p.understood}};\n'
-            '  }\n')
-    if "async function replaySend(method, path, body) {\n" not in html:
-        raise SystemExit("console.html: replaySend not found")
-    html = html.replace("async function replaySend(method, path, body) {\n", hook, 1)
+    more = json.dumps({"force": True, "description": about(rec), "figures": figs})
+    html = html.replace('<script>\n"use strict";', '<script src="data/engine.js"></script>\n<script>window.IQ_REPLAY = Object.assign(window.IQ_REC, '
+                        + more + ');</script>\n<script>\n"use strict";', 1)
+    # what is done on this page is done on all of them: the page asks the same stand-in for the router as the phone app
+    for old, new in (("function frame() { return R.frames[S.rp.i]; }\n", "function frame() { return IQ_LIVE.recorded(R, S.rp.i); }\n"),
+                     ("function replayGet(path) {\n", 'function replayGet(path) {\n  if (/^\\/api\\/(?!state|history)/.test(path)) {\n    const x = IQ_LIVE.answer(R, S.rp.i, "GET", path);\n'
+                      '    if (x) return x.status < 400 ? Promise.resolve(x.data) : Promise.reject(new Error(path));\n  }\n'),
+                     ("async function replaySend(method, path, body) {\n", 'async function replaySend(method, path, body) {\n'
+                      '  if (path.startsWith("/api/")) { const x = IQ_LIVE.answer(R, S.rp.i, method, path, body); if (x) return x; }\n')):
+        if old not in html:
+            raise SystemExit(f"console.html: not found: {old[:50]}")
+        html = html.replace(old, new, 1)
     # every open page plays the same second of the recording
     sync = ('<script>try{if(S.replay&&R){S.rp.i=Math.floor(Date.now()/1000)%R.frames.length;}}catch(e){}</script>\n')
     html = html.replace("</body>", sync + "</body>", 1)
@@ -161,7 +173,9 @@ def kit_data() -> dict:
         (19.0, "paired with the Operator Console at 192.168.8.214: the router enrols over the signed agent protocol"),
         (21.5, "the router enrolled and reports to the Operator Console every 15 s"),
     ]
+    from intentqos import __version__
     return {
+        "version": __version__,
         "source": "results-systemsim/evidence (full-system run on the official OpenWrt 25.12.6 image, 23-24 Nov 2026)",
         "console_steps": ["Checking this laptop (ports 8088, 8443 and 47815 are free)", "Opening the firewall for the kit programs",
                           "Creating the operator certificate", "Starting the controller", "Listening for the kit programs on the home network",
@@ -173,7 +187,7 @@ def kit_data() -> dict:
                       "machine": "aarch64", "free_kb": 83000, "internet": "yes", "installed": "", "python": "", "gl": "", "hwnat": ""},
             "job": [[t, l] for t, l in install],
             "result": {"key": "shown once on the real router (hidden in this showcase)", "lan": "br-lan", "subnet": "192.168.8.0/24", "wan": "eth1",
-                       "firmware": "OpenWrt 25.12.6", "version": "2.0.0", "python": "3.13"},
+                       "firmware": "OpenWrt 25.12.6", "version": __version__, "python": "3.13"},
         },
         "run": {"scenarios": [{"ID": r["id"], "Name": r["name"], "Desc": r["desc"]} for r in run["results"]], "phases": phases, "rows": run["scenarios"]},
         "failover": {"phases": fphases},
@@ -182,6 +196,59 @@ def kit_data() -> dict:
         "reports": [{"id": k, "title": v["title"], "router": v.get("router", ""), "scenarios": v.get("scenarios") or [],
                      "note": v.get("note", ""), "summary": v.get("summary", ""), "verdict": v.get("verdict", "")} for k, v in rep.items()],
     }
+
+
+COMPARE = [  # scenario, what happens in the home, [(metric, what it is for the household, unit)]
+    ("s6_everyone", "Everybody at once: a call, a game, two TVs in 4K, browsing, 24 torrent connections and a backup",
+     [("audio_down.owd_p99", "worst delay of the call", "ms"), ("tv_mean_bitrate_mbps", "picture on the TVs", "Mbit/s"),
+      ("browse.page_load_ms_p95", "a slow web page opens in", "ms"), ("torrent.goodput_mbps", "what gives way: the torrent", "Mbit/s")]),
+    ("s2_wan_drop", "The line falls to a fifth of its speed in the middle of a call",
+     [("recovery_s", "until the call is good again", "s"), ("audio_down_settled.owd_p99", "worst delay from then on, what you hear", "ms"),
+      ("audio_up_settled.owd_p99", "worst delay from then on, what the others hear", "ms"), ("tv_stream.rebuffer_s", "the TV stands still for", "s")]),
+    ("s8_line_back", "The line was slow for a while and carries its full speed again",
+     [("audio_down_slow.owd_p99", "worst delay of the call while it is slow", "ms"), ("download_back_s", "until the download has its speed back", "s")]),
+    ("s10_slow_evening", "The provider's network is slow this evening, and at home only a film, a call and a game are on",
+     [("audio_down_settled.owd_p99", "worst delay of the call", "ms"), ("game_down_settled.owd_p99", "worst delay of the game", "ms")]),
+    ("s11_unsteady_line", "The line is a Wi-Fi that others share, or a mobile network: another speed every second or two",
+     [("audio_down.owd_p99", "worst delay of the call, what you hear", "ms"), ("audio_up.owd_p99", "worst delay, what the others hear", "ms"),
+      ("browse.page_load_ms_p95", "a slow web page opens in", "ms"), ("download_alone_share_pct", "how much of the line a download gets", "%")]),
+    ("s7_cloudgame", "A game that runs in the cloud, beside a call, a TV in 4K, browsing and a torrent",
+     [("game_frames.late_pct", "pictures of the game that come too late", "%"), ("audio_down.owd_p99", "worst delay of the call", "ms"),
+      ("tv_stream.mean_bitrate_mbps", "picture on the TV", "Mbit/s")]),
+]
+ARMS = [("noqos", "No QoS", "the modem's own queue"), ("sqm", "SQM", "CAKE at a fixed speed"), ("autorate", "cake-autorate", "CAKE that follows the line"),
+        ("adaptive_ml", "IntentQoS", "this version")]
+
+
+def compare(summary: dict) -> str:
+    """The tour's comparison, from the medians in results-2.1/summary.json; "" when nothing has been measured."""
+    from headline import num
+    body, runs = [], set()
+    for sc, what, metrics in COMPARE:
+        got = {m["path"]: m["arms"] for m in summary.get(sc, {}).get("metrics", [])}
+        rows = [(path, label, unit, got[path]) for path, label, unit in metrics if path in got]
+        if not rows:
+            continue
+        body.append(f'<tr class="sc"><th colspan="{len(ARMS) + 1}" scope="colgroup">{what}</th></tr>')
+        for path, label, unit, arms in rows:
+            runs.update(x["n"] for x in arms.values())
+            cells = "".join(f'<td{" class=us" if a == "adaptive_ml" else ""}>{num((arms.get(a) or {}).get("median"), path)}</td>' for a, *_ in ARMS)
+            body.append(f'<tr><th scope="row">{label},&nbsp;<small>{unit}</small></th>{cells}</tr>')
+    if not body:
+        return ""
+    head = "".join(f'<th scope="col"{" class=us" if a == "adaptive_ml" else ""}>{n}<small>{d}</small></th>' for a, n, d in ARMS)
+    n = f"{min(runs)} runs" if len(runs) == 1 else f"{min(runs)} to {max(runs)} runs"
+    return f"""<section class="s" id="compare"><div class="wrap">
+  <h2>The same evening, four ways</h2>
+  <p class="intro">The same household and the same traffic on the same 100/20 Mbit/s line, without anything, with the two free tools that people who know about slow lines install, and with IntentQoS.</p>
+  <div class="tw"><table class="cmp">
+    <thead><tr><td></td>{head}</tr></thead>
+    <tbody>{"".join(body)}</tbody>
+  </table></div>
+  <p class="small muted" style="margin-top:12px">Medians of {n} each; a “worst delay” is the 99th percentile, one way. Real traffic through a real Linux 6.18 kernel over an <b>emulated</b> line, not a router on a shelf.
+  On a line that never changes, SQM looks after calls just as well: the difference is what happens when the line changes, when a game runs in the cloud, and on the TVs. What gives way is the torrent. <a href="reports/evaluation.html">Every run, with ranges and tests</a>.</p>
+</div></section>
+"""
 
 
 def main() -> int:
@@ -199,13 +266,18 @@ def main() -> int:
         p = os.path.join(SC, f)
         if os.path.isfile(p):
             shutil.copyfile(p, os.path.join(out, f))
+    try:
+        measured = json.loads(read(f"{MEASURED}/summary.json"))
+    except OSError:
+        measured = {}
+    write(out, "index.html", read("showcase/index.html").replace("<!--COMPARE-->\n", compare(measured), 1))
     if os.path.isdir(os.path.join(SC, "img")):
         shutil.copytree(os.path.join(SC, "img"), os.path.join(out, "img"))
     # data the in-browser backend answers from
-    rec = json.loads(read("results/replay.json"))
-    eng = {k: rec[k] for k in ("recorded", "frames", "history", "marks", "modes", "system", "setup", "model", "inspect") if k in rec}
-    write(out, "data/engine.json", json.dumps(eng, separators=(",", ":")))
+    write(out, "data/engine.js", engine_js())
     copy("showcase/data/controller.json", out, "data/controller.json")
+    rec = json.loads(read("showcase/data/controller.json"))["responses"]
+    write(out, "data/libreqos-overrides.sh", rec.get("GET /v1/export/libreqos", {}).get("text", "#!/bin/sh\n"))
     write(out, "data/kit.json", json.dumps(kit_data(), separators=(",", ":")))
     # static files the pages use
     for d in ("intentqos/web/fonts", "controller/web/fonts"):
@@ -224,7 +296,7 @@ def main() -> int:
     write(out, "app-manifest.webmanifest", json.dumps(man, indent=1))
     write(out, "app-sw.js", "/* the showcase does not cache: every page reads the recordings fresh */\n")
     # evidence, as published in the repository
-    copy("results/report.html", out, "reports/evaluation.html")
+    copy(f"{MEASURED if measured else 'results'}/report.html", out, "reports/evaluation.html")
     for v in REPORTS.values():
         copy(f"results-systemsim/evidence/testkit-reports/{v}.html", out, f"reports/{v}.html")
     write(out, ".nojekyll", "")

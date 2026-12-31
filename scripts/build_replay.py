@@ -19,6 +19,12 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def about(rec: dict) -> str:
+    """What the reader of a recording is told about it."""
+    return (f"Recorded {rec.get('recorded', '')} in the test network: a video call, a large download, a backup, three TVs and a game; the line drops to 20/5 Mbit/s, "
+            "a work call is boosted, and the line recovers." + (" The day under Why, Health and Wi-Fi is an example the engine worked out from pretended traffic." if rec.get("asked") else ""))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("recording")
@@ -30,9 +36,7 @@ def main() -> int:
     with open(a.recording) as f:
         rec = json.load(f)
     rec["force"] = True
-    rec["description"] = (f"Recorded {rec.get('recorded', '')} on the namespace testbed: a video call, an ISO download, "
-                          "a backup, three TVs and a game; the link drops to 20/5 Mbit/s, a work call is prioritised, "
-                          "and the link recovers.")
+    rec["description"] = about(rec)
     figs = {}
     for f in (rec.get("experiments") or {}).get("figures", []):
         p = os.path.join(ROOT, f)

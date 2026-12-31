@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render an SVG/HTML file or URL to PNG with headless Chromium (used for docs and the deck).
 
-    python3 scripts/render.py docs/img/architecture.svg docs/img/architecture.png --width 1200 --height 760
+    python3 scripts/render.py docs/img/architecture.svg docs/img/architecture.png --width 1044 --height 525
     python3 scripts/render.py http://10.255.0.2:8080/ docs/img/gateway-monitor.png --width 1440 --height 1500 --wait 6
 """
 import argparse

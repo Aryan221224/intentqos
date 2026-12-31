@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IntentQoS Live</title>
-<meta name="description" content="The whole IntentQoS system, running in your browser: the real router, household, phone, operator and home-kit UIs on recordings of the real software. Team Mistral Knights, Bennett University, TELIPORT Season 4, Case Study 3.">
+<meta name="description" content="The whole IntentQoS system, running in your browser: the real router, household, phone, operator and home-kit UIs on recordings of the real software. Team Mistral Knights, TELIPORT Season 4, Case Study 3.">
 <link rel="icon" href="app-icon-192.png">
 <script>window.IQ_SHOW = {page: "hub", noChrome: true};</script>
 <script src="iq-sim.js"></script>
@@ -101,10 +101,20 @@ section.s{padding-block:46px 8px}
 .group{margin-top:26px}
 .group h3{display:flex;gap:10px;align-items:baseline}
 .group h3 small{font-family:"Barlow",sans-serif;font-weight:400;font-size:15px;color:var(--ink2)}
+/* the comparison */
+.cmp{border-collapse:collapse;width:100%;min-width:640px;font-size:15px;margin-top:18px}
+.cmp th,.cmp td{padding:7px 12px;text-align:right;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.cmp thead th{font-family:"Barlow SC",sans-serif;font-size:17px;vertical-align:bottom}
+.cmp thead small{display:block;font:400 13px "Barlow",sans-serif;color:var(--ink2)}
+.cmp tbody th{text-align:left;font-weight:400}
+.cmp tbody th small{color:var(--ink2);font-size:13px}
+.cmp .sc th{padding-top:20px;font-weight:600;border-bottom-color:var(--ink2)}
+.cmp .us{background:var(--panel);font-weight:600;border-left:2px solid var(--accent)}
+@media (max-width:700px){.cmp{min-width:0;font-size:13.5px}.cmp th,.cmp td{padding:6px 5px}.cmp thead th{font-size:13.5px}.cmp thead small{display:none}}
 /* innovations */
 .inno{display:grid;gap:12px;margin-top:20px}
 .row{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1.4fr) auto;gap:16px;align-items:center;padding:16px 18px}
-.row .n{font-family:"Barlow SC",sans-serif;font-size:30px;color:var(--accent);line-height:1}
+.row .n{min-width:1ch;font-family:"Barlow SC",sans-serif;font-size:30px;color:var(--accent);line-height:1}
 .row h3{font-size:18px}
 .row .what{font-size:15px;color:var(--ink2);margin-top:3px}
 .row .look{font-size:14.5px}
@@ -154,7 +164,7 @@ footer button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;b
 <body>
 <header class="top"><div class="wrap">
   <a class="mark" href="#"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#2a3366"/><path d="M8 19c3-6 13-6 16 0 M11 15.5c2.5-3.5 7.5-3.5 10 0" stroke="#F2A93B" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="16" cy="22" r="2.2" fill="#fff"/></svg>IntentQoS Live</a>
-  <span class="team">Team Mistral Knights · Bennett University · TELIPORT Season 4, Case Study 3</span>
+  <span class="team">Team Mistral Knights · TELIPORT Season 4, Case Study 3</span>
   <span class="sp"></span>
   <a class="btn" href="https://github.com/Aryan221224/intentqos" target="_blank" rel="noopener">Source code on GitHub</a>
 </div></header>
@@ -164,9 +174,9 @@ footer button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;b
   <div class="open">
     <div>
       <h1>The whole IntentQoS system, running in your browser</h1>
-      <p class="lede">IntentQoS keeps calls and games smooth on a busy home line by shaping traffic on the home router. Every screen here is the real user interface from our repository: the router console, the household app, the operator's fleet console and the home kit. Click anything; nothing to install.</p>
+      <p class="lede">IntentQoS keeps calls, games and films smooth on a busy home line, and says why when something was slow. It runs on the home router. Every screen here is the real user interface from our repository: the router console, the household app, the operator's fleet console and the home kit. Click anything; nothing to install.</p>
     </div>
-    <p class="real"><b>What you are looking at.</b> The servers are replaced by recordings of the real software, played back in this page: the router engine on our Linux test lab, the operator controller with a simulated fleet of 240 homes, and the kit programs from the run on real OpenWrt firmware. What you change here stays in this browser. <a href="#truth">What is real and what is simulated</a></p>
+    <p class="real"><b>What you are looking at.</b> The servers are replaced by recordings of the real software, played back in this page: the router engine on a real Linux kernel in our test lab, the operator controller with a simulated fleet of 240 homes, and the kit programs from the run on real OpenWrt firmware. What you change here stays in this browser. <a href="#truth">What is real and what is simulated</a></p>
   </div>
 
   <div class="live" id="home">
@@ -179,17 +189,17 @@ footer button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;b
         <div class="g"><b id="g-grade">–</b><span>delay grade under load</span></div>
         <div class="g"><b id="g-down">–</b><span>download shaped to (Mbit/s)</span></div>
         <div class="g"><b id="g-up">–</b><span>upload shaped to (Mbit/s)</span></div>
-        <div class="g"><b id="g-est">–</b><span>what the line estimator sees</span></div>
+        <div class="g"><b id="g-call">–</b><span>worst call or game right now, of 100</span></div>
       </div>
       <div class="devs" id="devs"></div>
       <div class="lease" id="lease"></div>
-      <div class="legend"><span><i style="background:var(--intent)"></i>Prioritised (a lease)</span><span><i style="background:var(--voice)"></i>Voice and games</span>
-        <span><i style="background:var(--video)"></i>Video calls</span><span><i style="background:var(--besteffort)"></i>Best effort (TV, web)</span><span><i style="background:var(--bulk)"></i>Bulk downloads and backups</span></div>
+      <div class="legend"><span><i style="background:var(--intent)"></i>Boosted</span><span><i style="background:var(--voice)"></i>Voice and games</span>
+        <span><i style="background:var(--video)"></i>Video calls</span><span><i style="background:var(--besteffort)"></i>TV and web</span><span><i style="background:var(--bulk)"></i>Downloads and backups</span></div>
       <p class="small muted" style="margin-top:12px">A 150-second evening recorded from the IntentQoS engine on our namespace testbed (100/20 Mbit/s fibre with a bloated modem), looping on your clock. Every page of this showcase plays the same second.</p>
     </div>
     <div class="panel phone">
       <div class="frame"><iframe src="phone-app.html" title="The household app, live" loading="lazy"></iframe></div>
-      <p>The household app on Asha's phone, live. Tap <b>Boost</b> or type a request in your own words; the router views above and in the console pick it up.</p>
+      <p>The household app on Asha's phone, live. Ask <b>“Why was it slow?”</b>, boost a device or pause one; the home on the left and the router console pick it up.</p>
     </div>
   </div>
 </div>
@@ -202,13 +212,13 @@ footer button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;b
     <div class="cards">
       <a class="panel card" href="router-console.html#monitor"><div class="shot"><img src="img/router-console.jpg" alt="Router console, Monitor view" loading="lazy"></div><div class="body">
         <span class="where">ON THE ROUTER · ENGINEER VIEW</span><h3>Router console</h3>
-        <p class="try"><b>Try:</b> Monitor's channel strips per class, Traffic (every flow and its class, with the model's confidence), Link (the estimator), Policy (why each change happened), Experiments (A/B runs).</p></div></a>
+        <p class="try"><b>Try:</b> Why (ask it, or pick a bad moment of the day), Link (the line drops and comes back), Experience (every app out of 100), Health (what the router repaired by itself), Experiments (compared with SQM and cake-autorate).</p></div></a>
       <a class="panel card" href="router-console.html#home"><div class="shot"><img src="img/household-view.jpg" alt="Household view on the router" loading="lazy"></div><div class="body">
         <span class="where">ON THE ROUTER · HOUSEHOLD VIEW</span><h3>Household view</h3>
-        <p class="try"><b>Try:</b> the grade in plain words, who is online, and the box to ask in your own words, in English or Hinglish: <i>“Living-room TV ko 10 baje tak priority do”</i>.</p></div></a>
+        <p class="try"><b>Try:</b> type <i>“Pause the Kids' TV for an hour”</i> or <i>“Living-room TV ko 10 baje tak priority do”</i>, see what would work right now, and put games first for the whole home.</p></div></a>
       <a class="panel card" href="phone-app.html" id="phone"><div class="shot"><img src="img/phone-app.jpg" alt="Household app on a phone" loading="lazy"></div><div class="body">
         <span class="where">ON THE PHONE · PWA</span><h3>Household app</h3>
-        <p class="try"><b>Try:</b> accept the boost offer during the call, boost a device for an hour, pause the kids' TV, set a weekday schedule, switch to Hindi.</p></div></a>
+        <p class="try"><b>Try:</b> ask why it was slow, accept the boost offer during the call, pause Kabir's devices, set a weekday schedule, switch to Hindi in Account.</p></div></a>
     </div>
   </div>
 
@@ -216,10 +226,10 @@ footer button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;b
     <div class="cards">
       <a class="panel card" href="operator-console.html#overview"><div class="shot"><img src="img/operator-overview.jpg" alt="Operator fleet overview" loading="lazy"></div><div class="body">
         <span class="where">FLEET OVERVIEW</span><h3>Operator fleet console</h3>
-        <p class="try"><b>Try:</b> the open incident: 31 homes on one OLT slowed at once, so the fault is upstream of the homes, not in them.</p></div></a>
+        <p class="try"><b>Try:</b> the open incident: many homes on one OLT slowed at once, so the fault is upstream of the homes, not in them.</p></div></a>
       <a class="panel card" href="operator-console.html#rollouts"><div class="shot"><img src="img/operator-rollouts.jpg" alt="Signed, staged rollouts" loading="lazy"></div><div class="body">
         <span class="where">SIGNED, STAGED ROLLOUTS</span><h3>Guarded rollouts</h3>
-        <p class="try"><b>Try:</b> rollout 1, an experimental model halted at its 5 % canary and rolled back on its own; rollout 2, a good model advancing.</p></div></a>
+        <p class="try"><b>Try:</b> “Did it help?” on the finished software update, the experimental model that was stopped at 5 % and taken back on its own, and the good one advancing.</p></div></a>
       <a class="panel card" href="operator-console.html#home/1"><div class="shot"><img src="img/operator-home.jpg" alt="One home in the operator console" loading="lazy"></div><div class="body">
         <span class="where">ONE HOME · SUPPORT</span><h3>One home, from the NOC</h3>
         <p class="try"><b>Try:</b> Asha's home (the real lab gateway): what adds delay, the diagnosis, and <b>Open live console</b> to see her router.</p></div></a>
@@ -244,36 +254,52 @@ footer button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;b
 
 <section class="s" id="new"><div class="wrap">
   <h2>What is new, and where to see each one</h2>
-  <p class="intro">Five technical contributions, built on credited open designs (CAKE, cake-autorate, qosify, CoDel, pping, IETF QoO). Each row opens the exact screen where it shows, and says what to look for.</p>
+  <p class="intro">Built on credited open designs (CAKE, cake-autorate, qosify, CoDel, pping, IETF QoO). Each row opens the exact screen where it shows, and says what to look for.</p>
   <div class="inno">
-    <div class="panel row"><span class="n">1</span><div><h3>A classifier that knows when it is unsure</h3><p class="what">Calibrated random forests on 27 header statistics with conformal prediction sets; when unsure, the rules decide.</p></div>
-      <p class="look">In <b>Traffic</b>, each flow shows its class and who decided: <i>model</i>, or <i>model (unsure, kept its class)</i>. <b>System</b> shows the model card: 99.3 % right vs 66.9 % for rules.</p>
-      <div class="links"><a class="go" href="router-console.html#traffic">See it</a></div></div>
-    <div class="panel row"><span class="n">2</span><div><h3>A patient line estimator</h3><p class="what">One-way delay probes, never speed tests; each cut waits for the queue to drain, and a drain probe tells a full buffer from a longer path.</p></div>
-      <p class="look">At second 60 the line drops to 20/5 Mbit/s. In <b>Link</b>, watch the estimator cut, hold and settle within seconds; the story bar above shows when.</p>
+    <div class="panel row"><span class="n">1</span><div><h3>It says why it was slow</h3><p class="what">A diary of every minute, the one cause behind each bad one, and plain questions in English or Hindi. All of it on the router, from its own measurements, without a language model.</p></div>
+      <p class="look">In <b>Why</b>, press “Why was it slow?” or type <i>meri call kyu atak rahi thi</i>. It names the provider's line, the Wi-Fi or whoever filled the line, and what to do about it.</p>
+      <div class="links"><a class="go" href="router-console.html#why">See it</a><a class="go alt" href="phone-app.html#home">On the phone</a></div></div>
+    <div class="panel row"><span class="n">2</span><div><h3>It knows whether it will work</h3><p class="what">Before anybody joins a call or presses play, the router starts it on a copy of the home, next to everything that is running, and says yes, no, or what would help.</p></div>
+      <p class="look">Between seconds 60 and 98 the line is slow: “Film in 4K” turns to no and a group call needs a boost. Watch <b>Will it work right now?</b></p>
+      <div class="links"><a class="go" href="router-console.html#home">See it</a></div></div>
+    <div class="panel row"><span class="n">3</span><div><h3>It reads the line's speed from its queue</h3><p class="what">How fast a queue grows tells how fast the line is: one short look, no speed test, no stepping down until it stops hurting. A line that comes back is looked for, and used again within seconds.</p></div>
+      <p class="look">At second 60 the line drops from 100 to 20 Mbit/s and at second 98 it is fast again. <b>Link</b> shows the shaper follow both.</p>
       <div class="links"><a class="go" href="router-console.html#link">See it</a></div></div>
-    <div class="panel row"><span class="n">3</span><div><h3>Safe by construction</h3><p class="what">Floors first, a shield that bounds every plan, read-back with roll-back, and a separate watchdog that restores a safe plan if the engine dies.</p></div>
-      <p class="look"><b>Policy</b> lists every change with its reason and the shield's checks; <b>System</b> shows the watchdog and the kernel state read back.</p>
-      <div class="links"><a class="go" href="router-console.html#policy">See it</a></div></div>
-    <div class="panel row"><span class="n">4</span><div><h3>A boost is a lease, not a toggle</h3><p class="what">Time-bound, budgeted boosts whose assurance is re-checked every 0.5 s; refused or degraded with a reason, never a blank failure.</p></div>
-      <p class="look">In the phone app, boost a device or type <i>“keep the study desktop smooth for 45 minutes”</i>. Ask for faster downloads on three devices at once to see a refusal and its reason: boosts may use at most 60 % of the line.</p>
-      <div class="links"><a class="go" href="phone-app.html#boost">See it</a><a class="go alt" href="router-console.html#home">On the router</a></div></div>
-    <div class="panel row"><span class="n">5</span><div><h3>Evidence by construction</h3><p class="what">A seeded four-arm testbed: no QoS, static QoS, IntentQoS with rules and with ML; 10 runs per arm, two-sided Mann-Whitney tests, one command.</p></div>
-      <p class="look"><b>Experiments</b> in the console shows the A/B results with every seeded run; the full evaluation report has all 160 runs per profile.</p>
-      <div class="links"><a class="go" href="router-console.html#experiments">See it</a><a class="go alt" href="reports/evaluation.html">Report</a></div></div>
+    <div class="panel row"><span class="n">4</span><div><h3>Every app gets what it needs</h3><p class="what">Calls, games, films and pages each have a guarantee worked out from what they really need, never a fixed share; downloads take all that is left.</p></div>
+      <p class="look"><b>Policy</b> lists every guarantee with its reason; <b>Experience</b> scores each app out of 100 the way the IETF's Quality of Outcome does.</p>
+      <div class="links"><a class="go" href="router-console.html#experience">See it</a><a class="go alt" href="router-console.html#policy">Policy</a></div></div>
+    <div class="panel row"><span class="n">5</span><div><h3>A boost is a lease, and tried first</h3><p class="what">Every boost ends by itself, costs minutes from a daily budget, and is tried on the copy of the home: one that would break somebody's call is held back with the reason.</p></div>
+      <p class="look">In the phone app, type <i>“keep the study desktop smooth for 45 minutes”</i>, or boost three devices at once to see a refusal and its reason.</p>
+      <div class="links"><a class="go" href="phone-app.html#boost">See it</a></div></div>
+    <div class="panel row"><span class="n">6</span><div><h3>The router looks after itself</h3><p class="what">It reads its own health, repairs what it can with the gentlest step first, moves the Wi-Fi when neighbours crowd it, and takes a bad update back.</p></div>
+      <p class="look"><b>Health</b>: at night the name lookups stopped answering and were back after 21 seconds; nobody had to call.</p>
+      <div class="links"><a class="go" href="router-console.html#health">See it</a></div></div>
+    <div class="panel row"><span class="n">7</span><div><h3>Safe by construction</h3><p class="what">Floors for everybody, a shield that bounds every plan, read-back with roll-back, and a separate watchdog that restores a safe plan if the engine dies.</p></div>
+      <p class="look"><b>Policy</b> shows each change with the shield's checks; <b>System</b> shows the watchdog and the kernel state read back.</p>
+      <div class="links"><a class="go" href="router-console.html#system">See it</a></div></div>
+    <div class="panel row"><span class="n">8</span><div><h3>A classifier that knows when it is unsure</h3><p class="what">Random forests on 27 numbers from packet headers, never the content, with conformal prediction sets; when unsure, the rules decide.</p></div>
+      <p class="look">In <b>Traffic</b>, each flow shows its class and who decided: <i>model</i>, or <i>model (unsure, kept its class)</i>.</p>
+      <div class="links"><a class="go" href="router-console.html#traffic">See it</a></div></div>
   </div>
   <div class="group"><h3>And on the operator's side</h3>
     <div class="inno">
-      <div class="panel row"><span class="n">+</span><div><h3>Faults located, not just counted</h3><p class="what">Alerts from many homes are correlated by OLT and PON: one incident, its scope, and whether the fault is in the home or upstream.</p></div>
-        <p class="look"><b>Incidents</b>: GN-OLT-07, 31 of 31 homes slowed at once, so the problem is upstream of the homes.</p>
-        <div class="links"><a class="go" href="operator-console.html#incidents">See it</a></div></div>
-      <div class="panel row"><span class="n">+</span><div><h3>Rollouts that stop themselves</h3><p class="what">Signed models and configs go out 5 %, 25 %, 100 %, with an always-valid sequential test (mSPRT) as the guardrail.</p></div>
-        <p class="look">Rollout 1 halted at 5 %: delay p95 35.1 ms vs 5.9 ms on the other homes (p = 0.002), and rolled back automatically.</p>
-        <div class="links"><a class="go" href="operator-console.html#rollouts">See it</a></div></div>
+      <div class="panel row"><span class="n">+</span><div><h3>Did the update help?</h3><p class="what">Each home that got a change is compared with the homes most like it that did not, over the same hours, so a good or bad week for everybody does not count.</p></div>
+      <p class="look"><b>Rollouts</b>: press “Did it help?” on software 2.0.4. This one was given a known effect of 6 ms in the simulated fleet, and the comparison finds it.</p>
+      <div class="links"><a class="go" href="operator-console.html#rollouts">See it</a></div></div>
+    <div class="panel row"><span class="n">+</span><div><h3>Rollouts that stop themselves</h3><p class="what">Software, models and settings go out signed and in stages, with an always-valid sequential test as the guardrail.</p></div>
+      <p class="look">The experimental model was made to hurt its homes: it was stopped at the first 5 % and taken back without anybody watching.</p>
+      <div class="links"><a class="go" href="operator-console.html#rollouts">See it</a></div></div>
+    <div class="panel row"><span class="n">+</span><div><h3>Faults located, not just counted</h3><p class="what">Alerts from many homes are put together by splitter and area: one incident, its scope, and whether the fault is in the home or upstream.</p></div>
+      <p class="look"><b>Incidents</b>: GN-OLT-07, most of its homes slowed at once, so the problem is upstream of them.</p>
+      <div class="links"><a class="go" href="operator-console.html#incidents">See it</a></div></div>
+    <div class="panel row"><span class="n">+</span><div><h3>Statistics without anybody's home in them</h3><p class="what">Homes send their app scores as two secret shares. The operator sees totals for areas of at least five homes, never one home's numbers.</p></div>
+      <p class="look"><b>Overview</b>: “How apps fared, by OLT, last hour”.</p>
+      <div class="links"><a class="go" href="operator-console.html#overview">See it</a></div></div>
     </div>
   </div>
 </div></section>
 
+<!--COMPARE-->
 <section class="s" id="truth"><div class="wrap">
   <h2>What is real, and what is simulated here</h2>
   <p class="intro">The interfaces are the real ones. What sits behind them in this showcase is said plainly below, and the same in our slides.</p>
@@ -281,20 +307,21 @@ footer button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;b
     <thead><tr><th>Part</th><th>In this showcase</th><th>Where it comes from</th></tr></thead>
     <tbody>
       <tr><td>Every screen</td><td><span class="pill real">real</span> the pages from the repository, unchanged apart from file paths</td><td><code>intentqos/web</code>, <code>controller/web</code>, <code>kit/web</code></td></tr>
-      <tr><td>Router engine</td><td><span class="pill rec">recorded</span> 150 seconds of the real engine, looping</td><td>The engine on our Linux namespace testbed: emulated fibre line, devices and household; real Linux shaping and real TCP traffic (<code>results/replay.json</code>)</td></tr>
-      <tr><td>Operator controller</td><td><span class="pill rec">recorded</span> the real controller's answers, recorded on 3 Dec 2026</td><td>The real controller with a <b>simulated fleet</b> of 240 homes speaking the real agent protocol; the incident and both rollouts happened live in that run</td></tr>
+      <tr><td>Router engine</td><td><span class="pill rec">recorded</span> 150 seconds of the real engine, looping</td><td>The engine on a real Linux 6.18 kernel with an emulated line and household, real shaping and real TCP traffic (<code>results/replay.json</code>). That kernel keeps its own clock, so the processor load is left out</td></tr>
+      <tr><td>The day behind it</td><td><span class="pill sim">example</span> why it was slow, health, Wi-Fi</td><td>Computed by the same engine from pretended traffic (<code>scripts/ui_preview.py</code>): 150 seconds hold no day to look back on</td></tr>
+      <tr><td>Operator controller</td><td><span class="pill rec">recorded</span> the real controller's answers, recorded on 30 Dec 2026</td><td>The real controller with a <b>simulated fleet</b> of 240 homes speaking the real agent protocol, with two pretended weeks behind them; the incident and the stopped rollout happened live in that run</td></tr>
       <tr><td>Home-kit programs</td><td><span class="pill rec">recorded</span> install steps, router facts and Test Kit samples from a real run</td><td>The full-system test on the official OpenWrt 25.12.6 image in a virtual machine sized like a MediaTek MT7981B (<code>results-systemsim</code>)</td></tr>
-      <tr><td>Your clicks</td><td><span class="pill sim">simulated</span> leases, pauses, schedules, acknowledgements</td><td>Applied in this browser on top of the recordings; the plain-language parser is a line-for-line port of the router's own (<code>intentqos/nlintent.py</code>)</td></tr>
-      <tr><td>Physical router</td><td><span class="pill next">next</span> not in this showcase</td><td>Our Banana Pi OpenWrt One (same MT7981B chip) is ordered; its first run is the Phase 1 test in December</td></tr>
+      <tr><td>Your clicks</td><td><span class="pill sim">simulated</span> boosts, pauses, schedules, questions</td><td>Applied in this browser on top of the recordings. The question box uses the router's own word lists (<code>intentqos/questions.py</code>)</td></tr>
+      <tr><td>Physical router</td><td><span class="pill next">elsewhere</span> not in this showcase</td><td>Tried on our Banana Pi OpenWrt One with a real line on 9 December 2026: with everybody online a call's worst delay fell from 1158 to 64 ms</td></tr>
     </tbody>
   </table></div>
-  <p class="small muted" style="margin-top:12px">Not proven yet: the p95/p99 tails on firmware, because the emulated router was CPU-bound at 24 Mbit/s. Tested so far: 139 unit tests with CI on GitHub (3 jobs), 160 seeded lab runs per profile, and the real OpenWrt 25.12.6 firmware end to end in a VM (8 defects found and fixed).</p>
+  <p class="small muted" style="margin-top:12px">Not proven yet: this version on the physical router (the test in December ran the one before it), several days without a break, and an evening with real IPv6. <a href="https://github.com/Aryan221224/intentqos/blob/main/docs/KNOWN_LIMITATIONS.md" target="_blank" rel="noopener">The full list of limits</a>.</p>
 </div></section>
 
 <section class="s" id="evidence"><div class="wrap">
   <h2>The evidence behind it</h2>
   <div class="ev">
-    <a class="panel" href="reports/evaluation.html"><b>Evaluation report</b><span>Four arms, 10 seeded runs each, four scenarios; medians and Mann-Whitney tests.</span></a>
+    <a class="panel" href="reports/evaluation.html"><b>Comparison report</b><span>No QoS, SQM, cake-autorate, our October version and this one: every run, medians, ranges and tests.</span></a>
     <a class="panel" href="reports/IntentQoS-test-2026-11-24_0327.html"><b>A real Test Kit report</b><span>From the run on OpenWrt 25.12.6: delay with IntentQoS off and on, every sample.</span></a>
     <a class="panel" href="https://github.com/Aryan221224/intentqos/blob/main/results-systemsim/REPORT.md" target="_blank" rel="noopener"><b>Full-system emulation</b><span>Every program on real OpenWrt firmware: what ran, what broke, the 8 fixes.</span></a>
     <a class="panel" href="https://github.com/Aryan221224/intentqos" target="_blank" rel="noopener"><b>Source code</b><span>MIT licence. Run it yourself: <code>sudo scripts/stack.sh up</code>, or one double-click on Windows.</span></a>
@@ -303,7 +330,7 @@ footer button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;b
 </main>
 
 <footer><div class="wrap">
-  <span>IntentQoS · Team Mistral Knights, Bennett University · Tata Elxsi TELIPORT Season 4, Case Study 3</span><span class="sp"></span>
+  <span>IntentQoS · Team Mistral Knights · Tata Elxsi TELIPORT Season 4, Case Study 3</span><span class="sp"></span>
   <button type="button" id="reset">Reset the showcase</button>
 </div></footer>
 
@@ -312,7 +339,6 @@ footer button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;b
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const TIN = {voip: "voice", gaming: "voice", video: "video", streaming: "besteffort", web: "besteffort", bulk: "bulk"};
-const EST = {bloat: "queue building: rate cut", high: "busy, delay low: probing up", low: "light load", idle: "idle", blind: "no probe replies: holding", drain: "draining the queue", static: "fixed rate"};
 let marksDrawn = false;
 function cls(d) {
   if (d.intent) return "intent";
@@ -337,7 +363,8 @@ async function tick() {
   $("g-grade").textContent = g.grade || "–"; $("g-grade").className = "grade-" + (g.grade || "");
   $("g-down").textContent = (f.estimator.down.rate_kbit / 1000).toFixed(1);
   $("g-up").textContent = (f.estimator.up.rate_kbit / 1000).toFixed(1);
-  $("g-est").textContent = f.estimator.down.state || "–"; $("g-est").title = EST[f.estimator.down.state] || "";
+  const live = ((f.experience || {}).apps || []).filter((a) => ["voip", "video", "gaming"].includes(a.label) && a.qoo != null).map((a) => a.qoo);
+  $("g-call").textContent = live.length ? Math.round(Math.min(...live)) : "–";
   const top = Math.max(20000, ...f.devices.map((d) => d.kbps_dn || 0));
   $("devs").innerHTML = f.devices.slice().sort((a, b) => a.ip.localeCompare(b.ip, undefined, {numeric: true})).map((d) => {
     const c = cls(d), w = Math.min(100, (d.kbps_dn || 0) / top * 100);
@@ -346,7 +373,7 @@ async function tick() {
   }).join("");
   const ls = (f.intents || []).filter((x) => x.status === "active");
   $("lease").style.display = ls.length ? "block" : "none";
-  $("lease").innerHTML = ls.map((x) => `<b>Lease:</b> ${esc(x.label)} for ${esc((f.devices.find((d) => d.ip === x.target) || {}).name || x.target)}, ${Math.round(x.remaining_s / 60)} min left · assurance: ${esc(x.assurance)}`).join("<br>");
+  $("lease").innerHTML = ls.map((x) => `<b>Boost:</b> ${esc(x.label)}, ${esc((f.devices.find((d) => d.ip === x.target) || {}).name || x.target.replace("person:", "").replace("all:", "all "))}, ${Math.round(x.remaining_s / 60)} min left`).join("<br>");
 }
 tick(); setInterval(tick, 1000);
 $("reset").onclick = () => window.IQ_LIVE.reset();
