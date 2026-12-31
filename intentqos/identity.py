@@ -79,8 +79,8 @@ def guess(hostname: str = "", vendor: str = "", opts: str = "", mac: str = "",
 class Identity:
     def __init__(self, cfg: dict, cache_path: str | None = None):
         c = cfg.get("identity", {}) if isinstance(cfg.get("identity"), dict) else {}
-        self.hook_path = c.get("dhcp_hook_path", "/tmp/intentqos/dhcp.jsonl")
-        self.leases_path = c.get("leases_path", "/tmp/dhcp.leases")
+        self.hook_path = c.get("dhcp_hook_path", "/tmp/intentqos/dhcp.jsonl")  # nosec B108 -- OpenWrt's own files in /tmp (a RAM disk only root writes to)
+        self.leases_path = c.get("leases_path", "/tmp/dhcp.leases")  # nosec B108 -- OpenWrt's own files in /tmp (a RAM disk only root writes to)
         self.seen: dict[str, dict] = {}          # ip -> record
         self._pos = 0
         self._ino = None                         # the hook file's inode: the hook rotates it (tail + mv)

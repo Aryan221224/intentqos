@@ -22,7 +22,7 @@ import sys
 import time
 
 from . import config as C
-from .enforce import FlowMarker, HtbBackend, CakeBackend, safe_plan, run
+from .enforce import HtbBackend, CakeBackend, safe_plan, run
 
 
 def apply_safe(cfg: dict, backend_name: str, lan: str, wan: str, cap_kbit: dict | None = None) -> str:
@@ -53,7 +53,7 @@ def _status(path: str, d: dict) -> None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default=None)
-    ap.add_argument("--interval", type=float, default=0.5)
+    ap.add_argument("--interval", type=float, default=0.0, help="seconds between two looks (default: an eighth of the timeout)")
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE")
     a = ap.parse_args(argv)
     cfg = C.load(a.config)
@@ -62,6 +62,7 @@ def main(argv=None) -> int:
         C.set_dotted(cfg, k, C.parse_value(v))
     hb_path = cfg["watchdog"]["heartbeat_path"]
     timeout = float(cfg["watchdog"]["timeout_s"])
+    pause, told, told_t = a.interval or max(0.25, min(1.0, timeout / 8.0)), None, -1e9
     events = os.path.join(C.resolve(cfg, cfg["data"]["dir"]), "events.jsonl")
     tripped = False
     status_path = cfg["watchdog"].get("status_path") or os.path.join(os.path.dirname(hb_path), "watchdog.json")
@@ -95,10 +96,12 @@ def main(argv=None) -> int:
         elif hb is not None and not stale and tripped and not hb.get("stopped"):
             print("watchdog: engine heartbeat is fresh again; re-armed", flush=True)
             tripped = False
-        _status(status_path, {"ts": time.time(), "pid": os.getpid(), "tripped": tripped, "trips": trips,
-                              "last_trip": last_trip, "timeout_s": timeout,
-                              "engine_age_s": round(now - hb.get("ts", now), 2) if hb else None})
-        time.sleep(a.interval)
+        if (tripped, trips) != told or time.monotonic() - told_t >= 2.0:            # (the engine calls us dead after 5 s of silence)
+            told, told_t = (tripped, trips), time.monotonic()
+            _status(status_path, {"ts": time.time(), "pid": os.getpid(), "tripped": tripped, "trips": trips,
+                                  "last_trip": last_trip, "timeout_s": timeout,
+                                  "engine_age_s": round(now - hb.get("ts", now), 2) if hb else None})
+        time.sleep(pause)
 
 
 if __name__ == "__main__":

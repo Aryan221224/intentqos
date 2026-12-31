@@ -18,7 +18,7 @@
 :root{
   --paper:#121922; --panel:#19222D; --panel-2:#1E2935; --sunk:#0F151D; --ink:#E6ECF2; --ink2:#9AABBD; --ink3:#6C7D90;
   --rule:#2A3644; --track:#243040; --road:#0D131A; --road-ink:#E6ECF2; --road-rule:#222D3A;
-  --intent:#A792FF; --voice:#34C98E; --video:#5AA2FF; --besteffort:#EDB04A; --bulk:#F06F9B;
+  --intent:#A792FF; --l4s:#D7E43C; --voice:#34C98E; --video:#5AA2FF; --stream:#5FE3FF; --besteffort:#EDB04A; --bulk:#F06F9B;
   --ok:#41CF8E; --ok-bg:#12301F; --warn:#EDB04A; --warn-bg:#33270F; --alert:#FF7059; --alert-bg:#3A1814;
   --accent:#F2A93B; --accent-ink:#2B1C00; --focus:#F2A93B;
   --sans:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -29,7 +29,7 @@
 :root[data-theme="light"]{
   --paper:#EEF1F5; --panel:#FFFFFF; --panel-2:#F6F8FA; --sunk:#E6EAF0; --ink:#17202B; --ink2:#556375; --ink3:#7F8C9C;
   --rule:#D5DBE3; --track:#E3E8EF; --road:#16202B; --road-ink:#E6ECF2; --road-rule:#26313D;
-  --intent:#7D66E6; --voice:#12976A; --video:#2F78E0; --besteffort:#C98500; --bulk:#D24C7C;
+  --intent:#7D66E6; --l4s:#4F5F00; --voice:#12976A; --video:#2F78E0; --stream:#00607F; --besteffort:#C98500; --bulk:#D24C7C;
   --ok:#1F8550; --ok-bg:#E2F3E9; --warn:#9A6200; --warn-bg:#FBF0D8; --alert:#C2361D; --alert-bg:#FCE7E2;
   --accent:#E8971F; --accent-ink:#2B1C00; --focus:#C77D00; color-scheme:light;
 }
@@ -92,7 +92,7 @@ nav.views .grp:first-child{display:none}
 
 /* ---------- building blocks ---------- */
 .panel{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px;min-width:0}
-.panel>h2,.sect>h2{font-size:17px}
+.panel>h2,.sect>h2,.panel>.hstack>h2{font-size:17px}
 .sub{color:var(--ink2);font-size:13.5px;margin:2px 0 12px;max-width:85ch}
 .cols{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .cols.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -159,7 +159,8 @@ canvas{width:100%;display:block}
 .roadhead{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
 .roadhead h2{font-size:17px}
 /* mixing desk */
-.lanes{background:var(--road);border:1px solid var(--road-rule);border-radius:10px;padding:14px 12px 10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+/* (the lane panel is dark in both themes, so its colours are the dark theme's) */
+.lanes{--intent:#A792FF;--l4s:#D7E43C;--voice:#34C98E;--video:#5AA2FF;--stream:#5FE3FF;--besteffort:#EDB04A;--bulk:#F06F9B;background:var(--road);border:1px solid var(--road-rule);border-radius:10px;padding:14px 10px 10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
 .ch{display:grid;grid-template-rows:auto 150px auto auto;gap:6px;justify-items:center;text-align:center;color:var(--road-ink)}
 .ch .val{font-family:var(--cond);font-size:22px;font-weight:600;line-height:1}
 .ch .val small{display:block;font-size:11px;font-weight:500;color:#8496A8;font-family:var(--sans)}
@@ -264,6 +265,29 @@ table.cm th{font-size:12px;border-bottom:0;text-align:center;white-space:nowrap}
 .days button{width:36px;padding:4px 0;border:1px solid var(--rule);background:var(--panel-2);border-radius:6px;cursor:pointer;font-weight:600;font-size:12.5px}
 .days button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--panel))}
 
+/* ---------- why, health, household ---------- */
+.day{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1px;height:46px;margin:4px 0 2px}
+.day button{border:0;padding:0;border-radius:2px;background:var(--track);cursor:pointer;min-width:0}
+.day .good{background:color-mix(in srgb,var(--ok) 55%,var(--panel))} .day .fair{background:var(--warn)} .day .bad{background:var(--alert)}
+.day .offline{background:repeating-linear-gradient(135deg,var(--alert) 0 3px,var(--panel) 3px 6px)} .day .idle{background:var(--track)} .day .none{background:transparent;box-shadow:inset 0 0 0 1px var(--track)}
+.day button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+.dayaxis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink3);font-family:var(--cond)}
+.key{display:inline-flex;align-items:center;gap:6px} .key i{width:12px;height:12px;border-radius:2px;display:inline-block}
+.cause{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.cause:last-child{border-bottom:0}
+.cause .t{font-family:var(--cond);font-size:26px;font-weight:600;line-height:1;text-align:right} .cause .t small{display:block;font-size:12px;color:var(--ink2);font-weight:500}
+.cause p{margin:2px 0 0;font-size:13.5px;color:var(--ink2)}
+.askbox{display:flex;gap:8px;flex-wrap:wrap} .askbox input{flex:1;min-width:220px;font-size:16px;padding:9px 12px}
+.answer{margin-top:12px;border-left:3px solid var(--accent);padding:2px 0 2px 14px;display:grid;gap:8px} .answer p{margin:0;font-size:15.5px;max-width:70ch}
+.state{display:inline-flex;align-items:center;gap:7px;font-weight:600} .state::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.state.ok{--c:var(--ok)} .state.warn{--c:var(--warn)} .state.bad{--c:var(--alert)} .state.none{--c:var(--ink3)}
+.will{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.will div{background:var(--panel-2);border:1px solid var(--rule);border-radius:var(--r);padding:10px 12px;display:grid;gap:2px;align-content:start}
+#h-offers{display:grid;gap:8px} .will b{font-size:14.5px} .will small{color:var(--ink2);font-size:12.5px}
+.rows{display:grid} .rows>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)} .rows>div:last-child{border-bottom:0}
+.rows small{display:block;color:var(--ink2);font-size:12.5px}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-size:13.5px} .switch input{accent-color:var(--accent);width:17px;height:17px}
+
 /* ---------- experiments ---------- */
 .scen{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .sc{border:1px solid var(--rule);border-radius:var(--r);padding:14px;display:grid;gap:8px;align-content:start;background:var(--panel-2);cursor:pointer;text-align:left}
@@ -344,7 +368,8 @@ table.cm th{font-size:12px;border-bottom:0;text-align:center;white-space:nowrap}
   .kpi:nth-child(2n){border-right:0!important}
   .status-strip{grid-template-columns:auto minmax(0,1fr)}
   .status-strip .act{grid-column:1/-1}
-  .lanes{gap:4px;padding:12px 6px 8px}
+  .lanes{gap:3px;padding:12px 4px 8px}
+  .cause{grid-template-columns:48px minmax(0,1fr)}
   .ch .val{font-size:18px} .meter{width:22px}
   .ch .nm{font-size:11px}
   .bignums div .v{font-size:24px}
@@ -382,7 +407,7 @@ table.cm th{font-size:12px;border-bottom:0;text-align:center;white-space:nowrap}
   <div id="gbanner" class="gbanner" role="alert"></div>
   <div class="pagebar"><h1 id="view-title">Monitor</h1><span class="ctx" id="ctx"></span></div>
   <main class="content" id="content"></main>
-  <footer class="foot"><span id="foot-be"></span><span>Class colours: <span class="cls" style="--c:var(--intent)">Prioritised</span> <span class="cls" style="--c:var(--voice)">Voice and games</span> <span class="cls" style="--c:var(--video)">Video calls</span> <span class="cls" style="--c:var(--besteffort)">Best effort</span> <span class="cls" style="--c:var(--bulk)">Bulk</span></span></footer>
+  <footer class="foot"><span id="foot-be"></span><span>Class colours: <span class="cls" style="--c:var(--intent)">Boosts</span> <span class="cls" style="--c:var(--l4s)">L4S</span> <span class="cls" style="--c:var(--voice)">Voice and games</span> <span class="cls" style="--c:var(--video)">Video calls</span> <span class="cls" style="--c:var(--stream)">TV</span> <span class="cls" style="--c:var(--besteffort)">Web</span> <span class="cls" style="--c:var(--bulk)">Downloads</span></span></footer>
 </div>
 <div id="overlay"></div>
 <script>
@@ -390,23 +415,29 @@ table.cm th{font-size:12px;border-bottom:0;text-align:center;white-space:nowrap}
 /* IntentQoS console. Talks to the engine's REST API (and, when present, the lab server's /lab/* API).
    With no engine reachable and a recording embedded (window.IQ_REPLAY), it plays the recording. */
 const R = window.IQ_REPLAY || null;
+if (R && R.packed) { for (let i = 1; i < R.frames.length; i++) R.frames[i] = {...R.frames[i - 1], ...R.frames[i]}; R.packed = 0; }   // (a frame holds what changed since the one before)
 const BASE = window.IQ_BASE || "";            // set when the console is opened remotely through the controller
 const REMOTE = window.IQ_REMOTE || null;
-const LANES = ["intent", "voice", "video", "besteffort", "bulk"];
-const LANE_NAME = {intent: "Intent", voice: "Voice", video: "Video", besteffort: "Best effort", bulk: "Bulk"};
+const LANES = ["intent", "l4s", "voice", "video", "stream", "besteffort", "bulk"];
+const LANE_NAME = {intent: "Boosts", l4s: "L4S", voice: "Voice", video: "Video calls", stream: "TV", besteffort: "Web", bulk: "Downloads"};
+/* (recordings made before a lane existed do not have it) */
+const lanes = () => LANES.filter(t => !S.state?.plan?.down || t in (S.state.plan.down.guarantee || {}));
 const LABELS = ["voip", "gaming", "video", "streaming", "web", "bulk"];
 const LABEL_NAME = {voip: "Voice call", gaming: "Gaming", video: "Video call", streaming: "Streaming", web: "Browsing", bulk: "Bulk transfer"};
-const LABEL_TIN = {voip: "voice", gaming: "voice", video: "video", streaming: "besteffort", web: "besteffort", bulk: "bulk"};
-const SOURCE_NAME = {ml: "model", "ml-hold": "model (unsure, kept its class)", rules: "rules", "rules-fallback": "rules (model unsure)", user: "your correction", override: "your correction"};
+const LABEL_TIN = {voip: "voice", gaming: "voice", video: "video", streaming: "stream", web: "besteffort", bulk: "bulk"};
+const SOURCE_NAME = {ml: "model", "many connections": "many connections at once", "same server": "same server, same app", "it pauses": "it pauses, downloads do not", "it is a TV": "it is a TV", address: "who owns the address", "sixty frames a second": "sixty pictures a second", "a camera while nobody is home": "a camera while nobody is home", "ml-hold": "model (unsure, kept its class)", rules: "rules", "rules-fallback": "rules (model unsure)", user: "your correction", override: "your correction"};
 const STATE_TEXT = {
   bloat: "Queue building at the modem: rate cut", high: "Busy and delay is low: probing upward",
   low: "Light load: drifting back toward the plan rate", idle: "Idle: at the plan rate", blind: "No delay samples: holding (blind mode)",
-  static: "Fixed rate (estimator off)"};
+  static: "Fixed rate (estimator off)",
+  settle: "Queue empty: sitting just below the line's speed", check: "Is it a queue or a longer path? Holding back to see", rebaseline: "The path got longer, not fuller: rate restored",
+  "path-change": "New internet line: learning its speed", "blind-backoff": "No delay samples under load: backing off"};
 const ASSURE = {satisfied: "Working", degraded: "Not meeting its goal", infeasible: "Link too slow for this", pending: "Waiting for traffic"};
 const DEVICE_TYPES = ["laptop", "phone", "tv", "console", "desktop", "tablet", "speaker", "camera", "nas", "other"];
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-const ARM_NAME = {noqos: "No QoS", static: "Static QoS", adaptive_rules: "IntentQoS (rules)", adaptive_ml: "IntentQoS (ML)", adaptive_ml_bulk: "IntentQoS (ML), bulk-friendly", adaptive_ml_intent: "IntentQoS + lease"};
-const ARM_COLOR = {noqos: "--bulk", static: "--besteffort", adaptive_rules: "--video", adaptive_ml: "--voice", adaptive_ml_bulk: "--video", adaptive_ml_intent: "--intent"};
+const ARM_NAME = {noqos: "No QoS", static: "Static QoS", adaptive_rules: "IntentQoS (rules)", adaptive_ml: "IntentQoS (ML)", adaptive_ml_bulk: "IntentQoS (ML), bulk-friendly", adaptive_ml_intent: "IntentQoS + lease", adaptive_ml_mode: "IntentQoS, games first",
+  sqm: "SQM (CAKE)", autorate: "cake-autorate", adaptive_v2: "IntentQoS 2.0"};
+const ARM_COLOR = {noqos: "--bulk", static: "--besteffort", adaptive_rules: "--video", adaptive_ml: "--voice", adaptive_ml_bulk: "--video", adaptive_ml_intent: "--intent", adaptive_ml_mode: "--intent", sqm: "--besteffort", autorate: "--video", adaptive_v2: "--intent"};
 const DURS = [[1800, "30 min"], [3600, "1 hour"], [7200, "2 hours"], [14400, "4 hours"], [28800, "8 hours"]];
 
 const S = {replay: false, state: null, hist: [], lastT: 0, lab: null, sys: null, setup: null, model: null, inspect: null,
@@ -422,12 +453,98 @@ const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const mbit = (k) => k == null ? "–" : (k / 1000).toFixed(Math.abs(k) >= 10000 ? 0 : 1);
 const f1 = (x) => Number.isFinite(x) ? Math.max(0, x).toFixed(1) : "–";
+/* iq-auth begin: signs every request to the router, so its key is never sent (intentqos/apiauth.py is the other side).
+   SHA-256 is written out because browsers switch their own (crypto.subtle) off on plain-HTTP pages. */
+const IQAuth = (() => {
+  const K = new Uint32Array(64), H0 = new Uint32Array(8), enc = new TextEncoder();
+  const frac = (x) => ((x - Math.floor(x)) * 4294967296) >>> 0;
+  for (let n = 2, i = 0; i < 64; n++) {
+    let prime = true;
+    for (let d = 2; d * d <= n; d++) if (n % d === 0) { prime = false; break; }
+    if (prime) { if (i < 8) H0[i] = frac(Math.sqrt(n)); K[i++] = frac(Math.cbrt(n)); }
+  }
+  const rot = (x, n) => (x >>> n) | (x << (32 - n));
+  function sha256(m) {
+    const len = m.length, p = new Uint8Array(((len + 72) >> 6) << 6), v = new DataView(p.buffer), h = H0.slice(), w = new Uint32Array(64);
+    p.set(m); p[len] = 128; v.setUint32(p.length - 8, Math.floor(len / 536870912)); v.setUint32(p.length - 4, len << 3);
+    for (let o = 0; o < p.length; o += 64) {
+      for (let i = 0; i < 16; i++) w[i] = v.getUint32(o + 4 * i);
+      for (let i = 16; i < 64; i++) {
+        const a = w[i - 15], b = w[i - 2];
+        w[i] = w[i - 16] + (rot(a, 7) ^ rot(a, 18) ^ (a >>> 3)) + w[i - 7] + (rot(b, 17) ^ rot(b, 19) ^ (b >>> 10));
+      }
+      let [a, b, c, d, e, f, g, k] = h;
+      for (let i = 0; i < 64; i++) {
+        const t1 = (k + (rot(e, 6) ^ rot(e, 11) ^ rot(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+        const t2 = ((rot(a, 2) ^ rot(a, 13) ^ rot(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+        k = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      [a, b, c, d, e, f, g, k].forEach((x, i) => { h[i] += x; });
+    }
+    const out = new Uint8Array(32), dv = new DataView(out.buffer);
+    h.forEach((x, i) => dv.setUint32(4 * i, x));
+    return out;
+  }
+  const join = (a, b) => { const r = new Uint8Array(a.length + b.length); r.set(a); r.set(b, a.length); return r; };
+  function hmac(key, msg) {
+    const k = new Uint8Array(64); k.set(key.length > 64 ? sha256(key) : key);
+    return sha256(join(k.map((x) => x ^ 0x5c), sha256(join(k.map((x) => x ^ 0x36), msg))));
+  }
+  const hex = (b) => Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+  const unhex = (s) => new Uint8Array((s.match(/../g) || []).map((x) => parseInt(x, 16)));
+  const sign = (secret, method, path, body, ts, nonce) =>
+    hex(hmac(secret, enc.encode([method, path, ts, nonce, hex(sha256(enc.encode(body || "")))].join("\n"))));
+
+  /* the session: {sid, secret, skew}. It lasts 12 hours; the skew is the router's clock minus ours. */
+  const SLOT = "iq-session";
+  let ses = null;
+  try { ses = JSON.parse(localStorage.getItem(SLOT)); } catch (e) { /* no storage: sign in once per page */ }
+  const keep = () => { try { if (ses) localStorage.setItem(SLOT, JSON.stringify(ses)); else localStorage.removeItem(SLOT); } catch (e) { /* fine */ } };
+  const now = () => Date.now() / 1000;
+  function signed(url, opt) {
+    const u = new URL(url, location.href), method = opt.method || "GET", o = {...opt, headers: {...(opt.headers || {})}};
+    if (ses) {
+      const ts = String(Math.round(now() + ses.skew)), nonce = hex(crypto.getRandomValues(new Uint8Array(8)));
+      o.headers["X-IQ-Auth"] = `s.${ses.sid} ${ts} ${nonce} ${sign(unhex(ses.secret), method, u.pathname + u.search, opt.body, ts, nonce)}`;
+    }
+    return fetch(u.href, o);
+  }
+  return {
+    sha256, hmac, hex, sign,
+    async fetch(url, opt = {}) {
+      let r = await signed(url, opt);
+      if (r.status === 401 && ses) {
+        const d = await r.clone().json().catch(() => ({}));
+        if (d.error === "clock" && d.now) { ses.skew = d.now - now(); keep(); r = await signed(url, opt); }
+      }
+      return r;
+    },
+    async login(base, typed) {
+      const key = enc.encode(typed.trim().toUpperCase()), url = new URL(base + "/api/session", location.href).href;
+      for (let i = 0; ; i++) {
+        const c = await (await fetch(url, {cache: "no-store"})).json();
+        if (!c.nonce) return {ok: true};
+        const r = await fetch(url, {method: "POST", headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({nonce: c.nonce, proof: hex(hmac(key, enc.encode("login|" + c.nonce)))})});
+        const d = await r.json().catch(() => ({}));
+        if (r.ok) { ses = {sid: d.sid, secret: hex(hmac(key, enc.encode(`session|${c.nonce}|${d.sid}`))), skew: c.now - now()}; keep(); return {ok: true}; }
+        if (!d.retry || i) return {ok: false, error: d.error || "That key was not accepted."};
+      }
+    },
+    async logout(base) {
+      if (ses) await signed(base + "/api/session", {method: "DELETE"}).catch(() => {});
+      ses = null; keep();
+    },
+  };
+})();
+/* iq-auth end */
 const pct = (x, d = 0) => Number.isFinite(x) ? (x * 100).toFixed(d) + "%" : "–";
 const clock = (t) => new Date(t * 1000).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false});
 const hm = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h ? `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}` : `${m}:${String(x).padStart(2, "0")}`; };
 const durText = (s) => s >= 3600 ? `${+(s / 3600).toFixed(1)} h` : `${Math.round(s / 60)} min`;
 const nowT = () => S.state?.t || Date.now() / 1000;
-const devName = (ip) => S.sim.names[ip]?.name || (S.state?.devices || []).find(d => d.ip === ip)?.name || ip;
+const KIND_NAME = {"all:calls": "Calls in the whole home", "all:games": "Games in the whole home", "all:films": "Films in the whole home", "all:work": "Work devices"};
+const devName = (ip) => KIND_NAME[ip] || (String(ip || "").startsWith("person:") ? ip.slice(7) : "") || S.sim.names[ip]?.name || (S.state?.devices || []).find(d => d.ip === ip)?.name || ip;
 function set(id, html) { const el = $(id); if (el && el._h !== html) { el.innerHTML = html; el._h = html; } }
 function txt(id, t) { const el = $(id); if (el && el.textContent !== t) el.textContent = t; }
 
@@ -458,8 +575,8 @@ function ask(title, body, ok = "Confirm", danger = false) {
   });
 }
 function askKey(msg) {
-  /* The router package turns on api.require_auth: the console then needs the router key, which is
-     printed on first start (cat /etc/intentqos/admin.key), like the admin password on a router label. */
+  /* The router package turns on api.require_auth: the console then needs the router key, which is printed on first
+     start (cat /etc/intentqos/admin.key), like the admin password on a router label. The page proves it; it is not sent. */
   if (S.signing) return S.signing;
   S.signing = new Promise(res => {
     const o = $("overlay");
@@ -474,8 +591,8 @@ function askKey(msg) {
     $("tok-no").onclick = () => done(false);
     $("tok-f").onsubmit = async (e) => {
       e.preventDefault();
-      const r = await fetch(BASE + "/api/session", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({key: $("tok-i").value.trim()})});
-      if (r.ok) done(true); else { const d = await r.json().catch(() => ({})); $("tok-m").textContent = d.error || "That key was not accepted."; }
+      const r = await IQAuth.login(BASE, $("tok-i").value).catch(() => ({error: "The gateway did not answer. Check that the engine is running."}));
+      if (r.ok) done(true); else $("tok-m").textContent = r.error;
     };
   });
   return S.signing;
@@ -485,8 +602,9 @@ function askKey(msg) {
 async function get(path) {
   if (S.replay) return replayGet(path);
   // A timeout, so a server that went away shows as unreachable instead of freezing the last view.
-  let r = await fetch(BASE + path, {cache: "no-store", signal: AbortSignal.timeout(8000)});
-  if (r.status === 401 && !REMOTE && await askKey()) r = await fetch(BASE + path, {cache: "no-store"});
+  const go = REMOTE ? fetch : IQAuth.fetch;
+  let r = await go(BASE + path, {cache: "no-store", signal: AbortSignal.timeout(8000)});
+  if (r.status === 401 && !REMOTE && await askKey()) r = await go(BASE + path, {cache: "no-store"});
   if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
   return r.json();
 }
@@ -494,7 +612,7 @@ async function send(method, path, body) {
   if (S.replay) return replaySend(method, path, body);
   const h = {"Content-Type": "application/json"};
   let r;
-  try { r = await fetch(BASE + path, {method, headers: h, body: body ? JSON.stringify(body) : undefined}); }
+  try { r = await (REMOTE ? fetch : IQAuth.fetch)(BASE + path, {method, headers: h, body: body ? JSON.stringify(body) : undefined}); }
   catch (e) { toast("The gateway did not answer. Check that the engine is running."); return {status: 0, data: {}}; }
   if (r.status === 403 && REMOTE) { const d = await r.json().catch(() => ({})); toast(d.error || "Your role cannot do this."); return {status: 403, data: d}; }
   if (r.status === 401 && !REMOTE && await askKey()) return send(method, path, body);
@@ -512,6 +630,8 @@ function replayGet(path) {
   if (path === "/api/setup-check") return Promise.resolve(R.setup);
   if (path === "/api/model") return Promise.resolve(R.model);
   if (path === "/api/inspect") return Promise.resolve(R.inspect);
+  const extra = (R.extra || {})[path] || (R.extra || {})[path.split("?")[0]];
+  if (extra) return Promise.resolve(Array.isArray(extra) && extra.length && extra[0].i != null ? extra.filter(x => x.i <= S.rp.i).pop()?.data ?? extra[0].data : extra);
   if (path === "/lab/experiments") return Promise.resolve(R.experiments);
   if (path === "/lab/status") return Promise.resolve(R.lab_at ? R.lab_at[S.rp.i] : R.lab);
   return Promise.reject(new Error("not in recording"));
@@ -553,6 +673,10 @@ async function replaySend(method, path, body) {
   if (method === "DELETE" && path.startsWith("/api/intents/")) {
     const id = path.split("/").pop(); S.sim.leases = S.sim.leases.filter(i => i.id !== id); S.sim.cancelled.add(id);
     return {status: 200, data: {ok: true}};
+  }
+  if (method === "POST" && path === "/api/ask") {
+    const plain = t => String(t).toLowerCase().replace(/[^\p{L}\p{M}\p{N} ]/gu, "").trim(), hit = (R.asked || []).find(x => plain(x.q) === plain(body.text));
+    return {status: 200, data: hit ? hit.a : {text: "This is a recording. It knows the answers to a few questions; a router answers from its own measurements.", examples: (R.asked || []).slice(0, 4).map(x => x.q)}};
   }
   if (method === "PUT" && path.startsWith("/api/devices/")) { const ip = path.split("/").pop(); S.sim.names[ip] = {name: body.name, type: body.type}; return {status: 200, data: body}; }
   if (method === "POST" && path === "/api/schedules") { const it = {...body, id: "sim" + S.sim.schedules.length, enabled: true}; S.sim.schedules.push(it); return {status: 200, data: it}; }
@@ -674,7 +798,7 @@ function lanesHTML(dir) {
   const s = S.state, plan = s.plan?.[dir], tins = s.tins?.[dir] || {};
   if (!plan) return "";
   const R0 = plan.rate || 1, sc = (x) => Math.min(100, Math.sqrt(Math.max(0, x) / R0) * 100);
-  return LANES.map(t => {
+  return lanes().map(t => {
     const v = tins[t]?.kbit || 0, g = plan.guarantee?.[t] || 0, q = tins[t]?.queue_ms || 0, dr = tins[t]?.drops_per_s || 0;
     return `<div class="ch" style="--c:var(--${t})" title="${LANE_NAME[t]}: ${mbit(v)} Mbit/s, floor ${mbit(g)} Mbit/s, queue ${q.toFixed(1)} ms, ${dr.toFixed(0)} drops/s">
       <span class="val num">${mbit(v)}<small>Mbit/s</small></span>
@@ -708,7 +832,7 @@ function leaseHTML(i, simple) {
   return `<div class="lease"><div><div class="who">${esc(name)}${i.label ? " · " + esc(i.label) : ""}</div>
     <div class="meta">${simple ? "" : `${esc(i.requester)} asked for ${goal}, importance ${i.priority}. `}Reserved ${mbit(i.granted_down_kbit)} down / ${mbit(i.granted_up_kbit)} up Mbit/s.</div>
     <div style="margin-top:5px"><span class="as ${esc(i.assurance || "pending")}">${esc(ASSURE[i.assurance] || "Starting")}</span>${i.assurance_detail && !simple ? ` <span class="small muted">${esc(i.assurance_detail)}</span>` : ""}</div></div>
-    <div style="display:grid;gap:6px;justify-items:end"><span class="clock num" title="time left">${hm(left)}</span><button class="btn small" type="button" data-cancel="${esc(i.id)}">End now</button></div>
+    <div style="display:grid;gap:6px;justify-items:end"><span class="clock num" title="time left">${hm(left)}</span><span class="hstack">${i.sim ? "" : `<button class="btn small quiet" type="button" data-longer="${esc(i.id)}">+30 min</button>`}<button class="btn small" type="button" data-cancel="${esc(i.id)}">End now</button></span></div>
     <div class="tl"><i style="width:${Math.max(0, Math.min(100, left / total * 100)).toFixed(1)}%"></i></div></div>`;
 }
 
@@ -743,7 +867,7 @@ VIEWS.monitor = {title: "Monitor", group: "Live", build() {
   <section class="cols wide-l">
     <div class="panel"><h2>Download by class</h2><p class="sub">Who is using the link, stacked by scheduling class.</p>
       <canvas class="chart" id="c-mix"></canvas>
-      <div class="legend">${LANES.map(l => `<span><i style="--c:var(--${l})"></i>${LANE_NAME[l]}</span>`).join("")}</div></div>
+      <div class="legend">${lanes().map(l => `<span><i style="--c:var(--${l})"></i>${LANE_NAME[l]}</span>`).join("")}</div></div>
     <div class="panel"><h2>What happened</h2><p class="sub">Every adaptation, lease and safety action, newest first.</p>
       <div class="scroll" style="max-height:300px"><ul class="timeline" id="m-events"></ul></div></div>
   </section>`;
@@ -755,7 +879,8 @@ VIEWS.monitor = {title: "Monitor", group: "Live", build() {
   txt("m-why", `Grade from the delay added under load (95th percentile over the last minute): ${s.grade?.down?.p95_added_ms ?? "–"} ms download, ${s.grade?.up?.p95_added_ms ?? "–"} ms upload. ${nd} device${nd === 1 ? "" : "s"} active, ${s.flows.length} flows.`);
   const warn = [];
   if (S.state.paused) warn.push(["warn", "Automation is paused. The gateway holds the safe baseline until you resume it on the Policy view."]);
-  if (e.blind) warn.push(["alert", "The delay reflectors are not answering. Rates are held at or below the base rate until they return."]);
+  if (e.deaf) warn.push(["alert", "Nobody answers the delay probes on this line, although the internet works. The speed stays fixed, and a slower line will not be noticed."]);
+  else if (e.blind) warn.push(["alert", "The delay reflectors are not answering. Rates are held at or below the base rate until they return."]);
   if (s.safety.held) warn.push(["warn", "Policy changes are being held back by the change budget (at most " + (s.config.max_changes_per_minute || 90) + " a minute)."]);
   set("m-banner", warn.map(([c, t]) => `<div class="banner ${c}">${esc(t)}</div>`).join(""));
   const rows = S.hist.slice(-120);
@@ -814,7 +939,7 @@ VIEWS.traffic = {title: "Traffic", group: "Live", build() {
     const lab = f.committed || f.label, lane = f.tin || LABEL_TIN[lab] || "besteffort";
     const unsure = (f.pset || []).length !== 1;
     return `<tr><td>${esc(f.device || f.lan_ip)}</td><td><span class="small muted">${esc(f.proto)} · ${esc(f.remote)}</span></td>
-      <td>${lab ? `<span class="cls" style="--c:var(--${LABEL_TIN[lab] || "besteffort"})">${esc(LABEL_NAME[lab])}</span>` : '<span class="muted">learning…</span>'}</td>
+      <td>${lab ? `<span class="cls" style="--c:var(--${lane})">${esc(LABEL_NAME[lab])}</span>${f.app ? `<br><span class="small muted">${esc(f.app)}</span>` : ""}` : '<span class="muted">learning…</span>'}</td>
       <td><span class="conf${(f.confidence || 0) < .7 ? " lo" : ""}"><i style="width:${((f.confidence || 0) * 100).toFixed(0)}%"></i></span><span class="small num">${f.confidence == null ? "" : pct(f.confidence)}</span></td>
       <td class="small">${unsure ? `<span class="tag unsure">${(f.pset || []).length ? esc(f.pset.map(p => LABEL_NAME[p]).join(" or ")) : "none"}</span>` : esc(LABEL_NAME[f.pset[0]] || "")}</td>
       <td class="small">${f.source === "user" || f.source === "override" ? '<span class="tag user">your correction</span>' : f.restored ? `<span class="tag" title="Decided from the flow's start before the engine restarted; the model now sees it from the middle and says ${esc(LABEL_NAME[f.label] || f.label)}">kept after restart</span>` : esc(SOURCE_NAME[f.source] || "")}</td>
@@ -856,7 +981,7 @@ VIEWS.link = {title: "Link", group: "Live", build() {
     <canvas class="chart sm" id="l-c-${d}"></canvas><canvas class="chart sm" id="l-d-${d}" style="margin-top:10px"></canvas>
     <div class="legend"><span><i style="--c:var(--ink)"></i>shaper rate</span><span><i style="--c:var(--voice)"></i>achieved</span><span><i style="--c:var(--${d === "down" ? "video" : "bulk"})"></i>delay added (lower chart)</span><span><i class="dash" style="--c:var(--alert)"></i>bloat threshold</span></div></div>`).join("")}</section>
   <section class="cols">
-    <div class="panel"><h2>Delay reflectors</h2><p class="sub">Hosts that answer timestamped probes, so the gateway can see delay in each direction separately.</p><div class="tablewrap" id="l-refl"></div></div>
+    <div class="panel"><h2>Delay reflectors</h2><p class="sub">Public addresses the gateway asks for the delay: by timestamp, which tells the two directions apart, else by echo; where the network lets no ping through, by a DNS query or a connection.</p><div class="tablewrap" id="l-refl"></div></div>
     <div class="panel"><h2>Change the link</h2><div id="l-lab"></div></div>
   </section>`;
 }, update() {
@@ -877,9 +1002,9 @@ VIEWS.link = {title: "Link", group: "Live", build() {
   }
   const rf = e.reflectors || {};
   set("l-refl", Object.keys(rf).length ? `<table><thead><tr><th>Reflector</th><th>Method</th><th class="n">Answered</th><th class="n">Baseline</th></tr></thead><tbody>${Object.entries(rf).map(([r, v]) =>
-    `<tr><td><code>${esc(r)}</code></td><td>${v.mode === "icmp-ts" ? "timestamp, one-way" : "echo, round trip"}</td><td class="n">${v.recv}/${v.sent} (${pct(v.sent ? v.recv / v.sent : 0)})</td>
+    `<tr><td><code>${esc(r)}</code></td><td>${{"icmp-ts": "timestamp, one-way", dns: "DNS query, round trip", tcp: "connection, round trip"}[v.mode] || "echo, round trip"}</td><td class="n">${v.recv}/${v.sent} (${pct(v.sent ? v.recv / v.sent : 0)})</td>
      <td class="n">${Object.entries(e.baselines_ms || {}).filter(([k]) => k.startsWith(r)).map(([k, b]) => `${k.split("/")[1]} ${b} ms`).join(" · ") || "–"}</td></tr>`).join("")}</tbody></table>
-     <p class="small muted">${e.samples} delay samples so far. ${e.blind ? "<b>Blind mode:</b> no fresh samples, so rates are held." : "Probes are answered; the estimator is live."}</p>` : `<p class="empty">The estimator is off: the shaper runs at a fixed rate.</p>`);
+     <p class="small muted">${e.samples} delay samples so far. ${e.deaf ? "<b>Nobody answers on this line,</b> although the internet works: the speed stays fixed." : e.blind ? "<b>Blind mode:</b> no fresh samples, so rates are held." : "Probes are answered; the estimator is live."}</p>` : `<p class="empty">The estimator is off: the shaper runs at a fixed rate.</p>`);
   labLinkPanel("l-lab");
 }};
 function labLinkPanel(id) {
@@ -929,10 +1054,11 @@ VIEWS.policy = {title: "Policy", group: "Live", build() {
 }, update() {
   const s = S.state, d = S.polDir, plan = s.plan?.[d], tins = s.tins?.[d] || {}, fl = s.floors || {};
   if (plan) {
-    txt("p-sub", `${d === "down" ? "Download" : "Upload"} shaped at ${mbit(plan.rate)} Mbit/s by ${s.config.backend.toUpperCase()}${s.config.leaf ? " with " + s.config.leaf + " leaves" : ""}.`);
-    set("p-plan", `<table><thead><tr><th>Class</th><th class="n">Guaranteed</th><th class="n">Share</th><th class="n">Floor</th><th class="n">Using now</th><th class="n">Queue</th><th class="n">Drops/s</th></tr></thead><tbody>${LANES.map(t => {
+    const gone = d === "down" ? s.estimator?.down?.thrown_kbit || 0 : 0;
+    txt("p-sub", `${d === "down" ? "Download" : "Upload"} shaped at ${mbit(plan.rate)} Mbit/s by ${s.config.backend === "cake" ? "CAKE" : "a tree of seven classes (HTB)"}. Queues: ${s.config.queues || s.config.leaf || "–"}.${Object.keys(plan.most || {}).length ? " Somebody talks or plays, so films and pages leave a part of the line free: their pieces would queue at the provider otherwise." : ""}${gone >= 500 ? ` The queues drop another ${mbit(gone)} Mbit/s to slow downloads down; the line has carried it, so it counts.` : ""}`);
+    set("p-plan", `<table><thead><tr><th>Class</th><th class="n">Guaranteed</th><th class="n">Share</th><th class="n">Floor</th><th class="n">At most</th><th class="n">Using now</th><th class="n">Queue</th><th class="n">Drops/s</th></tr></thead><tbody>${lanes().map(t => {
       const g = plan.guarantee[t] || 0, fr = fl[t];
-      return `<tr><td><span class="cls" style="--c:var(--${t})">${LANE_NAME[t]}</span></td><td class="n">${mbit(g)}</td><td class="n">${pct(g / plan.rate)}</td><td class="n">${fr != null ? pct(fr) : (t === "intent" ? "leases" : "–")}</td>
+      return `<tr><td><span class="cls" style="--c:var(--${t})">${LANE_NAME[t]}</span></td><td class="n">${mbit(g)}</td><td class="n">${pct(g / plan.rate)}</td><td class="n">${fr != null ? pct(fr) : (t === "intent" ? "leases" : "–")}</td><td class="n">${plan.most?.[t] ? pct(plan.most[t] / plan.rate) : "all"}</td>
       <td class="n">${mbit(tins[t]?.kbit || 0)}</td><td class="n">${f1(tins[t]?.queue_ms || 0)} ms</td><td class="n">${(tins[t]?.drops_per_s || 0).toFixed(0)}</td></tr>`;
     }).join("")}</tbody></table>`);
   }
@@ -1004,6 +1130,7 @@ async function preview() {
     <div class="fit"><i style="width:${Math.min(100, frac * 100).toFixed(0)}%"></i></div>
     ${!d.ok ? `<div style="color:var(--alert)"><b>Can't reserve this now:</b> ${esc(d.reason)}</div>` : ""}
     ${others.length ? `<div>Overlapping leases are renegotiated by weighted bargaining: ${others.map(([id, o]) => `${esc(devName(o.target))} keeps ${mbit(o.granted_down_kbit)}/${mbit(o.granted_up_kbit)} Mbit/s`).join("; ")}.</div>` : ""}
+    ${trialHTML(d.trial)}
     <div class="small">${(d.impact || []).length ? `Gives up share while this runs: ${d.impact.map(x => `<b>${esc(x.device)}</b> (${esc((devices().find(v => v.ip === x.ip)?.activity || LABEL_NAME[x.class] || "busy").toLowerCase())}, ${mbit(x.kbps_dn)} Mbit/s now)`).join(", ")}. They keep their floors and use whatever is left.` : "Nothing else is busy, so nobody gives anything up right now."}</div>
     <div class="small muted">All leases together may reserve at most ${pct(S.state.budget?.max_boost_fraction || .6)} of the link (${mbit(d.preview.boost_capacity_kbit.down)} Mbit/s down now). The lease ends by itself; you can end it early.</div>`;
 }
@@ -1017,15 +1144,13 @@ function bindPrioritise() {
     if (b.dataset.prio) { S.form.prio = +b.dataset.prio; pfSync(); schedulePreview(); }
     if (b.id === "pf-go") {
       b.disabled = true;
-      const r = await send("POST", "/api/intents", pfBody());
-      if (r.data.ok) { toast(`${devName(S.form.target)} is prioritised for ${durText(S.form.dur)}.`); S.form.target = null; $("pf-prev").innerHTML = '<span class="muted">Done. Pick another device to add a second priority.</span>'; }
-      else if (!r.data.replay) toast(r.data.reason || r.data.error || "The lease was not granted.", 5000);
-      pfSync(); poll();
+      if (await startBoost(pfBody(), `${devName(S.form.target)} is prioritised for ${durText(S.form.dur)}.`)) { S.form.target = null; $("pf-prev").innerHTML = '<span class="muted">Done. Pick another device to add a second priority.</span>'; }
+      pfSync();
     }
   });
 }
 function modesHTML(simple) {
-  const ms = S.modes || [], devs = devices();
+  const ms = (S.modes || []).filter(m => m.needs_device !== false), devs = devices();
   return ms.map(m => `<div class="mode"><b>${esc(m.name)}</b><p>${esc(m.text)}</p>
     <p class="small">${m.goal === "low_latency" ? "Low delay" : "Steady bandwidth"} · ${durText(m.duration_s)} · reserves up to ${mbit(m.demand_down_kbit)}/${mbit(m.demand_up_kbit)} Mbit/s</p>
     <div class="hstack"><select class="t" id="md-${m.id}" aria-label="Device for ${esc(m.name)}" style="flex:1;width:auto">${devs.map(d => `<option value="${esc(d.ip)}">${esc(d.name || d.ip)}</option>`).join("")}</select>
@@ -1033,10 +1158,7 @@ function modesHTML(simple) {
 }
 async function startMode(id) {
   const target = $("md-" + id)?.value; if (!target) return;
-  const r = await send("POST", `/api/modes/${id}/activate`, {target, requester: "household"});
-  if (r.data.ok) toast(`${(S.modes || []).find(m => m.id === id)?.name} started for ${devName(target)}.`);
-  else if (!r.data.replay) toast(r.data.reason || "The mode could not start.", 5000);
-  poll();
+  await startBoost({target, requester: "household"}, `${(S.modes || []).find(m => m.id === id)?.name} started for ${devName(target)}.`, `/api/modes/${id}/activate`);
 }
 VIEWS.prioritise = {title: "Prioritise", group: "Control", build() {
   return `<section class="cols wide-l">
@@ -1125,10 +1247,10 @@ VIEWS.experiments = {title: "Experiments", group: "Evidence", build() {
     const fmt = v => !Number.isFinite(v) ? "–" : Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2);
     return `<tr><td>${esc(m.label)} <span class="small muted">(${esc(m.unit)}, ${m.better} is better)</span></td>${arms.map((a, i) => {
       const v = m.vs?.[a]; const p = v?.p_value;
-      return `<td class="n" style="${med[i] === best ? "font-weight:700" : ""}">${fmt(med[i])}${v ? `<br><span class="small muted" style="font-family:var(--sans)">p ${p < 0.001 ? "< 0.001" : "= " + (p ?? 1).toFixed(3)}</span>` : (a === ref ? '<br><span class="small muted" style="font-family:var(--sans)">reference</span>' : "")}</td>`;
+      return `<td class="n" style="${med[i] === best ? "font-weight:700" : ""}">${fmt(med[i])}${v ? `<br><span class="small muted" style="font-family:var(--sans)">${Number.isFinite(p) ? "p " + (p < 0.001 ? "< 0.001" : "= " + p.toFixed(3)) : "no difference"}</span>` : (a === ref ? '<br><span class="small muted" style="font-family:var(--sans)">reference</span>' : "")}</td>`;
     }).join("")}<td><div class="dots">${arms.map(a => (m.arms[a]?.values || []).map(v => `<i style="left:${P(v)}%;--c:var(${ARM_COLOR[a]})"></i>`).join("") + (Number.isFinite(m.arms[a]?.median) ? `<b style="left:${P(m.arms[a].median)}%;--c:var(${ARM_COLOR[a]})"></b>` : "")).join("")}</div></td></tr>`;
   }).join("")}</tbody></table>`);
-  const fig = figs.filter(f => f.includes("fig_" + S.scen.split("_")[0]));
+  const fig = figs.filter(f => f.endsWith("fig_" + S.scen.split("_")[0] + ".png"));
   set("x-figs", fig.map(f => `<figure style="margin:0"><img alt="Figure for ${esc(sc.title)}" src="${S.replay ? (R.figures?.[f] || "") : "/lab/figures/" + esc(f)}"></figure>`).join(""));
 }, update() {
   const lab = S.lab, job = lab?.job;
@@ -1211,13 +1333,12 @@ VIEWS.system = {title: "System", group: "Evidence", build() {
     </div></section>
   <section class="panel"><h2>Known limitations</h2><p class="sub">Where the prototype stops and a production product would continue. Full list in <code>docs/KNOWN_LIMITATIONS.md</code> and <code>docs/FINDINGS.md</code>.</p>
     <ul class="lim">
-      <li><b>Emulated, and labelled as such.</b> The ISP link, its modem buffer, the internet delay and the household devices are emulated in Linux network namespaces. Real DOCSIS, GPON or 5G scheduling and Wi-Fi airtime are not modelled.</li>
-      <li><b>Classifier trained on emulated traffic.</b> Expect lower accuracy in real homes; the correction loop on the Traffic view collects labels for retraining. VPNs and QUIC connection reuse hide applications inside one flow.</li>
-      <li><b>One copy into user space.</b> The C capture helper aggregates flows from a memory-mapped ring, but every packet header still leaves the kernel once. The production path is eBPF at the TC hook.</li>
-      <li><b>No physical router yet.</b> The router build ran natively on x86 and as aarch64 + musl under emulation; a run on real ARM hardware is the next step.</li>
-      <li><b>Home side only.</b> The engine shapes the home side of the bottleneck. Download shaping happens after the bottleneck and costs about 5–10% of capacity.</li>
-      <li><b>Measured trade-offs.</b> Serving streaming above bulk cuts bulk throughput when TVs are busy; a lease on a 3 Mbit/s uplink costs the other call. See the Experiments view.</li>
-      <li><b>Security.</b> On a router the console and API need the router key (sessions are cookies, writes must be JSON). The lab leaves them open. There is no TLS on the LAN side; keep the API off the WAN.</li>
+      <li><b>Two kinds of evidence, labelled as such.</b> Comparisons run on a real Linux kernel with the provider's line, the household and the internet emulated. On a real OpenWrt router with a real line (9 December 2026) a work call's worst delay fell from 945 to 47 ms; that was one afternoon in one home.</li>
+      <li><b>Classifier trained on emulated traffic.</b> Expect lower accuracy in real homes; the correction loop on the Traffic view collects labels for retraining. VPNs and shared QUIC connections hide several apps in one flow.</li>
+      <li><b>Every packet passes the processor.</b> Shaping needs the router's hardware forwarding switched off. What that costs is counted in instructions per packet, not yet measured on the real chip.</li>
+      <li><b>Home side only.</b> The engine shapes the home side of the bottleneck. Downloads are shaped after the bottleneck, which costs 5 to 10% of capacity.</li>
+      <li><b>Measured trade-offs.</b> On a steady line that is not overloaded, a fixed smart queue is as good for calls. Films come before downloads, so downloads get less while TVs are busy; a boost on a 3 Mbit/s uplink costs the other call.</li>
+      <li><b>Security.</b> On a router this page and its API need the router key, which is never sent. The page itself is plain HTTP at home; keep it off the internet side. Nobody from outside has audited the code.</li>
     </ul></section>`;
 }, async init() {
   $("s-rerun").onclick = async () => { S.setup = await get("/api/setup-check").catch(() => null); this.checks(); toast("Setup check finished."); };
@@ -1296,24 +1417,146 @@ VIEWS.experience = {title: "Experience", group: "Live", build() {
   set("e-id", `<table><tbody>${rows || `<tr><td class="empty">No devices yet.</td></tr>`}</tbody></table>${idn.hook === false ? `<p class="small muted">The DHCP hook is not installed, so types come from names and makers only.</p>` : ""}`);
 }};
 
+/* ------------------------------------------------------------------ asking, and boosts that need a second yes */
+const EXAMPLES = ["Why was it slow?", "Can I join a video call now?", "Who is using the internet?", "Keep my call smooth for an hour", "क्या मेरा राउटर ठीक है?"];
+const askHTML = () => `<form class="askbox" id="ask-f"><input class="t" id="ask-t" maxlength="300" placeholder="Why was my call bad?" aria-label="Your question or request" autocomplete="off"><button class="btn primary" type="submit">Ask</button></form>
+  <div class="chips" style="margin-top:8px">${EXAMPLES.map(x => `<button type="button" class="chipbtn" data-ask="${esc(x)}">${esc(x)}</button>`).join("")}</div><div id="ask-a" aria-live="polite"></div>`;
+async function askNow(text) {
+  if (!text) return;
+  set("ask-a", `<p class="empty">Looking…</p>`);
+  const r = await send("POST", "/api/ask", {text}), a = r.data || {};
+  S.answer = a;
+  const say = a.text || a.error || (a.replay ? "This is a recording, so nobody answers here. On a router the answer comes from its own measurements." : "No answer from the router.");
+  set("ask-a", `<div class="answer"><p>${esc(say)}</p>${(a.facts || []).map(f => `<p class="small muted">${esc(f)}</p>`).join("")}
+    ${a.action ? `<div class="hstack"><button class="btn primary" type="button" id="ask-do">Yes, do it</button><button class="btn quiet" type="button" id="ask-no">No</button></div>` : ""}
+    ${(a.examples || []).length ? `<div class="chips">${a.examples.map(x => `<button type="button" class="chipbtn" data-ask="${esc(x)}">${esc(x)}</button>`).join("")}</div>` : ""}</div>`);
+}
+/* a boost that would hurt somebody's call is refused with the reason; the person can still say yes */
+async function startBoost(req, done, path = "/api/intents") {
+  let r = await send("POST", path, req);
+  if (r.data.can_force && await ask("This would cost somebody", (r.data.trial?.summary || r.data.reason || "") + ". Start it anyway?", "Start anyway", true)) r = await send("POST", path, {...req, force: true});
+  else if (r.data.can_force) return false;
+  if (r.data.ok) toast(done); else if (!r.data.replay) toast(r.data.reason || r.data.error || "It was not started.", 5000);
+  poll();
+  return !!r.data.ok;
+}
+const trialHTML = (t) => {
+  if (!t) return "";
+  const ch = (t.apps || []).filter(a => a.now != null && a.then != null && Math.abs(a.now - a.then) >= 5);
+  return `<div style="border-top:1px solid var(--rule);padding-top:8px"><b>Tried on a copy of your home first.</b> ${esc(t.summary || "")}
+    ${ch.length ? `<div class="small" style="margin-top:4px">${ch.map(a => `${esc(a.device)} ${esc((LABEL_NAME[a.label] || a.label).toLowerCase())}: ${Math.round(a.now)} → <b style="color:var(${a.then < a.now ? "--alert" : "--ok"})">${Math.round(a.then)}</b> of 100`).join(" · ")}</div>` : ""}</div>`;
+};
+/* pages that need more than the live state fetch it every few seconds, only while they are open */
+S.more = {}; S.moreT = {};
+async function more(key, path, every = 10) {
+  const now = Date.now() / 1000;
+  if (now - (S.moreT[key] || 0) < every) return S.more[key];
+  S.moreT[key] = now;
+  const d = await get(path).catch(() => null);
+  if (d) S.more[key] = d;
+  return S.more[key];
+}
+
+/* ------------------------------------------------------------------ Why */
+const CAUSE = {outage: "No internet", qos_off: "QoS off for a test", backup: "Backup line", router: "Router too busy", dns: "Name lookups", wifi: "Wi-Fi", far: "Path or server far away", provider_slow: "Provider's line slow", line_full: "Line full", app: "The app itself"};
+const CELL = {good: "worked well", fair: "mostly fine", bad: "an app worked badly", offline: "no internet", idle: "nobody used it", none: "not measured"};
+VIEWS.why = {title: "Why", group: "Live", build() {
+  return `<section class="panel"><h2>Ask the router</h2><p class="sub">It answers from what it measured, in English or Hindi. Nothing leaves the house for this.</p>${askHTML()}</section>
+  <section class="panel"><div class="hstack"><h2>The last 24 hours</h2><span class="sp"></span><label class="small muted" for="w-dev">For</label><select class="t" id="w-dev" style="width:auto"></select></div>
+    <p class="sub" id="w-sub">Ten minutes per cell: the worst that any call, game, film or page went through. Pick a cell.</p>
+    <div class="day" id="w-day" role="group" aria-label="The day in cells of ten minutes"></div><div class="dayaxis" id="w-ax"></div>
+    <p class="small" id="w-cell" aria-live="polite" style="margin:8px 0 0">&nbsp;</p>
+    <div class="legend">${["good", "fair", "bad", "offline", "idle"].map(k => `<span class="key day" style="height:auto;margin:0;display:inline-flex"><i class="${k}"></i>${CELL[k]}</span>`).join("")}</div></section>
+  <section class="panel"><h2>What was behind the bad minutes</h2><p class="sub">Checked in order: the line itself, tests, the backup line, the router, name lookups, Wi-Fi, the path, the provider's speed, a full line. The diary is kept in memory for a day.</p><div id="w-causes"></div></section>`;
+}, init() {
+  S.moreT.why = 0; S.cell = null;
+  $("w-dev").onchange = (e) => { S.whyDev = e.target.value; S.moreT.why = 0; S.cell = null; render(); };
+  $("w-day").onclick = (e) => { const b = e.target.closest("button"); if (b) { S.cell = +b.dataset.i; drawDay(); } };
+}, async update() {
+  const o = `<option value="">Everybody</option>` + devices().map(d => `<option value="${esc(d.ip)}">${esc(d.name || d.ip)}</option>`).join(""), sel = $("w-dev");
+  if (sel._o !== o) { sel.innerHTML = o; sel._o = o; sel.value = S.whyDev || ""; }
+  await more("why", "/api/insights?hours=24" + (S.whyDev ? "&device=" + encodeURIComponent(S.whyDev) : ""), 20);
+  drawDay();
+}};
+function drawDay() {
+  const w = S.more.why; if (!$("w-day")) return;
+  if (!w) { set("w-causes", `<p class="empty">The diary is not available here.</p>`); return; }
+  const st = w.strip || [];
+  set("w-day", st.map((c, i) => `<button type="button" class="${c.state}" data-i="${i}" aria-pressed="${S.cell === i}" title="${hhmm(c.t)}: ${CELL[c.state]}${c.worst != null ? `, worst ${c.worst} of 100` : ""}${c.cause ? ` (${CAUSE[c.cause] || c.cause})` : ""}" aria-label="${hhmm(c.t)}: ${CELL[c.state]}"></button>`).join(""));
+  set("w-ax", [0, .25, .5, .75, 1].map(f => `<span>${st.length ? (f === 1 ? "now" : hhmm(st[Math.floor(f * (st.length - 1))].t)) : ""}</span>`).join(""));
+  const c = st[S.cell];
+  set("w-cell", c ? `<b>${hhmm(c.t)} to ${hhmm(c.t + 600)}</b>: ${CELL[c.state]}${c.worst != null ? `; the worst app scored ${c.worst} of 100` : ""}${c.cause ? `. Behind it: <b>${esc((CAUSE[c.cause] || c.cause).toLowerCase())}</b>` : ""}.` : "&nbsp;");
+  const bad = w.bad?.length || 0, any = (w.causes || []).length, sl = w.slow && !(w.causes || []).some(c => c.cause === "provider_slow") ? w.slow : null;
+  const line = !sl ? "" : `<div class="cause"><div class="t">${sl.minutes}<small>min</small></div><div><b>A line slower than the plan</b> <span class="small muted">${hhmm(sl.from)}${sl.still ? " until now" : " to " + hhmm(sl.to + 60)}</span>
+      <p style="color:var(--ink)">${esc(sl.what.en)}</p><p>${any ? "" : "Every call, game and film kept working. "}Calls and games go first; films and downloads share the rest. If it stays like this, show it to your provider.</p></div></div>`;
+  set("w-causes", (any ? w.causes.map(c => `<div class="cause"><div class="t">${c.minutes}<small>min</small></div><div><b>${esc(CAUSE[c.cause] || c.cause)}</b> <span class="small muted">${hhmm(c.from)}${c.to - c.from > 90 ? " to " + hhmm(c.to + 60) : ""}</span>
+      <p style="color:var(--ink)">${esc(c.what.en)}</p><p>${esc(c.fix.en)}</p></div></div>`).join("")
+    : sl ? "" : `<p class="empty">${w.minutes < 2 ? "The diary has just begun. Come back in a few minutes." : `Nothing went wrong in the ${w.minutes >= 90 ? Math.round(w.minutes / 60) + " hours" : w.minutes + " minutes"} measured so far.`}</p>`) + line);
+  if (bad) txt("w-sub", `Ten minutes per cell: the worst that any call, game, film or page went through. ${bad} bad minute${bad === 1 ? "" : "s"} in ${Math.round(w.minutes / 60) || 1} h. Pick a cell.`);
+}
+const hhmm = (t) => new Date(t * 1000).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit", hour12: false});
+
+/* ------------------------------------------------------------------ Health */
+const HSTATE = {ok: ["ok", "Everything on the router works"], warn: ["warn", "Something is not as it should be"], bad: ["bad", "Something needs attention"]};
+const ago = (t) => { const s = Date.now() / 1000 - t; return s < 90 ? "just now" : s < 5400 ? `${Math.round(s / 60)} min ago` : s < 129600 ? `${Math.round(s / 3600)} h ago` : `${Math.round(s / 86400)} days ago`; };
+VIEWS.health = {title: "Health", group: "Live", build() {
+  return `<section class="panel"><h2 id="he-h">Checking the router…</h2><div id="he-adv"></div></section>
+  <section class="cols wide-l">
+    <div class="panel"><h2>Readings</h2><p class="sub">Read every ten seconds from the router itself.</p><div class="tablewrap" id="he-read"></div></div>
+    <div class="panel"><h2>Repaired by itself</h2><p class="sub">One step at a time, the gentlest first; steps that interrupt wait until calls and games are over.</p><ul class="timeline" id="he-log"></ul></div>
+  </section>
+  <section class="cols">
+    <div class="panel"><h2>Wi-Fi</h2><p class="sub">How much of the air the neighbours use, and who gets more turns.</p><div id="he-wifi"></div></div>
+    <div class="panel"><h2>Guard, updates, operator link</h2><div id="he-more"></div></div>
+  </section>`;
+}, init() { ["health", "wifi", "guard"].forEach(k => { S.moreT[k] = 0; }); }, async update() {
+  const [h, w, g] = await Promise.all([more("health", "/api/health"), more("wifi", "/api/wifi"), more("guard", "/api/guard")]);
+  if (!$("he-read")) return;
+  if (!h) { txt("he-h", "The health readings are not available here."); return; }
+  const hs = HSTATE[h.state] || HSTATE.ok;
+  set("he-h", `<span class="state ${hs[0]}">${hs[1]}</span>`);
+  set("he-adv", (h.advice || []).length ? h.advice.map(a => `<div class="banner alert" style="margin-top:10px"><b>${esc(a.what)}</b><br>${esc(a.what_to_do)}</div>`).join("") : `<p class="sub" style="margin:6px 0 0">${(h.readings || []).filter(x => x.state !== "ok").map(x => `${esc(x.label)}: ${esc(x.why || x.value)}`).join(". ") || "Nothing for a person to do."}</p>`);
+  set("he-read", (h.readings || []).length ? `<table><tbody>${h.readings.map(x => `<tr><td>${esc(x.label)}</td><td class="n">${esc(x.value)} <span class="small muted">${esc(x.unit || "")}</span></td><td><span class="state ${esc(x.state)}">${x.state === "ok" ? "fine" : esc(x.why || (x.state === "warn" ? "watch this" : "not right"))}</span></td></tr>`).join("")}</tbody></table>` : `<p class="empty">No readings yet.</p>`);
+  set("he-log", (h.repairs || []).length ? h.repairs.map(r => `<li style="grid-template-columns:86px minmax(0,1fr)"><time>${ago(r.t)}</time><span><b>${esc(r.what)}</b><br><span class="muted">${esc((r.did || []).join(", then "))}</span><br><span class="state ${r.result === "fixed" || r.result === "went away" ? "ok" : r.result === "needs a person" ? "bad" : "warn"}">${esc(r.result)}${r.took_s ? ` after ${r.took_s} s` : ""}</span></span></li>`).join("") : `<li class="empty" style="grid-template-columns:1fr">Nothing needed a repair since the router started.</li>`);
+  set("he-wifi", w && (w.radios || []).length ? `<table><thead><tr><th>Band</th><th>Name</th><th class="n">Channel</th><th class="n">Devices</th><th class="n">Used by others</th></tr></thead><tbody>${w.radios.map(r => `<tr><td>${r.band === 2 ? "2.4" : r.band} GHz</td><td>${esc(r.ssid || "")}</td><td class="n">${r.channel}${r.trying ? ' <span class="tag unsure">on trial</span>' : ""}</td><td class="n">${r.devices}</td><td class="n">${r.others_pct == null ? "–" : r.others_pct + "%"}</td></tr>`).join("")}</tbody></table>
+      <div class="rows" style="margin-top:8px"><div><span>Choose a better channel by itself<small>Moves when neighbours use a quarter of the air for half an hour, and goes back if it was no better.</small></span><label class="switch"><input type="checkbox" data-wifi="control" ${w.control ? "checked" : ""}>${w.control ? "On" : "Off"}</label></div>
+      <div><span>More turns in the air for calls, games and boosts<small>${Object.keys(w.weights || {}).length ? `${Object.keys(w.weights).length} device${Object.keys(w.weights).length === 1 ? " has" : "s have"} more turns now.` : w.turns ? "Nobody needs it now." : "This radio's driver cannot do it, or it is switched off."}</small></span><label class="switch"><input type="checkbox" data-wifi="turns" ${w.turns ? "checked" : ""}>${w.turns ? "On" : "Off"}</label></div></div>
+      ${(w.moves || []).length ? `<p class="small muted">Last move: channel ${w.moves[0].from} to ${w.moves[0].to}${w.moves[0].back ? " (back)" : ""}.</p>` : ""}` : `<p class="empty">No Wi-Fi radio on this router, or its Wi-Fi is off.</p>`);
+  const u = h.update || {}, op = S.state.usp;
+  set("he-more", `<div class="rows"><div><span>Stop traffic to known criminal networks<small>${g?.enabled ? `${g.networks} networks${g.updated ? `, list from ${ago(g.updated)}` : ""}. ${(g.stopped || []).length ? `Last stopped: ${esc(g.stopped[0].device)}, ${ago(g.stopped[0].t)}.` : "Nothing had to be stopped."}` : "Off. When on, the router fetches two public lists once a day."} ${esc(g?.credit || "")}</small></span>
+      <label class="switch"><input type="checkbox" data-guard ${g?.enabled ? "checked" : ""}>${g?.enabled ? "On" : "Off"}</label></div>
+    <div><span>Software<small>IntentQoS ${esc(h.version || S.state.version)}. ${u.version ? `Last update: ${esc(u.version)}, ${esc(u.result)}${u.why ? ` because ${esc(u.why)}` : ""}, ${ago(u.t)}.` : "No update has been sent yet. A new version runs on trial and is taken back if it does not prove itself."}</small></span><span class="state ${u.result === "taken back" ? "warn" : "ok"}">${u.result === "taken back" ? "taken back" : "fine"}</span></div>
+    <div><span>Operator link (USP, TR-369)<small>${op ? `${op.state === "registered" ? `Registered with the gateway's agent ${esc(op.agent)}` : esc(op.why || "Waiting for the gateway's agent")}.` : "Off. For routers whose operator manages them over the Broadband Forum's standard."}</small></span><span class="state ${op ? (op.state === "registered" ? "ok" : "warn") : "none"}">${op ? esc(op.state) : "off"}</span></div></div>`);
+}};
+
 /* ------------------------------------------------------------------ Household */
+const WILL = {yes: ["ok", "Yes"], boost: ["warn", "Yes, with a boost"], reduced: ["warn", "Not perfectly"], no: ["bad", "No"]};
 VIEWS.home = {title: "Home", group: "Household", hh: true, build() {
   return `<section class="hh-hero"><div class="grade" id="h-grade">–</div><div><h2 id="h-head">Checking your connection…</h2><p id="h-why"></p></div></section>
   <div id="h-offers"></div>
-  <section class="panel"><h2>Ask for what you need</h2><p class="sub">In your own words, for example “keep my interview smooth for 45 minutes” or “TV ko 10 baje tak priority do”. You see what the router understood before anything changes.</p>
-    <div class="hstack" style="gap:8px;flex-wrap:wrap"><input class="t" id="nl-text" maxlength="300" placeholder="Keep my call smooth for an hour" style="flex:1;min-width:220px" aria-label="What do you need?"><button class="btn" type="button" id="nl-go">Check</button></div>
-    <div id="nl-out" class="small" style="margin-top:8px" aria-live="polite"></div></section>
+  <section class="panel"><h2>Ask, or say what you need</h2><p class="sub">In your own words, English or Hindi: “why was it slow?”, “TV ko 10 baje tak priority do”. Nothing changes before you say yes.</p>${askHTML()}</section>
+  <section class="panel"><div class="hstack"><h2>Will it work right now?</h2><span class="sp"></span><label class="small muted" for="h-wd">On</label><select class="t" id="h-wd" style="width:auto"></select></div>
+    <p class="sub">Worked out on a copy of your home with everything that runs now.</p><div class="will" id="h-will"></div></section>
   <section class="panel"><h2>Prioritised now</h2><div id="h-leases"></div></section>
-  <section class="panel"><h2>Who's online</h2><p class="sub">What each device is doing right now.</p><div class="devgrid" id="h-devs"></div></section>
-  <section class="panel"><h2>Quick modes</h2><p class="sub">Pick a device and start. Everything returns to normal by itself.</p><div class="modes" id="h-modes"></div></section>`;
-}, async init() { if (!S.modes) S.modes = await get("/api/modes").catch(() => R?.modes || []); set("h-modes", modesHTML(true)); },
-update() {
+  <section class="panel"><h2>For the whole home</h2><p class="sub">One at a time. Everything returns to normal by itself.</p><div class="modes" id="h-all"></div></section>
+  <section class="panel"><h2>For one device</h2><p class="sub">Pick the device and start.</p><div class="modes" id="h-modes"></div></section>
+  <section class="cols"><div class="panel"><h2>People</h2><p class="sub">Say whose device is whose on the Devices page.</p><div class="rows" id="h-people"></div></div>
+    <div class="panel"><h2>Wi-Fi</h2><p class="sub">Changed safely: if nobody confirms on the new network within three minutes, the old name and password come back.</p><div id="h-wifi"></div></div></section>
+  <section class="panel"><h2>Who's online</h2><p class="sub">What each device is doing right now.</p><div class="devgrid" id="h-devs"></div></section>`;
+}, async init() {
+  ["ready", "people", "wifi"].forEach(k => { S.moreT[k] = 0; });
+  if (!S.modes) S.modes = await get("/api/modes").catch(() => R?.modes || []);
+  $("h-wd").onchange = (e) => { S.willDev = e.target.value; S.moreT.ready = 0; render(); };
+  set("h-modes", modesHTML(true));
+  set("h-all", allModesHTML());
+}, async update() {
   const s = S.state, g = s.grade?.overall?.grade || "–";
   const gEl = $("h-grade"); gEl.textContent = g; gEl.style.setProperty("--c", `var(${gradeColor(g)})`);
   const busy = s.devices.filter(d => d.flows).length;
   const head = {"A+": "Your internet is smooth", A: "Your internet is smooth", B: "Mostly smooth", C: "Some lag while big downloads run", D: "Laggy right now", F: "Very laggy right now"}[g] || "Checking your connection";
-  txt("h-head", head);
-  txt("h-why", `${s.grade?.overall?.text || ""} ${busy} device${busy === 1 ? " is" : "s are"} using the internet. ${s.paused ? "Smart sharing is paused." : "Smart sharing is on and adjusts by itself."}`);
+  const ln = s.estimator?.down, plan = s.config.nominal_down_mbit, slow = ln && ln.line_kbit && ln.line_seen >= 2 && ln.line_kbit < 700 * plan;
+  txt("h-head", slow ? "The provider's line is slow right now" : head);
+  txt("h-why", `${slow ? `It carries ${Math.round(ln.line_kbit / 1000)} of ${plan} Mbit/s at the moment. ` : ""}${s.grade?.overall?.text || ""} ${busy} device${busy === 1 ? " is" : "s are"} using the internet. ${s.paused ? "Smart sharing is paused." : "Smart sharing is on and adjusts by itself."}`);
   const ls = activeLeases();
   set("h-leases", ls.length ? ls.map(i => leaseHTML(i, true)).join("") : `<p class="empty">Nothing is prioritised. <a href="#boost">Prioritise a device</a> for a call or a game.</p>`);
   set("h-devs", devices().map(deviceCard).join(""));
@@ -1322,7 +1565,44 @@ update() {
     <div style="flex:1;min-width:200px"><b>${esc(o.reason)}</b><div class="small muted">Prioritise ${esc(o.device)} for an hour? Nothing changes unless you say yes.</div></div>
     <button class="btn" type="button" data-offer="${esc(o.id)}">Yes, prioritise</button><button class="btn quiet" type="button" data-offer-no="${esc(o.id)}">Not now</button></div></section>`).join(""));
   const ms = $("h-modes"); if (ms && ms.querySelector("select")?.options.length !== devices().length) set("h-modes", modesHTML(true));
+  set("h-all", allModesHTML());
+  const [rd, pp, wf] = await Promise.all([more("ready", "/api/ready" + (S.willDev ? "?device=" + encodeURIComponent(S.willDev) : ""), 8), more("people", "/api/people", 5), more("wifi", "/api/wifi", 10)]);
+  if (!$("h-will")) return;
+  if (rd) {
+    if (S.willDev == null && rd.me) { S.willDev = rd.me; S.moreT.ready = 0; }
+    const o = `<option value="">a device near the router</option>` + devices().map(d => `<option value="${esc(d.ip)}">${esc(d.name || d.ip)}${d.ip === rd.me ? " (this one)" : ""}</option>`).join(""), sel = $("h-wd");
+    if (sel._o !== o) { sel.innerHTML = o; sel._o = o; }
+    sel.value = S.willDev || "";
+    set("h-will", rd.answers.map(a => `<div><b>${esc(a.title)}</b><span class="state ${(WILL[a.answer] || WILL.no)[0]}">${(WILL[a.answer] || WILL.no)[1]}</span><small>${esc(a.answer === "yes" && a.key !== "upload_1gb" ? "" : [a.why, ...(a.fix || [])].filter(Boolean).join(". "))}</small></div>`).join(""));
+  } else set("h-will", `<div><small>Not available in this recording.</small></div>`);
+  set("h-people", (pp?.people || []).length ? pp.people.map(p => `<div><span><b>${esc(p.name)}</b><small>${p.devices.map(d => esc(d.name || d.ip)).join(", ")}${p.today_bytes ? ` · ${(p.today_bytes / 1e9).toFixed(1)} GB today` : ""}${p.paused ? " · <b>paused</b>" : p.boost ? " · prioritised" : ""}</small></span>
+    <span class="hstack"><button class="btn small" type="button" data-pboost="${esc(p.name)}" ${p.paused || p.boost ? "disabled" : ""}>Boost 1 h</button><button class="btn small quiet" type="button" data-ppause="${esc(p.name)}" data-on="${p.paused ? 1 : 0}">${p.paused ? "Resume" : "Pause"}</button></span></div>`).join("") : `<p class="empty">Nobody is named yet.</p>`);
+  const nets = wf?.networks || [];
+  set("h-wifi", (wf?.waiting_for_confirmation ? `<div class="banner warn"><b>New Wi-Fi settings are on trial.</b> If this device is on the new network, keep them.<div class="hstack" style="margin-top:8px"><button class="btn primary small" type="button" id="wf-keep">Keep them</button><button class="btn small" type="button" id="wf-undo">Go back now</button></div></div>` : "")
+    + (nets.length ? `<div class="rows">${nets.map(n => `<div><span><b>${esc(n.ssid)}</b><small>${esc(n.band)}${n.on ? "" : ", switched off"}${n.password_set ? "" : ", open: anybody can join"}</small></span></div>`).join("")}</div><button class="btn" type="button" id="wf-edit" style="margin-top:8px">Change name or password</button>` : `<p class="empty">This router has no Wi-Fi of its own.</p>`));
 }};
+function allModesHTML() {
+  const on = activeLeases().find(i => (i.target || "").startsWith("all:"));
+  return (S.modes || []).filter(m => m.needs_device === false).map(m => `<div class="mode"><b>${esc(m.name)}</b><p>${esc(m.text)}</p>
+    <div class="hstack">${on && on.target === m.target ? `<span class="tag boost">on, ${hm(on.remaining_s)} left</span><button class="btn small" type="button" data-cancel="${esc(on.id)}">End now</button>`
+      : `<button class="btn small primary" type="button" data-allmode="${esc(m.id)}">Start for ${durText(m.duration_s)}</button><button class="btn small quiet" type="button" data-allmode="${esc(m.id)}" data-until="tonight">Until tonight</button>`}</div></div>`).join("") || `<p class="empty">Not available here.</p>`;
+}
+function wifiDialog(networks) {
+  return new Promise(res => {
+    const o = $("overlay");
+    o.innerHTML = `<div class="scrim"><form class="dialog" id="wf-f" role="dialog" aria-modal="true" aria-labelledby="wf-h"><h3 id="wf-h">Change the Wi-Fi</h3>
+      <p>Every device has to join again with the new name or password. Leave a field empty to keep it as it is.</p>
+      <label class="f" for="wf-n">Name<input class="t" id="wf-n" maxlength="32" placeholder="${esc(networks[0]?.ssid || "")}" autocomplete="off"></label>
+      <label class="f" for="wf-p">Password, at least 8 characters<input class="t" id="wf-p" type="password" minlength="8" maxlength="63" autocomplete="new-password"></label>
+      <label class="switch small"><input type="checkbox" id="wf-s">Show the password</label>
+      <div class="hstack"><span class="sp"></span><button class="btn quiet" id="wf-no" type="button">Cancel</button><button class="btn primary" type="submit">Change it</button></div></form></div>`;
+    const done = (v) => { o.innerHTML = ""; res(v); };
+    $("wf-n").focus(); $("wf-no").onclick = () => done(null);
+    $("wf-s").onchange = (e) => { $("wf-p").type = e.target.checked ? "text" : "password"; };
+    $("wf-f").onsubmit = (e) => { e.preventDefault(); const b = {}; if ($("wf-n").value.trim()) b.ssid = $("wf-n").value.trim(); if ($("wf-p").value) b.password = $("wf-p").value; done(Object.keys(b).length ? b : null); };
+    o.querySelector(".scrim").addEventListener("keydown", e => { if (e.key === "Escape") done(null); });
+  });
+}
 VIEWS.devices = {title: "Devices", group: "Household", hh: true, build() {
   return `<section class="panel"><h2>Your devices</h2><p class="sub">Give devices names you recognise. If something is in the wrong class, say what it really is: the gateway learns from it.</p><div class="hh-cards" id="d-list"></div></section>`;
 }, update() {
@@ -1336,6 +1616,7 @@ VIEWS.devices = {title: "Devices", group: "Household", hh: true, build() {
         <div style="min-width:0"><b>${esc(d.name || d.ip)}</b><div class="small muted" data-act>${esc(d.activity || "Idle")} · ${esc(d.ip)}</div></div>
         <div class="row2"><label class="f" for="dn-${esc(d.ip)}">Name<input class="t" id="dn-${esc(d.ip)}" value="${esc(d.name || "")}" maxlength="40"></label>
         <label class="f" for="dt-${esc(d.ip)}">Type<select class="t" id="dt-${esc(d.ip)}">${DEVICE_TYPES.map(t => `<option value="${t}" ${t === d.type ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+        <label class="f" for="do-${esc(d.ip)}">Whose<input class="t" id="do-${esc(d.ip)}" value="${esc(d.person || "")}" maxlength="30" placeholder="nobody's"></label>
         <button class="btn small" type="button" data-save="${esc(d.ip)}" style="align-self:end">Save</button></div>
         ${d.flows ? `<div class="row2" style="grid-template-columns:minmax(0,1fr)"><label class="f" for="dx-${esc(d.ip)}">Wrong activity? This is really…<select class="t" id="dx-${esc(d.ip)}" data-fix="${esc(d.ip)}"><option value="">Choose what it is doing</option>${LABELS.map(l => `<option value="${l}">${LABEL_NAME[l]}</option>`).join("")}</select></label></div>` : ""}</div>`).join("");
     }
@@ -1350,7 +1631,7 @@ VIEWS.boost = {title: "Prioritise", group: "Household", hh: true, build() {
 update() { pfSync(); const ls = activeLeases(); set("b-leases", ls.length ? ls.map(i => leaseHTML(i, true)).join("") : `<p class="empty">Nothing is prioritised.</p>`); }};
 
 /* ================================================================== shell */
-const OP_VIEWS = ["monitor", "experience", "traffic", "link", "policy", "prioritise", "experiments", "system"];
+const OP_VIEWS = ["monitor", "why", "experience", "traffic", "link", "health", "policy", "prioritise", "experiments", "system"];
 const HH_VIEWS = ["home", "devices", "boost"];
 function navHTML() {
   const list = S.household ? HH_VIEWS : OP_VIEWS; let g = null, out = "";
@@ -1375,7 +1656,7 @@ function render() {
   if (!s || s.starting) return;
   const c = s.config;
   if (S.household) set("ctx", `Your ${c.nominal_down_mbit} Mbit/s line, shared fairly between everyone at home${S.lab?.lab ? " (lab network)" : ""}`);
-  else set("ctx", `Shaper ${esc(c.backend.toUpperCase())}${c.leaf ? " with " + esc(c.leaf) + " leaves" : ""} on ${esc(c.lan)} and ${esc(c.wan)}, classifier ${esc(c.classifier === "ml" ? "model with rule fallback" : "rules")}${S.lab?.lab ? ", emulated lab network" : ""}`);
+  else set("ctx", `Shaper ${c.backend === "cake" ? "CAKE" : /cake/.test(c.queues || "") ? "HTB with CAKE queues" : "HTB" + (c.leaf ? " with " + esc(c.leaf) + " queues" : "")} on ${esc(c.lan)} and ${esc(c.wan)}, classifier ${esc(c.classifier === "ml" ? "model with rule fallback" : "rules")}${S.lab?.lab ? ", emulated lab network" : ""}`);
   txt("foot-ver", `IntentQoS ${s.version}, running ${hm(s.uptime_s)}`); txt("foot-be", `LAN ${c.lan}, WAN ${c.wan}`);
   const e = s.estimator;
   set("wan", `<span><b>${c.nominal_down_mbit}/${c.nominal_up_mbit}</b>plan, Mbit/s</span><span><b>${mbit(e.down.rate_kbit)}/${mbit(e.up.rate_kbit)}</b>shaping now</span><span><b>${mbit(e.down.achieved_kbit)}/${mbit(e.up.achieved_kbit)}</b>in use</span><span><b>${esc(s.grade?.overall?.grade || "–")}</b>grade</span>`);
@@ -1474,23 +1755,40 @@ document.addEventListener("click", async (e) => {
     return;
   }
   if (b.dataset.mode) return startMode(b.dataset.mode);
-  if (b.dataset.offer) { const r = await send("POST", `/api/offers/${b.dataset.offer}/accept`, {}); toast(r.status === 200 && r.data.ok !== false ? "Prioritised." : (r.data.reason || r.data.error || "Could not start it.")); poll(); return; }
-  if (b.dataset.offerNo) { await send("POST", `/api/offers/${b.dataset.offerNo}/dismiss`, {}); poll(); return; }
-  if (b.id === "nl-go" || b.id === "nl-ok") {
-    const text = $("nl-text").value.trim(); if (!text) return;
-    const r = await send("POST", "/api/intents/parse", {text, confirm: b.id === "nl-ok"});
-    const d = r.data || {};
-    if (b.id === "nl-ok") { set("nl-out", d.ok ? "Done. It ends by itself." : esc(d.reason || d.error || "Not started.")); if (d.ok) { $("nl-text").value = ""; poll(); } return; }
-    set("nl-out", d.ok ? `I understood: <b>${esc(d.understood)}</b> <button class="btn small" type="button" id="nl-ok">Start it</button>` : esc(d.reason || d.error || "I could not understand that."));
+  if (b.dataset.ask) { $("ask-t").value = b.dataset.ask; return askNow(b.dataset.ask); }
+  if (b.id === "ask-no") { set("ask-a", ""); return; }
+  if (b.id === "ask-do") {
+    const a = S.answer?.action, done = {pause: "Paused. It comes back by itself.", resume: "Back online."}[a?.do] || "Done. It ends by itself.";
+    let ok = false;
+    if (a && a.do === "boost") ok = await startBoost(a.body || a.request, done);
+    else if (a) { const r = await send("POST", a.path, a.body); ok = r.status === 200; toast(ok ? done : r.data.error || "That did not work."); S.moreT.people = 0; poll(); }
+    if (ok) { set("ask-a", ""); $("ask-t").value = ""; }
     return;
   }
+  if (b.dataset.longer) { const r = await send("POST", `/api/intents/${b.dataset.longer}/extend`, {minutes: 30}); toast(r.data.ok ? "30 minutes longer." : r.data.reason || r.data.error || "It cannot run longer."); poll(); return; }
+  if (b.dataset.allmode) { const m = S.modes.find(x => x.id === b.dataset.allmode); await startBoost({requester: "household", ...(b.dataset.until ? {until: b.dataset.until} : {})}, `${m.name} is on.`, `/api/modes/${m.id}/activate`); return; }
+  if (b.dataset.pboost) { await startBoost({target: "person:" + b.dataset.pboost, goal: "low_latency", duration_s: 3600, requester: "household"}, `${b.dataset.pboost} is prioritised for an hour.`); S.moreT.people = 0; return; }
+  if (b.dataset.ppause) {
+    const on = b.dataset.on === "1", who = b.dataset.ppause;
+    if (!on && !(await ask(`Pause ${who}'s internet?`, "All devices of this person lose the internet for an hour, or until you resume it.", "Pause for an hour"))) return;
+    const r = await send("POST", `/api/people/${encodeURIComponent(who)}/${on ? "resume" : "pause"}`, on ? {} : {minutes: 60});
+    toast(r.status === 200 ? (on ? `${who} is online again.` : `${who} is paused for an hour.`) : r.data.error || "That did not work."); S.moreT.people = 0; poll(); return;
+  }
+  if (b.id === "wf-edit") {
+    const body = await wifiDialog(S.more.wifi?.networks || []); if (!body) return;
+    const r = await send("POST", "/api/wifi/settings", body);
+    toast(r.data.ok ? "Changed. Join the new network on this device and press “Keep them” within three minutes." : r.data.error || "Not changed.", 9000); S.moreT.wifi = 0; poll(); return;
+  }
+  if (b.id === "wf-keep" || b.id === "wf-undo") { const r = await send("POST", `/api/wifi/${b.id === "wf-keep" ? "confirm" : "undo"}`, {}); toast(r.data.ok ? (b.id === "wf-keep" ? "The new settings stay." : "The old name and password are back.") : "Nothing to do."); S.moreT.wifi = 0; poll(); return; }
+  if (b.dataset.offer) { const r = await send("POST", `/api/offers/${b.dataset.offer}/accept`, {}); toast(r.status === 200 && r.data.ok !== false ? "Prioritised." : (r.data.reason || r.data.error || "Could not start it.")); poll(); return; }
+  if (b.dataset.offerNo) { await send("POST", `/api/offers/${b.dataset.offerNo}/dismiss`, {}); poll(); return; }
   if (b.dataset.unsched) { await send("DELETE", "/api/schedules/" + b.dataset.unsched); poll(); return; }
   if (b.dataset.f) { S.flowFilter = b.dataset.f; document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === S.flowFilter)); render(); return; }
   if (b.dataset.dir) { S.polDir = b.dataset.dir; document.querySelectorAll("[data-dir]").forEach(x => x.setAttribute("aria-pressed", x.dataset.dir === S.polDir)); render(); return; }
   if (b.dataset.tab) { S.inspTab = b.dataset.tab; document.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-selected", x.dataset.tab === S.inspTab)); showInspect(); return; }
   if (b.dataset.save) {
     const ip = b.dataset.save, name = $("dn-" + ip).value.trim(), type = $("dt-" + ip).value;
-    const r = await send("PUT", "/api/devices/" + ip, {name, type});
+    const r = await send("PUT", "/api/devices/" + ip, {name, type, person: $("do-" + ip).value.trim()});
     if (r.status === 200) toast(`Saved ${name || ip}.`); else toast(r.data.error || "Not saved.");
     $("d-list")._k = null; poll(); return;
   }
@@ -1511,8 +1809,11 @@ document.addEventListener("click", async (e) => {
   if (b.id === "x-demo") { await send("POST", "/lab/demo", {action: S.lab?.demo?.running ? "stop" : "start"}); S.lab = await get("/lab/status").catch(() => S.lab); render(); return; }
   if (b.id === "x-reset") { await send("POST", "/lab/reset"); toast("All lab traffic stopped and the link is back at the plan rate."); S.lab = await get("/lab/status").catch(() => S.lab); render(); return; }
 });
+document.addEventListener("submit", (e) => { if (e.target.id === "ask-f") { e.preventDefault(); askNow($("ask-t").value.trim()); } });
 document.addEventListener("change", async (e) => {
   const s = e.target;
+  if (s.dataset.wifi) { const r = await send("POST", "/api/wifi", {[s.dataset.wifi]: s.checked}); if (r.status !== 200) { s.checked = !s.checked; toast(r.data.error || "Not changed."); } S.moreT.wifi = 0; return; }
+  if (s.dataset.guard != null) { const r = await send("POST", "/api/guard", {enabled: s.checked}); if (r.status !== 200) { s.checked = !s.checked; toast(r.data.error || "Not changed."); } S.moreT.guard = 0; return; }
   if (s.matches("select.relabel") && s.value) {
     const r = await send("POST", "/api/flows/label", {flow: s.dataset.flow, label: s.value, scope: "app"});
     if (r.status === 200) toast(`Corrected to ${LABEL_NAME[s.value]}. Saved for retraining.`); poll(); return;

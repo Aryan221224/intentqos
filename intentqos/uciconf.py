@@ -8,11 +8,12 @@ UCI is how OpenWrt and prplOS users (and LuCI) configure services; the engine ke
 from __future__ import annotations
 
 import json
+import os
 import shlex
 import subprocess
 import sys
 
-DEFAULT_ROOT = "/usr/lib/intentqos"
+DEFAULT_ROOT = os.environ.get("IQ_LIB") or "/usr/lib/intentqos"        # the version the service script picked
 
 
 def parse_show(text: str) -> dict[str, dict]:
@@ -60,25 +61,28 @@ def to_config(u: dict, root: str = DEFAULT_ROOT) -> dict:
         "interfaces": {"lan": e.get("lan", "br-lan"), "wan": e.get("wan", "wan"),
                        "lan_subnets": lst(e, "lan_subnet", ["192.168.1.0/24"])},
         "link": {"down_mbit": num(e, "down_mbit", 100.0), "up_mbit": num(e, "up_mbit", 20.0)},
-        "estimator": {"enabled": e.get("estimator", "1") == "1", "reflectors": lst(e, "reflector", ["1.1.1.1", "8.8.8.8", "9.9.9.9", "2606:4700:4700::1111", "2001:4860:4860::8888"])},
-        "classifier": {"mode": e.get("classifier", "ml"), "model_path": f"{root}/models/flowclf.iqm",
-                       "overrides_path": "/etc/intentqos/overrides.json", "corrections_path": "/tmp/intentqos/corrections.jsonl"},
-        # capture "ebpf" = kernel flow engine (needs tc with BPF support: opkg install tc-bpf or tc-full + kmod-sched-bpf)
+        "estimator": {"enabled": e.get("estimator", "1") == "1", "reflectors": lst(e, "reflector", ["1.1.1.1", "8.8.8.8", "9.9.9.9", "208.67.220.220", "2606:4700:4700::1111", "2001:4860:4860::8888"])},
+        "classifier": {"mode": e.get("classifier", "ml"), "model_path": f"{root}/models/flowclf.iqm", "apps_path": f"{root}/models/apps.json",
+                       "overrides_path": "/etc/intentqos/overrides.json", "corrections_path": "/tmp/intentqos/corrections.jsonl"},  # nosec B108 -- OpenWrt's own files in /tmp (a RAM disk only root writes to)
+        # capture: auto | helper (never count inside the kernel) | ebpf | python, see config.py
         "capture": {"backend": e.get("capture", "auto"), "helper_path": "/usr/sbin/iq-capture",
                     "bpf_object": f"{root}/" + ("iq-flow-eb.bpf.o" if sys.byteorder == "big" else "iq-flow.bpf.o")},
         "enforce": {"backend": e.get("backend", "auto"), "nat": e.get("nat", "1") == "1",
                     "l4s": e.get("l4s", "1") == "1", "flow_offload": e.get("flow_offload", "off")},
         "outcome": {"enabled": e.get("outcome", "1") == "1"},
-        "identity": {"dhcp_hook_path": "/tmp/intentqos/dhcp.jsonl"},
+        "identity": {"dhcp_hook_path": "/tmp/intentqos/dhcp.jsonl"},  # nosec B108 -- OpenWrt's own files in /tmp (a RAM disk only root writes to)
         "cellular": {"enabled": e.get("cellular", "0") == "1"},
         "failover": {"enabled": e.get("failover", "1") == "1"},
+        "usp": {"enabled": e.get("usp", "0") == "1", "socket": e.get("usp_socket", "/var/run/usp/broker_controller_path"), "share_apps": e.get("usp_share_apps", "0") == "1"},
+        "guard": {"enabled": e.get("guard", "0") == "1"},
+        "wifi": {"turns": e.get("wifi_turns", "1") == "1", "control": e.get("wifi_channel", "0") == "1"},
         "api": {"listen": e.get("api_listen", "192.168.1.1:8080"),
                 "require_auth": e.get("require_auth", "1") == "1",      # on by default on a router
                 "key_file": "/etc/intentqos/admin.key"},
         "watchdog": {"heartbeat_path": "/var/run/intentqos/heartbeat.json", "timeout_s": num(e, "watchdog_timeout_s", 8.0),
                      "exit_state": e.get("exit_state", "safe")},
         "intents": {"store_path": "/etc/intentqos/intents.json"},
-        "data": {"dir": "/tmp/intentqos", "state_dir": "/etc/intentqos"},
+        "data": {"dir": "/tmp/intentqos", "state_dir": "/etc/intentqos"},  # nosec B108 -- OpenWrt's own files in /tmp (a RAM disk only root writes to)
     }
     if a.get("enabled", "0") == "1":
         cfg["agent"] = {k: a[k] for k in ("controller_url", "claim_code", "release_pubkey", "ca_file", "client_cert", "client_key",

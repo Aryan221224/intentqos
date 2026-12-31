@@ -26,47 +26,40 @@ import copy
 import math
 import time
 
-from . import TIN_BE, TIN_BULK, TIN_INTENT, TIN_NAMES, TIN_VIDEO, TIN_VOICE
+from . import TIN_BE, TIN_NAMES
 from .deltaq import queue_model
+from .intents import covering
+from .needs import split
 from .policy import decide
 from .qoo import score
 
-PRIO = {TIN_INTENT: 0, TIN_VOICE: 0, TIN_VIDEO: 1, TIN_BE: 2, TIN_BULK: 3}
 WEIGHT = {"voip": 3.0, "gaming": 3.0, "video": 3.0, "web": 1.5, "streaming": 1.0, "bulk": 0.5}
 PROTECTED = ("voip", "gaming", "video")
-HEADROOM = (1.15, 1.3, 1.6, 2.0)
-BULK_SHARE = (0.15, 0.25, 1 / 3, 0.5)
+HEADROOM = (1.3, 1.6, 2.0)
+BULK_SHARE = (0.15, 1 / 3, 0.5)
 
 
-def tin_capacity(plan_d: dict, demand_d: dict) -> dict:
-    """kbit/s each tin could get under HTB: its guarantee at least; above that, what higher-priority tins'
-    demand and lower-priority tins' guarantees in use leave over."""
+def tin_capacity(plan_d: dict, demand_d: dict, only=None) -> dict:
+    """kbit/s each class (or those in `only`) could get if it had more to send: what the kernel's class tree gives it
+    while the others keep their demand (needs.split)."""
     R, g = plan_d["rate"], plan_d["guarantee"]
-    out = {}
-    for t in g:
-        used = 0.0
-        for u in g:
-            if u == t:
-                continue
-            if PRIO[u] < PRIO[t] or (PRIO[u] == PRIO[t] and u < t):
-                used += demand_d.get(u, 0.0)
-            else:
-                used += min(demand_d.get(u, 0.0), g[u])
-        out[t] = max(g[t], R - used)
-    return out
+    return {t: split(R, g, {**demand_d, t: 1e12}, plan_d.get("order"), plan_d.get("turns"))[t] for t in (g if only is None else only)}
 
 
-def predict_queues(plan: dict, demand: dict, calib: dict, aqm_ms: float = 5.0) -> dict:
-    """{dir: {tin: (p50_ms, p99_ms, loss)}} predicted for `plan`."""
+def predict_queues(plan: dict, demand: dict, calib: dict, aqm_ms: float = 5.0, only=None) -> dict:
+    """{dir: {tin: (p50_ms, p99_ms, loss)}} predicted for `plan` (for the classes in `only`, default all)."""
     out = {}
     for d in ("down", "up"):
-        cap = tin_capacity(plan[d], demand[d])
+        cap = tin_capacity(plan[d], demand[d], only)
         out[d] = {}
         for t, c in cap.items():
             q = queue_model(demand[d].get(t, 0.0), c, aqm_target_ms=aqm_ms)
             k = calib.get((d, t), 1.0)
             out[d][t] = (q.pct(50) * k, q.pct(99) * k, q.loss)
     return out
+
+
+_TIN = {name: t for t, name in TIN_NAMES.items()}
 
 
 class SafeTuner:
@@ -209,17 +202,17 @@ class OutcomeController:
     def objective_of(self, apps, pred_qoo: dict | None = None, boosted: set | None = None) -> float | None:
         tot = wsum = 0.0
         for i, a in enumerate(apps):
-            w = WEIGHT.get(a["label"], 1.0) * (2.0 if boosted and a["ip"] in boosted else 1.0)
+            w = WEIGHT.get(a["label"], 1.0) * (2.0 if boosted and (a["ip"], a["label"]) in boosted else 1.0)
             q = pred_qoo[i] if pred_qoo is not None else a["qoo"]
             tot += w * q
             wsum += w
         return tot / wsum if wsum else None
 
     def predict_app_qoo(self, apps, plan, demand, cur_q, req) -> list[float]:
-        pq = predict_queues(plan, demand, self.calib)
+        tins = [_TIN.get(a.get("tin"), TIN_BE) for a in apps]
+        pq = predict_queues(plan, demand, self.calib, only=set(tins))
         out = []
-        for a in apps:
-            tin = next((k for k, v in TIN_NAMES.items() if v == a.get("tin")), TIN_BE)
+        for a, tin in zip(apps, tins):
             lat = dict(a.get("latency_ms") or {})
             new = {}
             for p, key in ((50, 0), (99, 1)):
@@ -262,15 +255,15 @@ class OutcomeController:
 
     # ------------------------------------------------------------------ per step
     def step(self, cfg: dict, rates: dict, demand: dict, intents, applied: dict | None, now: float | None = None,
-             estimator=None) -> None:
+             estimator=None, need: dict | None = None) -> None:
         now = time.monotonic() if now is None else now
         if not self.enabled or now - self.last_t < self.period:
             return
         self.last_t = now
         apps = self._apps()
-        boosted = {it.target for it in intents}
+        boosted = {(a["ip"], a["label"]) for a in apps if covering(intents, a["ip"], a["label"])}
         self.objective = self.objective_of(apps, boosted=boosted)
-        prot = [a["qoo"] for a in apps if a["label"] in PROTECTED or a["ip"] in boosted]
+        prot = [a["qoo"] for a in apps if a["label"] in PROTECTED or (a["ip"], a["label"]) in boosted]
         self.worst = min(prot) if prot else None
         self.calibrate(applied, demand)
         if self.tuner is not None and estimator is not None:
@@ -287,12 +280,12 @@ class OutcomeController:
             for bs in BULK_SHARE:
                 c = copy.copy(cfg)
                 c["policy"] = {**cfg["policy"], "realtime_headroom": h, "remainder_bulk_share": bs}
-                plan = decide(c, rates, demand, intents)
+                plan = decide(c, rates, demand, intents, need)
                 q = self.predict_app_qoo(apps, plan, demand, cur_q, req)
                 val = self.objective_of(apps, q, boosted)
                 # guard: no protected app predicted below the gate limit if it is above it now
                 bad = any(a["qoo"] >= self.gate_min_qoo > qq for a, qq in zip(apps, q)
-                          if a["label"] in PROTECTED or a["ip"] in boosted)
+                          if a["label"] in PROTECTED or (a["ip"], a["label"]) in boosted)
                 if bad or val is None:
                     continue
                 if (h, bs) == (self.theta["realtime_headroom"], self.theta["remainder_bulk_share"]):
@@ -315,8 +308,8 @@ class OutcomeController:
         if not (self.enabled and self.gate_on) or applied is None or self.backend != "htb":
             return None
         apps = self._apps()
-        boosted = {it.target for it in intents}
-        prot = [(i, a) for i, a in enumerate(apps) if a["label"] in PROTECTED or a["ip"] in boosted]
+        boosted = {(a["ip"], a["label"]) for a in apps if covering(intents, a["ip"], a["label"])}
+        prot = [(i, a) for i, a in enumerate(apps) if a["label"] in PROTECTED or (a["ip"], a["label"]) in boosted]
         if not prot:
             return None
         cur_q = self._current_queues()

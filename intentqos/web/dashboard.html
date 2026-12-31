@@ -189,22 +189,108 @@ const LANE_NAME = {intent:"Intent",voice:"Voice",video:"Video",besteffort:"Best 
 const LABELS = ["voip","gaming","video","streaming","web","bulk"];
 const LABEL_TIN = {voip:"voice",gaming:"voice",video:"video",streaming:"besteffort",web:"besteffort",bulk:"bulk"};
 const LABEL_NAME = {voip:"Voice call",gaming:"Gaming",video:"Video call",streaming:"Streaming",web:"Browsing",bulk:"Bulk transfer"};
-let state = null, hist = [], lastT = 0, token = null;
-try { token = sessionStorage.getItem("iq-token"); } catch (e) {}
+/* iq-auth begin: signs every request to the router, so its key is never sent (intentqos/apiauth.py is the other side).
+   SHA-256 is written out because browsers switch their own (crypto.subtle) off on plain-HTTP pages. */
+const IQAuth = (() => {
+  const K = new Uint32Array(64), H0 = new Uint32Array(8), enc = new TextEncoder();
+  const frac = (x) => ((x - Math.floor(x)) * 4294967296) >>> 0;
+  for (let n = 2, i = 0; i < 64; n++) {
+    let prime = true;
+    for (let d = 2; d * d <= n; d++) if (n % d === 0) { prime = false; break; }
+    if (prime) { if (i < 8) H0[i] = frac(Math.sqrt(n)); K[i++] = frac(Math.cbrt(n)); }
+  }
+  const rot = (x, n) => (x >>> n) | (x << (32 - n));
+  function sha256(m) {
+    const len = m.length, p = new Uint8Array(((len + 72) >> 6) << 6), v = new DataView(p.buffer), h = H0.slice(), w = new Uint32Array(64);
+    p.set(m); p[len] = 128; v.setUint32(p.length - 8, Math.floor(len / 536870912)); v.setUint32(p.length - 4, len << 3);
+    for (let o = 0; o < p.length; o += 64) {
+      for (let i = 0; i < 16; i++) w[i] = v.getUint32(o + 4 * i);
+      for (let i = 16; i < 64; i++) {
+        const a = w[i - 15], b = w[i - 2];
+        w[i] = w[i - 16] + (rot(a, 7) ^ rot(a, 18) ^ (a >>> 3)) + w[i - 7] + (rot(b, 17) ^ rot(b, 19) ^ (b >>> 10));
+      }
+      let [a, b, c, d, e, f, g, k] = h;
+      for (let i = 0; i < 64; i++) {
+        const t1 = (k + (rot(e, 6) ^ rot(e, 11) ^ rot(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+        const t2 = ((rot(a, 2) ^ rot(a, 13) ^ rot(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+        k = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      [a, b, c, d, e, f, g, k].forEach((x, i) => { h[i] += x; });
+    }
+    const out = new Uint8Array(32), dv = new DataView(out.buffer);
+    h.forEach((x, i) => dv.setUint32(4 * i, x));
+    return out;
+  }
+  const join = (a, b) => { const r = new Uint8Array(a.length + b.length); r.set(a); r.set(b, a.length); return r; };
+  function hmac(key, msg) {
+    const k = new Uint8Array(64); k.set(key.length > 64 ? sha256(key) : key);
+    return sha256(join(k.map((x) => x ^ 0x5c), sha256(join(k.map((x) => x ^ 0x36), msg))));
+  }
+  const hex = (b) => Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+  const unhex = (s) => new Uint8Array((s.match(/../g) || []).map((x) => parseInt(x, 16)));
+  const sign = (secret, method, path, body, ts, nonce) =>
+    hex(hmac(secret, enc.encode([method, path, ts, nonce, hex(sha256(enc.encode(body || "")))].join("\n"))));
+
+  /* the session: {sid, secret, skew}. It lasts 12 hours; the skew is the router's clock minus ours. */
+  const SLOT = "iq-session";
+  let ses = null;
+  try { ses = JSON.parse(localStorage.getItem(SLOT)); } catch (e) { /* no storage: sign in once per page */ }
+  const keep = () => { try { if (ses) localStorage.setItem(SLOT, JSON.stringify(ses)); else localStorage.removeItem(SLOT); } catch (e) { /* fine */ } };
+  const now = () => Date.now() / 1000;
+  function signed(url, opt) {
+    const u = new URL(url, location.href), method = opt.method || "GET", o = {...opt, headers: {...(opt.headers || {})}};
+    if (ses) {
+      const ts = String(Math.round(now() + ses.skew)), nonce = hex(crypto.getRandomValues(new Uint8Array(8)));
+      o.headers["X-IQ-Auth"] = `s.${ses.sid} ${ts} ${nonce} ${sign(unhex(ses.secret), method, u.pathname + u.search, opt.body, ts, nonce)}`;
+    }
+    return fetch(u.href, o);
+  }
+  return {
+    sha256, hmac, hex, sign,
+    async fetch(url, opt = {}) {
+      let r = await signed(url, opt);
+      if (r.status === 401 && ses) {
+        const d = await r.clone().json().catch(() => ({}));
+        if (d.error === "clock" && d.now) { ses.skew = d.now - now(); keep(); r = await signed(url, opt); }
+      }
+      return r;
+    },
+    async login(base, typed) {
+      const key = enc.encode(typed.trim().toUpperCase()), url = new URL(base + "/api/session", location.href).href;
+      for (let i = 0; ; i++) {
+        const c = await (await fetch(url, {cache: "no-store"})).json();
+        if (!c.nonce) return {ok: true};
+        const r = await fetch(url, {method: "POST", headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({nonce: c.nonce, proof: hex(hmac(key, enc.encode("login|" + c.nonce)))})});
+        const d = await r.json().catch(() => ({}));
+        if (r.ok) { ses = {sid: d.sid, secret: hex(hmac(key, enc.encode(`session|${c.nonce}|${d.sid}`))), skew: c.now - now()}; keep(); return {ok: true}; }
+        if (!d.retry || i) return {ok: false, error: d.error || "That key was not accepted."};
+      }
+    },
+    async logout(base) {
+      if (ses) await signed(base + "/api/session", {method: "DELETE"}).catch(() => {});
+      ses = null; keep();
+    },
+  };
+})();
+/* iq-auth end */
+let state = null, hist = [], lastT = 0;
 
 const $ = (id) => document.getElementById(id);
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const mbit = (k) => (k/1000).toFixed(k >= 10000 ? 0 : 1);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
+async function signIn() {
+  const t = prompt("Router key (on the router: /etc/intentqos/admin.key):");
+  if (!t) return false;
+  const r = await IQAuth.login("", t);
+  if (!r.ok) $("status").textContent = r.error;
+  return r.ok;
+}
 async function api(method, path, body) {
-  const h = {"Content-Type":"application/json"};
-  if (token) h.Authorization = "Bearer " + token;
-  const r = await fetch(path, {method, headers:h, body: body ? JSON.stringify(body) : undefined});
-  if (r.status === 401) {
-    const t = prompt("This gateway needs its API token to make changes:");
-    if (t) { token = t; try { sessionStorage.setItem("iq-token", t); } catch (e) {} return api(method, path, body); }
-  }
+  const r = await IQAuth.fetch(path, {method, headers: {"Content-Type":"application/json"}, body: body ? JSON.stringify(body) : undefined});
+  if (r.status === 401 && await signIn()) return api(method, path, body);
   return {status:r.status, data: await r.json().catch(() => ({}))};
 }
 
@@ -311,15 +397,18 @@ function render() {
     const t = new Date(ev.t*1000).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false});
     return `<li><time>${t}</time><span class="${esc(ev.level)}">${esc(ev.msg)}</span></li>`;
   }).join("");
-  const bad = s.estimator.blind ? "Delay reflectors are not answering. Rates are held at or below the base rate until they return." : "";
+  const bad = s.estimator.deaf ? "Nobody answers the delay probes on this line, although the internet works. The speed stays fixed." : s.estimator.blind ? "Delay reflectors are not answering. Rates are held at or below the base rate until they return." : "";
   $("banner").style.display = bad ? "block" : "none"; $("banner").textContent = bad;
   charts();
 }
 
+let asked = false;
 async function poll() {
   try {
-    const r = await fetch("/api/state"); state = await r.json();
-    const h = await fetch("/api/history?since=" + lastT); const rows = await h.json();
+    const r = await IQAuth.fetch("/api/state");
+    if (r.status === 401) { if (!asked) { asked = true; if (await signIn()) return poll(); } return; }
+    state = await r.json();
+    const h = await IQAuth.fetch("/api/history?since=" + lastT); const rows = await h.json();
     if (rows.length) { hist = hist.concat(rows).slice(-1200); lastT = rows[rows.length-1].t; }
     render();
   } catch (e) { $("status").textContent = "Cannot reach the gateway. Retrying…"; }

@@ -16,6 +16,8 @@ from __future__ import annotations
 import os
 import time
 
+from .intents import covering
+
 OFFER_LABELS = ("voip", "video", "gaming")
 OFFER_TTL_S = 300.0
 QUIET_S = 1800.0
@@ -35,10 +37,9 @@ class Offers:
         for k in [k for k, o in self.items.items() if o["expires"] < now or o["state"] != "open"]:
             if self.items[k]["expires"] < now - 3600:
                 self.items.pop(k, None)
-        leased = {it.target for it in intents}
         heavy = sum(1 for d in devices if d.get("elastic"))
         busy_line = (est is not None and getattr(est, "enabled", False) and
-                     (est.down.load >= 0.7 or est.down.state in ("bloat", "probe")))
+                     (est.down.load >= 0.7 or est.down.state in ("bloat", "check")))
         made = []
         live = set()
         for a in apps:
@@ -49,14 +50,14 @@ class Offers:
             if (a.get("kbit_down") or 0) < need_d or (a.get("kbit_up") or 0) < need_u:
                 continue                              # probes and pings, not a call or a game
             live.add((ip, label))
-            if now - self.since.setdefault((ip, label), now) < MIN_AGE_S or ip in leased:
+            if now - self.since.setdefault((ip, label), now) < MIN_AGE_S or covering(intents, ip, label):
                 continue
             if now - self.last_by_device.get(ip, -1e9) < QUIET_S:
                 continue
             slipping = a.get("qoo") is not None and a["qoo"] < 80
             if not (busy_line or heavy >= 1 or slipping):
                 continue
-            why = ("its call quality is slipping" if slipping else
+            why = ("it is getting worse" if slipping else
                    "the line is busy" if busy_line else "another device is downloading")
             kind = {"voip": "call", "video": "video call", "gaming": "game"}[a["label"]]
             oid = os.urandom(4).hex()

@@ -99,13 +99,45 @@ def flow_features(f: Flow, now: float) -> list[float]:
     ]
 
 
-def recent_rates(f: Flow) -> tuple[float, float]:
-    """(kbit/s up, kbit/s down) over the recent windows -- used for demand estimation."""
-    recent = list(f.hist)[-RECENT_WINDOWS:]
-    if not recent:
-        return 0.0, 0.0
+def _rates(recent: list) -> tuple[float, float]:
     span = len(recent) * WINDOW_S
     return (sum(w.by_up for w in recent) * 8 / span / 1000.0, sum(w.by_dn for w in recent) * 8 / span / 1000.0)
+
+
+def recent_rates(f: Flow) -> tuple[float, float]:
+    """(kbit/s up, kbit/s down) over the recent windows -- used for demand estimation. Asked for many times, added up
+    once per window."""
+    if not f.hist:
+        return 0.0, 0.0
+    last, kept = f.hist[-1], f.meta.get("rates")
+    if kept is None or kept[0] is not last:
+        kept = f.meta["rates"] = (last, _rates(list(f.hist)[-RECENT_WINDOWS:]))
+    return kept[1]
+
+
+def manner(f: Flow) -> tuple[float, float]:
+    """How a connection behaves, in two numbers that pauses do not change: bytes in its busiest window, bytes per packet."""
+    pk = by = top = 0
+    for w in f.hist:
+        b = w.by_up + w.by_dn
+        by += b
+        pk += w.pk_up + w.pk_dn
+        if b > top:
+            top = b
+    return float(top), by / pk if pk else 0.0
+
+
+def long_rate(f: Flow) -> float:
+    """kbit/s down over the last 15 s or so (call once per window): the bitrate of a player that downloads in bursts."""
+    if not f.hist:
+        return 0.0
+    old = f.meta.get("long")
+    if old is None:
+        x = sum(w.by_dn for w in f.hist) * 8 / (max(4, len(f.hist)) * WINDOW_S) / 1000.0
+    else:
+        x = old + (f.hist[-1].by_dn * 8 / WINDOW_S / 1000.0 - old) * WINDOW_S / 15.0
+    f.meta["long"] = x
+    return x
 
 
 def recent_pps(f: Flow, windows: int) -> float:

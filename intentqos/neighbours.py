@@ -31,10 +31,12 @@ import time
 _RTM_GETNEIGH, _NLM_F_REQUEST, _NLM_F_DUMP, _NLMSG_DONE, _NLMSG_ERROR = 30, 0x1, 0x300, 3, 2
 _NDA_DST, _NDA_LLADDR = 1, 2
 _NUD_INCOMPLETE, _NUD_FAILED, _NUD_NOARP = 0x01, 0x20, 0x40
+_NUD_STALE = 0x04                                  # the device answered once; nobody knows whether it is still here
 
 
-def parse_neigh(data: bytes, out: list) -> bool:
-    """Append (ip, mac) from one netlink receive buffer of RTM_NEWNEIGH messages; True when the dump is done."""
+def parse_neigh(data: bytes, out: list, fresh: set | None = None) -> bool:
+    """Append (ip, mac) from one netlink receive buffer of RTM_NEWNEIGH messages; True when the dump is done.
+    `fresh` collects the addresses that answered just now."""
     off = 0
     while off + 16 <= len(data):
         ln, ty, _fl, _seq, _pid = struct.unpack_from("IHHII", data, off)
@@ -54,11 +56,13 @@ def parse_neigh(data: bytes, out: list) -> bool:
             dst, ll = a.get(_NDA_DST), a.get(_NDA_LLADDR)
             if dst and ll and len(ll) == 6 and fam in (socket.AF_INET, socket.AF_INET6):
                 out.append((socket.inet_ntop(fam, dst), ":".join(f"{b:02x}" for b in ll)))
+                if fresh is not None and not state & _NUD_STALE:
+                    fresh.add(out[-1][0])
         off += (ln + 3) & ~3
     return False
 
 
-def neigh_netlink() -> list[tuple[str, str]]:
+def neigh_netlink(fresh: set | None = None) -> list[tuple[str, str]]:
     """[(ip, mac)] from the kernel neighbour table, both families, in one dump. Raises OSError."""
     s = socket.socket(socket.AF_NETLINK, socket.SOCK_RAW, 0)    # NETLINK_ROUTE
     try:
@@ -66,14 +70,14 @@ def neigh_netlink() -> list[tuple[str, str]]:
         ndm = struct.pack("BBHiHBB", socket.AF_UNSPEC, 0, 0, 0, 0, 0, 0)
         s.send(struct.pack("IHHII", 16 + len(ndm), _RTM_GETNEIGH, _NLM_F_REQUEST | _NLM_F_DUMP, 1, 0) + ndm)
         out: list = []
-        while not parse_neigh(s.recv(1 << 16), out):
+        while not parse_neigh(s.recv(1 << 16), out, fresh):
             pass
         return out
     finally:
         s.close()
 
 
-def neigh_ip() -> list[tuple[str, str]]:
+def neigh_ip(fresh: set | None = None) -> list[tuple[str, str]]:
     """Fallback: `ip neigh show` (both families)."""
     r = subprocess.run(["ip", "neigh", "show"], capture_output=True, text=True, timeout=3)
     out = []
@@ -81,6 +85,8 @@ def neigh_ip() -> list[tuple[str, str]]:
         p = ln.split()
         if "lladdr" in p and p[-1] not in ("FAILED", "INCOMPLETE"):
             out.append((p[0], p[p.index("lladdr") + 1].lower()))
+            if fresh is not None and p[-1] != "STALE":
+                fresh.add(p[0])
     return out
 
 
@@ -138,19 +144,25 @@ class DeviceKeys:
         self.key_of: dict[str, str] = {}           # ip -> device key
         self.shared_macs = 0                       # MACs with several IPv4 addresses (extenders): not grouped
         self.source = "none"
+        self.fresh: set = set()                    # addresses that answered at the last look
+
+    def answering(self) -> set:
+        """The devices that answered on the network at the last look."""
+        return {self.key(ip) for ip in self.fresh}
 
     def _read(self) -> list[tuple[str, str]]:
         if self.reader is not None:
             return self.reader()
+        self.fresh = set()
         if self.source != "ip":
             try:
-                rows = neigh_netlink()
+                rows = neigh_netlink(self.fresh)
                 self.source = "netlink"
                 return rows
             except OSError:
                 self.source = "ip"                 # e.g. no NETLINK_ROUTE access: use `ip` from now on
         try:
-            return neigh_ip()
+            return neigh_ip(self.fresh)
         except (OSError, subprocess.SubprocessError):
             return []
 

@@ -23,6 +23,7 @@ MANAGED_KEYS: dict[str, tuple] = {
     "policy.floor_fraction.video": ("float", 0.0, 0.3, True),
     "policy.floor_fraction.besteffort": ("float", 0.02, 0.5, True),
     "policy.floor_fraction.bulk": ("float", 0.01, 0.3, True),
+    "policy.floor_fraction.stream": ("float", 0.0, 0.3, True),
     "policy.max_realtime_fraction": ("float", 0.2, 0.8, True),
     "policy.remainder_bulk_share": ("float", 0.1, 0.9, True),
     "policy.max_changes_per_minute": ("int", 10, 600, True),
@@ -41,6 +42,10 @@ MANAGED_KEYS: dict[str, tuple] = {
     "enforce.flow_offload": ("enum", ("off", "software-bulk", "hardware-bulk"), None, False),
     "cellular.enabled": ("bool", None, None, False),
     "weak_labels.fetch_ms365": ("bool", None, None, True),
+    "wifi.control": ("bool", None, None, True),
+    "wifi.turns": ("bool", None, None, True),
+    "healer.enabled": ("bool", None, None, True),
+    "guard.enabled": ("bool", None, None, True),
     "classifier.adaptive_conformal": ("bool", None, None, True),
 }
 
@@ -166,6 +171,16 @@ def apply_live(eng, changes: dict, version: int | None = None, profile: str | No
             eng.outcome.gate_on = bool(v)
         elif k == "weak_labels.fetch_ms365":
             eng.classifier.weak.fetch = bool(v)
+        elif k == "wifi.control":
+            eng.care.air.on = bool(v)
+        elif k in ("healer.enabled", "guard.enabled"):
+            if k == "healer.enabled":
+                eng.care.heal = bool(v)
+            else:
+                eng.care.guard.on = bool(v)
+            eng.care.start()
+        elif k == "wifi.turns":
+            eng.care.air.turns = bool(v)
         elif k == "classifier.adaptive_conformal":
             eng.classifier.adaptive = bool(v)
         applied.append(k)
@@ -184,7 +199,7 @@ def _retarget(eng, d, nominal_kbit: float) -> None:
     d.max = L.get(f"max_fraction_{d.name}", L["max_fraction"]) * nominal_kbit
     d.base = L["start_fraction"] * nominal_kbit
     d.rate = min(max(d.rate, d.min), d.max)
-    d.bloat_rate = None
+    d.cap, d.climb = None, 0
 
 
 class UsageMeter:

@@ -82,7 +82,7 @@ class DeviceRegistry:
     def get(self, ip: str) -> dict:
         return self.data.get(ip, {"name": "", "type": "other"})
 
-    def set(self, ip: str, name: str | None, typ: str | None) -> dict:
+    def set(self, ip: str, name: str | None, typ: str | None, person: str | None = None) -> dict:
         with self.lock:
             d = dict(self.get(ip))
             if name is not None:
@@ -91,9 +91,22 @@ class DeviceRegistry:
                 if typ not in DEVICE_TYPES:
                     raise ValueError(f"type must be one of {DEVICE_TYPES}")
                 d["type"] = typ
+            if person is not None:
+                d["person"] = str(person).strip()[:30]
             self.data[ip] = d
             self._save()
             return d
+
+    def people(self) -> list[str]:
+        return sorted({d["person"] for d in self.data.values() if d.get("person")}, key=str.lower)
+
+    def owners(self) -> dict[str, list[str]]:
+        """person -> their devices."""
+        return {p: self.of(p) for p in self.people()}
+
+    def of(self, person: str) -> list[str]:
+        """The devices of one person."""
+        return [ip for ip, d in self.data.items() if person and d.get("person", "").lower() == person.strip().lower()]
 
     def update(self, ip: str, **fields) -> dict:
         with self.lock:
@@ -154,6 +167,15 @@ MODES = [
     {"id": "big-upload", "name": "Finish an upload", "goal": "throughput", "priority": 1, "duration_s": 1800,
      "demand_down_kbit": 500, "demand_up_kbit": 6000, "needs_device": True,
      "text": "Gives one device's upload a guaranteed share for a while."},
+    # for the whole home: one at a time, nobody's boost minutes are used
+    {"id": "calls-first", "name": "Calls first", "target": "all:calls", "duration_s": 3 * 3600, "needs_device": False,
+     "text": "Every call in the home comes first, and the line keeps a little air."},
+    {"id": "games-first", "name": "Games first", "target": "all:games", "duration_s": 3 * 3600, "needs_device": False,
+     "text": "Lowest delay for every game. Downloads run a little slower."},
+    {"id": "films-first", "name": "Films first", "target": "all:films", "duration_s": 3 * 3600, "needs_device": False,
+     "text": "Every TV keeps its picture quality, even if that takes more than its share."},
+    {"id": "work-first", "name": "Work first", "target": "all:work", "duration_s": 3 * 3600, "needs_device": False,
+     "text": "Laptops and desktops come first for calls and pages."},
 ]
 
 
@@ -245,9 +267,13 @@ class ProcStats:
         self.t = time.monotonic()
         self.cpu = sum(os.times()[:2])
         self.pct = 0.0
+        self.last: dict | None = None
 
     def sample(self) -> dict:
-        now, cpu = time.monotonic(), sum(os.times()[:2])
+        now = time.monotonic()
+        if self.last and now - self.t < 1.9:
+            return self.last
+        cpu = sum(os.times()[:2])
         if now - self.t >= 1.0:
             self.pct = (cpu - self.cpu) / (now - self.t) * 100.0
             self.t, self.cpu = now, cpu
@@ -259,7 +285,8 @@ class ProcStats:
                         rss = int(line.split()[1]) / 1024.0
         except OSError:
             pass
-        return {"cpu_pct": round(self.pct, 1), "rss_mb": round(rss, 1), "threads": threading.active_count()}
+        self.last = {"cpu_pct": round(self.pct, 1), "rss_mb": round(rss, 1), "threads": threading.active_count()}
+        return self.last
 
 
 def _cmd(args: list[str], limit: int = 20000) -> str:
@@ -325,7 +352,7 @@ def setup_check(eng) -> list[dict]:
     est = snap.get("estimator", {})
     add("delay reflectors answering", est.get("enabled") is False or (est.get("samples", 0) > 0 and not est.get("blind")),
         ", ".join(f"{r}: {v['recv']}/{v['sent']} ({v['mode']})" for r, v in est.get("reflectors", {}).items())
-        or "estimator disabled", "ICMP timestamp / echo")
+        or "estimator disabled", "ping (ICMP timestamp or echo); a DNS query or a connection where the network lets no ping through")
     cl = eng.classifier.info()
     add("classifier model loaded", cl["model_loaded"] or cl["mode"] == "rules",
         (f"release {(cl.get('model_meta') or {}).get('release') or '?'}, {cl.get('model_runtime') or ''} runtime"

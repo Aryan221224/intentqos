@@ -71,51 +71,46 @@ DEFAULTS: dict = {
     },
     "estimator": {
         "enabled": True,
-        "reflectors": ["1.1.1.1", "8.8.8.8", "9.9.9.9",          # IPv4: ICMP timestamp, echo fallback
+        "reflectors": ["1.1.1.1", "8.8.8.8", "9.9.9.9", "208.67.220.220",       # IPv4: ICMP timestamp, else echo (sqm-autorate lists the last two as giving timestamps)
                        "2606:4700:4700::1111", "2001:4860:4860::8888"],   # IPv6 (ICMPv6 echo), used when the router has it
         "method": "icmp-ts",           # icmp-ts (one-way delay per direction) | icmp-echo (RTT only)
         "probe_interval_ms": 100,
+        "core_full": 0.85,             # packets take this much of a core: a queue now may be the router's own
+        "core_room": 0.75,             # below this it has room again: look for more speed as usual
         "tick_ms": 200,
         "bloat_threshold_ms": 15.0,    # delay rise over baseline that counts as bufferbloat
         "bloat_window_ms": 400,        # bloat = the MINIMUM delay rise over this window exceeds the threshold
         "bloat_min_samples": 3,        # ... and the window holds at least this many samples
-        "decrease_factor": 0.15,       # on bloat: new rate = achieved x (1 - f), f >= this ...
-        "max_decrease_factor": 0.50,   # ... and <= this,
-        "drain_target_ms": 1500,       # f = queue delay / drain_target, so big queues drain fast
-        "increase_step_fraction": 0.015,  # per tick, multiplicative, when loaded and healthy
-        "increase_min_step_fraction": 0.005,  # ... but at least this fraction of max rate per tick
-        "slow_step_fraction": 0.003,   # within 10 % of the last bloat point: probe gently (~1.2 %/s)
+        "surge_ms": 45.0,              # two samples in a row this far above normal while busy: act now, do not wait for the window
+        "drain_ms": 500,               # on a queue: send enough below the line that it is empty after about this long ...
+        "settle_fraction": {"down": 0.95, "up": 0.95},  # ... then shape at this share of the line speed the queue showed
+        "patience_s": 4.0,             # wait this long before looking for more; doubled (to 32 s) each time the speed is confirmed
+        "climb_start": 0.004,          # looking for more: first steps per tick (they grow by a fifth each tick) ...
+        "climb_max": 0.05,             # ... up to this
+        "climb_queue_ms": 5.0,         # while looking for more, this much queue is already the answer
         "high_load": 0.75,
         "low_load": 0.40,
-        "refractory_ms": 750,          # minimum hold between decreases; extended to (delay / decrease_factor),
-                                       # the time the queue we found needs to drain
         "increase_hold_ms": 2000,      # after a decrease, hold increases for this long
         "baseline_alpha_up": 0.002,    # slow upward drift of the unloaded delay baseline
         "baseline_alpha_down": 0.25,   # fast downward correction
-        "shift_min_cuts": 3,           # path-shift check: after this many consecutive cuts with a flat delay ...
-        "shift_delta_keep": 0.7,       # ... (each still >= 70 % of the first) ...
-        "shift_streak_gap_s": 15.0,    # ... no more than this apart ...
-        "drain_probe_ms": 800,         # ... hold the shaper at its floor this long so any queue drains,
         "blind_backoff_load": 0.5,     # probes silent while we push at least this share of the rate: a queue too
         "blind_backoff": 0.3,          # ... deep for replies to return (a failover to a slower line). Cut by this
         "blind_floor_fraction": 0.3,   # ... every 2 s, not below this share of the base rate
         "path_change_fraction": 0.3,   # WAN gateway changed: restart at this share of the base rate, new baselines
-        "drain_probe_read_ms": 300,    # ... read the delay over the end of the hold: still high = longer path
-        "drain_probe_every_s": 20.0,   # at most one drain probe per direction in this period
-        "shift_min_ms": 5.0,          # after the drain hold, a residual delay above this is the path itself
-        "shift_max_ms": 100.0,        # a "longer path" above this is treated as a queue still draining
-        "drain_probe_retry_s": 4.0,   # ... and the probe may run again this soon
         "deep_queue_ms": 100.0,       # a queue this deep: cut to what the line delivered, however little
         "drift_quiet_s": 30.0,        # drift back toward the plan rate only this long after the last queue
     },
     "capture": {
-        "backend": "auto",             # auto: native helper (router/iq-capture) when present, else Python;
-                                       # ebpf: kernel flow engine (iq-capture -e + iq-flow.bpf.o, tc with libbpf)
+        "backend": "auto",             # auto: native helper (router/iq-capture) when present, else Python; where the
+                                       # LAN is a bridge the counting then moves into the kernel (iq-flow.bpf.o: Linux
+                                       # 6.6+, or kmod-sched-bpf) if it counts the same as the helper's packet ring.
+                                       # ebpf: that on any LAN interface | helper: packet ring only | python
         "helper_path": "",
         "bpf_object": "",              # iq-flow.bpf.o; default: router/ next to the engine or /usr/lib/intentqos
     },
     "classifier": {
         "mode": "ml",                  # ml | rules  (ml falls back to rules if no model is present)
+        "apps_path": "models/apps.json",      # who owns which internet address (scripts/build_apps.py)
         "model_path": "models/flowclf.iqm",   # pure-Python router format (ml/export_model.py)
         "conformal_alpha": 0.10,       # 90% coverage prediction sets; abstain when the set has >1 class
         "commit_ticks": 2,             # a new label must persist N ticks before it moves a flow (anti-flap)
@@ -141,26 +136,28 @@ DEFAULTS: dict = {
     "policy": {
         "tick_ms": 500,
         "adaptive_shares": True,
-        "floor_fraction": {"voice": 0.05, "video": 0.05, "besteffort": 0.10, "bulk": 0.05},
+        "floor_fraction": {"voice": 0.05, "video": 0.05, "stream": 0.05, "besteffort": 0.10, "bulk": 0.05},
         "realtime_headroom": 1.3,      # reserve measured realtime demand x headroom
         "max_realtime_fraction": 0.60,
         "remainder_bulk_share": 1 / 3,  # what is left after floors and realtime: bulk gets this share, best effort the rest
         "max_rate_increase_per_tick": 0.15,
-        "max_rate_decrease_per_tick": 0.50,
-        "max_changes_per_minute": 90,
+        "max_rate_decrease_per_tick": 0.85,  # cutting is the safe direction: a line that drops to a fifth is followed at once
+        "max_changes_per_minute": 180,
         "apply_threshold": 0.05,       # skip tc updates smaller than 5 % (hysteresis)
         "starvation_s": 3.0,           # a tin with backlog but no service for this long => rollback
         "safe_fraction": 0.85,         # the known-safe baseline shapes at 85 % of nominal, one fair class
     },
     "enforce": {
-        "backend": "auto",             # auto | cake | htb
+        "backend": "auto",             # auto (class tree, else CAKE) | cake | htb
         "nat": False,                  # set true when the gateway NATs (CAKE nat keyword)
         "mark_dscp": True,             # also write DSCP so Wi-Fi WMM / CAKE diffserv honour the class
         "nft_table": "intentqos",
         "flow_timeout_s": 60,
         "l4s": True,                   # ECT(1) packets get CE marks at 1 ms (fq_codel ce_threshold_selector)
-        "dualpi2": True,               # use DualPI2 on the intent/voice leaves where the kernel has it (6.17+)
+        "host_fair": True,             # CAKE leaves in the class tree: fair per device, then per connection
+        "dualpi2": False,              # DualPI2 (Linux 6.17+) in the L4S class instead of fq_codel with L4S marking
         "cake_mq": True,               # CAKE per hardware queue (Linux 7.0) on multi-queue interfaces
+        "gro_ms": 2.0,                 # packets the network card merges may last this long on the line (0: no limit)
         "flow_offload": "off",         # off | software-bulk | hardware-bulk (research; needs capture.backend=ebpf)
     },
     "outcome": {
@@ -173,14 +170,32 @@ DEFAULTS: dict = {
         "tune_dwell_s": 60.0,
         "tune_safety_min": 60.0,
     },
+    "software": {
+        "slots_dir": "/usr/lib/intentqos-versions",   # updates sent by the operator, each in its own folder
+    },
+    "healer": {
+        "enabled": True,               # look after the router: put back what disappears, restart what hangs, say what needs a person
+    },
+    "guard": {                         # stop traffic to networks known to be run by criminals (public lists, fetched daily)
+        "enabled": False,
+        "urls": [],                    # other lists than the two built in
+    },
+    "usp": {                           # the operator's standard (TR-369): offer our data model to the gateway's USP agent
+        "enabled": False,
+        "socket": "/var/run/usp/broker_controller_path",
+        "endpoint_id": "proto::intentqos",
+        "share_apps": False,           # also what is used at home (App, Lease); otherwise only the line and the router
+    },
     "wifi": {
+        "turns": True,                 # more airtime for a device with a boost or in a call (airwaves.py)
+        "control": False,              # let the router move the Wi-Fi to a better channel at quiet times
         "cvt_max": 0.8,                # Sundaresan et al.: steady packet gaps below this = a bottleneck upstream
         "lan_rtt_ms": 15.0,            # ... and LAN RTT above this = the Wi-Fi is that bottleneck
         "min_pps": 100.0,
     },
     "identity": {
-        "dhcp_hook_path": "/tmp/intentqos/dhcp.jsonl",
-        "leases_path": "/tmp/dhcp.leases",
+        "dhcp_hook_path": "/tmp/intentqos/dhcp.jsonl",  # nosec B108 -- OpenWrt's own files in /tmp (a RAM disk only root writes to)
+        "leases_path": "/tmp/dhcp.leases",  # nosec B108 -- OpenWrt's own files in /tmp (a RAM disk only root writes to)
         "fingerprints_path": "",       # optional {"<option 55 list>": "<type>"} file of verified fingerprints
     },
     "cellular": {
@@ -286,7 +301,7 @@ def parse_value(s: str):
     if low in ("true", "false"):
         return low == "true"
     try:
-        return int(s)
+        return json.loads(s) if s.startswith("[") else int(s)
     except ValueError:
         pass
     try:

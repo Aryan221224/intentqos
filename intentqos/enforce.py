@@ -2,13 +2,15 @@
 
 Two interchangeable, fully inspectable backends:
 
-* CakeBackend -- `cake diffserv4` with per-host isolation (dual-dsthost on the
+* HtbBackend  -- a tree of seven classes (boost / voice / video / TV / pages /
+  low-latency / downloads) with guaranteed rates (what each needs, never below its
+  floor) and borrowing by priority. TV, pages and downloads end in CAKE queues where
+  the kernel has them (fair per device, then per connection), the others in fq_codel;
+  short bfifos on a kernel with neither. The default: only the tree honours
+  guarantees by need, boosts and the low-latency class.
+* CakeBackend -- `cake diffserv4` alone, with per-host isolation (dual-dsthost on the
   LAN side, dual-srchost on the WAN side, optional `nat`). The engine changes
-  only the bandwidth and which tin each flow is in. Preferred on stock kernels.
-* HtbBackend  -- a 5-class HTB tree (intent / voice / video / best-effort /
-  bulk) with guaranteed rates (anti-starvation floors) and borrowing by
-  priority; leaves use fq_codel when the kernel has it, else short bfifos.
-  Lets the policy engine reserve bandwidth for intents explicitly.
+  only the bandwidth and which tin each flow is in. For a kernel without fq_codel.
 
 L4S lane (IntentQoS 2.0). Packets marked ECT(1) come from senders with scalable congestion control
 (L4S, RFC 9330/9331) that want a congestion signal after about a millisecond of queue, not the 5 ms
@@ -34,21 +36,24 @@ from __future__ import annotations
 
 import ipaddress
 import json
+import os
 import re
 import subprocess
 from struct import error as struct_error
 import threading
 import time
 
-from . import TIN_BE, TIN_BULK, TIN_INTENT, TIN_NAMES, TIN_VIDEO, TIN_VOICE
+from . import TIN_BE, TIN_BULK, TIN_INTENT, TIN_L4S, TIN_NAMES, TIN_ORDER, TIN_STREAM, TIN_VIDEO, TIN_VOICE
+from .failover import OWN_MARK
+from .netlink import QueueCounters
 
-TINS = [TIN_INTENT, TIN_VOICE, TIN_VIDEO, TIN_BE, TIN_BULK]
-HTB_CLASSID = {TIN_INTENT: 5, TIN_VOICE: 10, TIN_VIDEO: 20, TIN_BE: 30, TIN_BULK: 40}
-HTB_PRIO = {TIN_INTENT: 0, TIN_VOICE: 0, TIN_VIDEO: 1, TIN_BE: 2, TIN_BULK: 3}
+TINS = [TIN_INTENT, TIN_VOICE, TIN_VIDEO, TIN_STREAM, TIN_BE, TIN_L4S, TIN_BULK]
+HTB_CLASSID = {TIN_INTENT: 5, TIN_VOICE: 10, TIN_VIDEO: 20, TIN_STREAM: 25, TIN_BE: 30, TIN_L4S: 35, TIN_BULK: 40}
+HTB_PRIO = TIN_ORDER
 # CAKE diffserv4 priority-override minors are 1-based in display order: Bulk, Best Effort, Video, Voice
-CAKE_MINOR = {TIN_INTENT: 4, TIN_VOICE: 4, TIN_VIDEO: 3, TIN_BE: 2, TIN_BULK: 1}
-DSCP = {TIN_INTENT: "ef", TIN_VOICE: "ef", TIN_VIDEO: "af41", TIN_BE: "cs0", TIN_BULK: "cs1"}
-MARK_BASE = 0x51000          # marks 0x51000..0x51004 -> tins 0..4 (leaves other mark bits for the firewall)
+CAKE_MINOR = {TIN_INTENT: 4, TIN_VOICE: 4, TIN_VIDEO: 3, TIN_STREAM: 2, TIN_BE: 2, TIN_L4S: 2, TIN_BULK: 1}
+DSCP = {TIN_INTENT: "ef", TIN_VOICE: "ef", TIN_VIDEO: "af41", TIN_STREAM: "af31", TIN_BE: "cs0", TIN_L4S: "cs0", TIN_BULK: "cs1"}
+MARK_BASE = 0x51000          # marks 0x51000..0x51006 -> tins 0..6 (leaves other mark bits for the firewall)
 
 
 class TcError(RuntimeError):
@@ -162,6 +167,10 @@ def qdisc_stats_netlink(dev: str) -> list[dict]:
                     if _TCA_STATS_QUEUE in st:
                         q["qlen"], q["backlog"], q["drops"], q["requeues"], q["overlimits"] = \
                             struct.unpack_from("IIIII", st[_TCA_STATS_QUEUE])
+                    if q["kind"] == "fq_codel" and len(st.get(_TCA_STATS_APP, b"")) >= 32 and _nl_int(st[_TCA_STATS_APP][:4]) == 0:
+                        # struct tc_fq_codel_xstats: type, then the qdisc counters (ecn_mark is the 3rd, ce_mark the 7th)
+                        x = struct.unpack_from("8I", st[_TCA_STATS_APP])
+                        q["ecn_mark"] = x[3] + x[7]
                     if q["kind"] == "cake" and _TCA_STATS_APP in st:
                         x = _nl_attrs(st[_TCA_STATS_APP])
                         tins = _nl_attrs(x.get(_TCA_CAKE_STATS_TIN_STATS, b""))
@@ -261,6 +270,7 @@ def _kbit(x: float) -> str:
 
 class Backend:
     name = "base"
+    counts_drops = False           # does the shaper itself count what its queues throw away of a download?
 
     def __init__(self, lan: str, wan: str, cfg: dict):
         self.lan, self.wan, self.cfg = lan, wan, cfg
@@ -298,33 +308,70 @@ class Backend:
     def l4s_mode(self) -> str:
         return "off"
 
+    def has_l4s_class(self) -> bool:
+        return False
+
+    def leaves(self) -> str:
+        return ""
+
+
+def bridge_ports(dev: str, root: str = "/sys/class/net") -> list[str]:
+    try:
+        return sorted(os.listdir(f"{root}/{dev}/brif"))
+    except OSError:
+        return []
+
+
+def lower_device(dev: str, root: str = "/sys/class/net") -> str | None:
+    """The card underneath a VLAN or PPPoE interface."""
+    try:
+        return next((x[6:] for x in sorted(os.listdir(f"{root}/{dev}")) if x.startswith("lower_")), None)
+    except OSError:
+        return None
+
+
+def can_queue(kind: str) -> bool:
+    """Does this kernel have that queue, with these options? Tried on the loopback interface: the live ones keep theirs
+    (an engine that starts again finds the queues of the last one, or the watchdog's, and they are still in use)."""
+    subprocess.run(["tc", "qdisc", "del", "dev", "lo", "root"], capture_output=True)
+    r = subprocess.run(["tc", "qdisc", "replace", "dev", "lo", "root", "handle", "1:"] + kind.split(), capture_output=True, text=True)
+    subprocess.run(["tc", "qdisc", "del", "dev", "lo", "root"], capture_output=True)
+    return r.returncode == 0
+
 
 class HtbBackend(Backend):
     name = "htb"
 
     L4S_OPTS = "ce_threshold 1ms ce_threshold_selector 0x1/0x3"
-
+    HOST_FAIR = (TIN_STREAM, TIN_BE, TIN_BULK)      # classes where one device could crowd out another
     def __init__(self, lan, wan, cfg, leaf: str | None = None):
         super().__init__(lan, wan, cfg)
-        self.leaf = leaf or ("fq_codel" if self._probe_leaf(lan, "fq_codel") else "bfifo")
-        want_l4s = cfg["enforce"].get("l4s", True)
-        self.l4s = bool(want_l4s and self.leaf == "fq_codel" and self._probe_leaf(lan, "fq_codel " + self.L4S_OPTS))
-        self.dualpi2 = bool(want_l4s and cfg["enforce"].get("dualpi2", True) and self._probe_leaf(lan, "dualpi2"))
+        e = cfg["enforce"]
+        self.leaf = leaf or ("fq_codel" if can_queue("fq_codel") else "bfifo")
+        self.host_leaf = bool(leaf is None and e.get("host_fair", True) and can_queue("cake unlimited besteffort dual-dsthost"))
+        want_l4s = e.get("l4s", True)
+        self.l4s = bool(want_l4s and self.leaf == "fq_codel" and can_queue("fq_codel " + self.L4S_OPTS))
+        self.dualpi2 = bool(want_l4s and e.get("dualpi2", False) and can_queue("dualpi2"))
         self._leaf_limits: dict = {}
-
-    @staticmethod
-    def _probe_leaf(dev: str, kind: str) -> bool:
-        # Test on a temporary handle under a temporary root, then restore nothing (setup() replaces root anyway)
-        r = subprocess.run(["tc", "qdisc", "replace", "dev", dev, "root", "handle", "1:"] + kind.split(),
-                           capture_output=True, text=True)
-        ok = r.returncode == 0
-        subprocess.run(["tc", "qdisc", "del", "dev", dev, "root"], capture_output=True)
-        return ok
+        self._aqm_ms: dict = {"down": {}, "up": {}}   # the queue target in use, per class
+        self._served: dict = {"down": {}, "up": {}}   # what each class got lately (kbit/s, over ten looks)
+        self._most: dict = {}                 # how many packets of calls may wait, per direction ...
+        self._slow: dict = {}                 # ... and the line's speed it goes by (kbit/s)
+        self._merge: dict = {}
+        self.counters = QueueCounters()
 
     def l4s_mode(self) -> str:
         if self.dualpi2:
-            return "dualpi2 on intent/voice, fq_codel ECT(1) marking elsewhere" if self.l4s else "dualpi2 on intent/voice"
+            return "dualpi2 in the L4S class" + (", fq_codel ECT(1) marking for calls" if self.l4s else "")
         return "fq_codel ECT(1) marking at 1 ms" if self.l4s else "off (kernel lacks fq_codel ce_threshold_selector)"
+
+    def has_l4s_class(self) -> bool:
+        return self.l4s or self.dualpi2
+
+    def leaves(self) -> str:
+        """What the classes queue with, in words (console, evidence)."""
+        return ("cake (per device, then per connection)" if self.host_leaf else self.leaf) + \
+               f" for streaming, web and downloads; {self.leaf}{' with L4S marking' if self.l4s else ''} for the rest"
 
     def priority(self, tin: int) -> str:
         return f"1:{HTB_CLASSID[tin]}"
@@ -339,35 +386,67 @@ class HtbBackend(Backend):
 
     @staticmethod
     def _burst(rate_kbit: float) -> int:
-        return max(15140, int(rate_kbit * 1000 / 8 * 0.002))   # >= 2 ms of data at line rate
+        """2 ms of data at the line rate (fewer timer wake-ups), but only two packets on a slow line: 15 kB there
+        would sit in the 4G modem as 60 ms of queue."""
+        return max(3028, int(rate_kbit * 1000 / 8 * 0.002))
 
     # Without fq_codel the leaves are byte FIFOs. To keep their *queueing time* bounded (a poor
     # man's CoDel) each FIFO is re-sized every policy tick to `target` ms at the rate the class is
     # actually being served (max of measured throughput and its guarantee). See tune_leaves().
-    LEAF_TARGET_MS = {TIN_INTENT: 10, TIN_VOICE: 10, TIN_VIDEO: 25, TIN_BE: 20, TIN_BULK: 25}
+    LEAF_TARGET_MS = {TIN_INTENT: 10, TIN_VOICE: 10, TIN_VIDEO: 25, TIN_STREAM: 25, TIN_BE: 20, TIN_L4S: 10, TIN_BULK: 25}
     LEAF_MIN, LEAF_MAX = 3 * 1514, 1_000_000
 
     def _leaf_limit(self, tin: int, service_kbit: float) -> int:
         lim = int(service_kbit * 1000 / 8 * self.LEAF_TARGET_MS[tin] / 1000)
         return max(self.LEAF_MIN, min(self.LEAF_MAX, lim))
 
-    def _leaf_cmd(self, dev: str, tin: int, rate_kbit: float, verb: str = "replace") -> str:
-        cid = HTB_CLASSID[tin]
-        if self.dualpi2 and tin in (TIN_INTENT, TIN_VOICE):
-            return f"qdisc {verb} dev {dev} parent 1:{cid} handle {cid}: dualpi2"
-        if self.leaf == "fq_codel":
-            return f"qdisc {verb} dev {dev} parent 1:{cid} handle {cid}: fq_codel" + (f" {self.L4S_OPTS}" if self.l4s else "")
-        return f"qdisc {verb} dev {dev} parent 1:{cid} handle {cid}: bfifo limit {self._leaf_limit(tin, rate_kbit)}"
+    AQM_MOST_MS = 60.0
 
-    def tune_leaves(self, d: str, served_kbit: dict, guarantee: dict, batch: list | None = None) -> int:
-        """Re-size bfifo leaves to a time target at the class's current service rate."""
+    @classmethod
+    def aqm_target_ms(cls, total_kbit: float, conns: int = 0, served_kbit: float = 0.0) -> float:
+        """CoDel's 5 ms target, stretched to what a packet cannot help waiting, or it would drop from almost empty queues:
+        on a slow line one and a half packets' sending time, and in a class that many connections share four packets of each
+        of them (with fewer on the way a sender cannot tell a loss from the answers that follow it and waits for its timer;
+        CAKE keeps two where it knows its own rate, but under a class tree it does not know it). A file-sharing program with
+        24 connections at 36 Mbit/s needs 32 ms; at 5 ms it lost every fifth packet, after they had used the line."""
+        ms = 1.5 * 1514 * 8 / max(64.0, total_kbit)
+        if conns and served_kbit:
+            ms = max(ms, min(cls.AQM_MOST_MS, 4 * conns * 1514 * 8 / max(64.0, served_kbit)))
+        return max(5.0, round(ms, 1))
+
+    # A camera or a game sends on when less goes out than it makes, and CoDel answers such a sender far too slowly: on a line that had
+    # fallen to 1 Mbit/s the pictures of a call waited five seconds. What waited longer than this is of no use to anybody.
+    LIVE = (TIN_VOICE, TIN_VIDEO)
+    LIVE_MS, LIVE_LEAST = 200.0, 30        # (never fewer packets: a picture comes in one go)
+
+    @classmethod
+    def live_packets(cls, total_kbit: float) -> int:
+        return max(cls.LIVE_LEAST, round(total_kbit * cls.LIVE_MS / (1514 * 8)))
+
+    def _leaf_cmd(self, d: str, tin: int, rate_kbit: float, total_kbit: float, verb: str = "replace", ms: float | None = None,
+                  most: int | None = None) -> str:
+        cid, ms = HTB_CLASSID[tin], ms or self.aqm_target_ms(total_kbit)
+        at = f"qdisc {verb} dev {self.devs[d]} parent 1:{cid} handle {cid}:"
+        if self.dualpi2 and tin == TIN_L4S:
+            return f"{at} dualpi2"
+        if self.host_leaf and tin in self.HOST_FAIR:
+            nat = " nat" if self.cfg["enforce"].get("nat") else ""
+            iso = "dual-dsthost" if d == "down" else "dual-srchost ack-filter"
+            return f"{at} cake unlimited besteffort {iso}{nat} rtt {ms * 20:.0f}ms"
+        if self.leaf == "fq_codel":
+            limit = f"limit {most or self.live_packets(total_kbit)} " if tin in self.LIVE else ""
+            return f"{at} fq_codel {limit}target {ms}ms interval {ms * 20:.0f}ms" + (f" {self.L4S_OPTS}" if self.l4s else "")
+        return f"{at} bfifo limit {self._leaf_limit(tin, rate_kbit)}"
+
+    def tune_leaves(self, d: str, served_kbit: dict, guarantee: dict, batch: list | None = None, conns: dict | None = None) -> int:
+        """Once a second: the queues follow what each class gets and how many connections share it (`conns`)."""
         if self.leaf != "bfifo":
-            return 0
+            return self._tune_aqm(d, guarantee, batch, served_kbit, conns or {})
         dev = self.devs[d]
         cur = self._leaf_limits.setdefault(d, {})
         cmds = []
         for tin in TINS:
-            if self.dualpi2 and tin in (TIN_INTENT, TIN_VOICE):
+            if (self.dualpi2 and tin == TIN_L4S) or (self.host_leaf and tin in self.HOST_FAIR):
                 continue
             svc = max(served_kbit.get(TIN_NAMES[tin], 0.0), guarantee.get(tin, 0.0))
             want = self._leaf_limit(tin, svc)
@@ -382,41 +461,97 @@ class HtbBackend(Backend):
             run(["tc", "-batch", "-"], "\n".join(cmds) + "\n", check=False)
         return len(cmds)
 
+    def _tune_aqm(self, d: str, guarantee: dict, batch: list | None, served: dict, conns: dict) -> int:
+        """The AQM target follows the line (a failover or a deep cut makes it slow) and the crowd in the class, and so does the room
+        for calls (slowly down: half a second at a low rate, to empty a queue at the line, is no slow line)."""
+        total, set_up, cmds = sum(guarantee.values()), self._aqm_ms.setdefault(d, {}), []
+        slow = self._slow[d] = max(total, 0.8 * self._slow.get(d, total))
+        most, had = self.live_packets(slow), self._most.setdefault(d, self.live_packets(total))
+        room = self.leaf == "fq_codel" and abs(most - had) > 0.25 * had
+        if room:
+            self._most[d] = most
+        for t in TINS:
+            name = TIN_NAMES[t]
+            got, avg = served.get(name, 0.0), self._served[d].get(t)
+            avg = self._served[d][t] = got if avg is None else avg + 0.1 * (got - avg)
+            ms = self.aqm_target_ms(total, conns.get(name, 0) if t in self.HOST_FAIR else 0, max(avg, guarantee.get(t, 0.0)))
+            have = set_up.get(t, 5.0)
+            if abs(ms - have) > 0.25 * have or room and t in self.LIVE:
+                set_up[t] = ms
+                cmds.append(self._leaf_cmd(d, t, 0, total, "change", ms, self._most[d]))
+        if batch is not None:
+            batch += cmds
+        else:
+            self.run_batch(cmds)
+        return len(cmds)
+
     @staticmethod
     def run_batch(cmds: list[str]) -> None:
         if cmds:
             run(["tc", "-batch", "-"], "\n".join(cmds) + "\n", check=False)
 
-    def _class_cmds(self, verb: str, dev: str, total: float, g: dict) -> list[str]:
+    def _class_cmds(self, verb: str, dev: str, total: float, plan_d: dict) -> list[str]:
+        g, order, turns, most = plan_d["guarantee"], plan_d.get("order") or HTB_PRIO, plan_d.get("turns") or {}, plan_d.get("most") or {}
         b = self._burst(total)
         cmds = [f"class {verb} dev {dev} parent 1: classid 1:1 htb rate {_kbit(total)} ceil {_kbit(total)} "
                 f"burst {b} cburst {b} quantum 3028"]
         for tin in TINS:
+            # a page is a short burst after a pause: the browsing class may save up 50 ms of the whole line, so that a
+            # page comes at line speed even while downloads run (calls are ahead of it in any case)
+            save = max(b, min(400_000, int(total * 1000 / 8 * 0.05))) if tin == TIN_BE else b
             cmds.append(f"class {verb} dev {dev} parent 1:1 classid 1:{HTB_CLASSID[tin]} htb rate {_kbit(g[tin])} "
-                        f"ceil {_kbit(total)} prio {HTB_PRIO[tin]} burst {b} cburst {b} quantum 3028")
+                        f"ceil {_kbit(min(total, max(g[tin], most.get(tin, total))))} prio {order[tin]} burst {save} cburst {b} "
+                        f"quantum {3028 * turns.get(tin, 1)}")
         return cmds
+
+    # Network cards hand over packets that arrived back to back as one large one (GRO, up to 64 kB): good for the
+    # processor, but on a 20 Mbit/s upload such a parcel takes 26 ms to send, and a call waits behind it. The parcels
+    # are limited to `gro_ms` of the line's time where the traffic comes in (CAKE cuts them up itself, fq_codel does not).
+    MERGE_MAX = 65536
+
+    def _limit_merging(self, rates: dict | None) -> None:
+        ms = float(self.cfg["enforce"].get("gro_ms", 2.0))
+        if ms <= 0 or (rates is None and not self._merge):
+            return
+        way_in = {"down": [self.wan, lower_device(self.wan)], "up": bridge_ports(self.lan) or [self.lan]}
+        for d, devs in way_in.items():
+            n = self.MERGE_MAX if rates is None else int(min(self.MERGE_MAX, max(3028, rates[d] / 8 * ms)))
+            have = self._merge.get(d, self.MERGE_MAX)
+            if n == have or (rates is not None and abs(n - have) < 0.25 * have):
+                continue
+            self._merge[d] = n
+            for dev in filter(None, devs):
+                run(["ip", "link", "set", "dev", dev, "gro_max_size", str(n), "gro_ipv4_max_size", str(n)], check=False)
+
+    def teardown(self) -> None:
+        super().teardown()
+        self._limit_merging(None)
 
     def setup(self, plan: dict) -> None:
         cmds = []
+        self._limit_merging({d: plan[d]["rate"] for d in self.devs})
         for d, dev in self.devs.items():
             run(["tc", "qdisc", "del", "dev", dev, "root"], check=False)
             total = plan[d]["rate"]
             # replace, not add: if the watchdog put its safe HTB back between the delete above and this batch (an engine
             # restarting while the watchdog trips), "add" fails with "Exclusivity flag on" and the engine would not start
             cmds.append(f"qdisc replace dev {dev} root handle 1: htb default {HTB_CLASSID[TIN_BE]} r2q 10")
-            cmds += self._class_cmds("replace", dev, total, plan[d]["guarantee"])
+            cmds += self._class_cmds("replace", dev, total, plan[d])
             cmds.append(f"class replace dev {dev} parent 1: classid 1:{self.PROBE_CLASSID} htb rate 256kbit "
                         f"ceil 10000000kbit prio 0 quantum 1514")
             for tin in TINS:
-                cmds.append(self._leaf_cmd(dev, tin, plan[d]["guarantee"][tin]))
+                cmds.append(self._leaf_cmd(d, tin, plan[d]["guarantee"][tin], total))
+            self._aqm_ms[d] = {t: self.aqm_target_ms(total) for t in TINS}
+            self._most[d], self._slow[d] = self.live_packets(total), total
         run(["tc", "-batch", "-"], "\n".join(cmds) + "\n")
         self._leaf_limits = {d: {t: self._leaf_limit(t, plan[d]["guarantee"][t]) for t in TINS} for d in self.devs}
 
     def apply(self, plan: dict) -> None:
         cmds = []
         for d, dev in self.devs.items():
-            cmds += self._class_cmds("change", dev, plan[d]["rate"], plan[d]["guarantee"])
+            cmds += self._class_cmds("change", dev, plan[d]["rate"], plan[d])
         run(["tc", "-batch", "-"], "\n".join(cmds) + "\n")
+        self._limit_merging({d: plan[d]["rate"] for d in self.devs})
 
     @staticmethod
     def classes(dev: str, stats: bool = False) -> list[dict]:
@@ -444,13 +579,32 @@ class HtbBackend(Backend):
                 return False
         return True
 
+    MAJORS = {int(str(c), 16): TIN_NAMES[t] for t, c in HTB_CLASSID.items()}       # the queue of class 1:40 is "40:"
+
     def stats(self) -> dict:
+        """One question for both directions. What a class sent is what its queue sent, so the queues say it all."""
+        try:
+            got = self.counters.read(tuple(self.devs.values()), self.MAJORS)
+        except (OSError, KeyError, ValueError, struct_error):
+            return self.stats_slowly()
+        out = {}
+        for d, dev in self.devs.items():
+            per = {self.MAJORS[m]: r for m, r in got[dev].items()}
+            out[d] = {"total": {k: sum(r[k] for r in per.values()) for k in ("bytes", "packets", "drops", "backlog", "qlen")} if per else None, "tins": per}
+        return out
+
+    def stats_slowly(self) -> dict:
+        """The classes and the queues asked one device at a time, with tc as the last resort."""
         out = {}
         for d, dev in self.devs.items():
             try:
                 js = self.classes(dev, stats=True)      # netlink first, tc as the fallback
             except (TcError, ValueError):
                 js = []
+            try:
+                leaf = {q["handle"]: q for q in qdisc_stats_netlink(dev)}    # drops, marks and delays happen in the leaves
+            except (OSError, ValueError, struct_error):
+                leaf = {}
             per = {}
             total = None
             for c in js:
@@ -458,6 +612,15 @@ class HtbBackend(Backend):
                 st = c.get("stats", {})
                 rec = {"bytes": st.get("bytes", 0), "packets": st.get("packets", 0), "drops": st.get("drops", 0),
                        "backlog": st.get("backlog", 0), "qlen": st.get("qlen", 0)}
+                q = leaf.get(h.split(":")[-1] + ":")
+                if q and h != "1:1":
+                    rec["drops"] = max(rec["drops"], q.get("drops", 0))
+                    if q.get("tins"):
+                        x = q["tins"][0]
+                        rec.update(avg_delay_us=x.get("avg_delay_us") or 0, peak_delay_us=x.get("peak_delay_us") or 0,
+                                   ecn_mark=x.get("ecn_mark", 0))
+                    elif "ecn_mark" in q:
+                        rec["ecn_mark"] = q["ecn_mark"]
                 if h == "1:1":
                     total = rec
                 for tin, cid in HTB_CLASSID.items():
@@ -469,6 +632,7 @@ class HtbBackend(Backend):
 
 class CakeBackend(Backend):
     name = "cake"
+    counts_drops = True
 
     def __init__(self, lan, wan, cfg, kinds: dict | None = None):
         super().__init__(lan, wan, cfg)
@@ -478,6 +642,9 @@ class CakeBackend(Backend):
     def priority(self, tin: int) -> str:
         return f"1:{CAKE_MINOR[tin]}"
 
+    def leaves(self) -> str:
+        return "cake diffserv4, fair per device, then per connection"
+
     def l4s_mode(self) -> str:
         return "classic marking (CAKE has no L4S mode); ECT(1) flows are still detected"
 
@@ -486,14 +653,17 @@ class CakeBackend(Backend):
         kind = self.kinds.get(d, "cake")
         iso = "dual-dsthost" if d == "down" else "dual-srchost"
         nat = " nat" if self.cfg["enforce"].get("nat") else ""
-        ack = " ack-filter" if d == "up" else ""
+        ack = " ack-filter" if d == "up" else " ingress"      # (ingress: what is dropped has used the line and counts)
         if verb == "change":
             return ["tc", "qdisc", "change", "dev", dev, "root", kind, "bandwidth", _kbit(rate)]
         return ["tc", "qdisc", "replace", "dev", dev, "root", "handle", "1:", kind, "bandwidth", _kbit(rate),
                 "diffserv4", iso] + nat.split() + ack.split()
 
     def setup(self, plan: dict) -> None:
-        for d in self.devs:
+        for d, dev in self.devs.items():
+            # (the kernel replaces a root queue only by one of its own kind)
+            if any(q.get("root") and q.get("kind") != self.kinds.get(d, "cake") for q in tc_json(["tc", "-j", "qdisc", "show", "dev", dev])):
+                run(["tc", "qdisc", "del", "dev", dev, "root"], check=False)
             run(self._qdisc("replace", d, plan[d]["rate"]))
 
     def apply(self, plan: dict) -> None:
@@ -561,6 +731,13 @@ class FlowMarker:
 
     OFFLOAD_MODES = ("off", "software-bulk", "hardware-bulk")
 
+    ACCESS = """  set paused4 { type ipv4_addr ; flags timeout ; }
+  set paused6 { type ipv6_addr ; flags timeout ; }
+  chain iq_access { type filter hook forward priority filter ; policy accept ; }
+"""
+    # looked at for every packet, so they are there only while somebody is paused
+    BLOCK = ("ip saddr @paused4 drop", "ip daddr @paused4 drop", "ip6 saddr @paused6 drop", "ip6 daddr @paused6 drop")
+
     def __init__(self, backend: Backend, cfg: dict, lan_subnets: list[str]):
         self.backend = backend
         self.table = cfg["enforce"]["nft_table"]
@@ -578,16 +755,28 @@ class FlowMarker:
         self.lock = threading.Lock()
         self.lan_subnets = lan_subnets
         self.kernel = None            # HelperCapture in kernel-engine mode: verdicts are applied in tc as well
+        self.quiet = False            # a no-QoS test window: no marks, but a paused device stays paused
+        self.paused: dict[str, float | None] = {}        # address: until when (None: until somebody lets it on again)
 
-    def setup(self) -> None:
+    def setup(self, marks: bool = True) -> None:
         run(["nft", "delete", "table", "inet", self.table], check=False)
-        prio_rules, dscp_rules = [], []
-        for tin in TINS:
-            m = MARK_BASE + tin
-            prio_rules.append(f"    meta mark 0x{m:x} meta priority set {self.backend.priority(tin)}")
-            if self.mark_dscp:
-                dscp_rules.append(f"    meta mark 0x{m:x} ip dscp set {DSCP[tin]}")
-                dscp_rules.append(f"    meta mark 0x{m:x} ip6 dscp set {DSCP[tin]}")
+        self.quiet = not marks
+        self.paused.clear()
+        if self.quiet:
+            run(["nft", "-f", "-"], f"table inet {self.table} {{\n{self.ACCESS}}}\n")
+            self.current.clear()
+            if self.kernel:
+                self.kernel.clear_verdicts()
+            return
+        # Every forwarded packet goes through here, so there is one look-up per question and no list of comparisons:
+        # by IP version, by connection (what the engine decided), by class. Some 700 instructions a packet instead of 2,100
+        # (counted: systemsim/openwrt-one/instructions.py). The queue is chosen here too: nothing after this hook changes it.
+        lanes = []
+        for ip, fam in (("ip", 4), ("ip6", 6)):
+            for tin in TINS:
+                dscp = f"{ip} dscp set {DSCP[tin]} " if self.mark_dscp else ""
+                lanes.append(f"  chain iq{fam}_{TIN_NAMES[tin]} {{ {dscp}meta priority set {self.backend.priority(tin)} ; }}")
+        to_lane = lambda fam: ", ".join(f"0x{MARK_BASE + t:x} : goto iq{fam}_{TIN_NAMES[t]}" for t in TINS)                   # noqa: E731
         top = self.backend.probe_priority()
         offload = ""
         if self.offload != "off" and self.offload_ok:
@@ -598,32 +787,30 @@ class FlowMarker:
     type filter hook forward priority filter + 1 ; policy accept ;
     meta mark 0x{MARK_BASE + TIN_BULK:x} meta l4proto {{ tcp, udp }} flow add @iqft
   }}"""
+        # a flow whose sender speaks L4S has its own lane from its first packet on, before the engine has seen it
+        l4s = (lambda ip, fam: f"\n    {ip} ecn ect1 meta mark set 0x{MARK_BASE + TIN_L4S:x} goto iq{fam}_{TIN_NAMES[TIN_L4S]}") \
+            if self.backend.has_l4s_class() else (lambda ip, fam: "")
         ruleset = f"""
 table inet {self.table} {{
   map cls4 {{ type ipv4_addr . ipv4_addr . inet_proto . inet_service . inet_service : mark ; flags timeout ; }}
   map cls6 {{ type ipv6_addr . ipv6_addr . inet_proto . inet_service . inet_service : mark ; flags timeout ; }}
+{chr(10).join(lanes)}
+  chain iq4 {{
+    meta mark set ip saddr . ip daddr . meta l4proto . th sport . th dport map @cls4
+    meta mark vmap {{ {to_lane(4)} }}{l4s("ip", 4)}
+  }}
+  chain iq6 {{
+    meta mark set ip6 saddr . ip6 daddr . meta l4proto . th sport . th dport map @cls6
+    meta mark vmap {{ {to_lane(6)} }}{l4s("ip6", 6)}
+  }}
   chain iq_forward {{
     type filter hook forward priority mangle ; policy accept ;
-    meta nfproto ipv4 meta mark set ip saddr . ip daddr . meta l4proto . th sport . th dport map @cls4
-    meta nfproto ipv6 meta mark set ip6 saddr . ip6 daddr . meta l4proto . th sport . th dport map @cls6
-{chr(10).join(dscp_rules)}
+    meta nfproto vmap {{ ipv4 : goto iq4, ipv6 : goto iq6 }}
   }}
-  set paused4 {{ type ipv4_addr ; flags timeout ; }}
-  set paused6 {{ type ipv6_addr ; flags timeout ; }}
-  chain iq_access {{
-    type filter hook forward priority filter ; policy accept ;
-    ip saddr @paused4 drop
-    ip daddr @paused4 drop
-    ip6 saddr @paused6 drop
-    ip6 daddr @paused6 drop
-  }}
-  chain iq_postrouting {{
-    type filter hook postrouting priority mangle ; policy accept ;
-{chr(10).join(prio_rules)}
-  }}
-  chain iq_output {{
+{self.ACCESS}  chain iq_output {{
     type filter hook output priority mangle ; policy accept ;
     meta l4proto {{ icmp, ipv6-icmp }} meta priority set {top}
+    meta mark 0x{OWN_MARK:x} meta priority set {top}
   }}{offload}
 }}
 """
@@ -632,12 +819,16 @@ table inet {self.table} {{
         self.attach_kernel(self.kernel)
 
     def attach_kernel(self, helper) -> None:
-        """Hand verdicts to the kernel flow engine too (marks set at LAN ingress, before netfilter and offload)."""
-        self.kernel = helper if getattr(helper, "kernel", False) else None
+        """With flow offload, hand the verdicts to the counter inside the kernel too: it sets the marks at LAN ingress,
+        before netfilter, which offloaded flows bypass."""
+        self.kernel = helper if getattr(helper, "kernel", False) and getattr(helper, "marks", True) else None
         if self.kernel:
             self.kernel.classes({t: self.backend.priority(t) for t in TINS}, DSCP, self.mark_dscp)
             self.kernel.clear_verdicts()
             self.kernel.verdicts(dict(self.current))
+
+    def present(self) -> bool:
+        return subprocess.run(["nft", "list", "chain", "inet", self.table, "iq_forward"], capture_output=True).returncode == 0
 
     def teardown(self) -> None:
         run(["nft", "delete", "table", "inet", self.table], check=False)
@@ -650,11 +841,24 @@ table inet {self.table} {{
         st = "paused6" if ":" in ip else "paused4"
         run(["nft", "delete", "element", "inet", self.table, st, "{", ip, "}"], check=False)
         to = f" timeout {max(1, int(seconds))}s" if seconds else ""
-        run(["nft", "-f", "-"], f"add element inet {self.table} {st} {{ {ip}{to} }}\n")
+        first = not self._still_paused()
+        self.paused[ip] = time.monotonic() + seconds if seconds else None
+        block = f"flush chain inet {self.table} iq_access\n" + "".join(f"add rule inet {self.table} iq_access {r}\n" for r in self.BLOCK)
+        run(["nft", "-f", "-"], f"add element inet {self.table} {st} {{ {ip}{to} }}\n" + (block if first else ""))
 
     def resume(self, ip: str) -> None:
         st = "paused6" if ":" in ip else "paused4"
         run(["nft", "delete", "element", "inet", self.table, st, "{", ip, "}"], check=False)
+        self.paused.pop(ip, None)
+        self._nobody_paused()
+
+    def _still_paused(self) -> bool:
+        return any(t is None or t > time.monotonic() for t in self.paused.values())
+
+    def _nobody_paused(self) -> None:
+        if not self._still_paused():
+            self.paused.clear()
+            run(["nft", "flush", "chain", "inet", self.table, "iq_access"], check=False)
 
     @staticmethod
     def _keys(key: tuple) -> tuple[str, tuple, tuple]:
@@ -668,6 +872,8 @@ table inet {self.table} {{
 
         Unchanged elements are skipped unless `refresh` is set, in which case they are
         deleted and re-added in the same atomic batch to renew their timeout."""
+        if self.quiet:
+            return 0
         cmds = []
         kchg: dict = {}
         with self.lock:
@@ -710,6 +916,8 @@ table inet {self.table} {{
     def refresh(self, desired: dict[tuple, int]) -> None:
         """Renew element timeouts for every flow that is still marked."""
         self.sync(desired, refresh=True)
+        if self.paused:                       # (a pause for a time ends by itself; the rules then have no more work)
+            self._nobody_paused()
 
 
 def tx_queues(dev: str) -> int:
@@ -721,15 +929,21 @@ def tx_queues(dev: str) -> int:
 
 
 def choose_backend(cfg: dict, lan: str, wan: str) -> Backend:
+    """auto: the class tree where the kernel has fq_codel (every OpenWrt has it), because only the tree honours
+    guarantees by need, boosts and the L4S class; CAKE alone shares by its own fixed weights. Else CAKE, else the tree
+    with plain FIFOs."""
     want = cfg["enforce"]["backend"]
+    if want == "auto":
+        tree = HtbBackend(lan, wan, cfg)
+        if tree.leaf != "bfifo":
+            return tree
     if want in ("cake", "auto"):
-        r = subprocess.run(["tc", "qdisc", "replace", "dev", lan, "root", "handle", "1:", "cake"],
-                           capture_output=True, text=True)
-        if r.returncode == 0:
+        if can_queue("cake"):
             kinds = {}
             for d, dev in (("down", lan), ("up", wan)):
                 kinds[d] = "cake"
                 if cfg["enforce"].get("cake_mq", True) and tx_queues(dev) > 1:
+                    subprocess.run(["tc", "qdisc", "del", "dev", dev, "root"], capture_output=True)
                     t = subprocess.run(["tc", "qdisc", "replace", "dev", dev, "root", "handle", "1:", "cake_mq"],
                                        capture_output=True, text=True)
                     if t.returncode == 0:
@@ -823,8 +1037,8 @@ def safe_plan(cfg: dict, cap_kbit: dict | None = None) -> dict:
         if cap_kbit and cap_kbit.get(d):
             rate = max(min(rate, float(cap_kbit[d])), 0.05 * nom * 1000)
         fl = cfg["policy"]["floor_fraction"]
-        g = {TIN_INTENT: rate * 0.0001, TIN_VOICE: rate * fl["voice"], TIN_VIDEO: rate * fl["video"],
-             TIN_BULK: rate * fl["bulk"]}
+        g = {TIN_INTENT: rate * 0.0001, TIN_L4S: rate * 0.0001, TIN_VOICE: rate * fl["voice"], TIN_VIDEO: rate * fl["video"],
+             TIN_STREAM: rate * fl.get("stream", 0.05), TIN_BULK: rate * fl["bulk"]}
         g[TIN_BE] = rate - sum(g.values())
         plan[d] = {"rate": rate, "guarantee": g}
     return plan

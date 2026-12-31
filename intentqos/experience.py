@@ -23,17 +23,20 @@ as such in the console; nothing reads payload.
 """
 from __future__ import annotations
 
+import functools
 import ipaddress
 import time
 
 from . import TIN_NAMES
 from .capture import WINDOW_S, Flow
 from .deltaq import Dist, compose
+from .features import recent_rates
 from .qoo import grade, requirements, score
 
 CALL_LABELS = ("voip", "video")
 
 
+@functools.lru_cache(maxsize=4096)
 def _prefix(ip: str) -> str:
     try:
         a = ipaddress.ip_address(ip)
@@ -66,6 +69,7 @@ class ExperienceTracker:
         self.lan: dict[str, Dist] = {}          # device ip -> LAN RTT (Wi-Fi / cable)
         self.queues = {"down": {}, "up": {}}    # tin name -> Dist of queue delay (ms)
         self.path = Dist(cap=128)               # internet path RTT (estimator: baseline + delay rise)
+        self._made: dict = {}                   # composed delays, kept while their parts do not change
         self.snapshot: dict = {"apps": [], "devices": {}, "path": {}, "queues": {}}
 
     # ------------------------------------------------------------------ inputs
@@ -80,17 +84,11 @@ class ExperienceTracker:
         if est is None or not getattr(est, "enabled", False):
             return
         b = est.baseline
-        ups = [v for (r, k), v in b.items() if k == "up"]
-        dns = [v for (r, k), v in b.items() if k == "down"]
-        rtts = [v for (r, k), v in b.items() if k == "rtt"]
-        if ups and dns:
-            base = min(ups) + min(dns)
-        elif rtts:
-            base = min(rtts)
-        else:
+        # (each reflector's clock is off by its own amount: only there and back by the same one makes a round trip)
+        trips = [v if k == "rtt" else v + b[(r, "down")] for (r, k), v in b.items() if k == "rtt" or k == "up" and (r, "down") in b]
+        if not trips:
             return
-        # one-way clocks can be offset; the RTT floor is what matters, so never let it go negative
-        self.path.add(max(0.5, base + max(0.0, est.down.delta) + max(0.0, est.up.delta)))
+        self.path.add(max(0.5, min(trips) + est.rise()))
 
     def _fold(self, f: Flow) -> FlowXP:
         xp = f.meta.get("xp")
@@ -160,16 +158,30 @@ class ExperienceTracker:
     def latency(self, ip: str, flows: list, tin: int | None) -> tuple[Dist, str]:
         """ΔQ of an app: measured where the flow carries timestamps or a spin bit, composed otherwise."""
         lan = self.lan.get(ip)
-        wan = Dist(cap=192)
-        for _f, xp in flows:
-            for x in xp.wan.samples:
-                wan.add(x)
-            for x in xp.spin.samples:
-                wan.add(x)
-        if len(wan) >= 3:
-            return compose(lan, wan) if lan is not None and len(lan) else wan, "measured"
+        got = [d for _f, xp in flows for d in (xp.wan, xp.spin) if len(d)]
+        if sum(map(len, got)) >= 3:
+            def measured():
+                wan = got[0]
+                if len(got) > 1:
+                    wan = Dist(cap=192)
+                    wan.extend([x for d in got for x in d.samples])
+                return compose(lan, wan)
+            return self._once(measured, lan, *got), "measured"
         tn = TIN_NAMES.get(tin, "besteffort")
-        return compose(lan, self.queues["down"].get(tn), self.queues["up"].get(tn), self.path), "estimated"
+        q = (self.queues["down"].get(tn), self.queues["up"].get(tn), self.path)
+        return self._once(lambda: compose(lan, self._once(lambda: compose(*q), *q)), lan, *q), "estimated"
+
+    def _once(self, make, *of):
+        """What was made of these distributions, as long as none of them got a new sample."""
+        k = tuple(id(d) for d in of)
+        rev = tuple(0 if d is None else d.rev for d in of)
+        old = self._made.get(k)
+        if old is None or old[0] != rev or any(a is not b for a, b in zip(old[1], of)):
+            old = (rev, of, make())
+            if len(self._made) > 400:
+                self._made.clear()
+            self._made[k] = old
+        return old[2]
 
     def _app(self, ip: str, label: str, s: dict, plan, rt_loss: dict, names: dict, locate) -> dict:
         flows = s["flows"]
@@ -181,9 +193,8 @@ class ExperienceTracker:
             loss = 100.0 * retx / pk
         else:
             loss = 100.0 * max(rt_loss.get("down", 0.0), rt_loss.get("up", 0.0)) if s["tin"] in (0, 1, 2) else None
-        from .features import recent_rates
-        kd = sum(recent_rates(f)[1] for f, _ in flows)
-        ku = sum(recent_rates(f)[0] for f, _ in flows)
+        rates = [recent_rates(f) for f, _ in flows]
+        ku, kd = sum(r[0] for r in rates), sum(r[1] for r in rates)
         avail = self._available(plan, s["tin"])
         pct = lat.percentiles((50, 90, 99))
         sc = score(self.req.get(label, {}), pct, loss, avail)

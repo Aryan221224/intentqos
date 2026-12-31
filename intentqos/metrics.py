@@ -10,6 +10,7 @@ reports their "harm" metric (degradation versus running alone).
 from __future__ import annotations
 
 import collections
+import os
 import threading
 import time
 
@@ -73,12 +74,22 @@ class History:
         with self.lock:
             self.buf.append(row)
 
+    def trim(self, keep_s: float = 60.0) -> None:
+        """Give memory back: keep only the last minute."""
+        with self.lock:
+            while len(self.buf) > 1 and self.buf[-1]["t"] - self.buf[0]["t"] > keep_s:
+                self.buf.popleft()
+
     def since(self, t: float) -> list[dict]:
         with self.lock:
             return [r for r in self.buf if r["t"] > t]
 
 
 class Events:
+    """What happened, newest last: the last few hundred in memory, more on disk (on a router that is RAM too, so when
+    the file is full it becomes `.1` and a new one begins; there is never a third)."""
+    MAX_BYTES = 500_000
+
     def __init__(self, path: str | None, keep: int = 500):
         self.buf: collections.deque = collections.deque(maxlen=keep)
         self.path = path
@@ -95,6 +106,9 @@ class Events:
                 try:
                     with open(self.path, "a") as f:
                         f.write(json.dumps(ev) + "\n")
+                        full = f.tell() > self.MAX_BYTES
+                    if full:
+                        os.replace(self.path, self.path + ".1")
                 except OSError:
                     pass
 

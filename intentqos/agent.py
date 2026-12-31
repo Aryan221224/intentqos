@@ -25,7 +25,6 @@ from __future__ import annotations
 import argparse
 import collections
 import hashlib
-import hmac
 import ipaddress
 import json
 import os
@@ -40,25 +39,34 @@ import urllib.request
 
 from . import __version__, ed25519, privagg, release
 from . import config as C
+from .apiauth import sign_request
+from .remote import RemoteCare, Updater
 
 LEVELS = ("basic", "standard", "diagnostic")
+# events reported to the operator: about the line and the router at every level; those that name a device or a person not at "basic"
+ABOUT_THE_ROUTER = ("rollback", "watchdog", "estimator", "drift", "engine", "capture", "config", "model", "failover", "healer", "usp")
+ABOUT_DEVICES = ("assurance", "intent", "device", "schedule", "guard")
 # Local engine endpoints the controller may reach through the relay. Everything else is refused.
 RELAY_GET = ("/api/state", "/api/history", "/api/system", "/api/setup-check", "/api/inspect", "/api/model",
              "/api/modes", "/api/schedules", "/api/devices", "/api/usage", "/api/config", "/api/healthz",
-             "/api/experience", "/api/offers", "/api/usp", "/camara/qos-profiles/", "/camara/quality-on-demand/v1/sessions/")
-RELAY_POST = ("/api/intents", "/api/intents/parse", "/api/flows/label", "/api/classifier/mode", "/api/safe", "/api/rollback",
+             "/api/experience", "/api/offers", "/api/usp", "/api/health", "/api/ready", "/api/insights", "/api/people", "/api/wifi", "/api/guard", "/camara/qos-profiles/", "/camara/quality-on-demand/v1/sessions/")
+RELAY_POST = ("/api/intents", "/api/people/", "/api/guard", "/api/wifi", "/api/trial", "/api/ask", "/api/intents/", "/api/flows/label", "/api/classifier/mode", "/api/safe", "/api/rollback",
               "/api/automation", "/api/modes/", "/api/schedules", "/api/devices/", "/api/offers/",
               "/camara/quality-on-demand/v1/")
 RELAY_DELETE = ("/api/intents/", "/api/schedules/", "/camara/quality-on-demand/v1/sessions/")
 
 
+def at_home_only(body):
+    """Whether anybody is home is the household's business: it is taken out of everything that leaves the router."""
+    if isinstance(body, dict):
+        body = {k: v for k, v in body.items() if k != "away"}
+        if isinstance(body.get("events"), list):
+            body["events"] = [e for e in body["events"] if not (isinstance(e, dict) and e.get("kind") == "home")]
+    return body
+
+
 def canonical(obj) -> bytes:
     return json.dumps(obj, sort_keys=True, separators=(",", ":")).encode()
-
-
-def sign_request(secret: bytes, method: str, path: str, body: bytes, ts: str, nonce: str) -> str:
-    msg = "\n".join([method, path, ts, nonce, hashlib.sha256(body).hexdigest()]).encode()
-    return hmac.new(secret, msg, hashlib.sha256).hexdigest()
 
 
 def default_serial(wan: str) -> str:
@@ -125,6 +133,8 @@ class Agent:
         self.connected = False
         self.last_ok = None
         self.dropped = 0
+        self.care = RemoteCare(in_use=lambda: bool((self._engine("GET", "/api/health")[1] or {}).get("in_use")))
+        self.updater = Updater(slots=cfg["software"]["slots_dir"], state=C.resolve(cfg, cfg["data"].get("state_dir") or cfg["data"]["dir"]))
         self.discover = bool(a.get("discover"))       # home kit: find the Operator Console again if its address changes
         self._last_discover = 0.0
         if self.discover and self.st.get("controller_url") and self.st.get("paired_url") == self.url:
@@ -321,6 +331,8 @@ class Agent:
             "tin_d": {k: round(v / n) for k, v in tin.items()},
             "est": {"d": e["down"]["state"], "u": e["up"]["state"], "blind": e["blind"], "enabled": e["enabled"]},
             "plan": {"d": e["down"]["nominal_kbit"], "u": e["up"]["nominal_kbit"]},
+            # the line's real speed, when its queue showed the same one at least twice (not on the backup line)
+            "line": {k: e[d].get("line_kbit") for k, d in (("d", "down"), ("u", "up")) if e[d].get("line_seen", 0) >= 2 and not e.get("on_backup")},
             "safety": {"rollbacks": sf["rollbacks"], "fail": sf["apply_failures"], "shield": sf["shield_interventions"],
                        "changes": sf["changes_last_minute"]},
             "paused": st.get("paused", False),
@@ -328,12 +340,16 @@ class Agent:
             "cpu": st["proc"]["cpu_pct"], "rss": st["proc"]["rss_mb"],
             "classifier": {"mode": st["config"]["classifier"], "abstain": st["classifier"]["stats"].get("abstain", 0),
                            "ml": st["classifier"]["stats"].get("ml", 0), "drift": st["classifier"]["stats"].get("drift_alarms", 0)},
+            "software": self.updater.status() or None,
             "versions": {"engine": st["version"], "agent": __version__, "config": st.get("managed", {}).get("version", 0),
                          "model": (st["classifier"].get("model_meta") or {}).get("release")
                          or (st["classifier"].get("model_meta") or {}).get("trained_at")},
             "level": self.level(),
         }
         rec["xp"] = self._experience_summary(st)
+        h = st.get("health") or {}
+        rec["health"] = {"state": h.get("state", "ok"), "attention": (h.get("attention") or [])[:4], "repairs": h.get("repaired", 0),
+                         "last": (h.get("repairs") or [{}])[0].get("what"), "advice": [f"{a['what']}: {a['what_to_do']}" for a in (h.get("advice") or [])[:3]]}
         hist = privagg.qoo_histogram((st.get("experience") or {}).get("apps"))
         if any(hist):
             leader, helper = privagg.split(hist)
@@ -349,10 +365,9 @@ class Agent:
         evs = [x for x in st["events"] if x.get("seq", 0) > self.last_event_seq]
         if evs:
             self.last_event_seq = max(x.get("seq", 0) for x in evs)
-        rec["events"] = [{"t": x["t"], "kind": x["kind"], "level": x["level"], "msg": x["msg"][:240]} for x in evs
-                         if x["kind"] in ("rollback", "watchdog", "estimator", "drift", "assurance", "intent", "engine",
-                                          "capture", "config", "model", "device", "schedule")][-20:]
         lvl = rec["level"]
+        rec["events"] = [{"t": x["t"], "kind": x["kind"], "level": x["level"], "msg": x["msg"][:240]} for x in evs
+                         if x["kind"] in ABOUT_THE_ROUTER or (lvl != "basic" and x["kind"] in ABOUT_DEVICES)][-20:]
         if lvl in ("standard", "diagnostic"):
             rec["dev"] = [{"ip": d["ip"], "name": d["name"], "type": d.get("type"), "act": d.get("activity"),
                            "kd": d["kbps_dn"], "ku": d["kbps_up"], "fl": d["flows"], "today": d.get("today_bytes", 0),
@@ -430,6 +445,27 @@ class Agent:
                 self.st["level"] = lvl
                 self._save()
                 return {"ok": True, "level": lvl, "until": self.st["level_until"]}
+            if kind in ("restart", "reboot"):
+                body, why = self._accept(args, "care")
+                if why or body.get("do") != kind:
+                    return {"ok": False, "error": f"not done: {why or 'the order does not match'}"}
+                r = getattr(self.care, kind)(body)
+                if r["ok"]:
+                    self._done(args)
+                return r
+            if kind == "logs":
+                if self.level() != "diagnostic":
+                    return {"ok": False, "error": "the household has not allowed detailed diagnostics"}
+                return self.care.logs(args)
+            if kind == "install_software":
+                return self._install_software(args)
+            if kind == "rollback_software":
+                body, why = self._accept(args, "care")
+                if why or body.get("do") != kind:
+                    return {"ok": False, "error": f"not done: {why or 'the order does not match'}"}
+                r = self._previous_software()
+                self._done(args)
+                return r
             if kind == "line_test":
                 return self._line_test(args)
             if kind == "snapshot":
@@ -454,22 +490,56 @@ class Agent:
             if isinstance(body, dict):
                 body["flows"] = []                          # per-flow detail needs a diagnostic consent
                 body["flows_hidden"] = True
-            return {"ok": True, "status": code, "body": body}
+            return {"ok": True, "status": code, "body": at_home_only(body)}
         code, body = self._engine(method, path, a.get("body"))
-        return {"ok": True, "status": code, "body": body}
+        return {"ok": True, "status": code, "body": at_home_only(body)}
 
-    def _install_model(self, args: dict) -> dict:
-        a, why = self._accept(args, "model")
+    def _signed_blob(self, args: dict, kind: str) -> tuple[dict | None, bytes | str]:
+        """The package an operator's signed order names, checked against the release signatures; or why not."""
+        a, why = self._accept(args, kind)
         if why:
-            return {"ok": False, "error": f"model not installed: {why}"}
+            return None, why
         payload = {k: a[k] for k in ("version", "sha256", "size")}
         keys, k = (self.release_keys, self.release_threshold) if self.release_keys else ([self.pubkey], 1)
         ok, detail = release.verify_threshold(payload, a.get("targets_sigs") or [], keys, k)
         if not ok:
-            return {"ok": False, "error": f"model not installed: release signatures: {detail}"}
-        blob = self._ctl("GET", f"/v1/agent/blob/{a['sha256']}", timeout=60)
+            return None, f"release signatures: {detail}"
+        blob = self._ctl("GET", f"/v1/agent/blob/{a['sha256']}", timeout=120)
         if hashlib.sha256(blob).hexdigest() != a["sha256"] or len(blob) != int(a["size"]):
-            return {"ok": False, "error": "downloaded model does not match its signed hash"}
+            return None, "the download does not match its signed hash"
+        return a, blob
+
+    def _install_software(self, args: dict) -> dict:
+        """A new version next to the running one: loaded once, then on trial (trial.sh). The result comes with the
+        next report, because the trial restarts this agent too."""
+        a, blob = self._signed_blob(args, "software")
+        if a is None:
+            return {"ok": False, "error": f"software not installed: {blob}"}
+        busy = self.care.in_use()
+        if busy and not a.get("force"):
+            return {"ok": False, "in_use": True, "error": "somebody is in a call or a game right now"}
+        slot = self.updater.unpack(blob, a["version"])
+        bad = self.updater.self_test(slot)
+        if bad:
+            return {"ok": False, "error": f"software not installed: the new version does not load ({bad})"}
+        self._done(args)
+        self.updater.start_trial(slot, a["version"])
+        self.updater.tidy()
+        return {"ok": True, "version": a["version"], "trial": True}
+
+    def _previous_software(self) -> dict:
+        """Back to the version that came with the router's packages (or the one before)."""
+        try:
+            os.remove(os.path.join(self.updater.state, "slot"))
+        except FileNotFoundError:
+            return {"ok": False, "error": "the installed version is already the original one"}
+        self.care.run(["/etc/init.d/intentqos", "restart"], detach=True)
+        return {"ok": True, "version": "original"}
+
+    def _install_model(self, args: dict) -> dict:
+        a, blob = self._signed_blob(args, "model")
+        if a is None:
+            return {"ok": False, "error": f"model not installed: {blob}"}
         os.makedirs(self.models_dir, exist_ok=True)
         path = os.path.join(self.models_dir, f"flowclf-{a['version']}.iqm")
         with open(path + ".tmp", "wb") as f:

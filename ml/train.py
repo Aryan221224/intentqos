@@ -25,7 +25,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from intentqos import LABEL_TO_TIN, LABELS, TIN_NAMES  # noqa: E402
+from intentqos import LABEL_TO_TIN, LABELS  # noqa: E402
 from intentqos.features import FEATURE_NAMES  # noqa: E402
 
 

@@ -1,82 +1,282 @@
-"""IntentQoS as a TR-181 vendor extension: the data model a USP (TR-369) controller would see.
+"""IntentQoS in the operators' own language: a TR-181 data model for USP (TR-369), the standard that manages home gateways.
 
-ISPs manage home gateways with TR-069 or its successor USP (TR-369), over the Broadband Forum's TR-181
-device data model. To fit that world, every number the engine reports and every switch the operator can
-set is given a TR-181-style path under a vendor prefix (`Device.X_IntentQoS_`), with the TR-181
-conventions for names (CamelCase objects, numbered multi-instance tables). `data_model(eng)` returns the
-live values as {path: value}; `SCHEMA` lists each parameter's type, access and meaning, which is what a
-USP agent's data-model definition needs.
+One vendor object, `Device.X_IntentQoS_AdaptiveQoS.`, holds what an operator reads and may change: rates, quality,
+health, boosts, and commands such as Boost() and Rollback(). `OBJECTS` describes it (types, access, commands, events);
+`Model` answers reads, writes and commands from the running engine; uspsvc.py offers it to the gateway's USP agent.
 
-What is implemented: the mapping and a JSON read-out (GET /api/usp on the router, relayed to the
-controller). What is not yet: registering this model with a USP agent such as the Broadband Forum's
-open-source OB-USP-Agent (as a "USP Service" over its UNIX-domain socket, TR-369 1.3); the engine's own
-agent (agent.py) still uses its HTTPS protocol, documented as mapping onto USP messages.
+What people do at home (App, Lease) is part of the model only when the household shares it ([usp].share_apps).
 """
 from __future__ import annotations
 
-P = "Device.X_IntentQoS_"
+import re
+import time
 
-# path suffix -> (type, access, description)
-SCHEMA: dict[str, tuple[str, str, str]] = {
-    "Enable": ("boolean", "readWrite", "Adaptive QoS on (false = the safe baseline, automation paused)"),
-    "Version": ("string", "readOnly", "Engine version"),
-    "Backend": ("string", "readOnly", "Shaper: cake, htb"),
-    "L4SMode": ("string", "readOnly", "How ECT(1) traffic is handled"),
-    "Link.DownstreamRate": ("unsignedInt", "readOnly", "Current shaped downstream rate, kbit/s"),
-    "Link.UpstreamRate": ("unsignedInt", "readOnly", "Current shaped upstream rate, kbit/s"),
-    "Link.EstimatorState": ("string", "readOnly", "idle, low, high, bloat, probe, rebaseline, blind, static"),
-    "Link.PathRTTMedian": ("decimal", "readOnly", "Internet path RTT, median, ms (passive + probes)"),
-    "Outcome.Objective": ("decimal", "readOnly", "Weighted Quality of Outcome of live apps, 0-100"),
-    "Outcome.WorstProtected": ("decimal", "readOnly", "Lowest QoO among calls, games and leased devices, 0-100"),
-    "Outcome.GatedChanges": ("unsignedInt", "readOnly", "Plans refused by the outcome gate"),
-    "Outcome.Enable": ("boolean", "readWrite", "Choose policy parameters by predicted outcome"),
-    "AppNumberOfEntries": ("unsignedInt", "readOnly", "Number of App entries"),
-    "App.{i}.Device": ("string", "readOnly", "Device name or address"),
-    "App.{i}.Class": ("string", "readOnly", "voip, video, gaming, streaming, web, bulk"),
-    "App.{i}.QoO": ("decimal", "readOnly", "Quality of Outcome, 0-100"),
-    "App.{i}.LatencyP99": ("decimal", "readOnly", "Round-trip latency 99th percentile, ms"),
-    "App.{i}.Bottleneck": ("string", "readOnly", "wifi, line, none, idle"),
-    "Lease.ActiveNumberOfEntries": ("unsignedInt", "readOnly", "Active leases (boosts)"),
-    "Lease.DailyBudgetMinutes": ("unsignedInt", "readWrite", "Boost minutes per requester per day"),
-    "Safety.Rollbacks": ("unsignedInt", "readOnly", "Transactional rollbacks since start"),
-    "Safety.ShieldInterventions": ("unsignedInt", "readOnly", "Shield corrections since start"),
+B = "Device.X_IntentQoS_AdaptiveQoS."
+INT, LONG, DEC, STR, BOOL = "unsignedInt", "unsignedLong", "decimal", "string", "boolean"
+R, W = "readOnly", "readWrite"
+
+# object path -> params {name: (type, access, meaning)}, keys of a table, commands {name: (inputs, outputs)}, events
+OBJECTS: dict[str, dict] = {
+    B: {"params": {
+        "Enable": (BOOL, W, "Adaptive QoS on (false: the known-safe baseline, automation paused)"),
+        "Status": (STR, R, "Enabled, Paused, TestWindow or Error"),
+        "Version": (STR, R, "Engine version"),
+        "Backend": (STR, R, "Shaper: htb (a class tree) or cake"),
+        "L4SMode": (STR, R, "How low-latency (ECT(1)) traffic is handled"),
+        "Mode": (STR, W, "What comes first in the whole home: calls, games, films, work or empty"),
+        "AppNumberOfEntries": (INT, R, "Apps in use"),
+        "LeaseNumberOfEntries": (INT, R, "Active boosts")},
+        "commands": {"Boost()": (("Target", "Goal", "DurationMinutes"), ("LeaseID", "GrantedDownstream", "GrantedUpstream")),
+                     "EndBoost()": (("LeaseID",), ("Status",)),
+                     "Trial()": (("Target", "Goal"), ("Verdict", "Summary")),
+                     "SafeState()": ((), ("Status",)), "Rollback()": ((), ("Status",))},
+        "events": {"Repair!": ("Fault", "Action", "Result")}},
+    B + "Link.": {"params": {
+        "DownstreamRate": (INT, R, "Shaped downstream rate now, kbit/s"),
+        "UpstreamRate": (INT, R, "Shaped upstream rate now, kbit/s"),
+        "DownstreamLineRate": (INT, R, "Line speed read from the last queue, kbit/s (0: no queue seen yet)"),
+        "UpstreamLineRate": (INT, R, "The same for upstream"),
+        "State": (STR, R, "idle, low, high, bloat, check, settle, rebaseline, blind, static"),
+        "OnBackup": (BOOL, R, "The internet goes through the backup line"),
+        "PathRTTMedian": (DEC, R, "Round trip on the internet path, median, ms")}},
+    B + "Quality.": {"params": {
+        "Enable": (BOOL, W, "Choose the policy by predicted quality"),
+        "Overall": (DEC, R, "Weighted Quality of Outcome of the apps in use, 0-100 (RFC 10084)"),
+        "WorstProtected": (DEC, R, "Lowest score among calls, games and boosted apps, 0-100"),
+        "RefusedChanges": (INT, R, "Policy changes refused because a protected app would have suffered"),
+        "BadMinutesToday": (INT, R, "Minutes with a badly working app in the last 24 hours"),
+        "MainCause": (STR, R, "What was behind most of them: line_full, wifi, provider_slow, far, outage, ...")}},
+    B + "Health.": {"params": {
+        "State": (STR, R, "ok, warn or bad"),
+        "Attention": (STR, R, "Readings that are not normal"),
+        "Repairs": (INT, R, "What the router repaired by itself since it started"),
+        "LastRepair": (STR, R, "The latest of them")}},
+    B + "Safety.": {"params": {
+        "Rollbacks": (INT, R, "Changes that failed and were taken back"),
+        "ShieldInterventions": (INT, R, "Plans corrected by the safety limits"),
+        "DailyBudgetMinutes": (INT, W, "Boost minutes per person and day")}},
+    B + "App.{i}.": {"keys": ("Device", "Class"), "params": {
+        "Device": (STR, R, "Device name or address"),
+        "Class": (STR, R, "voip, video, gaming, streaming, web, bulk"),
+        "QoO": (DEC, R, "Quality of Outcome, 0-100"),
+        "LatencyP99": (DEC, R, "Round trip, 99th percentile, ms"),
+        "Bottleneck": (STR, R, "wifi, line, none or idle")}},
+    B + "Lease.{i}.": {"keys": ("ID",), "params": {
+        "ID": (STR, R, "Identifier"),
+        "Target": (STR, R, "Device, person or kind of app"),
+        "Goal": (STR, R, "low_latency or throughput"),
+        "RemainingTime": (INT, R, "Seconds until it ends by itself"),
+        "Assurance": (STR, R, "satisfied, degraded, pending or infeasible")}},
 }
+MODES = ("calls", "games", "films", "work")
 
 
-def _pct(d: dict, p: int):
-    """Percentile maps use int keys in the engine and string keys after a JSON round trip."""
-    v = d.get(p)
-    return v if v is not None else d.get(str(p))
+class Fault(Exception):
+    def __init__(self, code: int, text: str):
+        super().__init__(text)
+        self.code, self.text = code, text
+
+
+def generic(path: str) -> str:
+    """The path in the data model's own spelling: instance numbers become {i}."""
+    return re.sub(r"\.\d+(?=\.|$)", ".{i}", path)
+
+
+def text(v) -> str:
+    return "true" if v is True else "false" if v is False else "" if v is None else f"{v:g}" if isinstance(v, float) else str(v)
+
+
+def _parts(path: str) -> list[str]:
+    """Path elements; a search expression [..] is one element, dots inside it included."""
+    return re.findall(r"\[[^\]]*\]|[^.\[\]]+", path)
+
+
+def _match(el: str, params: dict) -> bool:
+    """One search expression, e.g. [Class=="video"&&QoO<60], against the parameters of one instance."""
+    for term in el[1:-1].split("&&"):
+        m = re.fullmatch(r'\s*(\w+)\s*(==|!=|<=|>=|<|>)\s*"?([^"]*)"?\s*', term)
+        if not m or m.group(1) not in params:
+            raise Fault(7008, f"cannot search with {el}")
+        a, op, b = params[m.group(1)], m.group(2), m.group(3)
+        try:
+            a, b = float(a), float(b)
+        except ValueError:
+            pass
+        if type(a) is not type(b):
+            return False
+        if not {"==": a == b, "!=": a != b, "<": a < b, ">": a > b, "<=": a <= b, ">=": a >= b}[op]:
+            return False
+    return True
+
+
+class Model:
+    def __init__(self, eng):
+        self.eng = eng
+
+    @property
+    def shared(self) -> bool:
+        return bool(self.eng.cfg.get("usp", {}).get("share_apps"))
+
+    # ------------------------------------------------------------------ values
+    def values(self) -> dict[str, dict[str, str]]:
+        """{object path: {parameter: value}} right now."""
+        e = self.eng
+        s = e.snapshot or {}
+        est, xp = s.get("estimator") or {}, s.get("experience") or {}
+        dn, up = est.get("down") or {}, est.get("up") or {}
+        apps = (xp.get("apps") or []) if self.shared else []
+        leases = [i for i in s.get("intents", []) if i.get("status") == "active"] if self.shared else []
+        mode = next((i["target"][4:] for i in s.get("intents", []) if i.get("status") == "active" and i["target"].startswith("all:")), "")
+        h = s.get("health") or {}
+        fix = (h.get("repairs") or [{}])[0]
+        day = e.explain_day(24.0)
+        rtt = ((xp.get("path") or {}).get("rtt_ms") or {})
+        out = {
+            B: {"Enable": not s.get("paused", False), "Status": "Paused" if s.get("paused") else "TestWindow" if s.get("bypass") else "Enabled" if e.shaping_ok() else "Error",
+                "Version": s.get("version"), "Backend": (s.get("config") or {}).get("backend"), "L4SMode": (s.get("l4s") or {}).get("mode"), "Mode": mode,
+                "AppNumberOfEntries": len(apps), "LeaseNumberOfEntries": len(leases)},
+            B + "Link.": {"DownstreamRate": dn.get("rate_kbit"), "UpstreamRate": up.get("rate_kbit"), "DownstreamLineRate": dn.get("line_kbit") or 0,
+                          "UpstreamLineRate": up.get("line_kbit") or 0, "State": dn.get("state"), "OnBackup": bool(est.get("on_backup")),
+                          "PathRTTMedian": rtt.get(50, rtt.get("50"))},
+            B + "Quality.": {"Enable": bool((s.get("outcome") or {}).get("enabled")), "Overall": (s.get("outcome") or {}).get("objective"),
+                             "WorstProtected": (s.get("outcome") or {}).get("worst_protected"), "RefusedChanges": (s.get("outcome") or {}).get("gated", 0),
+                             "BadMinutesToday": len(day["bad"]), "MainCause": day["causes"][0]["cause"] if day["causes"] else ""},
+            B + "Health.": {"State": h.get("state"), "Attention": "; ".join(h.get("attention") or []), "Repairs": len(e.care.healer.log),
+                            "LastRepair": f"{fix.get('what')}: {', '.join(fix.get('did') or [])}" if fix else ""},
+            B + "Safety.": {"Rollbacks": (s.get("safety") or {}).get("rollbacks", 0), "ShieldInterventions": (s.get("safety") or {}).get("shield_interventions", 0),
+                            "DailyBudgetMinutes": round(e.intents.budget_min)}}
+        for i, a in enumerate(apps, 1):
+            lat = a.get("latency_ms") or {}
+            out[f"{B}App.{i}."] = {"Device": a.get("device") or a.get("ip"), "Class": a.get("label"), "QoO": a.get("qoo"), "LatencyP99": lat.get(99, lat.get("99")),
+                                   "Bottleneck": (a.get("bottleneck") or {}).get("where")}
+        for i, x in enumerate(leases, 1):
+            out[f"{B}Lease.{i}."] = {"ID": x["id"], "Target": x["target"], "Goal": x["goal"], "RemainingTime": round(x["remaining_s"]), "Assurance": x.get("assurance")}
+        return {o: {k: text(v) for k, v in p.items()} for o, p in out.items()}
+
+    def _objects(self, path: str, vals: dict) -> list[str]:
+        """The live objects a path with instance numbers, * or a search expression means."""
+        want = _parts(path)
+        hits = []
+        for o in vals:
+            have = _parts(o)
+            if len(have) != len(want):
+                continue
+            for n, (w, x) in enumerate(zip(want, have)):
+                if not (w == x or w == "*" and x.isdigit() or w.startswith("[") and x.isdigit() and _match(w, vals[".".join(have[:n + 1]) + "."])):
+                    break
+            else:
+                hits.append(o)
+        return hits
+
+    @staticmethod
+    def _spelling(path: str) -> str:
+        """The path with every way to name an instance replaced by {i}."""
+        return ".".join("{i}" if p.isdigit() or p == "*" or p.startswith("[") else p for p in _parts(path)) + ("." if path.endswith((".", "]")) else "")
+
+    def get(self, path: str) -> list[tuple[str, dict]]:
+        """[(object, {parameter: value})] for a parameter, an object (with everything below it), * or a search."""
+        vals = self.values()
+        schema = self._spelling(path)
+        if path.endswith("."):
+            if not any(o.startswith(schema) for o in OBJECTS):
+                raise Fault(7026, f"{path} is not in the data model")
+            if schema in OBJECTS and "{i}" not in schema or schema not in OBJECTS and not any(x in path for x in "*["):
+                return [(o, p) for o, p in vals.items() if o.startswith(path)]
+            return [(o, p) for h in self._objects(path, vals) for o, p in vals.items() if o.startswith(h)]
+        obj, _, name = path.rpartition(".")
+        if name not in OBJECTS.get(self._spelling(obj + "."), {"params": {}})["params"]:
+            raise Fault(7026, f"{path} is not in the data model")
+        return [(o, {name: vals[o][name]}) for o in self._objects(obj + ".", vals)]
+
+    def instances(self, path: str) -> list[tuple[str, dict]]:
+        """[(instance path, unique keys)] below a path."""
+        schema = self._spelling(path)
+        if not any(o.startswith(schema) for o in OBJECTS):
+            raise Fault(7026, f"{path} is not in the data model")
+        vals = self.values()
+        return [(o, {k: p[k] for k in OBJECTS[generic(o)]["keys"]}) for o, p in vals.items() if o.startswith(path) and "keys" in OBJECTS[generic(o)]]
+
+    # ------------------------------------------------------------------ writing
+    def set(self, obj: str, name: str, value: str) -> None:
+        p = OBJECTS.get(self._spelling(obj), {"params": {}})["params"].get(name)
+        if p is None:
+            raise Fault(7010, f"{obj}{name} is not in the data model")
+        if p[1] != W:
+            raise Fault(7013, f"{name} cannot be written")
+        e = self.eng
+        if p[0] == BOOL:
+            if value.lower() not in ("true", "false", "1", "0"):
+                raise Fault(7011, f"{name} is true or false")
+            value = value.lower() in ("true", "1")
+        if (obj, name) == (B, "Enable"):
+            e.set_paused(not value, "the operator (USP)")
+        elif (obj, name) == (B, "Mode"):
+            if value and value not in MODES:
+                raise Fault(7012, f"Mode is one of {', '.join(MODES)} or empty")
+            if value:
+                r = e.request_boost({"target": f"all:{value}", "until": "tonight", "requester": "operator"})
+                if not r.get("ok"):
+                    raise Fault(7009, r.get("reason", "refused"))
+            else:
+                for i in list(e.intents.live()):
+                    if i.kind:
+                        e.intents.cancel(i.id)
+        else:
+            from .manage import apply_live
+            key = {(B + "Quality.", "Enable"): "outcome.enabled", (B + "Safety.", "DailyBudgetMinutes"): "intents.daily_budget_min"}[obj, name]
+            try:
+                apply_live(e, {key: value if isinstance(value, bool) else float(value)}, by="the operator (USP)")
+            except ValueError as ex:
+                raise Fault(7012, str(ex)) from None
+        self._again()
+
+    def _again(self) -> None:
+        """What was just changed shows in the next read, not half a second later."""
+        s = self.eng.snapshot
+        if s:
+            s["paused"] = self.eng.paused
+            s["intents"] = self.eng.intents.snapshot(time.time())
+            s["outcome"] = self.eng.outcome.info()
+
+    def operate(self, command: str, args: dict) -> dict:
+        obj, _, name = command.rpartition(".")
+        spec = OBJECTS.get(obj + ".", {}).get("commands", {}).get(name)
+        if spec is None:
+            raise Fault(7026, f"{command} is not in the data model")
+        extra = set(args) - set(spec[0])
+        if extra:
+            raise Fault(7027, f"unknown input: {', '.join(sorted(extra))}")
+        e = self.eng
+        if name in ("Boost()", "Trial()"):
+            from .api import resolve_target
+            req = {"target": resolve_target(e, args.get("Target", "")), "goal": args.get("Goal") or "low_latency", "requester": "operator"}
+            if name == "Trial()":
+                t = e.twin.ask({"boost": req})
+                return {"Verdict": t["verdict"], "Summary": t["summary"]}
+            try:
+                req["duration_s"] = float(args.get("DurationMinutes") or 60) * 60
+                r = e.request_boost(req)
+            except ValueError as ex:
+                raise Fault(7027, str(ex)) from None
+            if not r.get("ok"):
+                raise Fault(7022, r.get("reason", "refused"))
+            self._again()
+            i = r["intent"]
+            return {"LeaseID": i["id"], "GrantedDownstream": text(round(i["granted_down_kbit"])), "GrantedUpstream": text(round(i["granted_up_kbit"]))}
+        if name == "EndBoost()":
+            if not e.intents.cancel(args.get("LeaseID", "")):
+                raise Fault(7022, "no such boost")
+            self._again()
+            return {"Status": "ended"}
+        if name == "SafeState()":
+            e.go_safe("the operator (USP) asked for the safe baseline")
+            return {"Status": "safe baseline"}
+        e.operator_rollback()
+        return {"Status": "last known good policy"}
 
 
 def data_model(eng) -> dict:
-    s = eng.snapshot or {}
-    est = s.get("estimator") or {}
-    out = {
-        P + "Enable": not s.get("paused", False),
-        P + "Version": s.get("version"),
-        P + "Backend": (s.get("config") or {}).get("backend"),
-        P + "L4SMode": (s.get("l4s") or {}).get("mode"),
-        P + "Link.DownstreamRate": (est.get("down") or {}).get("rate_kbit"),
-        P + "Link.UpstreamRate": (est.get("up") or {}).get("rate_kbit"),
-        P + "Link.EstimatorState": (est.get("down") or {}).get("state"),
-        P + "Link.PathRTTMedian": _pct((((s.get("experience") or {}).get("path") or {}).get("rtt_ms") or {}), 50),
-        P + "Outcome.Objective": (s.get("outcome") or {}).get("objective"),
-        P + "Outcome.WorstProtected": (s.get("outcome") or {}).get("worst_protected"),
-        P + "Outcome.GatedChanges": (s.get("outcome") or {}).get("gated"),
-        P + "Outcome.Enable": (s.get("outcome") or {}).get("enabled"),
-        P + "Lease.ActiveNumberOfEntries": sum(1 for i in s.get("intents", []) if i.get("status") == "active"),
-        P + "Lease.DailyBudgetMinutes": (s.get("budget") or {}).get("daily_min"),
-        P + "Safety.Rollbacks": (s.get("safety") or {}).get("rollbacks"),
-        P + "Safety.ShieldInterventions": (s.get("safety") or {}).get("shield_interventions"),
-    }
-    apps = (s.get("experience") or {}).get("apps") or []
-    out[P + "AppNumberOfEntries"] = len(apps)
-    for i, a in enumerate(apps, 1):
-        out[f"{P}App.{i}.Device"] = a.get("device") or a.get("ip")
-        out[f"{P}App.{i}.Class"] = a.get("label")
-        out[f"{P}App.{i}.QoO"] = a.get("qoo")
-        out[f"{P}App.{i}.LatencyP99"] = _pct(a.get("latency_ms") or {}, 99)
-        out[f"{P}App.{i}.Bottleneck"] = (a.get("bottleneck") or {}).get("where")
-    return {"values": out, "schema": {P + k: {"type": t, "access": acc, "description": d}
-                                      for k, (t, acc, d) in SCHEMA.items()}}
+    """The model with its present values, for GET /api/usp."""
+    return {"values": {o + k: v for o, p in Model(eng).values().items() for k, v in p.items()},
+            "schema": {o + k: {"type": t, "access": a, "description": d} for o, x in OBJECTS.items() for k, (t, a, d) in x["params"].items()},
+            "commands": {o + k: {"inputs": list(i), "outputs": list(q)} for o, x in OBJECTS.items() for k, (i, q) in x.get("commands", {}).items()}}

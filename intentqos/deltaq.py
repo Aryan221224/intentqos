@@ -10,32 +10,51 @@ and each can be split further into G (fixed: distance), S (size: serialisation) 
 queueing). That split is what tells "home, our shaper or the ISP?" apart, and composition is what
 lets the controller predict an app's latency for a plan it has not applied yet (outcome.py).
 
-Distributions are kept as bounded reservoirs of samples in milliseconds. Composition is done by
-Monte-Carlo summation with a fixed seed (repeatable, cheap: a few hundred additions), not exact
-convolution: the router runs pure Python.
+Distributions are kept as bounded reservoirs of samples in milliseconds. To add two of them up, each is read at 13
+points, finer towards the tail, because the 99th percentile decides; all 169 sums with their weights are the answer.
+(Against sums of 60,000 random draws: 0.8 % off at the median, 1.4 % at the 99th percentile on average. The 400 random
+draws this replaced were 1.0 % and 4.7 % off, took twice as long, and were half of the engine's work.)
 """
 from __future__ import annotations
 
 import math
-import random
+from bisect import bisect_left
+from itertools import accumulate
 
-MC_SAMPLES = 400
+_WEIGHTS = (0.15,) * 5 + (0.075, 0.075, 0.04, 0.03, 0.01, 0.01, 0.005, 0.005)
+_MIDS = tuple(end - w / 2 for end, w in zip(accumulate(_WEIGHTS), _WEIGHTS))             # the middle of each slice
+_PRODUCTS = tuple(w * u for w in _WEIGHTS for u in _WEIGHTS)                              # the weights of all 169 sums
+_WAITS = tuple(-math.log(1.0 - (k + 0.5) / 64) for k in range(64))                        # an exponential's quantiles
 
 
 class Dist:
     """An empirical delay distribution (ms) with a loss probability."""
-    __slots__ = ("samples", "loss", "cap")
+    __slots__ = ("samples", "loss", "cap", "rev", "_points")
 
     def __init__(self, samples=None, loss: float = 0.0, cap: int = 256):
         self.cap = cap
         self.samples: list[float] = list(samples or [])[-cap:]
         self.loss = max(0.0, min(1.0, loss))
+        self.rev = 0                       # counts changes, so that others can keep what they made of it
+        self._points: tuple = (-1, None)
 
     def add(self, x: float, n: int = 1) -> None:
-        for _ in range(max(1, n)):
-            self.samples.append(float(x))
-        if len(self.samples) > self.cap:
-            del self.samples[:len(self.samples) - self.cap]
+        self.extend([float(x)] * max(1, n))
+
+    def extend(self, xs) -> None:
+        s = self.samples
+        s.extend(xs)
+        if len(s) > self.cap:
+            del s[:len(s) - self.cap]
+        self.rev += 1
+
+    def points(self) -> list[float]:
+        """The distribution at the 13 points."""
+        if self._points[0] != self.rev:
+            s = sorted(self.samples)
+            n = len(s)
+            self._points = (self.rev, [s[int(m * n)] for m in _MIDS])
+        return self._points[1]
 
     def __len__(self) -> int:
         return len(self.samples)
@@ -66,18 +85,41 @@ class Dist:
         return Dist([x], loss)
 
 
-def compose(*parts: "Dist | None", n: int = MC_SAMPLES, seed: int = 7) -> Dist:
+class Sum:
+    """What a path adds up to: sorted delays and, for each, the share of packets that wait no longer."""
+    __slots__ = ("values", "upto", "loss")
+
+    def __init__(self, a: list[float], b: list[float], loss: float):
+        pairs = sorted(zip([x + y for x in a for y in b], _PRODUCTS))
+        self.values = [v for v, _w in pairs]
+        self.upto = list(accumulate([w for _v, w in pairs]))
+        self.loss = loss
+
+    def __len__(self) -> int:
+        return len(self.values)
+
+    def _at(self, share: float) -> float:
+        return self.values[min(len(self.values) - 1, bisect_left(self.upto, share * self.upto[-1]))]
+
+    def pct(self, p: float) -> float:
+        return self._at(p / 100.0)
+
+    def percentiles(self, ps=(50, 90, 99)) -> dict[int, float]:
+        return {p: self._at(p / 100.0) for p in ps}
+
+    def points(self) -> list[float]:
+        return [self._at(m) for m in _MIDS]
+
+
+def compose(*parts: "Dist | Sum | None") -> "Dist | Sum":
     """ΔQ of a path = sum of independent parts (convolution), losses combine as 1 - prod(1 - l)."""
     parts = [p for p in parts if p is not None and len(p)]
     if not parts:
         return Dist()
-    rnd = random.Random(seed)
-    # one batch draw per part, summed column-wise: ~5x faster than a choice() per sample per part (CPU profile)
-    out = list(map(sum, zip(*[rnd.choices(p.samples, k=n) for p in parts])))
-    keep = 1.0
-    for p in parts:
-        keep *= 1.0 - p.loss
-    return Dist(out, 1.0 - keep, cap=n)
+    out = parts[0]
+    for p in parts[1:]:
+        out = Sum(out.points(), p.points(), 1.0 - (1.0 - out.loss) * (1.0 - p.loss))
+    return out
 
 
 def queue_model(demand_kbit: float, service_kbit: float, pkt_bytes: float = 1000.0, aqm_target_ms: float = 5.0,
@@ -91,8 +133,8 @@ def queue_model(demand_kbit: float, service_kbit: float, pkt_bytes: float = 1000
     if rho < 0.98:
         mean_wait = svc_ms * rho / (2.0 * (1.0 - rho))  # M/D/1 mean waiting time
         # exponential-ish tail around that mean: deterministic quantiles, no randomness
-        qs = [(k + 0.5) / n for k in range(n)]
-        return Dist([svc_ms + (-mean_wait * math.log(1.0 - q) if mean_wait > 0 else 0.0) for q in qs], 0.0, cap=n)
+        waits = _WAITS if n == 64 else [-math.log(1.0 - (k + 0.5) / n) for k in range(n)]
+        return Dist([svc_ms + mean_wait * w for w in waits], 0.0, cap=n)
     loss = max(0.0, 1.0 - 1.0 / rho) if rho > 1.0 else 0.0
     qs = [(k + 0.5) / n for k in range(n)]
     return Dist([svc_ms + aqm_target_ms * (0.5 + q) for q in qs], loss, cap=n)

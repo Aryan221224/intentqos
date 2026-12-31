@@ -126,10 +126,23 @@ class QoDSessions:
                               "QUALITY_ON_DEMAND.UNAVAILABLE" if "capacity" in r.get("reason", "") else "CONFLICT",
                               r.get("reason", "request refused"))
         sid = r["intent"]["id"]
+        self._forget()
         ext = (body.get("x-intentqos") or {}).get("network_extension") if isinstance(body.get("x-intentqos"), dict) else None
         self.sessions[sid] = {"lease": sid, "req": {k: v for k, v in body.items() if k != "x-intentqos"},
                               "created": time.time(), "network_extension": ext}
         return self._status(sid)
+
+    KEEP_ENDED_S = 600.0                          # (the API asks for at least 360 s in which an ended session can be looked up)
+
+    def _forget(self) -> None:
+        """Sessions that ended a while ago are gone."""
+        now, leases = time.time(), self.eng.intents.intents
+        for sid, s in list(self.sessions.items()):
+            it = leases.get(s["lease"])
+            if it is not None and it.status in ("active", "scheduled"):
+                continue
+            if now - s.setdefault("ended", now) > self.KEEP_ENDED_S:
+                del self.sessions[sid]
 
     def get(self, sid: str) -> dict:
         return self._status(sid)
@@ -159,7 +172,7 @@ class QoDSessions:
             raise CamaraError(409, "CONFLICT", "the household's daily boost budget does not allow this extension")
         with im.lock:
             it.expires = new_end
-            im.usage.setdefault(it.requester, []).append([im._day(time.time()), extra_min])
+            im.charge(it.requester, extra_min, time.time())
             im._save()
         return self._status(sid)
 

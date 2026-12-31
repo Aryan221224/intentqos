@@ -25,9 +25,11 @@ from __future__ import annotations
 import re
 import shutil
 import subprocess
+import threading
 import time
 
 from .capture import WINDOW_S
+from .netlink import Wireless
 
 CVT_MAX = 0.8          # below: packets arrive paced by a bottleneck upstream of the router's LAN side
 LAN_RTT_MS = 15.0      # above (median): the Wi-Fi link is the bottleneck
@@ -59,12 +61,16 @@ def cvt_of(windows) -> tuple[float | None, float]:
 
 
 class Stations:
-    """Per-station Wi-Fi counters from `iw` (OpenWrt), keyed by MAC; refreshed at most every 5 s."""
+    """Per-station Wi-Fi counters, keyed by MAC, about 5 s old. Asked over netlink; where that does not work, `iw` is run
+    beside the engine's loop, which never waits for a program."""
 
     def __init__(self):
         self.iw = shutil.which("iw")
+        self.wireless = Wireless()
         self.data: dict[str, dict] = {}
-        self.t = 0.0
+        self.t = -1e9
+        self.failed = 0
+        self.reader: threading.Thread | None = None
 
     @staticmethod
     def parse(text: str, iface: str = "") -> dict[str, dict]:
@@ -102,9 +108,20 @@ class Stations:
         return out
 
     def refresh(self) -> dict[str, dict]:
-        if not self.iw or time.monotonic() - self.t < 5.0:
+        now = time.monotonic()
+        if now - self.t < (60.0 if self.failed > 3 else 5.0):
             return self.data
-        self.t = time.monotonic()
+        self.t = now
+        got = self.wireless.stations()
+        self.failed = 0 if got is not None else self.failed + 1
+        if got is not None:
+            self.data = got
+        elif self.iw and not (self.reader and self.reader.is_alive()):
+            self.reader = threading.Thread(target=self._with_iw, daemon=True, name="iw")
+            self.reader.start()
+        return self.data
+
+    def _with_iw(self) -> None:
         data: dict[str, dict] = {}
         try:
             devs = subprocess.run([self.iw, "dev"], capture_output=True, text=True, timeout=2).stdout
@@ -113,9 +130,8 @@ class Stations:
                                      timeout=2).stdout
                 data.update(self.parse(txt, iface))
         except (OSError, subprocess.SubprocessError):
-            pass
+            return
         self.data = data
-        return data
 
 
 def arp_table(path: str = "/proc/net/arp") -> dict[str, str]:
@@ -141,11 +157,10 @@ class BottleneckLocator:
         self.min_pps = float(c.get("min_pps", MIN_PPS))
         self.stations = Stations()
         self.verdicts: dict[str, dict] = {}
-        self.history: dict[str, list] = {}
+        self.crowded = lambda iface: None        # iface -> share of the air that others take (airwaves.py)
 
-    def update(self, flows: list, lan_rtt: dict, now: float | None = None) -> dict[str, dict]:
+    def update(self, flows: list, lan_rtt: dict) -> dict[str, dict]:
         """flows: active capture flows; lan_rtt: ip -> deltaq.Dist of LAN RTT samples (experience.py)."""
-        now = time.time() if now is None else now
         by_dev: dict[str, list] = {}
         for f in flows:
             if f.proto == 6:
@@ -164,12 +179,9 @@ class BottleneckLocator:
                       "lan_rtt_ms": round(rtt, 1) if rtt is not None else None})
             mac = arp.get(ip)
             if mac and mac in st:
-                v["radio"] = st[mac]
-                v["advice"] = self.advice(v)
+                v["radio"] = {**st[mac], "others": self.crowded(st[mac].get("iface"))}
+                v["cause"], v["advice"] = self.advice(v)
             out[ip] = v
-            h = self.history.setdefault(ip, [])
-            h.append((round(now), v["where"]))
-            del h[:-120]
         self.verdicts = out
         return out
 
@@ -186,16 +198,19 @@ class BottleneckLocator:
                                         "(IntentQoS shapes it)"}
 
     @staticmethod
-    def advice(v: dict) -> str:
+    def advice(v: dict) -> tuple[str, str]:
+        """(cause in one word, what to do), for a device whose Wi-Fi is the slow part."""
         r = v.get("radio") or {}
-        sig = r.get("signal_dbm")
+        sig, others = r.get("signal_dbm"), r.get("others")
         if v["where"] != "wifi":
-            return ""
+            return "", ""
         if sig is not None and sig < -70:
-            return f"weak Wi-Fi signal ({sig:.0f} dBm): move closer to the router or add a mesh point"
+            return "weak", f"weak Wi-Fi signal ({sig:.0f} dBm): move closer to the router or add a mesh point"
+        if others is not None and others >= 0.25:
+            return "crowded", f"neighbours' networks use {100 * others:.0f} % of the air on this channel: use the 5 GHz network, or let the router choose a better channel"
         if r.get("retry_pct", 0) > 20:
-            return f"many Wi-Fi retries ({r['retry_pct']:.0f}%): interference; try the 5 GHz network or another channel"
-        return "the Wi-Fi link is busy: try the 5 GHz network or a cable for this device"
+            return "crowded", f"many Wi-Fi retries ({r['retry_pct']:.0f}%): interference; try the 5 GHz network or another channel"
+        return "busy", "the Wi-Fi link is busy: try the 5 GHz network or a cable for this device"
 
     def locate(self, ip: str) -> dict | None:
         v = self.verdicts.get(ip)

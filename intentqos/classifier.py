@@ -39,10 +39,18 @@ import threading
 import time
 from dataclasses import dataclass, field
 
-from . import LABEL_TO_TIN, LABELS
+from . import LABELS
 from .capture import Flow
-from .features import FEATURE_NAMES, flow_features, recent_avg_len, recent_pps
+from .features import FEATURE_NAMES, flow_features, manner, recent_avg_len, recent_pps
 from .weaklabels import CALL_SET, WeakLabels
+
+
+_RANK = {"voip": 0, "gaming": 0, "video": 1, "streaming": 2, "web": 2, None: 2, "bulk": 3}
+
+
+def _order(label: str | None) -> int:
+    """How well a label is treated (lower is better): moving a flow to a worse one needs more evidence."""
+    return _RANK.get(label, 2)
 
 
 @dataclass
@@ -188,9 +196,12 @@ def _session_key(f: Flow) -> tuple:
 
 
 class PageHinkley:
-    """Page-Hinkley change detector for an increase in the mean of a 0/1 stream."""
+    """Page-Hinkley change detector for an increase in the mean of a 0/1 stream. The values should not hang together:
+    here one per finished connection, was the model mostly unsure about it? With these settings a home whose traffic
+    stays as it is hears a false alarm less than once a month, and one where the unsure ones jump from 5 to 50 % hears
+    about it after some thirty connections."""
 
-    def __init__(self, delta: float = 0.02, threshold: float = 8.0, min_n: int = 200):
+    def __init__(self, delta: float = 0.05, threshold: float = 12.0, min_n: int = 200):
         self.delta, self.threshold, self.min_n = delta, threshold, min_n
         self.reset()
 
@@ -242,12 +253,15 @@ class Classifier:
         self.adaptive = bool(c.get("adaptive_conformal", True))
         self.weak = WeakLabels(cfg, resolve)
         self.history: dict[str, list] = {}   # fid -> recent (phase, prediction set) for settled-label feedback
+        self.asked: dict[str, list[int]] = {}    # fid -> [predictions, of these unsure]
         # CPU: the tree ensemble is the engine's largest cost under load (~a quarter of it, profiled in the lab with
         # a full household). An established flow's features change slowly, so its last prediction is reused for
         # `repredict_s`; young flows, whose class is still being decided, are predicted every tick.
+        # One that goes on as before is judged again only every `repredict_max_s`.
         self.repredict_s = float(c.get("repredict_s", 2.0))
+        self.repredict_max_s = float(c.get("repredict_max_s", 10.0))
         self.repredict_young_s = float(c.get("repredict_young_s", 30.0))
-        self._pred: dict[str, tuple] = {}    # fid -> (time, (label, conf, set, phase))
+        self._pred: dict[str, tuple] = {}    # fid -> (time, (label, conf, set, phase), manner)
         self.stats_pred = {"predicted": 0, "reused": 0}
         if self.mode == "ml":
             path = resolve(c["model_path"])
@@ -347,6 +361,17 @@ class Classifier:
         self.mode = mode
         self.emit("classifier", f"classifier mode -> {mode}", "info")
 
+    def _due(self, f: Flow, last: tuple | None, now: float) -> bool:
+        """Is it time to ask the model about this connection again?"""
+        if last is None:
+            return True
+        age, life = now - last[0], now - f.first
+        if life < self.repredict_young_s:                         # at first every window, then every second one
+            return life < self.repredict_young_s / 3.0 or age >= 0.9
+        if age < self.repredict_s:
+            return False
+        return age >= self.repredict_max_s or any(abs(a - b) > 0.35 * max(a, b) for a, b in zip(manner(f), last[2]))
+
     def classify(self, flows: list[Flow], now: float) -> dict[str, Decision]:
         out: dict[str, Decision] = {}
         ml_batch, ml_flows, ml_all = [], [], []
@@ -363,8 +388,7 @@ class Classifier:
             rule_cache[fid] = rl
             if self.mode == "ml" and self.ml is not None:
                 ml_all.append(f)
-                c = self._pred.get(fid)
-                if c is None or now - c[0] >= self.repredict_s or now - f.first < self.repredict_young_s:
+                if self._due(f, self._pred.get(fid), now):
                     ml_batch.append(flow_features(f, now))
                     ml_flows.append(f)
             else:
@@ -373,7 +397,7 @@ class Classifier:
             fresh = set()
             if ml_batch:
                 for f, p in zip(ml_flows, self.ml.predict(ml_batch, [now - f.first for f in ml_flows], self._qhats())):
-                    self._pred[f.id()] = (now, p)
+                    self._pred[f.id()] = (now, p, manner(f))
                     fresh.add(f.id())
             self.stats_pred["predicted"] += len(fresh)
             self.stats_pred["reused"] += len(ml_all) - len(fresh)
@@ -394,10 +418,10 @@ class Classifier:
                         del h[:-6]
                     if wl is not None:
                         self._feedback(ph, pset, set(wl.get("labels") or CALL_SET), "weak-label")
-                if new and self.drift.update(1.0 if abstain else 0.0):
-                    self.stats["drift_alarms"] += 1
-                    self.emit("drift", "abstention rate rose significantly (Page-Hinkley) -- traffic mix changed; "
-                                       "consider collecting corrections and retraining", "warn")
+                if new:
+                    n = self.asked.setdefault(fid, [0, 0])
+                    n[0] += 1
+                    n[1] += abstain
                 st = self.state.get(fid) or {}
                 if abstain and st.get("ml_committed") and (not pset or st.get("committed") in pset):
                     # unsure now, but the class this flow earned from a confident decision is still in the
@@ -454,8 +478,7 @@ class Classifier:
                     st["pending_n"] += 1
                 else:
                     st["pending"], st["pending_n"] = d.label, 1
-                need = (self.demote_ticks if LABEL_TO_TIN.get(d.label, 3) > LABEL_TO_TIN.get(st["committed"], 3)
-                        else self.commit_ticks)
+                need = self.demote_ticks if _order(d.label) > _order(st["committed"]) else self.commit_ticks
                 if st["pending_n"] >= need:
                     st["committed"] = d.label
                     st["ml_committed"] = d.source == "ml"
@@ -472,6 +495,11 @@ class Classifier:
                 self._pred.pop(fid, None)
                 self.rules.forget(fid)
                 hist = self.history.pop(fid, [])
+                n, unsure = self.asked.pop(fid, (0, 0))
+                if n >= 3 and self.drift.update(1.0 if unsure > n / 2 else 0.0):
+                    self.stats["drift_alarms"] += 1
+                    self.emit("drift", "the classifier is unsure about more connections than it used to be (Page-Hinkley): the home's traffic "
+                                       "changed; consider collecting corrections and retraining", "warn")
                 # a label the model held confidently until the flow ended is a (self-checked) answer for the
                 # prediction sets made along the way
                 if st.get("ml_committed") and st.get("committed") and len(hist) >= 3:

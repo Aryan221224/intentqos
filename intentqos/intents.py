@@ -32,6 +32,10 @@ import time
 from dataclasses import asdict, dataclass, field
 
 GOALS = ("low_latency", "throughput")
+# a boost can also cover a whole home by kind of app ("all:films": a mode) or a person ("person:Asha")
+KINDS = {"calls": ("voip", "video"), "games": ("gaming",), "films": ("streaming",), "work": ("voip", "video", "web")}
+WORK_DEVICES = ("laptop", "desktop")
+MODE_MAX_S = 16 * 3600.0
 
 
 @dataclass
@@ -54,9 +58,32 @@ class Intent:
     assurance: str = "pending"        # pending | satisfied | degraded | infeasible
     assurance_detail: str = ""
     history: list = field(default_factory=list)
+    devices: list = field(default_factory=list)      # a person's or the working devices now (the engine keeps it current)
+
+    @property
+    def kind(self) -> str | None:
+        return self.target[4:] if self.target.startswith("all:") else None
+
+    def covers(self, dev: str, label: str | None = None) -> bool:
+        """Does this boost carry that app on that device?"""
+        if self.kind is None:
+            return dev == self.target or dev in self.devices
+        return label in KINDS.get(self.kind, ()) and (self.kind != "work" or dev in self.devices)
 
     def window_overlaps(self, other: "Intent") -> bool:
         return self.start < other.expires and other.start < self.expires
+
+
+def covering(intents, dev: str, label: str | None = None):
+    """The boost that carries this app: one for the device itself, else its person's, else the home's mode."""
+    hit = [i for i in intents if i.covers(dev, label)]
+    return min(hit, key=lambda i: (i.target != dev, i.kind is not None), default=None)
+
+
+def tonight(now: float) -> float:
+    """Seconds until midnight (an hour at least, and no longer than a mode may last)."""
+    lt = time.localtime(now)
+    return min(MODE_MAX_S, max(3600.0, time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday, 23, 59, 59, 0, 0, -1)) - now))
 
 
 def water_fill(demands: list[float], weights: list[float], capacity: float) -> list[float]:
@@ -96,7 +123,7 @@ class IntentManager:
         self.emit = emit
         self.lock = threading.Lock()
         self.intents: dict[str, Intent] = {}
-        self.usage: dict[str, list] = {}   # requester -> [(day, minutes)]
+        self.usage: dict[str, list] = {}   # requester -> [(day, minutes)]; only today's count
         self._load()
 
     # ---------------------------------------------------------------- persistence
@@ -111,13 +138,21 @@ class IntentManager:
         except (FileNotFoundError, ValueError, TypeError):
             pass
 
+    KEEP_ENDED = 40
+
+    def _forget(self) -> None:
+        """What has ended is kept for a day, and only the latest of it."""
+        gone = sorted((i for i in self.intents.values() if i.status not in ("active", "scheduled")), key=lambda i: -i.created)
+        for k, i in enumerate(gone):
+            if k >= self.KEEP_ENDED or time.time() - i.expires >= 86400:
+                del self.intents[i.id]
+
     def _save(self):
         os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
+        self._forget()
         tmp = self.path + ".tmp"
-        keep = [asdict(i) for i in self.intents.values() if i.status in ("active", "scheduled")
-                or time.time() - i.expires < 86400]
         with open(tmp, "w") as f:
-            json.dump({"intents": keep, "usage": self.usage}, f, indent=1)
+            json.dump({"intents": [asdict(i) for i in self.intents.values()], "usage": self.usage}, f, indent=1)
         os.replace(tmp, self.path)
 
     # ---------------------------------------------------------------- budget
@@ -127,7 +162,13 @@ class IntentManager:
 
     def used_minutes(self, requester: str, now: float) -> float:
         day = self._day(now)
-        return sum(m for d, m in self.usage.get(requester, []) if d == day)
+        return max(0.0, sum(m for d, m in self.usage.get(requester, []) if d == day))
+
+    def charge(self, requester: str, minutes: float, now: float) -> None:
+        """Count boost minutes against somebody's day (unused ones come back as a negative number)."""
+        day, used = self._day(now), self.used_minutes(requester, now)
+        self.usage = {w: u for w, u in self.usage.items() if u and u[-1][0] == day}
+        self.usage[requester] = [[day, max(0.0, used + minutes)]]
 
     # ---------------------------------------------------------------- admission
     def _overlapping(self, cand: Intent) -> list[Intent]:
@@ -148,10 +189,15 @@ class IntentManager:
         goal = req.get("goal", "low_latency")
         if goal not in GOALS:
             return {"ok": False, "reason": f"goal must be one of {GOALS}"}
-        dur = float(req.get("duration_s", self.default_duration))
+        mode = target[4:] if target.startswith("all:") else None
+        if mode is not None and mode not in KINDS:
+            return {"ok": False, "reason": f"a mode is one of {', '.join(KINDS)}"}
+        if target.startswith("person:") and not req.get("devices"):
+            return {"ok": False, "reason": f"no device belongs to {target[7:] or 'nobody'} yet"}
+        dur = tonight(now) if req.get("until") == "tonight" else float(req.get("duration_s", self.default_duration))
         if dur <= 0:
             return {"ok": False, "reason": "duration must be positive"}
-        if dur > self.max_duration:
+        if dur > (MODE_MAX_S if mode or req.get("until") == "tonight" else self.max_duration):
             return {"ok": False, "reason": f"duration {dur:.0f}s exceeds the maximum lease of {self.max_duration:.0f}s"}
         prio = int(req.get("priority", 2))
         if not 1 <= prio <= 3:
@@ -164,13 +210,15 @@ class IntentManager:
             demand_down_kbit=float(req.get("demand_down_kbit", self.default_demand["down"])),
             demand_up_kbit=float(req.get("demand_up_kbit", self.default_demand["up"])),
             start=start, expires=start + dur, created=now, label=str(req.get("label", ""))[:80],
-            status="active" if start <= now else "scheduled")
+            status="active" if start <= now else "scheduled", devices=list(req.get("devices") or []))
         used = self.used_minutes(requester, now)
-        if used + dur / 60.0 > self.budget_min:
+        if mode is None and used + dur / 60.0 > self.budget_min:       # (a mode favours nobody in particular)
             return {"ok": False, "reason": f"daily boost budget exceeded for '{requester}' "
                                            f"({used:.0f}/{self.budget_min:.0f} min used)"}
         with self.lock:
-            others = self._overlapping(cand)
+            # one mode at a time: the new one takes the place of the old one
+            replaced = [i for i in self._overlapping(cand) if mode and i.kind]
+            others = [i for i in self._overlapping(cand) if i not in replaced]
             cap_d, cap_u = rate_down_kbit * self.max_boost, rate_up_kbit * self.max_boost
             grants = self.plan_grants(others + [cand], cap_d, cap_u)
             gd, gu = grants[cand.id]
@@ -195,22 +243,55 @@ class IntentManager:
                 return {"ok": True, "dry_run": True, "preview": preview}
             cand.granted_down_kbit, cand.granted_up_kbit = gd, gu
             self.intents[cand.id] = cand
-            self.usage.setdefault(requester, []).append([self._day(now), dur / 60.0])
+            for i in replaced:
+                i.status = "cancelled"
+            if mode is None:
+                self.charge(requester, dur / 60.0, now)
             self._save()
         self.emit("intent", f"lease {cand.id} for {target} ({goal}, prio {prio}, {dur / 60:.0f} min) granted "
                             f"{gd / 1000:.1f}/{gu / 1000:.1f} Mbit/s"
                             + (f"; renegotiated {len(conflicts)} overlapping lease(s)" if conflicts else ""), "info")
         return {"ok": True, "intent": asdict(cand), "preview": preview}
 
-    def cancel(self, iid: str) -> bool:
+    def extend(self, iid: str, seconds: float, rate_down_kbit: float, rate_up_kbit: float, now: float | None = None) -> dict:
+        """A little longer, under the same rules as a new boost: the longest lease, the day's minutes, the others."""
+        now = time.time() if now is None else now
+        with self.lock:
+            it = self.intents.get(iid)
+            if not it or it.status not in ("active", "scheduled"):
+                return {"ok": False, "reason": "this boost has already ended"}
+            if seconds <= 0 or it.expires + seconds - now > (MODE_MAX_S if it.kind else self.max_duration):
+                return {"ok": False, "reason": f"a boost can last {(MODE_MAX_S if it.kind else self.max_duration) / 3600:.0f} hours at most"}
+            if it.kind is None and self.used_minutes(it.requester, now) + seconds / 60.0 > self.budget_min:
+                return {"ok": False, "reason": f"daily boost budget used up for '{it.requester}'"}
+            longer = Intent(**{**asdict(it), "expires": it.expires + seconds})
+            others = [i for i in self._overlapping(longer) if i.id != iid]
+            g = self.plan_grants(others + [longer], rate_down_kbit * self.max_boost, rate_up_kbit * self.max_boost)[iid]
+            if g[0] < 0.5 * it.demand_down_kbit or g[1] < 0.5 * it.demand_up_kbit:
+                return {"ok": False, "reason": "another boost needs the room then"}
+            it.expires += seconds
+            if it.kind is None:
+                self.charge(it.requester, seconds / 60.0, now)
+            self._save()
+        self.emit("intent", f"lease {iid} for {it.target} runs {seconds / 60:.0f} min longer", "info")
+        return {"ok": True, "intent": asdict(it)}
+
+    def cancel(self, iid: str, now: float | None = None) -> bool:
+        now = time.time() if now is None else now
         with self.lock:
             it = self.intents.get(iid)
             if not it or it.status not in ("active", "scheduled"):
                 return False
             it.status = "cancelled"
+            left = (it.expires - max(now, it.start)) / 60.0
+            if it.kind is None and left > 0:                     # unused minutes go back
+                self.charge(it.requester, -left, now)
             self._save()
         self.emit("intent", f"lease {iid} cancelled", "info")
         return True
+
+    def live(self) -> list[Intent]:
+        return [i for i in self.intents.values() if i.status in ("active", "scheduled")]
 
     # ---------------------------------------------------------------- per tick
     def tick(self, now: float, rate_down_kbit: float, rate_up_kbit: float) -> list[Intent]:
