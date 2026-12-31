@@ -11,9 +11,9 @@ Manual install:  scp the archive to /tmp, then on the router:
 """
 from __future__ import annotations
 
+import hashlib
 import io
 import os
-import re
 import sys
 import tarfile
 
@@ -24,6 +24,22 @@ from intentqos import __version__  # noqa: E402
 KIT = os.path.join(ROOT, "router", "kit")
 OWRT = os.path.join(ROOT, "router", "openwrt", "files")
 TOP = "intentqos-router"
+
+
+def on_router() -> list[tuple[str, str, int]]:
+    """Everything that goes onto the router: (path there, file here, mode). The .ipk holds the same (build_ipk.py)."""
+    lib, web = "usr/lib/intentqos", os.path.join(ROOT, "intentqos", "web")
+    out = [(f"{lib}/intentqos/{f}", os.path.join(ROOT, "intentqos", f), 0o644) for f in sorted(os.listdir(os.path.join(ROOT, "intentqos"))) if f.endswith((".py", ".sh"))]
+    out.append((f"{lib}/intentqos/web/console.html", os.path.join(web, "console.html"), 0o644))
+    out += [(f"{lib}/intentqos/web/fonts/{f}", os.path.join(web, "fonts", f), 0o644) for f in sorted(os.listdir(os.path.join(web, "fonts")))]
+    out += [(f"{lib}/models/{f}", os.path.join(ROOT, "models", f), 0o644) for f in ("flowclf.iqm", "apps.json")]
+    out += [(f"{lib}/{o}", os.path.join(ROOT, "router", o), 0o644) for o in ("iq-flow.bpf.o", "iq-flow-eb.bpf.o")]     # kernel flow engine (opt-in: capture.backend=ebpf)
+    out.append(("etc/init.d/intentqos", os.path.join(OWRT, "intentqos.init"), 0o755))
+    out.append(("usr/sbin/intentqos-uci", os.path.join(OWRT, "intentqos-uci"), 0o755))
+    # device identity: dnsmasq calls the first on every DHCP lease with the client's requested options (fingerprint)
+    for f in ("etc/hotplug.d/dhcp/90-intentqos", "etc/hotplug.d/net/30-intentqos-4g", "usr/sbin/intentqos-ctl"):
+        out.append((f, os.path.join(KIT, "files", *f.split("/")), 0o755))
+    return out
 
 
 def build(out_dir: str) -> str:
@@ -44,25 +60,13 @@ def build(out_dir: str) -> str:
     add("defaults/intentqos.config", os.path.join(OWRT, "intentqos.config"))
     for arch in ("aarch64", "armv7", "mipsel", "x86_64"):
         add(f"bin/iq-capture.{arch}", os.path.join(ROOT, "router", "bin", f"iq-capture.{arch}"), mode=0o755)
-    lib = "files/usr/lib/intentqos"
-    for obj in ("iq-flow.bpf.o", "iq-flow-eb.bpf.o"):          # kernel flow engine (opt-in: capture.backend=ebpf)
-        src = os.path.join(ROOT, "router", obj)
-        if os.path.isfile(src):
-            add(f"{lib}/{obj}", src)
-    for f in sorted(os.listdir(os.path.join(ROOT, "intentqos"))):
-        if f.endswith(".py"):
-            add(f"{lib}/intentqos/{f}", os.path.join(ROOT, "intentqos", f))
-    add(f"{lib}/intentqos/web/console.html", os.path.join(ROOT, "intentqos", "web", "console.html"))
-    for f in sorted(os.listdir(os.path.join(ROOT, "intentqos", "web", "fonts"))):
-        add(f"{lib}/intentqos/web/fonts/{f}", os.path.join(ROOT, "intentqos", "web", "fonts", f))
-    add(f"{lib}/models/flowclf.iqm", os.path.join(ROOT, "models", "flowclf.iqm"))
-    add(f"{lib}/uninstall.sh", os.path.join(KIT, "files", "usr", "lib", "intentqos", "uninstall.sh"), mode=0o755)
-    add("files/etc/init.d/intentqos", os.path.join(OWRT, "intentqos.init"), mode=0o755)
-    # device identity: dnsmasq calls this on every DHCP lease with the client's requested options (fingerprint)
-    add("files/etc/hotplug.d/dhcp/90-intentqos", os.path.join(KIT, "files", "etc", "hotplug.d", "dhcp", "90-intentqos"), mode=0o755)
-    add("files/etc/hotplug.d/net/30-intentqos-4g", os.path.join(KIT, "files", "etc", "hotplug.d", "net", "30-intentqos-4g"), mode=0o755)
-    add("files/usr/sbin/intentqos-uci", os.path.join(OWRT, "intentqos-uci"), mode=0o755)
-    add("files/usr/sbin/intentqos-ctl", os.path.join(KIT, "files", "usr", "sbin", "intentqos-ctl"), mode=0o755)
+    for there, here, mode in on_router():
+        add(f"files/{there}", here, mode=mode)
+    add("files/usr/lib/intentqos/uninstall.sh", os.path.join(KIT, "files", "usr", "lib", "intentqos", "uninstall.sh"), mode=0o755)
+    stamp = hashlib.sha256()
+    for arc, data, mode in sorted(entries):
+        stamp.update(f"{arc} {mode:o} {len(data)}\n".encode() + data)
+    add("BUILD", data=(stamp.hexdigest()[:12] + "\n").encode())      # tells two builds of one version apart: Router Setup installs the other one
 
     with tarfile.open(path, "w:gz", format=tarfile.USTAR_FORMAT) as tf:
         dirs = set()

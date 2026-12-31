@@ -13,14 +13,17 @@ fi
 LAN=$(uci -q get intentqos.engine.lan); WAN=$(uci -q get intentqos.engine.wan)
 for d in $LAN $WAN; do tc qdisc del dev "$d" root >/dev/null 2>&1; done
 nft delete table inet intentqos >/dev/null 2>&1
+nft delete table inet iq_guard >/dev/null 2>&1
+# packets may be merged as usual again (the engine limits that while it shapes a slow line)
+for d in $LAN $WAN "${WAN%%.*}" $(ls "/sys/class/net/$LAN/brif" 2>/dev/null); do
+	ip link set dev "$d" gro_max_size 65536 gro_ipv4_max_size 65536 >/dev/null 2>&1
+done
 # the failover watcher's own default route (metric 3), if the engine did not get to remove it
 while ip route show default 2>/dev/null | grep -q " metric 3 "; do
 	ip route del $(ip route show default | grep " metric 3 " | head -1) >/dev/null 2>&1 || break
 done
-# kernel flow engine (capture.backend=ebpf): its tc programs sit at preference 7, its maps are pinned
-for d in $LAN $WAN $(ls "/sys/class/net/$LAN/brif" 2>/dev/null); do
-	tc filter del dev "$d" ingress prio 7 >/dev/null 2>&1; tc filter del dev "$d" egress prio 7 >/dev/null 2>&1
-done
+# the counter inside the kernel: gone with its helper; on older kernels a killed one leaves its filters (only ours are taken out)
+[ -x /usr/sbin/iq-capture ] && /usr/sbin/iq-capture -C >/dev/null 2>&1
 rm -f /sys/fs/bpf/tc/globals/iq_flows /sys/fs/bpf/tc/globals/iq_verdict /sys/fs/bpf/tc/globals/iq_cfg \
 	/sys/fs/bpf/tc/globals/iq_stats /sys/fs/bpf/tc/globals/iq_zero
 # restore what the installer turned off
@@ -43,7 +46,7 @@ if [ -f "$STATE/saved-settings" ]; then
 	if [ "$WL" = 1 ]; then uci commit wireless; ( sleep 3; wifi reload ) >/dev/null 2>&1 </dev/null & echo "IQ-STEP Wi-Fi QoS map restored (Wi-Fi reloads in a few seconds)"; fi
 	rm -f "$STATE/saved-settings"
 fi
-rm -rf /usr/lib/intentqos /etc/init.d/intentqos /usr/sbin/intentqos-uci /usr/sbin/intentqos-ctl /usr/sbin/iq-capture \
+rm -rf /usr/lib/intentqos /usr/lib/intentqos-versions "$STATE/slot" "$STATE/slot.trial" "$STATE/update.json" /etc/init.d/intentqos /usr/sbin/intentqos-uci /usr/sbin/intentqos-ctl /usr/sbin/iq-capture \
 	/etc/hotplug.d/dhcp/90-intentqos /etc/hotplug.d/net/30-intentqos-4g /var/etc/intentqos.toml /var/run/intentqos /tmp/intentqos
 if [ "$PURGE" = 1 ]; then
 	rm -rf "$STATE" /etc/config/intentqos

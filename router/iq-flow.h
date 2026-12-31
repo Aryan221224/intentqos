@@ -11,7 +11,7 @@
 
 #define IQ_EARLY_N 16
 #define IQ_TS_SLOTS 16
-#define IQ_TINS 5
+#define IQ_TINS 7                     /* intent, voice, video, best effort, bulk, streaming, L4S (at most 8) */
 #define IQ_MARK_BASE 0x51000          /* same marks as the nftables marker: 0x51000 + tin */
 #define IQ_MAX_FLOWS 4096
 #define IQ_VID_MIN 200                /* bytes */
@@ -20,9 +20,9 @@
 #define IQ_TS_GAP_MIN_NS 2000000ULL
 #define IQ_TS_GAP_MAX_NS 64000000ULL
 
-struct iq_key {                       /* 38 bytes, identical to struct key in iq-capture.c */
+struct iq_key {                       /* 40 bytes, identical to struct key in iq-capture.c; whole words hash faster */
     __u8 fam, proto;
-    __u16 lport, rport;               /* host byte order */
+    __u16 lport, rport, pad;          /* host byte order */
     __u8 lan[16], rem[16];            /* network byte order; IPv4 in the first 4 bytes */
 };
 
@@ -40,7 +40,7 @@ struct iq_val {
     __u64 ts_next_up, ts_next_dn, ts_gap_up, ts_gap_dn, spin_t, vid_up, vid_dn;
     struct iq_half w[2];              /* double buffer: the kernel writes w[gen & 1], user space reads the other */
     __u32 tsu_v[IQ_TS_SLOTS], tsd_v[IQ_TS_SLOTS];
-    __u32 seq_hi_up, seq_hi_dn, last_tsv_up, last_tsv_dn;
+    __u32 seq_hi_up, seq_hi_dn, last_tsv_up, last_tsv_dn, last_ecr_up, last_ecr_dn;     /* last stamp and echo of each side */
     __u32 e_t[IQ_EARLY_N];            /* us since first packet */
     __u16 e_size[IQ_EARLY_N];
     __u8 e_dir[IQ_EARLY_N];

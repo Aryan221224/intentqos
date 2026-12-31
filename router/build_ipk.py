@@ -14,16 +14,19 @@ OpenWrt 25.x moves to apk packages; the same files go into an APKBUILD.
 from __future__ import annotations
 
 import glob
-import gzip
 import io
 import os
+import sys
 import tarfile
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "router"))
+from build_payload import __version__, on_router  # noqa: E402
+
 OW = os.path.join(ROOT, "router", "openwrt", "files")
 DIST = os.path.join(ROOT, "router", "dist")
-VERSION = "2.0.0-1"
+VERSION = f"{__version__}-1"
 # static helper binary -> OpenWrt package architectures it serves
 ARCHES = {"aarch64": ["aarch64_cortex-a53", "aarch64_cortex-a72", "aarch64_generic"],
           "armv7": ["arm_cortex-a7_neon-vfpv4", "arm_cortex-a9_vfpv3-d16", "arm_cortex-a15_neon-vfpv4"],
@@ -79,20 +82,9 @@ def read(p: str) -> bytes:
 def main() -> int:
     for old in glob.glob(os.path.join(DIST, "*.ipk")):
         os.remove(old)
-    files = []
-    for p in sorted(glob.glob(os.path.join(ROOT, "intentqos", "*.py"))):
-        files.append((f"./usr/lib/intentqos/intentqos/{os.path.basename(p)}", read(p), 0o644))
-    files.append(("./usr/lib/intentqos/intentqos/web/console.html", read(os.path.join(ROOT, "intentqos", "web", "console.html")), 0o644))
-    files.append(("./usr/lib/intentqos/models/flowclf.iqm", read(os.path.join(ROOT, "models", "flowclf.iqm")), 0o644))
+    files = [(f"./{there}", read(here), mode) for there, here, mode in on_router()]
     files.append(("./etc/config/intentqos", read(os.path.join(OW, "intentqos.config")), 0o644))
-    files.append(("./etc/init.d/intentqos", read(os.path.join(OW, "intentqos.init")), 0o755))
-    files.append(("./usr/sbin/intentqos-uci", read(os.path.join(OW, "intentqos-uci")), 0o755))
-    files.append(("./etc/hotplug.d/dhcp/90-intentqos",
-                  read(os.path.join(ROOT, "router", "kit", "files", "etc", "hotplug.d", "dhcp", "90-intentqos")), 0o755))
-    for obj in ("iq-flow.bpf.o", "iq-flow-eb.bpf.o"):              # kernel flow engine, opt-in (capture=ebpf)
-        if os.path.isfile(os.path.join(ROOT, "router", obj)):
-            files.append((f"./usr/lib/intentqos/{obj}", read(os.path.join(ROOT, "router", obj)), 0o644))
-    post = "#!/bin/sh\n[ -n \"$IPKG_INSTROOT\" ] || { /etc/init.d/intentqos enable; /etc/init.d/intentqos restart; }\nexit 0\n"
+    post = "#!/bin/sh\n[ -n \"$IPKG_INSTROOT\" ] || { rm -f /etc/intentqos/slot /etc/intentqos/slot.trial; /etc/init.d/intentqos enable; /etc/init.d/intentqos restart; }\nexit 0\n"
     prerm = "#!/bin/sh\n[ -n \"$IPKG_INSTROOT\" ] || { /etc/init.d/intentqos stop; /etc/init.d/intentqos disable; }\nexit 0\n"
     out = [ipk("intentqos", "all", files, {"Depends": DEPENDS, "Section": "net", "License": "MIT", "Source": "intentqos",
                                            "Maintainer": "IntentQoS project", "SourceName": "intentqos",

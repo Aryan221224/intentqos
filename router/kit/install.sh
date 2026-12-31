@@ -87,9 +87,33 @@ say "router: ${MODEL:-unknown model}${BOARD:+ ($BOARD)}, $FW, CPU $ARCH, package
 # ---------------------------------------------------------------- 2. dependencies
 pm_update() { if [ "$PM" = apk ]; then apk update >>"$LOG" 2>&1; else opkg update >>"$LOG" 2>&1; fi; }
 pm_has()    { if [ "$PM" = apk ]; then apk info -e "$1" >/dev/null 2>&1; else opkg status "$1" 2>/dev/null | grep -q "^Status:.* installed"; fi; }
-pm_add()    { if [ "$PM" = apk ]; then apk add "$@" >>"$LOG" 2>&1; else opkg install "$@" >>"$LOG" 2>&1; fi; }
+pm_try()    { if [ "$PM" = apk ]; then apk add "$@" >>"$LOG" 2>&1; else opkg install "$@" >>"$LOG" 2>&1; fi; }
 # can this package be installed from the feed, with every dependency? (dry run: nothing changes)
 pm_can()    { if [ "$PM" = apk ]; then apk add --simulate "$1" >>"$LOG" 2>&1; else opkg install --noaction "$1" >>"$LOG" 2>&1; fi; }
+# When one of its settings changes, OpenWrt restarts its DNS and address service and at once sends it a signal, of which it dies while it is
+# still starting. After the sixth time within an hour it is not started any more: the home has no names and no addresses, and we get no
+# downloads. A full restart begins to count from zero (and is what we use; a mere "reload" is what kills it).
+DNS=/etc/init.d/dnsmasq
+dns_runs() { ! "$DNS" enabled 2>/dev/null || pidof dnsmasq >/dev/null; }
+dns_alive() {
+	dns_runs && return
+	sleep 6                                  # (it may be between two starts)
+	dns_runs && return
+	say "the router's DNS and address service had stopped: starting it again"
+	"$DNS" restart >/dev/null 2>&1 </dev/null
+	sleep 3
+}
+# a download can break off (a hiccup of the provider, a full line): what the feed does have is asked for again
+pm_add() {
+	for t in 2 5 10; do
+		pm_try "$@" && return 0
+		dns_alive
+		pm_can "$1" || return 1
+		say "the download of $1 broke off: trying again"
+		sleep $t
+	done
+	pm_try "$@"
+}
 # kernel modules come from a feed built for this exact kernel. Release candidates and development snapshots
 # lose theirs (early OpenWrt One units shipped with 24.10.0-rc2), so say so instead of a bare "not found".
 # did the feed's package lists download? (a userland package resolves) Tells "no internet or DNS on the router"
@@ -116,6 +140,7 @@ if [ "$DEPS" = 1 ]; then
 		[ -z "$FREE" ] && FREE=$(df -k / | awk 'NR==2 {print $4}')
 		[ "${FREE:-0}" -lt 22000 ] && fail "not enough free flash: ${FREE} KB free, about 22000 KB needed for Python and tc"
 		say "installing:$MISSING (a few minutes on a router)"
+		dns_alive
 		pm_update || warn "package list update reported errors (see $LOG)"
 		case "$MISSING" in *kmod-sched-core*) pm_can kmod-sched-core || { feed_ok && firmware_fail; feed_fail; } ;; esac
 		for p in $MISSING; do
@@ -134,12 +159,18 @@ if [ "$DEPS" = 1 ]; then
 		done
 	fi
 	pm_has kmod-sched-cake || pm_add kmod-sched-cake || warn "CAKE is not available on this firmware: HTB shaping will be used"
+	# counting inside the kernel costs a third of copying every header; from Linux 6.6 on it needs no package, and without it all works too
+	case "$(uname -r)" in
+		5.*|6.[0-5].*) pm_has kmod-sched-bpf || pm_add kmod-sched-bpf || true ;;
+	esac
 fi
 command -v python3 >/dev/null 2>&1 || fail "python3 is missing (run without --no-deps)"
+# after a download that broke off, apk can count a package as installed although a library of it is missing
+python_whole() { python3 -c 'import ssl, json, hmac, http.server, urllib.request, ipaddress, dataclasses, logging, email, encodings.idna' 2>>"$LOG"; }
+python_whole || { [ "$DEPS" = 1 ] && say "completing Python" && { pm_update; pm_add $NEED; }; python_whole; } \
+	|| fail "Python on this router is missing standard modules: run Router Setup again (see $LOG)"
 command -v tc >/dev/null 2>&1 || fail "tc is missing (run without --no-deps)"
 command -v nft >/dev/null 2>&1 || fail "nft is missing (run without --no-deps)"
-python3 -c 'import ssl, json, hmac, http.server, urllib.request, ipaddress, dataclasses, encodings.idna' 2>>"$LOG" \
-	|| fail "Python on this router is missing standard modules (see $LOG)"
 PYV=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
 say "dependencies ready: Python $PYV, $(tc -V 2>&1 | head -1), $(nft -v 2>&1)"
 
@@ -147,14 +178,16 @@ say "dependencies ready: Python $PYV, $(tc -V 2>&1 | head -1), $(nft -v 2>&1)"
 [ -x /etc/init.d/intentqos ] && /etc/init.d/intentqos stop >/dev/null 2>&1
 mkdir -p /usr/lib/intentqos "$STATE"
 rm -rf /usr/lib/intentqos/intentqos
+# a version the operator sent earlier would be started instead of this one (trial.sh): installing by hand takes over
+rm -rf "$STATE/slot" "$STATE/slot.trial" "$STATE/update.json" /usr/lib/intentqos-versions
 cp -R "$HERE/files/." / || fail "could not copy files (flash full?)"
-# dnsmasq turns on its DHCP script only when it starts and finds hotplug handlers: reload it once so the
+# dnsmasq turns on its DHCP script only when it starts and finds hotplug handlers: restart it once so the
 # device-identity hook (/etc/hotplug.d/dhcp/90-intentqos) runs on the next lease (DNS/DHCP pause for ~1 s)
-[ -x /etc/init.d/dnsmasq ] && /etc/init.d/dnsmasq reload >/dev/null 2>&1
+"$DNS" enabled 2>/dev/null && "$DNS" restart >/dev/null 2>&1 </dev/null
 cp "$HERE/bin/iq-capture.$ARCH" /usr/sbin/iq-capture
 chmod 0755 /usr/sbin/iq-capture /etc/init.d/intentqos /usr/sbin/intentqos-uci /usr/sbin/intentqos-ctl /etc/hotplug.d/net/30-intentqos-4g \
 	/usr/lib/intentqos/uninstall.sh
-cp "$HERE/VERSION" /usr/lib/intentqos/VERSION
+cp "$HERE/VERSION" "$HERE/BUILD" /usr/lib/intentqos/
 say "files installed to /usr/lib/intentqos"
 
 # ---------------------------------------------------------------- 4. configuration (detected)
@@ -377,6 +410,7 @@ if [ "$START" = 1 ]; then
 	[ "$OK" = 1 ] || fail "the engine did not start within 40 s; see: logread -e intentqos"
 	say "engine running"
 fi
+dns_alive                                    # (the network was set up anew in between)
 KEY=$(cat "$STATE/admin.key" 2>/dev/null)
 SER=$(uci -q get intentqos.agent.serial)
 if [ "$WIFI_RELOAD" = 1 ]; then          # after the result: setup may be running over this Wi-Fi
