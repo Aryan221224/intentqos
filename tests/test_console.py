@@ -69,9 +69,8 @@ class TestModesAndSchedules(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             im = self._im(d)
             for m in MODES:
-                r = im.request({"target": "10.0.0.2", "goal": m["goal"], "priority": m["priority"],
-                                "duration_s": m["duration_s"], "demand_down_kbit": m["demand_down_kbit"],
-                                "demand_up_kbit": m["demand_up_kbit"]}, 100000, 20000, dry_run=True)
+                r = im.request({"target": "10.0.0.2", **{k: m[k] for k in ("target", "goal", "priority", "duration_s", "demand_down_kbit", "demand_up_kbit") if k in m}},
+                               100000, 20000, dry_run=True)
                 self.assertTrue(r["ok"], (m["id"], r))
 
     def test_schedule_starts_one_lease_per_day_inside_its_window(self):

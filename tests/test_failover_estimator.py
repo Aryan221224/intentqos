@@ -3,10 +3,16 @@
 On the real OpenWrt image the cable moved to the 4G Bridge laptop while the Test Kit loaded the line: the probes
 went silent for ~40 s (the 4G modem's 300 ms buffer full at the fibre rate) and blind mode held the fibre rate.
 """
+import os
+import sys
 import unittest
 
-from intentqos.config import load as load_config
-from intentqos.estimator import CapacityEstimator
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from engine_harness import Home as EngineAtHome  # noqa: E402
+
+from intentqos.config import load as load_config  # noqa: E402
+from intentqos.estimator import CapacityEstimator  # noqa: E402
 
 
 def est():
@@ -22,7 +28,7 @@ class BlindUnderLoad(unittest.TestCase):
     def test_loaded_and_blind_backs_off_to_floor(self):
         e, ev = est()
         base = e.down.base
-        e.last_sample_t = 0.0
+        e.ingest([(0.0, "r", 10.0, 5.0, 5.0)])
         rates = []
         for i in range(40):                      # 8 s of ticks with no probe replies, line fully used
             now = 10.0 + i * 0.2
@@ -43,6 +49,113 @@ class BlindUnderLoad(unittest.TestCase):
         self.assertAlmostEqual(e.down.rate, min(r0, e.down.base))
 
 
+class NobodyAnswersHere(unittest.TestCase):
+    """Some networks let none of our questions through, no ping, no DNS, no connection to the addresses we ask. Silence is no queue then.
+    The home used to be left at 30 % of its speed for as long as it stayed on such a network, and the app said that the internet was down."""
+
+    def run_it(self, e, a, b, load=0.95, answers=False, came=None):
+        t, seen = a, []
+        while t < b:
+            if answers:
+                e.ingest([(t - 0.01, "r", 10.0, 5.0, 5.0)])
+            e.tick(t, came if came is not None else e.down.rate * load, e.up.rate * load * 0.1)
+            seen.append((t, e.down.rate))
+            t += 0.2
+        return seen
+
+    def test_the_home_gets_its_speed_all_the_same(self):
+        e, ev = est()
+        base, e.last_sample_t = e.down.base, 0.0
+        seen = self.run_it(e, 10.0, 90.0)
+        self.assertLess(min(r for t, r in seen if t < 25), 0.35 * base, "first it holds back: the silence may be our own queue")
+        self.assertTrue(all(r >= 0.99 * base for t, r in seen if t > 25), "it was not, for downloads went on coming")
+        self.assertEqual(len([m for _k, m, _l in ev if "nobody answers" in m]), 1, ev)
+        self.assertTrue(e.blind)
+        self.assertTrue(e.online)
+        self.run_it(e, 90.0, 95.0, answers=True)
+        self.assertFalse(e.blind)
+        e.ingest([(95.1, "r", 10.0, 5.0, 5.0)])
+        seen = self.run_it(e, 97.5, 124.0)
+        self.assertLess(max(r for t, r in seen if t > 110), 0.35 * base, "whoever answered a moment ago is missed: that is a queue, or worse")
+        self.assertFalse(e.online)
+
+    def test_it_is_found_out_for_each_line_anew(self):
+        e, _ = est()
+        e.last_sample_t = 0.0
+        self.run_it(e, 10.0, 40.0)
+        self.assertGreater(e.down.rate, 0.99 * e.down.base)
+        e.path_changed(40.0, "the backup line", backup=True, start_kbit={"down": 9000, "up": 3000})
+        e.last_sample_t = 40.0
+        seen = self.run_it(e, 43.0, 80.0)
+        self.assertLess(min(r for _, r in seen), 2000)
+        self.assertAlmostEqual(seen[-1][1], 8100, delta=100)
+
+    def test_a_network_that_begins_to_drop_our_questions(self):
+        """Or the cable was put into another box with the same address. Half a minute of downloads without an answer is no queue and no outage."""
+        e, _ = est()
+        asked = []
+        e.prober = type("P", (), {"drain": lambda s: [], "arrivals": lambda s: None, "expect": lambda s, *a: None, "forget": lambda s: asked.append(1), "interval": 0.1})()
+        e.ingest([(9.9, "r", 10.0, 5.0, 5.0)])
+        self.run_it(e, 10.0, 35.0)
+        self.assertEqual((asked, e.online), ([], False))
+        self.run_it(e, 35.0, 80.0)
+        self.assertEqual((asked, e.online), ([1], True), "whoever lets something else through is asked for that (iq-capture)")
+        self.assertGreater(e.down.rate, 0.99 * e.down.base)
+        e.ingest([(80.0, "r", 10.0, 5.0, 5.0)])
+        self.run_it(e, 82.5, 200.0, came=0.0)
+        self.assertEqual((asked, e.online), ([1], False), "an outage")
+
+    def test_a_dead_line_is_dead(self):
+        e, _ = est()
+        e.last_sample_t = 0.0
+        self.run_it(e, 10.0, 60.0, came=0.0)
+        self.assertFalse(e.online, "nothing comes")
+        self.run_it(e, 60.0, 70.0, came=300.0)
+        self.assertTrue(e.online)
+        self.run_it(e, 70.0, 400.0, came=2.0)
+        self.assertTrue(e.online, "a quiet hour is no outage")
+
+
+class TheHomeOnSuchANetwork(unittest.TestCase):
+    def test_the_whole_engine(self):
+        with EngineAtHome() as h:
+            h.answers = False
+            h.eng.estimator.last_sample_t = h.now
+            h.download("192.168.50.11", 60)
+            h.call("192.168.50.10")
+            h.run(40)
+            e = h.eng.estimator
+            self.assertTrue(e.deaf)
+            self.assertTrue(h.eng.snapshot["estimator"]["online"])
+            self.assertGreater(h.eng.enforcer.applied["down"]["rate"], 80000)
+
+    def test_the_watcher_of_the_main_line_hears_of_the_answers(self):
+        with EngineAtHome() as h:
+            heard, w = [], h.eng.failover
+            w.tick = lambda now: heard.append(w.heard)
+            h.run(2)
+            self.assertAlmostEqual(heard[-1], h.now, delta=0.5)
+            h.answers = False
+            h.run(5)
+            self.assertLess(heard[-1], h.now - 4)
+            h.answers, h.eng.wan = True, "usb0"
+            h.run(2)
+            self.assertIsNone(heard[-1], "through the phone they say nothing about it")
+
+    def test_the_routers_own_page_is_not_the_internet(self):
+        """Somebody looks at the app while the line is dead: what the router sends him passes the shaper as well."""
+        with EngineAtHome() as h:
+            d = h.download("192.168.50.11", 60)
+            h.run(5)
+            e = h.eng.estimator
+            self.assertTrue(e.online)
+            h.stop(d)
+            h.answers, h.own_page = False, 900.0
+            h.run(90)
+            self.assertFalse(e.online)
+            self.assertFalse(getattr(e.prober, "forgot", 0), "no reason to think of another network")
+
+
 class PathChange(unittest.TestCase):
     def test_gateway_change_resets_baselines_and_rates(self):
         e, ev = est()
@@ -59,14 +172,15 @@ class PathChange(unittest.TestCase):
 
         class Fake:
             wan = "eth1"
-            estimator = type("E", (), {"path_changed": lambda self, now, why: calls.append(why)})()
+            estimator = type("E", (), {"path_changed": lambda self, now, why, at, was: calls.append((why, was, at))})()
         f = Fake()
         gws = iter(["192.168.29.1", "192.168.29.1", "10.42.0.1", "10.42.0.1", "192.168.29.1"])
         f._wan_gateway = lambda: next(gws)
         f._watch_watchdog = lambda now: None
         for i in range(5):
             Engine._watch_wan(f, 10.0 + 2 * i)
-        self.assertEqual(calls, ["gateway 192.168.29.1 -> 10.42.0.1", "gateway 10.42.0.1 -> 192.168.29.1"])
+        A, B = "192.168.29.1", "10.42.0.1"
+        self.assertEqual(calls, [(f"gateway {A} -> {B}", A, B), (f"gateway {B} -> {A}", B, A)])
 
 
 if __name__ == "__main__":
@@ -125,6 +239,31 @@ class WatchdogTrip(unittest.TestCase):
         self.assertEqual(calls[1][0], "sync")
         self.assertTrue(any("watchdog had stepped in" in str(e) for e in events))
 
+    def test_the_watchdog_is_not_another_program(self):
+        """While its safe plan is in place of ours, the engine puts ours back at its next look; nobody "removed the shaping"."""
+        import json
+        import os
+        import tempfile
+        import threading
+        import time
+        from intentqos.daemon import Engine
+        wd = os.path.join(tempfile.mkdtemp(), "watchdog.json")
+
+        class Backend:
+            devs = {"down": "lo", "up": "lo"}
+
+            def verify(self, plan):
+                return False
+
+        class Fake:
+            wd_path, bypass_until, lock, backend = wd, None, threading.RLock(), Backend()
+            enforcer = type("Enf", (), {"applied": {"down": {"rate": 8100}}})()
+            _marks, _wd_trips_seen = (time.monotonic(), True), 0
+        for trips, ok in ((0, False), (1, True)):
+            with open(wd, "w") as f:
+                json.dump({"trips": trips}, f)
+            self.assertEqual(Engine.shaping_ok(Fake()), ok)
+
 
 class IdentityAcrossReboot(unittest.TestCase):
     def test_records_survive_a_restart(self):
@@ -179,6 +318,61 @@ class BackupStart(unittest.TestCase):
     second later, at 30 % of the plan (12 Mbit/s, above many phones' 4G upload), and the blind back-off could not
     go below that either."""
 
+    def test_back_on_the_fibre_the_home_has_its_speed_at_once(self):
+        """What the fibre carried before the failover is known: no climbing from a third of the plan again."""
+        e, _ = est()
+
+        def busy(t0, n=40):
+            for i in range(n):
+                e.last_sample_t = t = t0 + 0.2 * i
+                e.tick(t, 0.98 * e.down.rate, 0.97 * e.up.rate)
+        busy(0.0)                                                    # a busy evening on the fibre
+        was = (e.down.rate, e.up.rate)
+        e.path_changed(10.0, "failover", start_kbit={"down": 6000, "up": 2000}, backup=True)
+        self.assertFalse(e.down.fell(10.0), "a 4G line is not a fibre that lost its speed")
+        busy(12.5)
+        e.path_changed(60.0, "back on the fibre", backup=False)
+        self.assertGreater(e.down.rate, 0.9 * was[0])
+        self.assertGreater(e.up.rate, 0.9 * was[1])
+        e.path_changed(70.0, "gateway A -> B", at="B", was="A")      # the cable was moved to a line never seen: carefully
+        self.assertLess(e.down.rate, 0.4 * was[0])
+        busy(72.5, 10)
+        there = e.down.rate
+        busy(74.6)
+        e.path_changed(90.0, "gateway B -> A", at="A", was="B")      # and back
+        self.assertGreater(e.down.rate, 0.75 * was[0])
+        e.path_changed(95.0, "gateway A -> B", at="B", was="A")
+        self.assertGreater(e.down.rate, 0.75 * there)
+        e.path_changed(9000.0, "gateway B -> A", at="A", was="B")    # hours later nobody knows what it carries
+        self.assertLess(e.down.rate, 0.4 * was[0])
+
+    def test_a_cut_on_the_old_line_is_not_taken_back_on_the_new_one(self):
+        """A line slows down; a moment after the cut everything goes over another one, while answers from the old one still arrive.
+        To the engine, which begins to learn the normal delay again, they look like no delay at all: a queue that was gone at once
+        and so was never ours. The old line's speed must not come back for that."""
+        for backup, at in ((True, None), (None, "B")):
+            e, said = est()
+            for i in range(40):                                      # a download at full speed, and nothing waits
+                t = 0.1 * i
+                e.ingest([(t, "r", 20.0, 10.0, 10.0), (t + 0.05, "r", 20.0, 10.0, 10.0)])
+                e.tick(t, 0.98 * e.down.rate, 100.0)
+            for i in range(40, 50):                                  # half a second of delay: a cut
+                t = 0.1 * i
+                e.ingest([(t, "r", 320.0, 10.0, 310.0)])
+                e.tick(t, 0.5 * e.down.rate, 100.0)
+                if e.down.drain_until:
+                    break
+            self.assertTrue(e.down.drain_until, said)
+            start = {"down": 6000, "up": 2000} if backup else None
+            e.path_changed(t + 0.1, "another line", start_kbit=start, backup=backup, at=at, was="A" if at else None)
+            begins = e.down.rate
+            e.ingest([(t + 0.2, "r", 420.0, 10.0, 410.0)])           # asked over the old line, answered only now
+            e.tick(t + 0.2, 1000.0, 100.0)
+            self.assertLessEqual(e.down.rate, 1.05 * begins, said)
+            self.assertIsNone(e.down.cap, "what the old line carried says nothing about this one")
+            e.ingest([(t + 0.4, "r", 60.0, 30.0, 30.0)])
+            self.assertEqual(e.baseline[("r", "down")], 30.0, "nor does a probe that went over it")
+
     def test_start_kbit_lowers_the_restart_and_never_raises_it(self):
         e, _ = est()
         e.path_changed(1.0, "failover", start_kbit={"down": 6000, "up": 2000}, backup=True)
@@ -188,6 +382,26 @@ class BackupStart(unittest.TestCase):
         self.assertAlmostEqual(e.down.rate, max(e.down.min, 0.3 * e.down.base))
         e.path_changed(3.0, "back on the fibre", backup=False)
         self.assertFalse(e.on_backup)
+
+    def test_on_the_backup_line_the_plan_of_the_fibre_says_nothing(self):
+        """After half a minute without a queue an idle line went back to the speed of the plan. On the phone's 4G that was the fibre's
+        plan: whoever came home first filled the phone's buffer with it."""
+        e, _ = est()
+
+        def idle(t, until):
+            while t < until:
+                e.last_sample_t = t
+                e.tick(t, 60.0, 30.0)
+                t += 1.0
+        e.path_changed(10.0, "failover", start_kbit={"down": 6000, "up": 2000}, backup=True)
+        idle(12.0, 900.0)
+        self.assertEqual((e.down.rate, e.up.rate), (6000.0, 2000.0))
+        e.down.cap, e.down.rate, e.down.last_bloat = 5000.0, 3000.0, 900.0     # a queue has shown its speed: up to there it may go
+        idle(900.0, 1500.0)
+        self.assertAlmostEqual(e.down.rate, e.e["settle_fraction"]["down"] * 5000.0, delta=50.0)
+        e.path_changed(1500.0, "back on the fibre", backup=False)
+        idle(1502.0, 1800.0)
+        self.assertGreater(e.down.rate, 0.98 * e.down.base)
 
     def test_blind_backoff_on_the_backup_goes_below_the_plan_share(self):
         c = load_config(None)
@@ -216,7 +430,7 @@ class BackupStart(unittest.TestCase):
             def tick(self, now):
                 pass
 
-            def active_dev(self):
+            def active_dev(self, now=None):
                 return self.act
 
         class Enf:
@@ -248,11 +462,21 @@ class BackupStart(unittest.TestCase):
         self.assertAlmostEqual(plan["up"]["guarantee"][1], 0.9 * 2000)      # each class keeps its share
         self.assertEqual(f._wan_gw, "192.168.42.129")                       # the gateway watcher stays quiet
         self.assertTrue(e.on_backup)
-        e.up.rate, e.up.bloat_rate = 5000.0, None                           # what the 4G line carried
-        f.failover.act = "eth1"
-        Engine._watch_failover(f, 40.0)
-        self.assertFalse(e.on_backup)
-        self.assertEqual(f.backup_learned["up"], 5000.0)
-        f.failover.act = "usb0"
-        Engine._watch_failover(f, 80.0)
-        self.assertAlmostEqual(switched[-1][1]["up"]["rate"], 4000.0)       # 0.8 x what it learned last time
+        t = 40.0
+
+        def starts_with():
+            """Back on the fibre, and over to the phone once more: the upload it begins with."""
+            nonlocal t
+            for act in ("eth1", "usb0"):
+                f.failover.act, t = act, t + 40.0
+                Engine._watch_failover(f, t)
+                self.assertEqual(e.on_backup, act == "usb0")
+            return switched[-1][1]["up"]["rate"]
+        self.assertAlmostEqual(starts_with(), 2000.0)                       # nobody used it: nothing was learned
+        e.up.rate, e.up.best = 5300.0, 5000.0                               # what the 4G line carried, with no queue
+        self.assertAlmostEqual(starts_with(), 4000.0)                       # 0.8 x that
+        self.assertAlmostEqual(starts_with(), 4000.0)                       # idle this time: that still stands
+        e.up.rate, e.up.best = 4200.0, 4100.0                               # used a little, and no queue: no reason to begin lower
+        self.assertAlmostEqual(starts_with(), 4000.0)
+        e.up.rate, e.up.best, e.up.cap = 1800.0, 4000.0, 2000.0             # a queue: the 4G has become much slower
+        self.assertAlmostEqual(starts_with(), 1440.0)

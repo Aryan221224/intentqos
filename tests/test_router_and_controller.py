@@ -217,6 +217,9 @@ class TestAccessControl(unittest.TestCase):
 
             def emit(self, *a):
                 pass
+
+            def shaping_now(self):
+                return True
         eng = Eng()
         srv = ThreadingHTTPServer(("127.0.0.1", 0), A.make_handler(eng))
         threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -242,13 +245,21 @@ class TestAccessControl(unittest.TestCase):
         self.assertEqual(oct(os.stat(os.path.join(c["_root"], "data/admin.key")).st_mode & 0o777), "0o600")
         self.assertEqual(self._call(url + "/api/state")[0], 401)
         self.assertEqual(self._call(url + "/api/healthz")[0], 200)
-        self.assertEqual(self._call(url + "/api/session", "POST", {"key": "AAAA-BBBB-CCCC-DDDD"})[0], 401)
-        self.assertEqual(self._call(url + "/api/state", headers={"Authorization": "Bearer " + key})[0], 200)
-        code, _b, h = self._call(url + "/api/session", "POST", {"key": key.lower()})
+        self.assertEqual(self._call(url + "/api/state", headers={"Authorization": "Bearer " + key})[0], 200)   # on the router itself
+        from intentqos import apiauth as AA
+        n = self._call(url + "/api/session")[1]["nonce"]
+        self.assertEqual(self._call(url + "/api/session", "POST", {"nonce": n, "proof": AA.login_proof("AAAA-BBBB-CCCC-DDDD", n)})[0], 401)
+        n = self._call(url + "/api/session")[1]["nonce"]
+        code, r, _h = self._call(url + "/api/session", "POST", {"nonce": n, "proof": AA.login_proof(key.lower(), n)})
         self.assertEqual(code, 200)
-        cookie = h["Set-Cookie"].split(";")[0]
-        self.assertIn("HttpOnly", h["Set-Cookie"])
-        self.assertEqual(self._call(url + "/api/state", headers={"Cookie": cookie})[0], 200)
+        sk = AA.session_key(key, n, r["sid"])
+        h = lambda m, p, b=b"": {"X-IQ-Auth": AA.header(sk, m, p, b)}       # noqa: E731
+        self.assertEqual(self._call(url + "/api/state", headers=h("GET", "/api/state"))[0], 200)
+        self.assertEqual(self._call(url + "/api/state", headers=h("GET", "/api/usage"))[0], 401)            # signed for another path
+        self.assertTrue(self._call(url + "/api/session", headers=h("GET", "/api/session"))[1]["signed_in"])
+        self._call(url + "/api/session", "DELETE", headers=h("DELETE", "/api/session"))
+        self.assertEqual(self._call(url + "/api/state", headers=h("GET", "/api/state"))[0], 401)
+        self.assertEqual(self._call(url + "/api/session", "POST", {"key": key})[0], 400, "the key itself is not accepted")
 
     def test_lab_engine_stays_open_without_require_auth(self):
         _c, url = self._engine_api(require=False)

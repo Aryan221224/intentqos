@@ -261,23 +261,23 @@ class TestEstimator(unittest.TestCase):
         e.last_sample_t = now
         r0 = e.down.rate
         rd, _ = e.tick(now, r0 * 0.95, 0)
-        self.assertLessEqual(rd - r0, max(r0 * c["estimator"]["increase_step_fraction"],
-                                          e.down.max * c["estimator"]["increase_min_step_fraction"]) + 1)
+        self.assertLessEqual(rd - r0, r0 * c["estimator"]["climb_max"] + 1)
         self.assertLessEqual(rd, e.down.max)
         rd, _ = e.tick(now + 5.0, 0, 0)       # no samples for 5 s
         self.assertTrue(e.blind)
         self.assertLessEqual(rd, e.down.base)
 
 
-    def _drive(self, e, t0, seconds, delay_of_rate, offered):
-        """Simulate: every 50 ms one probe whose download delay depends on our shaper rate; tick every 250 ms."""
+    def _drive(self, e, t0, seconds, delay_of_rate, offered, stubborn=False):
+        """Simulate: every 50 ms one probe whose download delay depends on our shaper rate; tick every 250 ms.
+        stubborn: senders that do not slow down (as a camera or an old game does)."""
         t = t0
         while t < t0 + seconds:
             for k in range(5):
                 e.ingest([(t + k * 0.05, "r1", 20.0, 10.0, delay_of_rate(e.down.rate))])
             t += 0.25
             e.last_sample_t = t
-            e.tick(t, min(offered, e.down.rate), 1000)
+            e.tick(t, offered if stubborn else min(offered, e.down.rate), 1000)
         return t
 
     def test_path_shift_is_relearned_not_chased(self):
@@ -308,6 +308,17 @@ class TestEstimator(unittest.TestCase):
         t = self._drive(e, t, 12.0, lambda r: 10.0 + (60.0 if r > cap else 0.0), 60000)
         self.assertEqual(e.down.rebaselines, 0)
         self.assertLessEqual(e.down.rate, cap * 1.05)
+
+    def test_a_queue_that_stands_still_and_is_gone_a_moment_later(self):
+        """Shaping has just come back onto a full queue at the provider, which then empties by itself."""
+        for gone_after in (0.5, 0.75, 1.0, 1.25, 1.5, 2.0):
+            c, e = self._est()
+            t = self._drive(e, 0.0, 3.0, lambda r: 10.0, 60000)
+            e.resume(t)
+            for stubborn in (False, True):
+                t = self._drive(e, t, gone_after, lambda r: 250.0, 60000, stubborn)
+                t = self._drive(e, t, 20.0, lambda r: 10.0, 60000)
+                self.assertGreater(e.down.rate, 55000, f"{gone_after} s")
 
 class TestPolicy(unittest.TestCase):
     def test_floors_and_sum(self):

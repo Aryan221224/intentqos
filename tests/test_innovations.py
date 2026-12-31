@@ -135,6 +135,22 @@ class Experience(unittest.TestCase):
         self.assertAlmostEqual(quic.sp_s / quic.sp_n, 30.0, places=3)
 
 
+    def test_a_stamp_counts_from_its_first_packet_or_not_at_all(self):
+        """Several packets carry the same stamp and only one stamp per gap is remembered. If the first packet of a stamp
+        fell into the gap, a later one must not stand in for it: the answer belongs to the first, and the round trip
+        would come out too short."""
+        from intentqos.capture import FlowTable, parse_frame
+        t = FlowTable(["192.168.9.0/24"])
+        up = lambda ts: eth_tcp(LAN, REM, 40001, 443, 1000, seq=1000 + ts, ts=(ts, 7))                      # noqa: E731
+        dn = lambda echo: eth_tcp(REM, LAN, 443, 40001, 52, seq=5000, ts=(900 + echo, echo))                # noqa: E731
+        for dt, f in ((0.000, up(100)), (0.001, up(101)), (0.0035, up(101)), (0.010, dn(100)), (0.011, dn(101))):
+            t.add(parse_frame(bytearray(f[:96]), min(len(f), 96), len(f)), 100.0 + dt)
+        t.roll_windows(101.0)
+        w = t.flows[(LAN, REM, 6, 40001, 443)].hist[-1]
+        self.assertEqual(w.rw_n, 1)
+        self.assertAlmostEqual(w.rw_min, 10.0, places=3)
+
+
 class QoOAndDeltaQ(unittest.TestCase):
     def test_interpolation_and_minimum(self):
         from intentqos import qoo
@@ -287,17 +303,29 @@ class OutcomeControl(unittest.TestCase):
 class EnforcementCommands(unittest.TestCase):
     def test_l4s_leaf_and_cake_mq(self):
         from unittest import mock
-        from intentqos import TIN_BE, TIN_VOICE
+        from intentqos import TIN_BE, TIN_L4S, TIN_VIDEO
         from intentqos import enforce as E
         cfg = C.load(None)
-        with mock.patch.object(E.HtbBackend, "_probe_leaf", return_value=True):
+        with mock.patch.object(E, "can_queue", return_value=True):
             b = E.HtbBackend("lan0", "wan0", cfg)
-        self.assertTrue(b.l4s and b.dualpi2)
-        self.assertIn("dualpi2", b._leaf_cmd("lan0", TIN_VOICE, 1000))
-        self.assertIn("ce_threshold_selector 0x1/0x3", b._leaf_cmd("lan0", TIN_BE, 1000))
+            cfg["enforce"]["dualpi2"] = True
+            b2 = E.HtbBackend("lan0", "wan0", cfg)
+        self.assertTrue(b.l4s and b.has_l4s_class() and not b.dualpi2)
+        self.assertIn("ce_threshold_selector 0x1/0x3", b._leaf_cmd("down", TIN_VIDEO, 1000, 90000))
+        self.assertIn("ce_threshold_selector 0x1/0x3", b._leaf_cmd("down", TIN_L4S, 1000, 90000))
+        self.assertIn("dualpi2", b2._leaf_cmd("down", TIN_L4S, 1000, 90000))
+        self.assertIn("cake unlimited besteffort dual-dsthost", b._leaf_cmd("down", TIN_BE, 1000, 90000), "one device cannot crowd out another")
+        self.assertIn("dual-srchost", b._leaf_cmd("up", TIN_BE, 1000, 18000))
         c = E.CakeBackend("lan0", "wan0", cfg, {"down": "cake_mq", "up": "cake"})
         self.assertEqual(c._qdisc("replace", "down", 90000)[8], "cake_mq")
         self.assertEqual(c._qdisc("change", "up", 9000)[6], "cake")
+
+    def test_a_slow_line_gets_small_bursts_and_a_longer_queue_target(self):
+        """On a 2 Mbit/s backup line a 15 kB burst is 60 ms of queue in the modem; a 5 ms target is less than a packet."""
+        from intentqos import enforce as E
+        self.assertLessEqual(E.HtbBackend._burst(2000), 3028)
+        self.assertGreaterEqual(E.HtbBackend.aqm_target_ms(2000), 1.5 * 1514 * 8 / 2000 - 0.1)
+        self.assertEqual(E.HtbBackend.aqm_target_ms(90000), 5.0)
 
     def test_bulk_offload_ruleset(self):
         from unittest import mock
@@ -343,27 +371,31 @@ class KernelEngineCommands(unittest.TestCase):
     """What the engine tells the kernel flow engine over the helper's stdin (no kernel needed)."""
 
     def helper(self):
-        import io
+        import os
         import types
         from intentqos.capture import FlowTable, HelperCapture
+        r, w = os.pipe()
+        self.addCleanup(os.close, r)
+        self.addCleanup(os.close, w)
+        self.told = lambda: os.read(r, 1 << 16).decode()
         h = HelperCapture("br-lan", FlowTable(["192.168.1.0/24"]), "/bin/true", ["192.168.1.0/24"], kernel_obj="/x/iq-flow.bpf.o", wan="eth0")
-        h.proc = types.SimpleNamespace(stdin=io.StringIO(), poll=lambda: None)
+        h.proc = types.SimpleNamespace(stdin=types.SimpleNamespace(fileno=lambda: w), poll=lambda: None)
         return h
 
     def test_arguments_and_class_table(self):
         h = self.helper()
-        self.assertEqual(h.args[-4:], ["-e", "/x/iq-flow.bpf.o", "-w", "eth0"])
-        h.classes({0: "1:10", 1: "1:11", 2: "1:12", 3: "1:13", 4: "1:14"},
-                  {0: "ef", 1: "ef", 2: "af41", 3: "cs0", 4: "cs1"}, True)
-        self.assertEqual(h.proc.stdin.getvalue(), "P 1 65552 46 65553 46 65554 34 65555 0 65556 8\n")
+        self.assertEqual(h.args[-5:], ["-e", "/x/iq-flow.bpf.o", "-M", "-w", "eth0"])
+        h.classes({0: "1:10", 1: "1:11", 2: "1:12", 3: "1:13", 4: "1:14", 5: "1:15", 6: "1:16"},
+                  {0: "ef", 1: "ef", 2: "af41", 3: "cs0", 4: "cs1", 5: "af31"}, True)
+        self.assertEqual(self.told(), "P 1 65552 46 65553 46 65554 34 65555 0 65556 8 65557 26 65558 255\n", "all seven")
 
     def test_verdict_lines(self):
         h = self.helper()
         h.verdicts({("192.168.1.5", "203.0.113.9", 6, 51000, 443): 1, ("fd00::5", "2001:db8::1", 17, 5000, 3478): None})
-        self.assertEqual(h.proc.stdin.getvalue().splitlines(),
+        self.assertEqual(self.told().splitlines(),
                          ["M 4 192.168.1.5 203.0.113.9 6 51000 443 1", "M 6 fd00::5 2001:db8::1 17 5000 3478 255"])
         h.clear_verdicts()
-        self.assertTrue(h.proc.stdin.getvalue().endswith("C\n"))
+        self.assertEqual(self.told(), "C\n")
 
     def test_marker_hands_changes_to_the_kernel(self):
         import types

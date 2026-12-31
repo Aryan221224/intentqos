@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 data/
+!/showcase/data/
 /results/runs/*/*/*/engine-data/
 ml/data/*.jsonl
 *.tmp
@@ -10,6 +11,7 @@ results-lab/
 controller/data/
 # build outputs (rebuild with `make router ipk`)
 router/iq-capture
+testbed/rpmrig
 router/dist/*.tmp
 # launcher build outputs (rebuild with launcher/build.py)
 dist/

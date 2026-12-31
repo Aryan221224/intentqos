@@ -106,7 +106,8 @@ class LeaseCoversIPv6(unittest.TestCase):
         dec = {call6.id(): types.SimpleNamespace(committed="voip"),
                video6.id(): types.SimpleNamespace(committed="video"),
                tv6.id(): types.SimpleNamespace(committed="bulk")}
-        lease = types.SimpleNamespace(target="192.168.8.5", goal="low_latency")
+        from intentqos.intents import Intent
+        lease = Intent(id="x", requester="asha", target="192.168.8.5", goal="low_latency")
         tins = flow_tins([call6, video6, tv6], dec, [lease])
         self.assertEqual(tins[call6.key], TIN_VOICE)
         self.assertEqual(tins[video6.key], TIN_INTENT)

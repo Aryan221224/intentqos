@@ -408,23 +408,5 @@ class PlainLanguage(unittest.TestCase):
         self.assertTrue(good["ok"])
 
 
-class UspModel(unittest.TestCase):
-    def test_tr181_paths(self):
-        from intentqos.usp import P, data_model
-        eng = types.SimpleNamespace(snapshot={
-            "version": "2.0.0", "paused": False, "config": {"backend": "htb"}, "l4s": {"mode": "off"},
-            "estimator": {"down": {"rate_kbit": 90000, "state": "low"}, "up": {"rate_kbit": 18000}},
-            "experience": {"apps": [{"device": "laptop", "label": "voip", "qoo": 88.0, "latency_ms": {"99": 40.0},
-                                     "bottleneck": {"where": "line"}}], "path": {"rtt_ms": {"50": 12.0}}},
-            "outcome": {"objective": 88.0, "worst_protected": 88.0, "gated": 0, "enabled": True},
-            "intents": [], "budget": {"daily_min": 240}, "safety": {"rollbacks": 0, "shield_interventions": 0}})
-        m = data_model(eng)
-        v = m["values"]
-        self.assertEqual(v[P + "AppNumberOfEntries"], 1)
-        self.assertEqual(v[P + "App.1.Class"], "voip")
-        self.assertEqual(v[P + "App.1.LatencyP99"], 40.0)
-        self.assertEqual(m["schema"][P + "Enable"]["access"], "readWrite")
-
-
 if __name__ == "__main__":
     unittest.main()

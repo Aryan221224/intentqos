@@ -13,9 +13,8 @@ router:             ## cross-compile the capture helper (needs musl cross toolch
 	cc -O2 -Wall -Wextra -o router/iq-capture router/iq-capture.c
 	@if command -v clang >/dev/null; then \
 	  inc=$$(ls -d /usr/include/$$(uname -m)-linux-gnu 2>/dev/null | head -1); \
-	  clang -O2 -g -Wall -target bpfel $${inc:+-I$$inc} -c router/iq-flow.bpf.c -o router/iq-flow.bpf.o && \
-	  clang -O2 -g -Wall -target bpfeb $${inc:+-I$$inc} -c router/iq-flow.bpf.c -o router/iq-flow-eb.bpf.o && \
-	  { s=$$(command -v llvm-strip || true); [ -n "$$s" ] && $$s -g router/iq-flow.bpf.o router/iq-flow-eb.bpf.o; true; } && \
+	  clang -O2 -Wall -target bpfel $${inc:+-I$$inc} -c router/iq-flow.bpf.c -o router/iq-flow.bpf.o && \
+	  clang -O2 -Wall -target bpfeb $${inc:+-I$$inc} -c router/iq-flow.bpf.c -o router/iq-flow-eb.bpf.o && \
 	  echo "built kernel flow engine (bpfel, bpfeb)"; else echo "skip kernel flow engine (no clang)"; fi
 	@for t in aarch64-unknown-linux-musl:aarch64:aarch64-linux-musl: armv7-unknown-linux-musleabihf:armv7:arm-linux-musleabihf:-mcpu=cortex_a7 \
 	         mipsel-unknown-linux-musl:mipsel:mipsel-linux-musleabi:-mcpu=mips32r2+-msoft-float x86_64-unknown-linux-musl:x86_64:x86_64-linux-musl:; do \
@@ -77,6 +76,6 @@ replay:             ## record a 150 s session from the running lab and build doc
 	$(PY) scripts/build_replay.py results/replay.json docs/console-replay.html
 
 render:             ## re-render the architecture diagram PNG
-	$(PY) scripts/render.py docs/img/architecture.svg docs/img/architecture.png --width 1200 --height 760 --scale 1.5
+	$(PY) scripts/render.py docs/img/architecture.svg docs/img/architecture.png --width 1044 --height 525 --scale 2
 
 all: testbed dataset train eval report

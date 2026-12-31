@@ -14,7 +14,7 @@ AVAILABLE = {"__future__", "argparse", "array", "base64", "binascii", "bisect", 
              "copy", "dataclasses", "datetime", "enum", "errno", "fnmatch", "functools", "gzip", "hashlib", "heapq",
              "hmac", "http", "io", "ipaddress", "itertools", "json", "logging", "math", "operator", "os", "platform",
              "random", "re", "secrets", "select", "shlex", "shutil", "signal", "socket", "socketserver", "ssl", "stat",
-             "string", "struct", "subprocess", "sys", "tempfile", "textwrap", "threading", "time", "tomllib",
+             "string", "struct", "subprocess", "sys", "tarfile", "tempfile", "textwrap", "threading", "time", "tomllib",
              "traceback", "types", "typing", "urllib", "warnings", "weakref", "zlib", "email", "encodings", "codecs"}
 
 
