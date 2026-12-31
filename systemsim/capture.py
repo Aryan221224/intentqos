@@ -28,7 +28,6 @@ import subprocess
 import sys
 import threading
 import time
-import urllib.request
 
 WORK = os.environ.get("SYSSIM_WORK", "/home/claude/syssim")
 SSH = (f"ip netns exec w-ops ssh -i {WORK}/ssh/id_ed25519 -o StrictHostKeyChecking=no "
@@ -132,7 +131,6 @@ def parse_sys(run: str) -> None:
 
 
 def engine_poll(run: str, key: str) -> None:
-    hdr = {"X-IntentQoS-Key": key, "Authorization": f"Bearer {key}"}
     base = "http://192.168.8.1:8080"
     i = 0
     while not STOP.is_set():

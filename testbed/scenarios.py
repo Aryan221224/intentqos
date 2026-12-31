@@ -6,6 +6,7 @@ All times are seconds relative to t0. Every random choice comes from the seed.
 """
 from __future__ import annotations
 
+import json
 import os
 import random
 import time
@@ -30,6 +31,14 @@ ARMS = {
     # the same, with the operator's "bulk-friendly" profile: bulk keeps 12 % and half of the remainder
     "adaptive_ml_bulk": ["classifier.mode=ml", "policy.floor_fraction.bulk=0.12", "policy.remainder_bulk_share=0.5"],
     "adaptive_ml_intent": ["classifier.mode=ml"],
+    # which kernel queues carry the plan: CAKE's own four tins, or the class tree with guarantees by need
+    "cake": ["enforce.backend=cake"],
+    "htb": ["enforce.backend=htb"],
+    # outside software on the same line: OpenWrt's SQM as people install it, and cake-autorate (testbed/rivals.py)
+    "sqm": "rivals.sqm",
+    "autorate": "rivals.autorate",
+    # the household has switched "games first" on (POST /api/modes/games-first/activate)
+    "adaptive_ml_mode": ["classifier.mode=ml"],
     # IntentQoS 2.0 ablation: the same engine with the experience-driven (outcome) controller switched off
     "adaptive_ml_no_outcome": ["classifier.mode=ml", "outcome.enabled=false"],
 }
@@ -60,8 +69,16 @@ def _prepare(run: Run, arm: str, down: float, up: float, sets_extra: list[str] |
         TB.set_isp_rate(down, up)
     TB.reset_gateway()
     run.server()
-    if ARMS.get(arm) is not None:
-        run.start_engine(CONFIG, ARMS[arm] + [f"link.down_mbit={down}", f"link.up_mbit={up}"] + (sets_extra or []))
+    if isinstance(ARMS.get(arm), str):
+        from . import rivals
+        getattr(rivals, ARMS[arm].split(".")[1])(run, down, up)
+        time.sleep(1.0)
+    elif ARMS.get(arm) is not None:
+        # (at home a device's IPv6 addresses are joined to it by its network card; all devices here share one card)
+        six = [f"devices.{n}_v6={TB.device_ip(n, v6=True)}" for n in TB.DEVICES] if os.environ.get("IQ_IP", "4") != "4" else []
+        who = TB.reflectors()
+        probes = [f"estimator.reflectors={json.dumps(who)}", *(["estimator.probe_interval_ms=100"] if len(who) > 1 else [])]
+        run.start_engine(CONFIG, ARMS[arm] + [f"link.down_mbit={down}", f"link.up_mbit={up}", *six, *probes] + (sets_extra or []))
         run.wait_api(12)
         time.sleep(1.0)
     if P:
@@ -304,10 +321,221 @@ def s5_faults(run: Run, arm: str, rnd: random.Random) -> dict:
     return out
 
 
+# ---------------------------------------------------------------- S6
+def s6_everyone(run: Run, arm: str, rnd: random.Random) -> dict:
+    """The whole home at once: a video call, an online game, two TVs in 4K, a phone that browses, 24 torrent
+    connections, a cloud backup and a security camera's upload."""
+    D = 60.0
+    _prepare(run, arm, 100, 20, rnd=rnd)
+    run.start_clock()
+    run.flow(0.0, "voip", "call_audio", "laptop", D - 1)
+    run.flow(0.2, "video", "call_video", "laptop", D - 1.2, kbps=rnd.randint(1500, 2000), down_kbps=rnd.randint(2000, 2600))
+    run.flow(0.3, "gaming", "game", "console", D - 1.3)
+    for i, tv in enumerate(("tv1", "tv2")):
+        run.flow(0.6 + i, "abr", f"{tv}_stream", tv, D - 2 - i, ladder="1.5,3,6,10,16,25", seed=rnd.randint(0, 999))
+    run.flow(0.5, "web", "browse", "phone", D - 2, seed=rnd.randint(0, 999))
+    t = rnd.uniform(8.0, 10.0)
+    run.flow(t, "bulk", "torrent", "desktop", D - t - 1, conns=24, direction="down")
+    run.flow(t + 0.5, "bulk", "torrent_up", "desktop", D - t - 1.5, conns=8, direction="up")
+    run.flow(t + 1.0, "bulk", "cloud_backup", "nas", D - t - 2, conns=1, direction="up")
+    time.sleep(D + 3.5)
+    a, b = run.t0 + t + 4, run.t0 + D - 1
+    out = {"params": {"bulk_t": t}}
+    for name, short in (("call_audio", "audio"), ("call_video", "video"), ("game", "game")):
+        r = A.realtime_records(run.outdir, name)
+        for d in ("down", "up"):
+            if r and d in r:
+                out[f"{short}_{d}"] = A.realtime_metrics(r[d], a, b, mos=short == "audio")
+    tvs = [A.abr_metrics(run.outdir, f"{tv}_stream") for tv in ("tv1", "tv2")]
+    tvs = [x for x in tvs if x]
+    out["tv_mean_bitrate_mbps"] = sum(x["mean_bitrate_mbps"] for x in tvs) / len(tvs) if tvs else None
+    out["tv_rebuffer_s_total"] = sum(x["rebuffer_s"] for x in tvs) if tvs else None
+    out["browse"] = A.web_metrics(run.outdir, "browse")
+    for n in ("torrent", "torrent_up", "cloud_backup"):
+        out[n] = A.bulk_metrics(A.bulk_series(run.outdir, n), a, b)
+    return out
+
+
+# ---------------------------------------------------------------- S7
+def s7_cloudgame(run: Run, arm: str, rnd: random.Random) -> dict:
+    """A game that runs in the cloud (28 Mbit/s, 60 pictures a second) beside a video call, a TV in 4K, a phone that
+    browses and 16 torrent connections."""
+    D = 55.0
+    _prepare(run, arm, 100, 20, rnd=rnd)
+    run.start_clock()
+    run.flow(0.0, "cloud", "cloud_game", "console", D - 1)
+    run.flow(0.1, "voip", "call_audio", "laptop", D - 1.1)
+    run.flow(0.2, "video", "call_video", "laptop", D - 1.2, kbps=rnd.randint(1500, 2000), down_kbps=rnd.randint(2000, 2600))
+    run.flow(0.6, "abr", "tv_stream", "tv1", D - 2, ladder="1.5,3,6,10,16,25", seed=rnd.randint(0, 999))
+    run.flow(0.5, "web", "browse", "phone", D - 2, seed=rnd.randint(0, 999))
+    t = rnd.uniform(8.0, 10.0)
+    run.flow(t, "bulk", "torrent", "desktop", D - t - 1, conns=16, direction="down")
+    if arm == "adaptive_ml_mode":
+        run.at(4.0, lambda: run.mark("mode", ok=run.api("POST", "/api/modes/games-first/activate", {}).get("ok")))
+    time.sleep(D + 3.5)
+    a, b = run.t0 + t + 4, run.t0 + D - 2
+    out = {"params": {"bulk_t": t}}
+    g = A.realtime_records(run.outdir, "cloud_game")
+    if g:
+        out["game_frames"] = A.frame_metrics(g["down"], a, b)
+        out["game_down"] = A.realtime_metrics(g["down"], a, b)
+        if "up" in g:
+            out["game_input_up"] = A.realtime_metrics(g["up"], a, b)
+    for name, short in (("call_audio", "audio"), ("call_video", "video")):
+        r = A.realtime_records(run.outdir, name)
+        for d in ("down", "up"):
+            if r and d in r:
+                out[f"{short}_{d}"] = A.realtime_metrics(r[d], a, b, mos=short == "audio")
+    out["tv_stream"] = A.abr_metrics(run.outdir, "tv_stream")
+    out["browse"] = A.web_metrics(run.outdir, "browse")
+    out["torrent"] = A.bulk_metrics(A.bulk_series(run.outdir, "torrent"), a, b)
+    return out
+
+
+# ---------------------------------------------------------------- S8
+def s8_line_back(run: Run, arm: str, rnd: random.Random) -> dict:
+    """The line is slow for a while (100 to 20 Mbit/s, upload 20 to 5) and then carries its full speed again: how long
+    does the home go without the speed that is there?"""
+    D = 95.0
+    drop_t = 12.0 + rnd.uniform(-1, 1)
+    back_t = drop_t + rnd.uniform(15, 40)
+    _prepare(run, arm, 100, 20, rnd=rnd)
+    run.start_clock()
+    run.flow(0.0, "voip", "call_audio", "laptop", D - 1)
+    run.flow(0.2, "video", "call_video", "laptop", D - 1.2, kbps=rnd.randint(1200, 1800), down_kbps=rnd.randint(1800, 2400))
+    run.flow(0.4, "abr", "tv_stream", "tv1", D - 1.5, ladder="1.5,3,6,10,16", seed=rnd.randint(0, 999))
+    run.flow(2.0, "bulk", "download", "desktop", D - 3, conns=rnd.randint(3, 6), direction="down")
+    run.flow(2.2, "bulk", "backup", "nas", D - 3.2, conns=1, direction="up")
+
+    def line(down, up, what):
+        TB.set_isp_rate(down, up)
+        run.mark(what, down=down, up=up)
+    run.at(drop_t, line, 20, 5, "wan_drop")
+    run.at(back_t, line, 100, 20, "wan_back")
+    time.sleep(D + 3.5)
+    t0 = run.t0
+    out = {"params": {"drop_t": drop_t, "back_t": back_t}}
+    a = A.realtime_records(run.outdir, "call_audio")
+    if a:
+        for d in ("down", "up"):
+            if d in a:
+                out[f"audio_{d}_slow"] = A.realtime_metrics(a[d], t0 + drop_t + 5, t0 + back_t, mos=True)
+                out[f"audio_{d}_back"] = A.realtime_metrics(a[d], t0 + back_t, t0 + D - 1, mos=True)
+    for name in ("download", "backup"):
+        s = A.bulk_series(run.outdir, name)
+        before, slow, after = (A.bulk_metrics(s, t0 + x, t0 + y) for x, y in ((5, drop_t), (drop_t + 5, back_t), (back_t, back_t + 30)))
+        out[f"{name}_pre"], out[f"{name}_slow"], out[f"{name}_30s_after"] = before, slow, after
+        if before:
+            m = s["t"] >= t0 + back_t
+            t, x = s["t"][m], s["mbps"][m]
+            hit = next((i for i in range(len(x) - 7) if x[i:i + 8].mean() >= 0.7 * before["goodput_mbps"]), None)      # 2 s in a row
+            out[f"{name}_back_s"] = float(t[hit] - (t0 + back_t)) if hit is not None else float(D - 1 - back_t)
+    out["tv_stream"] = A.abr_metrics(run.outdir, "tv_stream")
+    return out
+
+
+# ---------------------------------------------------------------- S9
+def s9_quiet_evening(run: Run, arm: str, rnd: random.Random) -> dict:
+    """One film in Full HD, one voice call, one game, and nobody downloads anything: less than a tenth of the line is in use.
+    But every piece of the film comes as fast as the line can carry it, just when a word of the call does. A sender that
+    nobody stops sends larger pieces at once from minute to minute (its congestion window keeps growing), so the call is
+    measured only after 150 s."""
+    D, a_rel = 270.0, 150.0
+    _prepare(run, arm, 100, 20, rnd=rnd)
+    run.start_clock()
+    run.flow(0.0, "voip", "call_audio", "laptop", D - 1)
+    run.flow(0.1, "gaming", "game", "console", D - 1.1)
+    run.flow(0.5 + rnd.uniform(0, 2), "abr", "tv_stream", "tv1", D - 4, ladder="1.5,3,6", seed=rnd.randint(0, 999))
+    time.sleep(D + 3.5)
+    a, b = run.t0 + a_rel, run.t0 + D - 2
+    out: dict = {"params": {}}
+    for name, short in (("call_audio", "audio"), ("game", "game")):
+        r = A.realtime_records(run.outdir, name)
+        for d in ("down", "up"):
+            if r and d in r:
+                out[f"{short}_{d}"] = A.realtime_metrics(r[d], a, b, mos=short == "audio")
+    out["tv_stream"] = A.abr_metrics(run.outdir, "tv_stream", a_rel=a_rel)
+    return out
+
+
+# ---------------------------------------------------------------- S10
+def s10_slow_evening(run: Run, arm: str, rnd: random.Random) -> dict:
+    """The same quiet home while the provider's network is full: the line carries 40/8 instead of 100/20 Mbit/s from the
+    first minute on. Nobody downloads, so nothing looks busy; every piece of the film still queues at the provider."""
+    D, drop_t = 160.0, 55.0 + rnd.uniform(-3, 3)
+    _prepare(run, arm, 100, 20, rnd=rnd)
+    run.start_clock()
+    run.flow(0.0, "voip", "call_audio", "laptop", D - 1)
+    run.flow(0.1, "gaming", "game", "console", D - 1.1)
+    run.flow(0.5 + rnd.uniform(0, 2), "abr", "tv_stream", "tv1", D - 4, ladder="1.5,3,6", seed=rnd.randint(0, 999))
+    run.at(drop_t, lambda: (TB.set_isp_rate(40, 8), run.mark("wan_drop", down=40, up=8)))
+    time.sleep(D + 3.5)
+    a, b = run.t0 + drop_t, run.t0 + D - 2
+    out: dict = {"params": {"drop_t": drop_t}}
+    for name, short in (("call_audio", "audio"), ("game", "game")):
+        r = A.realtime_records(run.outdir, name)
+        for d in ("down", "up"):
+            if r and d in r:
+                out[f"{short}_{d}"] = A.realtime_metrics(r[d], a, b, mos=short == "audio")
+                out[f"{short}_{d}_settled"] = A.realtime_metrics(r[d], a + 15, b, mos=short == "audio")
+    out["tv_stream"] = A.abr_metrics(run.outdir, "tv_stream", a_rel=drop_t)
+    return out
+
+
+# ---------------------------------------------------------------- S11
+def s11_unsteady_line(run: Run, arm: str, rnd: random.Random) -> dict:
+    """The line is a Wi-Fi that others share, or a mobile network: 15 to 60 Mbit/s, another speed every second or two, and three
+    times in two seconds nothing at all for a moment. First a large download, a backup and a phone that browses, then a video call
+    as well. How much of the line does the home get, and can people talk over it?"""
+    D, call_t = 110.0, 55.0
+    _prepare(run, arm, 100, 20, rnd=rnd)
+    line = TB.Unsteady(rnd.randint(1, 10**6)).start()
+    time.sleep(8.0)
+    try:
+        run.start_clock()
+        run.flow(0.5, "web", "browse", "phone", D - 2, seed=rnd.randint(0, 999))
+        run.flow(2.0, "bulk", "download", "desktop", D - 3, conns=rnd.randint(4, 6), direction="down")
+        run.flow(2.3, "bulk", "backup", "nas", D - 3.3, conns=2, direction="up")
+        run.flow(call_t, "voip", "call_audio", "laptop", D - call_t - 1)
+        run.flow(call_t + 0.2, "video", "call_video", "laptop", D - call_t - 1.2, kbps=rnd.randint(1200, 1800), down_kbps=rnd.randint(1800, 2400))
+        time.sleep(D + 3.5)
+    finally:
+        line.stop()
+    t0 = run.t0
+    with open(os.path.join(run.outdir, "line.json"), "w") as f:
+        json.dump([(round(line.t0 + t - t0, 3), round(v, 2)) for t, v in line.plan if -5.0 < line.t0 + t - t0 < D], f)
+    out: dict = {"params": {"call_t": call_t}}
+    for what, k in (("download", 1.0), ("backup", line.up_share)):
+        s = A.bulk_series(run.outdir, what)
+        for name, a, b in (("alone", t0 + 8, t0 + call_t), ("in_call", t0 + call_t + 4, t0 + D - 2)):
+            out[f"{what}_{name}"] = m = A.bulk_metrics(s, a, b)
+            out[f"{what}_{name}_share_pct"] = 100.0 * m["goodput_mbps"] / (k * line.carried(a, b)) if m else None
+        # ... and the longest time in which it crawled: less than a quarter of what the line could bring, second after second
+        crawl = longest = 0
+        for x in range(8, int(D) - 2) if s is not None else ():
+            m = A.bulk_metrics(s, t0 + x, t0 + x + 1)
+            crawl = crawl + 1 if m and m["goodput_mbps"] < 0.25 * k * line.carried(t0 + x, t0 + x + 1) else 0
+            longest = max(longest, crawl)
+        out[f"{what}_crawl_s"] = float(longest)
+    for name, short in (("call_audio", "audio"), ("call_video", "video")):
+        r = A.realtime_records(run.outdir, name)
+        for d in ("down", "up"):
+            if r and d in r:
+                out[f"{short}_{d}"] = A.realtime_metrics(r[d], t0 + call_t + 4, t0 + D - 2, mos=short == "audio")
+    out["browse"] = A.web_metrics(run.outdir, "browse")
+    return out
+
+
 SCENARIOS = {
     "s1_iso_during_call": (s1_iso_during_call, ["noqos", "static", "adaptive_rules", "adaptive_ml"]),
     "s2_wan_drop": (s2_wan_drop, ["noqos", "static", "adaptive_rules", "adaptive_ml"]),
     "s3_tvs_and_gaming": (s3_tvs_and_gaming, ["noqos", "static", "adaptive_rules", "adaptive_ml", "adaptive_ml_bulk"]),
     "s4_intent": (s4_intent, ["adaptive_ml", "adaptive_ml_intent"]),
     "s5_faults": (s5_faults, ["adaptive_ml"]),
+    "s6_everyone": (s6_everyone, ["noqos", "sqm", "autorate", "adaptive_rules", "adaptive_ml"]),
+    "s7_cloudgame": (s7_cloudgame, ["noqos", "sqm", "adaptive_ml", "adaptive_ml_mode"]),
+    "s8_line_back": (s8_line_back, ["noqos", "sqm", "autorate", "adaptive_ml"]),
+    "s9_quiet_evening": (s9_quiet_evening, ["noqos", "sqm", "autorate", "adaptive_ml"]),
+    "s10_slow_evening": (s10_slow_evening, ["noqos", "sqm", "autorate", "adaptive_ml"]),
+    "s11_unsteady_line": (s11_unsteady_line, ["noqos", "sqm", "autorate", "adaptive_ml"]),
 }

@@ -1,0 +1,16 @@
+router: OpenWrt One OpenWrt 25.12.6 r33311-981c978eff (aarch64), packages: apk, internet: yes, IntentQoS installed: 2.0.0
+IQ-STEP stopping IntentQoS
+IQ-STEP removed the 4G backup line (iq4g)
+IQ-STEP firewall settings restored
+IQ-STEP network settings restored
+IQ-STEP Wi-Fi QoS map restored (Wi-Fi reloads in a few seconds)
+IQ-STEP settings kept in /etc/config/intentqos and /etc/intentqos (reinstall picks them up; --purge deletes them)
+IQ-STEP Python, tc and nftables stay installed (other packages may use them)
+IQ-RESULT {"ok":true,"removed":true}
+echo "iq4g: [$(uci -q get network.iq4g)] wan.metric: [$(uci -q g
+et network.wan.metric)] zone: [$(uci -q show firewall | grep -c iq4g)] hotplug: 
+[$(ls /etc/hotplug.d/net/ | tr "\n" " ")]"; ip route show default; echo __U__
+default via 192.168.1.1 dev eth0  src 192.168.1.108 
+192.168.1.0/24 dev eth0 scope link  src 192.168.1.108 
+192.168.50.0/24 dev br-lan scope link  src 192.168.50.1 
+RIG-EXIT=0

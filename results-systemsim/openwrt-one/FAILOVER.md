@@ -1,8 +1,5 @@
 # Fibre → 4G failover with an Android phone on the router (emulated), 5 December 2026
 
-> Copied from the bench session's report. Its evidence files (`failover/`, `one-click/`) and the harness in
-> `systemsim/openwrt-one/` were not pushed with it; ask that session to push them.
-
 IntentQoS Router Setup (Linux build, hands-off) installed IntentQoS on an emulated Banana Pi OpenWrt One (official
 OpenWrt 25.12.6 in a QEMU aarch64 VM, `systemsim/openwrt-one/`) with a third port standing in for an Android phone's
 USB tethering: renamed `usb0` in the VM, DHCP from 192.168.42.129 as Android hands out, NAT, and a 20/8 Mbit/s path

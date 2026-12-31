@@ -1,0 +1,10 @@
+    4.7s  banner:  Signing in to the router at 192.168.50.1…
+    6.8s  router card: Model | Banana Pi OpenWrt One · IntentQoS's reference router: MediaTek MT7981B (2 x Cortex-A53), 1 GB, Wi-Fi 6, 2.5G WAN | Firmware | OpenWrt 24.10.8 r29233-443ec4032a | CPU | aarch64 | Free flash | 54 MB | Router internet | connected | Wi-Fi | on: "IntentQoS" | Admin password | set | IntentQoS | version 2.0.0 installed
+   13.0s  job: Uploading IntentQoS to the router (935 KiB)
+   15.0s  job: router: Banana Pi OpenWrt One (openwrt,one), OpenWrt 24.10.8, CPU aarch64, packages: opkg
+   21.1s  job: dependencies ready: Python 3.11, tc utility, iproute2-6.11.0, libbpf 1.5.0, nftables v1.1.1 (Commodore Bullmoose #2)
+   29.3s  job: files installed to /usr/lib/intentqos
+   31.3s  job: configured: LAN br-lan (192.168.50.0/24, console on 192.168.50.1:8080), WAN eth0, plan 100/20 Mbit/s
+   49.6s  banner: Done: IntentQoS is installed.
+   49.6s  job: engine running
+   51.6s  done card: Router console | http://192.168.50.1:8080/ | Router key | XXXX-XXXX-XXXX-XXXX | Detected | LAN br-lan (192.168.50.0/24), WAN eth0 | Router | Banana Pi OpenWrt One | Firmware | OpenWrt 24.10.8 | Wi-Fi | not changed | Admin password | set (router_password in the kit settings file) | IntentQoS | 2.0.0 · Python 3.11

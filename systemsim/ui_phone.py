@@ -1,5 +1,5 @@
 """The household phone (Pixel 7 profile, on the router's 5 GHz Wi-Fi) opens the subscriber app and signs in."""
-import json, re, sys, time
+import re, sys, time
 from playwright.sync_api import sync_playwright
 url, outdir, mobile = sys.argv[1:4]
 with sync_playwright() as p:

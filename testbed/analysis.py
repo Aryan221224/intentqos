@@ -106,6 +106,24 @@ def realtime_metrics(rec, a, b, base_ms=None, mos=False):
     return out
 
 
+def frame_metrics(rec, a, b, fps=60, gap=0.004):
+    """A game played in the cloud is a stream of pictures; each is worth something only when it is whole and on time.
+    late: pictures that arrive more than one picture time after the quickest ones, or not whole (the player sees a
+    stutter)."""
+    tx, rx, seq = _window(rec, a, b)
+    if len(tx) < 50:
+        return None
+    o = np.argsort(seq)
+    tx, rx, seq = tx[o], rx[o], seq[o]
+    first = np.concatenate([[0], np.nonzero(np.diff(tx) > gap)[0] + 1])
+    last = np.concatenate([first[1:] - 1, [len(tx) - 1]])
+    t = np.array([rx[i:j + 1].max() - tx[i] for i, j in zip(first, last)]) * 1000.0
+    whole = np.array([seq[j] - seq[i] == j - i for i, j in zip(first, last)])
+    late = (t > np.percentile(t, 1) + 1000.0 / fps) | ~whole
+    return {"frames": int(len(t)), "frame_ms_p50": float(np.percentile(t, 50)), "frame_ms_p99": float(np.percentile(t, 99)),
+            "late_pct": 100.0 * float(late.mean()), "broken_pct": 100.0 * float((~whole).mean()), "mbps": float(len(tx) * 1200 * 8 / (b - a) / 1e6)}
+
+
 def realtime_timeseries(rec, t0, step=0.5):
     tx, rx, _ = rec
     if len(tx) == 0:

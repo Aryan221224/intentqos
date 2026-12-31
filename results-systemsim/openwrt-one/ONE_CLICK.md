@@ -1,13 +1,51 @@
-# One double-click, end to end (emulated), 5 December 2026
+# One double-click, end to end (emulated)
 
-> Copied from the bench session's report. Its evidence files (`failover/`, `one-click/`) and the harness in
-> `systemsim/openwrt-one/` were not pushed with it; ask that session to push them.
+`intentqos-start` (the Linux build) on a laptop beside the emulated Banana Pi OpenWrt One (official OpenWrt 25.12.6 on QEMU
+aarch64) with the emulated Android phone on its `usb0`. `systemsim/openwrt-one/e2e_start.py` opens each program's page in a
+headless browser exactly as the window would open, and clicks nothing.
 
-The filming-day flow, run with no person at all: `intentqos-start` (Linux build, the one Laptop A runs on Ubuntu for
-the video) started in the rig's laptop namespace, on the emulated Banana Pi OpenWrt One (official OpenWrt 25.12.6,
-QEMU aarch64) with the emulated Android phone on its `usb0` (see `FAILOVER.md`). `systemsim/openwrt-one/e2e_start.py`
-opened each program's page in a headless browser exactly as the window would open, and clicked nothing.
-Not run on the physical router or a real phone yet.
+# Version 2.1, 31 December 2026
+
+| | A factory-new router, on a network that lets no ping through | A router and a laptop that an earlier kit had set up |
+|---|---|---|
+| Operator Console ready | after 1 s | after 1 s |
+| Admin password set, home network moved away from the provider's 192.168.1.x | after 52 s | not needed |
+| Packages installed | after 1 min 16 s | already there |
+| IntentQoS 2.1 runs on the router | after 1 min 50 s | after 39 s |
+| Router paired with the console and reporting; phone recognised as the 4G backup; tests start | after 2 min 35 s | after 1 min 18 s |
+| Report of the three tests, each with IntentQoS off and then on | after 6 min 23 s | after 5 min 6 s |
+| 4G drill over, final report written | after 7 min 53 s | after 6 min 36 s |
+
+The first column is the delivered kit. It did the same on an ordinary network, where the computer that emulates all this was busy with
+something else: tests started after 4 min 26 s, final report after 9 min 45 s. The second column is a build of two hours before.
+
+On 30 December the same was done over the kit of 5 December (version 2.0): tests started after 1 min 20 s, the final report was there
+after 6 min 37 s, and afterwards the console knew one router, with the identity it had before the update. The logs are in
+[`docs/test-results/openwrt-one-checks.txt`](../../docs/test-results/openwrt-one-checks.txt).
+
+As before, the delay numbers of these runs say nothing about IntentQoS: this rig's "internet" has no limit.
+
+**Found and fixed by these runs:**
+
+* **A factory-new router was installed but not paired.** Its first setup moves the home network, and with it the address of the
+  laptop on which the console runs; Router Setup then looked for the console at the address of a minute before. It looks
+  around again now; whether the console it finds is the right one is proved by the PIN, as always.
+* **IntentQoS Start called that router ready.** A router that is not paired is a failed step now, and the reason is shown.
+* **One download that broke off ended the whole setup.** It is tried again, and a setup or a pairing that stops is started once
+  more by itself. (apk had also counted Python's TLS package as installed although a library of it was missing; the installer
+  checks for that and completes it.)
+* **The router's DNS service was gone in the middle of the setup,** and with it every download after that, the drivers for the
+  phone among them. OpenWrt restarts that service when a setting changes and at once sends it a signal, of which it dies while it is
+  still starting; after the sixth time within an hour it is not started any more. The setup restarts it properly now, and looks
+  after it before and after everything that needs it.
+* **A kit that was built again, under the same version number, changed nothing on the router.** Router Setup compared version
+  numbers only. Every build has a stamp of its contents now.
+* **A phone plugged in late was never noticed.** The checklist waited a minute and a half and then said "no phone" for good. It goes on
+  looking now.
+
+# Version 2.0, 5 December 2026
+
+The filming-day flow, on the same rig. Not run on the physical router or a real phone at that time.
 
 ## What happened (a retake, as on filming day)
 

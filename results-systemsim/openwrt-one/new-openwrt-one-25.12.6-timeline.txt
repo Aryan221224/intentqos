@@ -1,0 +1,16 @@
+    4.7s  banner:  Signing in to the router at 192.168.1.1…
+    6.7s  router card: Model | Banana Pi OpenWrt One · IntentQoS's reference router: MediaTek MT7981B (2 x Cortex-A53), 1 GB, Wi-Fi 6, 2.5G WAN | Firmware | OpenWrt 25.12.6 r33311-981c978eff | CPU | aarch64 | Free flash | 81 MB | Router internet | connected | Wi-Fi | not set up yet: Router Setup turns it on | Admin password | none yet: Router Setup sets the one in the kit settings | IntentQoS | not installed
+   10.9s  job: Set the router's admin password (router_password in the kit settings file; LuCI and SSH use it)
+   10.9s  job: The router's home network (192.168.1.1/24) is the same as the internet router's on its WAN side (192.168.1.106), so it cannot reach the internet. Moving the home network to 192.168.50.1/24: this laptop's connection drops for a few seconds
+   49.4s  job: ✓ The router's home network is 192.168.50.1/24 now (router at 192.168.50.1), and its internet works: yes
+   49.4s  job: Uploading IntentQoS to the router (935 KiB)
+   51.5s  job: router: Banana Pi OpenWrt One (openwrt,one), OpenWrt 25.12.6, CPU aarch64, packages: apk
+   51.5s  job: installing: python3-light python3-codecs python3-email python3-urllib python3-openssl python3-logging kmod-sched-core tc-full (a few minutes on a router)
+   98.1s  job: dependencies ready: Python 3.13, tc utility, iproute2-6.18.0, libbpf 1.6.2, nftables v1.1.6 (Commodore Bullmoose #7)
+  104.2s  job: files installed to /usr/lib/intentqos
+  106.2s  job: configured: LAN br-lan (192.168.50.0/24, console on 192.168.50.1:8080), WAN eth0, plan 100/20 Mbit/s
+  108.2s  job: Wi-Fi on: "IntentQoS" (2.4 and 5 GHz, WPA2, country IN); it comes up a few seconds after setup finishes
+  110.3s  job: Wi-Fi QoS map set (DSCP to access category, RFC 8325); Wi-Fi reloads a few seconds after setup finishes
+  126.6s  banner: Done: IntentQoS is installed.
+  126.6s  job: engine running
+  128.6s  done card: Router console | http://192.168.50.1:8080/ | Router key | XXXX-XXXX-XXXX-XXXX | Detected | LAN br-lan (192.168.50.0/24), WAN eth0 | Router | Banana Pi OpenWrt One | Firmware | OpenWrt 25.12.6 | Wi-Fi | IntentQoS · password mng4-rvz8-t2qa | Admin password | set (router_password in the kit settings file) | IntentQoS | 2.0.0 · Python 3.13

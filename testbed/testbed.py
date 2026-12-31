@@ -25,9 +25,11 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import shlex
+import random
 import subprocess
 import sys
+import time
+import threading
 
 try:
     from . import profile as PR
@@ -305,6 +307,94 @@ def set_isp_rate(down_mbit: float, up_mbit: float, buffer_ms: float | None = Non
     _write_state(st)
 
 
+def line_delay(extra_ms: float) -> None:
+    """The far end moves away (or back, with 0): `extra_ms` more on the way from the servers to the home."""
+    half = _read_state().get("base_rtt_ms", 20.0) / 2.0
+    nsx(NS_SRV, f"tc qdisc change dev {SRV_IF} root netem delay {half + extra_ms}ms limit 100000")
+
+
+def line_cut(on: bool) -> None:
+    """The provider's network drops everything (the cable stays plugged in), until switched back."""
+    if on:
+        nsx(NS_ISP, "nft 'add table inet cut; add chain inet cut f { type filter hook forward priority 0; policy drop; }'")
+    else:
+        nsx(NS_ISP, "nft delete table inet cut", check=False)
+
+
+def reflectors(kind: str | None = None) -> list[str]:
+    """Who answers the engine's delay probes (IQ_REFLECTORS). `internet`, the usual case: as a home finds it with the default list, two that
+    only answer an echo and one that gives timestamps. `echo`: nobody gives timestamps, because the network drops those messages (a
+    provider's filter, a laptop that shares its Wi-Fi). `timestamps`: one server that always gives them, the best case; until 31 December
+    2026 it was the only one tested, and what went wrong without them went unnoticed. And networks that let no ping through at all, as a
+    company's guest Wi-Fi: `dns`, where names can still be asked for; `tcp`, where only connections get through (these are refused, which
+    is an answer); `none`, where nobody answers at all."""
+    kind = kind or os.environ.get("IQ_REFLECTORS", "") or "internet"
+    nsx(NS_SRV, "nft delete table inet refl", check=False)
+    sh("pkill -f '^[^ ]*python3 -m testbed[.]names'", check=False)
+    if kind == "timestamps":
+        return [SERVER4]
+    who = [f"203.0.113.{n}" for n in (11, 12, 13)]
+    for a in who:
+        nsx(NS_SRV, f"ip addr replace {a}/24 dev {SRV_IF}")
+    nsx(NS_SRV, "nft add table inet refl")
+    nsx(NS_SRV, "nft 'add chain inet refl in { type filter hook input priority 0 ; }'")
+    here = f"nft add rule inet refl in ip daddr '{{ {', '.join(who)} }}'"
+    if kind == "dns":
+        subprocess.Popen(["ip", "netns", "exec", NS_SRV, sys.executable, "-m", "testbed.names", *who], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                         cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))), start_new_session=True)
+    if kind in ("dns", "tcp", "none"):
+        for what in ("meta l4proto icmp", *(["udp dport 53"] if kind != "dns" else []), *(["tcp dport 443"] if kind == "none" else [])):
+            nsx(NS_SRV, f"{here} {what} drop")
+        return who
+    for a in who if kind == "echo" else who[:2]:
+        nsx(NS_SRV, f"nft add rule inet refl in ip daddr {a} icmp type timestamp-request drop")
+    return who
+
+
+class Unsteady:
+    """The line as a busy Wi-Fi that others share, or a mobile network: a new speed every second or two, and now and then nothing
+    gets through for 20 to 200 ms (a campus network measured by Sui et al., MobiSys 2016: half the packets within 3 ms, one in ten
+    20 ms late, one in a hundred over 250). The same seed gives every arm the same line."""
+
+    def __init__(self, seed: int, low: float = 15.0, high: float = 60.0, up_share: float = 1 / 3, hold_s: float = 1.5, stalls_per_s: float = 1.5):
+        r = random.Random(seed)
+        self.plan, t = [], 0.0                       # (seconds from the start, Mbit/s down)
+        while t < 600.0:
+            t1, v = t + r.expovariate(1.0 / hold_s), r.uniform(low, high)
+            while stalls_per_s:
+                t0 = t + r.expovariate(stalls_per_s)
+                if t0 >= t1:
+                    break
+                self.plan += [(t, v), (t0, 0.3)]
+                t = t0 + min(0.2, 0.02 * r.paretovariate(1.5))
+            self.plan.append((t, v))
+            t = max(t, t1)
+        self.up_share, self._stop, self.t0 = up_share, threading.Event(), 0.0
+
+    def start(self) -> "Unsteady":
+        self.t0 = time.time()
+        threading.Thread(target=self._run, daemon=True).start()
+        return self
+
+    def _run(self) -> None:
+        st = _read_state()
+        for t, v in self.plan:
+            if self._stop.wait(max(0.0, self.t0 + t - time.time())):
+                return
+            for dev, mbit, limit in ((ISP_GW, v, st["limit_down"]), (ISP_SRV, max(0.3, v * self.up_share), st["limit_up"])):
+                nsx(NS_ISP, f"tc qdisc change dev {dev} root tbf rate {mbit:.2f}mbit burst {max(1600, int(mbit * 500))} limit {limit}")
+
+    def stop(self) -> None:
+        self._stop.set()
+
+    def carried(self, a: float, b: float) -> float:
+        """What the line could bring between these times, Mbit/s on average."""
+        a, b, x = a - self.t0, b - self.t0, 0.0
+        for (t, v), (t1, _) in zip(self.plan, self.plan[1:]):
+            x += v * max(0.0, min(b, t1) - max(a, t))
+        return x / (b - a)
+
+
 def reset_gateway() -> None:
     """Remove every shaping/marking rule from the gateway (the 'no QoS' state)."""
     for dev in (GW_LAN, GW_WAN):
@@ -325,6 +415,7 @@ def down() -> None:
     sh("pkill -f testbed/delayline.py", check=False)
     sh("pkill -x accessemu", check=False)
     sh("pkill -f '^[^ ]*python3 -m testbed[.]capacity$'", check=False)
+    sh("pkill -f '^[^ ]*python3 -m testbed[.]names'", check=False)
     for ns in ALL_NS:
         sh(f"ip netns del {ns}", check=False)
     sh(f"ip link del {MGMT_HOST}", check=False)

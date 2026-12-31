@@ -60,7 +60,10 @@ def main(argv=None) -> int:
     scen = [s for s in a.scenarios.split(",") if s]
     st = TB.status() if a.reuse_testbed and TB.status().get("namespaces") else TB.up(100, 20, 250, 20)
     env = {"testbed": st, "started": time.strftime("%Y-%m-%d %H:%M:%S"), "kernel": os.uname().release,
-           "python": sys.version.split()[0], "profile": PR.active()}
+           "python": sys.version.split()[0], "profile": PR.active(),
+           "cpu_budget": bool(PR.active()) and os.access("/sys/fs/cgroup/cpu", os.W_OK),
+           "reflectors": os.environ.get("IQ_REFLECTORS") or "internet",
+           "traffic": {"6": "IPv6", "mixed": "IPv6, voice calls and games IPv4"}.get(os.environ.get("IQ_IP", ""), "IPv4")}
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "environment.json"), "w") as f:
         json.dump(env, f, indent=1)
@@ -69,8 +72,11 @@ def main(argv=None) -> int:
         for seed in range(a.first_seed, a.first_seed + a.seeds):
             for sname in scen:
                 fn, arms = SCENARIOS[sname]
-                if a.arms:   # a scenario's own arms, plus ablation arms named explicitly (e.g. adaptive_ml_no_outcome)
-                    arms = [x for x in a.arms.split(",") if x in arms or (x in ARMS and x.startswith("adaptive_ml_no_"))]
+                if a.arms:   # any arm that is named explicitly
+                    bad = [x for x in a.arms.split(",") if x not in ARMS]
+                    if bad:
+                        ap.error(f"unknown arm {', '.join(bad)} (there are: {', '.join(ARMS)})")
+                    arms = a.arms.split(",")
                 order = list(arms)
                 random.Random(seed * 1000 + zlib.crc32(sname.encode()) % 997).shuffle(order)
                 for arm in order:

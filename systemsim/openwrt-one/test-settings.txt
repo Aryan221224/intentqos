@@ -1,0 +1,7 @@
+plan_down       = 100
+plan_up         = 20
+router_password = kq7m-x4pt-9wnc
+wifi_name       = IntentQoS
+wifi_password   = mng4-rvz8-t2qa
+wifi_country    = IN
+auto            = yes

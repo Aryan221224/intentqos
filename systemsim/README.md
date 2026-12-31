@@ -34,6 +34,14 @@ allows, and used to run the complete system test with everything recorded. Resul
 * Not modelled: radio signal strength and rate adaptation, roaming, DFS, PPPoE, IPv6, hardware flow offload,
   the GL.iNet firmware's own services. The router reports its model as "QEMU QEMU Virtual Machine".
 
+## Smaller rigs next to it
+
+| Folder | What it is |
+|---|---|
+| [`uml/`](uml/README.md) | The test network (`testbed/`) on a real Linux 6.18 kernel in virtual time: exact timing, the kernel's own HTB, CAKE and fq_codel, no processor load. All comparisons with other software come from here |
+| [`openwrt-one/`](openwrt-one/README.md) | An emulated Banana Pi OpenWrt One: first setup, software updates, Wi-Fi changes, and what a packet costs in instructions |
+| [`usp/`](usp/README.md) | The engine registered with the Broadband Forum's reference USP agent |
+
 ## Running it
 
 ```

@@ -106,7 +106,7 @@ if rows:
     for j, (arm, col) in enumerate((("off", OFF), ("on", ON))):
         ax.bar(x + (j - 0.5) * 0.38, [r[arm]["p99"] for r in rows], 0.36, color=col, label=f"IntentQoS {arm}: p99")
         ax.scatter(x + (j - 0.5) * 0.38, [r[arm]["p50"] for r in rows], color="white", edgecolor=INK, zorder=3,
-                   s=22, label=f"p50" if j == 0 else None)
+                   s=22, label="p50" if j == 0 else None)
     ax.set_xticks(x, [r["name"].replace(" while ", "\nwhile ").replace(" (", "\n(") for r in rows], fontsize=8)
     ax.set_ylabel("delay of call-like packets (ms)")
     ax.set_title("Test Kit on the work laptop (5 GHz): delay under load, IntentQoS off vs on")

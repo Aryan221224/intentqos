@@ -1,0 +1,30 @@
+    0.3s  before: internet on eth0 gateway 192.168.1.1 | failover: {"enabled": true, "state": "fibre", "reason": "", "since_s": null, "drill_s_left": null, "fibre": {"dev": "eth0", "route": true, "gateway": "192.168.1.1", "answering": true}, "backup": {"dev": "usb0", "gateway": "192.168.42.129"}}
+    0.6s  router routes:
+ip route show default; uci -q get network.iq4g.device; uci -q ge
+
+t network.wan.metric; echo __END59341__
+default via 192.168.1.1 dev eth0  src 192.168.1.108  metric 10 
+default via 192.168.42.129 dev usb0  src 192.168.42.108  metric 20 
+192.168.1.0/24 dev eth0 scope link  metric 10 
+    0.6s  1. drill (what the Test Kit does): 40 s
+    1.5s    drill: internet on usb0 (gateway 192.168.1.1) after 0.7 s; watcher: backup (drill)
+    1.9s  router qdiscs during the drill:
+tc qdisc show dev usb0 | head -2; tc qdisc show dev eth0 | head 
+
+-1; ip route show default; echo __END60596__
+qdisc cake 1: root refcnt 2 bandwidth 18Mbit diffserv4 dual-srchost nat nowash ack-filter split-gso rtt 100ms raw overhead 0 
+qdisc fq_codel 0: root refcnt 2 limit 1
+   13.6s    drill ended: internet on eth0 (gateway 192.168.42.129) after 11.5 s; watcher: fibre (fibre answering again for 10 s)
+   13.6s  2. outage behind a working fibre link (ISP drops everything past its router)
+   17.3s    outage: internet on usb0 (gateway 192.168.42.129) after 3.6 s; watcher: backup (no answer through the fibre for 3 s)
+   34.0s    fibre back: internet on eth0 (gateway 192.168.1.1) after 11.8 s; watcher: fibre (fibre answering again for 10 s)
+   34.0s  3. WAN cable pulled out of the router
+   36.0s    cable pulled: internet on usb0 (gateway 192.168.42.129) after 1.6 s; watcher: backup (fibre link down)
+   56.9s    cable back: internet on eth0 (gateway 192.168.1.1) after 15.6 s; watcher: fibre (fibre answering again for 10 s)
+   57.3s  router events:
+grep -hE 'failover|upload shaping' /tmp/intentqos/events.jsonl |
+
+ tail -14 | cut -c1-170; echo __END16005__
+{"seq": 5, "t": 1796466659.796155, "kind": "failover", "level": "warn", "msg": "failover drill: the fibre counts as failed for 40 s"}
+{"seq": 6, "t": 1796466659.977354, "kind": "failover", "level": "warn", "msg": "fibre failed (drill
+   57.8s  summary: {"drill_to_4g_s": 0.7178783416748047, "drill_back_s": 11.468001365661621, "outage_to_4g_s": 3.620877742767334, "outage_back_s": 11.754329204559326, "pull_to_4g_s": 1.6346080303192139, "plug_back_s": 15.560985565185547, "laptop_ping": {"sent": 285, "lost": 22, "longest_gaps_s": [3.0, 0.8, 0.2, 0.2, 0.2, 0.2]}}

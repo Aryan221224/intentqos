@@ -57,9 +57,16 @@ class Run:
         tm.start()
         self.timers.append(tm)
 
+    @staticmethod
+    def over_ipv6(kind: str) -> bool:
+        """IQ_IP=6: the whole evening over IPv6. IQ_IP=mixed: as in most homes that have both, all but voice calls and games."""
+        ip = os.environ.get("IQ_IP", "4")
+        return ip == "6" or ip == "mixed" and kind not in ("voip", "gaming")
+
     def flow(self, t: float, kind: str, name: str, device: str, duration: float, **opts) -> None:
-        args = [PY, "-m", "testbed.traffic", kind, "--name", name, "--src", TB.device_ip(device),
-                "--dst", TB.SERVER4, "--duration", f"{duration:.2f}", "--out", self.outdir]
+        v6 = self.over_ipv6(kind)
+        args = [PY, "-m", "testbed.traffic", kind, "--name", name, "--src", TB.device_ip(device, v6=v6),
+                "--dst", TB.SERVER6 if v6 else TB.SERVER4, "--duration", f"{duration:.2f}", "--out", self.outdir]
         for k, v in opts.items():
             args += [f"--{k.replace('_', '-')}", str(v)]
 

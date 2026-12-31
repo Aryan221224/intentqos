@@ -43,7 +43,7 @@ from urllib.parse import urlparse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from testbed import testbed as TB  # noqa: E402
-from testbed.scenarios import ARMS, SCENARIOS  # noqa: E402
+from testbed.scenarios import SCENARIOS  # noqa: E402
 
 PY = sys.executable
 CONSOLE = os.path.join(ROOT, "intentqos", "web", "console.html")
@@ -90,11 +90,31 @@ SCEN_INFO = {
     "s4_intent": {"short": "Prioritise one work call", "duration_s": 55,
                   "story": "Two video calls compete on a 3 Mbit/s uplink with a backup; one call is prioritised "
                            "through the intent API."},
+    "s6_everyone": {"short": "Everybody at once", "duration_s": 60,
+                    "story": "A call, a game, two TVs in 4K, a phone that browses, 24 torrent connections, a cloud backup and a "
+                             "camera's upload share the line."},
+    "s7_cloudgame": {"short": "A cloud game in a full home", "duration_s": 55,
+                     "story": "A game that runs in the cloud (28 Mbit/s, 60 pictures a second) beside a call, a TV in 4K, browsing "
+                              "and 16 torrent connections."},
+    "s8_line_back": {"short": "A slow line gets its speed back", "duration_s": 95,
+                     "story": "The line falls to 20/5 Mbit/s for a while and then carries 100/20 again: how long does the home go "
+                              "without it?"},
+    "s9_quiet_evening": {"short": "A quiet evening", "duration_s": 270,
+                         "story": "One film in Full HD, one voice call, one game, and nobody downloads anything: is the call left in "
+                                  "peace by the pieces of the film?"},
+    "s10_slow_evening": {"short": "A slow line that nobody loads", "duration_s": 160,
+                         "story": "The same quiet home while the provider's network is full: the line carries 40/8 instead of 100/20 Mbit/s, "
+                                  "and nothing looks busy."},
+    "s11_unsteady_line": {"short": "A line that is never the same for long", "duration_s": 110,
+                          "story": "The line is a Wi-Fi that others share, or a mobile network: 15 to 60 Mbit/s, another speed every second or "
+                                   "two, and moments in which nothing gets through. A download, a backup, browsing, then a video call."},
     "s5_faults": {"short": "Engine crash and lost reflectors", "duration_s": 60,
                   "story": "The engine is killed with SIGKILL (the watchdog must restore a safe state), then "
                            "restarted; later the delay reflectors are black-holed (blind mode)."},
 }
 ARM_TEXT = {"noqos": "No QoS (modem buffer only)", "static": "Static QoS (fixed shaper, rules)",
+            "sqm": "SQM: CAKE at a fixed rate, as OpenWrt users install it", "autorate": "cake-autorate (needs its script: testbed/rivals.py)",
+            "adaptive_ml_mode": "IntentQoS with games first",
             "adaptive_rules": "IntentQoS, rule classifier", "adaptive_ml": "IntentQoS, ML classifier",
             "adaptive_ml_intent": "IntentQoS + intent lease"}
 
@@ -233,7 +253,8 @@ class Lab:
             if classifier:
                 self.classifier = classifier
             self._kill(self.engine)
-            extra = []
+            who = TB.reflectors()
+            extra = ["--set", f"estimator.reflectors={json.dumps(who)}", *(["--set", "estimator.probe_interval_ms=100"] if len(who) > 1 else [])]
             for kv in self.engine_sets:
                 extra += ["--set", kv]
             self.engine = self._spawn(TB.NS_GW, [self.engine_python, "-m", "intentqos.daemon", "--config", CONFIG,
@@ -374,10 +395,26 @@ class Lab:
         return d
 
 
+COMMITTED = ("results", "results-2.1")           # the later one wins where both have a scenario
+
+
+def committed() -> tuple[dict | None, list[str]]:
+    """The committed results: (scenario -> summary, figures)."""
+    summ, figs = {}, {}
+    for d in COMMITTED:
+        try:
+            with open(os.path.join(ROOT, d, "summary.json")) as f:
+                summ.update(json.load(f))
+        except (OSError, ValueError):
+            continue
+        figs.update({x: f"{d}/{x}" for x in sorted(os.listdir(os.path.join(ROOT, d))) if x.startswith("fig_") and x.endswith(".png")})
+    return summ or None, sorted(figs.values())
+
+
 def catalogue() -> list[dict]:
     out = []
     for k, (fn, arms) in SCENARIOS.items():
-        out.append({"id": k, **SCEN_INFO.get(k, {}), "doc": (fn.__doc__ or "").strip(), "arms": arms,
+        out.append({"id": k, **SCEN_INFO.get(k, {}), "doc": " ".join((fn.__doc__ or "").split()), "arms": arms,
                     "arm_text": {a: ARM_TEXT.get(a, a) for a in arms}})
     return out
 
@@ -489,13 +526,7 @@ def make_handler(lab: Lab):
                         lab.start_engine(body.get("classifier"))
                     return self._send(200, {"ok": True, "action": act})
                 if p == "/lab/experiments" and method == "GET":
-                    summ = None
-                    sp = os.path.join(ROOT, "results", "summary.json")
-                    if os.path.exists(sp):
-                        with open(sp) as f:
-                            summ = json.load(f)
-                    figs = sorted(f"results/{x}" for x in os.listdir(os.path.join(ROOT, "results"))
-                                  if x.endswith(".png")) if os.path.isdir(os.path.join(ROOT, "results")) else []
+                    summ, figs = committed()
                     return self._send(200, {"catalogue": catalogue(), "summary": summ, "figures": figs,
                                             "jobs": [Lab._public(j) for j in lab.jobs]})
                 if p == "/lab/experiments/run" and method == "POST":
@@ -506,7 +537,7 @@ def make_handler(lab: Lab):
                     return self._send(200 if d else 404, d or {"error": "no such job"})
                 if p.startswith("/lab/figures/") and method == "GET":
                     rel = p[len("/lab/figures/"):]
-                    base = ROOT if rel.startswith("results/") else LAB_RESULTS
+                    base = ROOT if rel.split("/")[0] in COMMITTED else LAB_RESULTS
                     rel = rel[len("lab/"):] if rel.startswith("lab/") else rel
                     full = os.path.realpath(os.path.join(base, rel))
                     if not full.startswith(os.path.realpath(base)) or not full.endswith(".png"):

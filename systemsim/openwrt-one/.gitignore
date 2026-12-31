@@ -1,0 +1,9 @@
+vm/
+mirror/
+rs-home/
+run*/
+*.log
+*.out
+*.pid
+router-setup
+img/

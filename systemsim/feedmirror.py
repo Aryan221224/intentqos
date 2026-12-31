@@ -19,6 +19,12 @@ class H(http.server.BaseHTTPRequestHandler):
     def serve(self, head=False):
         path = self.path.split("?")[0]
         if ".." in path: self.send_error(400); return
+        # an early OpenWrt One's firmware: its release's kernel-module feed is gone (rig.sh prep rc2)
+        import re as _re
+        m = _re.match(r"^/releases/([^/]+)/targets/[^/]+/[^/]+/kmods/", path)
+        if m and os.path.exists(os.path.join(CACHE, ".hide-kmods-" + m.group(1))):
+            log({"t": time.time(), "client": self.client_address[0], "path": path, "hidden": True})
+            self.send_error(404); return
         local = os.path.join(CACHE, path.lstrip("/"))
         hit = os.path.isfile(local)
         if not hit:
@@ -33,6 +39,13 @@ class H(http.server.BaseHTTPRequestHandler):
                 log({"t": time.time(), "client": self.client_address[0], "path": path, "status": code, "err": str(e)[:120]})
                 self.send_error(code if isinstance(code, int) else 502); return
         size = os.path.getsize(local)
+        cut = next((f for f in os.listdir(CACHE) if f.startswith(".break-once-") and f[12:] in path), None)
+        if cut and not head:                                # a download that breaks off half-way, once (touch CACHE/.break-once-NAME)
+            os.unlink(os.path.join(CACHE, cut))
+            self.send_response(200); self.send_header("Content-Length", str(size)); self.end_headers()
+            with open(local, "rb") as f: self.wfile.write(f.read(size // 2))
+            log({"t": time.time(), "client": self.client_address[0], "path": path, "broken": True})
+            self.close_connection = True; return
         self.send_response(200); self.send_header("Content-Length", str(size))
         self.send_header("Content-Type", "application/octet-stream"); self.end_headers()
         if not head:

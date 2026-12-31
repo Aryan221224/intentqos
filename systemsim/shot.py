@@ -1,6 +1,6 @@
 """Open a page inside a laptop's namespace, optionally act on it, screenshot it and print its text.
 usage: ip netns exec NS python3 shot.py URL OUT.png [--mobile] [--click SEL]... [--fill SEL=VAL]... [--wait-text T] [--wait S]"""
-import argparse, sys, time
+import argparse, time
 from playwright.sync_api import sync_playwright
 ap = argparse.ArgumentParser(); ap.add_argument("url"); ap.add_argument("out")
 ap.add_argument("--mobile", action="store_true"); ap.add_argument("--step", action="append", default=[])

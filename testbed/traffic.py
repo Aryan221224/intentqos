@@ -11,6 +11,7 @@ Flow kinds
   voip      UDP CBR, 50 pps x 172 B each way (G.711, 20 ms packetisation)
   video     UDP video-conference: 30 fps frames, ~1.2-2.5 Mbit/s each way
   gaming    UDP, ~60 pps small packets up, ~30 pps medium packets down
+  cloud     UDP, a game played in the cloud: 60 pictures/s down (tens of Mbit/s), 125 small input packets/s up
   bulk      TCP, N parallel connections (ISO download / cloud backup upload)
   abr       TCP adaptive-bitrate streaming player (chunked, ON/OFF, buffer model)
   web       TCP short request/response bursts (interactive browsing)
@@ -36,8 +37,9 @@ UDP_PORT = 9003
 TCP_PORT = 9001
 MAGIC = 0x1A51
 HDR = struct.Struct("!HIIQHHHHHH")  # magic, flowhash, seq, send_ns, kind, up_rate, up_size, dur, dn_rate, dn_size
-KIND = {"voip": 1, "video": 2, "gaming": 3}
+KIND = {"voip": 1, "video": 2, "gaming": 3, "cloud": 4}
 KIND_NAME = {v: k for k, v in KIND.items()}
+BYE = 255                                           # in place of the kind: the app was closed, nothing more is wanted
 SO_TIMESTAMPNS = getattr(socket, "SO_TIMESTAMPNS", 35)
 SCM_TIMESTAMPNS = SO_TIMESTAMPNS
 MAX_UDP_PAYLOAD = 1200
@@ -90,7 +92,20 @@ def realtime_schedule(kind: int, rate: int, size: int):
 
     voip/gaming: `rate` = packets/s, `size` = bytes per packet.
     video:       `rate` = frames/s, `size` = bytes per frame (split into <=1200 B).
+    cloud down:  the same with frames that vary with the scene and no large key frames (cloud gaming encoders
+                 avoid them); cloud up is regular small packets.
     """
+    if kind == KIND["cloud"] and not isinstance(size, int):
+        rnd, scene, i = random.Random(7), 1.0, 0
+        while True:
+            if i % 90 == 0:
+                scene = rnd.uniform(0.6, 1.3)
+            rem, pkts = int(size[0] * scene * rnd.uniform(0.85, 1.15)), []        # size[0]: what the player asks for now
+            while rem > 0:
+                pkts.append(max(HDR.size, min(MAX_UDP_PAYLOAD, rem)))
+                rem -= MAX_UDP_PAYLOAD
+            yield i / rate, pkts
+            i += 1
     if kind == KIND["video"]:
         period = 1.0 / max(1, rate)
         i = 0
@@ -114,6 +129,16 @@ def realtime_schedule(kind: int, rate: int, size: int):
 
 
 def send_realtime(sock, dst, fh, kind, rate, size, duration, dn_rate, dn_size, stop=None):
+    """Sends until `duration` is over or `stop` is set. An app that is ended before (the lab's buttons do that) tells its server."""
+    try:
+        return _send_realtime(sock, dst, fh, kind, rate, size, duration, dn_rate, dn_size, stop)
+    except SystemExit:
+        for _ in range(3):
+            sock.send(HDR.pack(MAGIC, fh, 0, time.time_ns(), BYE, 0, 0, 0, 0, 0))
+        raise
+
+
+def _send_realtime(sock, dst, fh, kind, rate, size, duration, dn_rate, dn_size, stop):
     seq = 0
     t0 = time.perf_counter()
     pad = bytes(MAX_UDP_PAYLOAD)
@@ -123,7 +148,8 @@ def send_realtime(sock, dst, fh, kind, rate, size, duration, dn_rate, dn_size, s
             break
         _sleep_until(t0 + off)
         for psize in burst:
-            hdr = HDR.pack(MAGIC, fh, seq, time.time_ns(), kind, rate, size, int(duration), dn_rate, dn_size)
+            hdr = HDR.pack(MAGIC, fh, seq, time.time_ns(), kind, rate, size if isinstance(size, int) else min(size[0], 65535), int(duration), dn_rate,
+                           dn_size if isinstance(dn_size, int) else dn_size[0])
             try:
                 if dst is None:
                     sock.send(hdr + pad[: psize - HDR.size])
@@ -154,6 +180,7 @@ class UdpServer:
         self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 8 << 20)
         _enable_rx_timestamps(self.sock)
         self.flows: dict[tuple, dict] = {}
+        self.gone: dict[tuple, threading.Event] = {}
         self.lock = threading.Lock()
 
     def serve(self):
@@ -165,14 +192,23 @@ class UdpServer:
             if magic != MAGIC:
                 continue
             key = (addr[0], addr[1], fh)
+            if kind == BYE:
+                if key in self.gone:
+                    self.gone[key].set()
+                continue
             with self.lock:
                 f = self.flows.get(key)
                 if f is None:
                     f = {"fh": fh, "kind": KIND_NAME.get(kind, "?"), "addr": addr[0], "seq": [], "tx": [],
                          "rx": [], "size": []}
                     self.flows[key] = f
-                    threading.Thread(target=self._downstream, args=(key, addr, fh, kind, dn_rate, dn_size, dur),
+                    self.gone[key] = threading.Event()
+                    if kind == KIND["cloud"]:
+                        f["want"] = [dn_size]                # the player's wish travels in every input packet
+                    threading.Thread(target=self._downstream, args=(key, addr, fh, kind, dn_rate, f.get("want", dn_size), dur),
                                      daemon=True).start()
+                if "want" in f:
+                    f["want"][0] = dn_size
                 f["seq"].append(seq)
                 f["tx"].append(sent_ns)
                 f["rx"].append(rx)
@@ -180,10 +216,11 @@ class UdpServer:
 
     def _downstream(self, key, addr, fh, kind, dn_rate, dn_size, dur):
         if dn_rate > 0:
-            send_realtime(self.sock, addr, fh, kind, dn_rate, dn_size, dur, 0, 0)
+            send_realtime(self.sock, addr, fh, kind, dn_rate, dn_size, dur, 0, 0, self.gone[key])
         time.sleep(2.5)  # drain late upstream packets
         with self.lock:
             f = self.flows.pop(key, None)
+            self.gone.pop(key, None)
         if f is not None:
             _write_json(os.path.join(self.outdir, f"up_{fh:08x}.json"), f)
 
@@ -319,6 +356,57 @@ def run_realtime(kind: str, name: str, src: str, dst: str, duration: float, outd
         "name": name, "kind": kind, "src": src, "dst": dst, "sport": lport, "dport": UDP_PORT, "proto": "udp",
         "flow_hash": f"{fh:08x}", "start_wall": start_wall, "duration": duration, "sent_up": sent,
         "up_rate": up_rate, "up_size": up_size, "dn_rate": dn_rate, "dn_size": dn_size, "down": rec})
+
+
+def run_cloud(name: str, src: str, dst: str, duration: float, outdir: str, fps: int, kbps: int) -> None:
+    """A game in the cloud, with a player that does what the real ones do: when packets are lost or start to queue it
+    asks for a smaller picture, and for a better one again while all is well (between 5 Mbit/s and `kbps`)."""
+    s = socket.socket(_family(dst), socket.SOCK_DGRAM)
+    s.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 8 << 20)
+    s.bind((src, 0))
+    s.connect((dst, UDP_PORT))
+    _enable_rx_timestamps(s)
+    fh = flow_hash(name)
+    rec: dict = {"seq": [], "tx": [], "rx": [], "size": []}
+    most, least = min(65535, int(kbps * 125 / fps)), int(5000 * 125 / fps)
+    want, stop, asked = [most], threading.Event(), []
+
+    def rx_loop():
+        s.settimeout(0.5)
+        k0, t_next, best = 0, time.monotonic() + 1.0, 1e9
+        while not stop.is_set():
+            try:
+                data, _addr, rx = _recv_ts(s)
+            except (socket.timeout, TimeoutError):
+                data = b""
+            except OSError:
+                break
+            if len(data) >= HDR.size:
+                magic, h, seq, sent_ns, *_ = HDR.unpack_from(data)
+                if magic == MAGIC and h == fh:
+                    for k, v in (("seq", seq), ("tx", sent_ns), ("rx", rx), ("size", len(data))):
+                        rec[k].append(v)
+            if time.monotonic() >= t_next:
+                t_next += 0.5
+                q = rec["seq"][k0:]
+                d = sorted((b - a) / 1e6 for a, b in zip(rec["tx"][k0:], rec["rx"][k0:]))
+                k0 = len(rec["seq"])
+                if len(q) > 20:
+                    lost, mid = 1.0 - len(q) / (max(q) - min(q) + 1), d[len(d) // 2]
+                    best = min(best, mid)
+                    bad = lost > 0.02 or mid > best + 40.0
+                    want[0] = int(max(least, want[0] * 0.8) if bad else min(most, want[0] * 1.03))
+                    asked.append(round(want[0] * fps / 125))
+    th = threading.Thread(target=rx_loop, daemon=True)
+    th.start()
+    start_wall = time.time()
+    sent = send_realtime(s, None, fh, KIND["cloud"], 125, 90, duration, fps, want)
+    time.sleep(2.0)
+    stop.set()
+    th.join(timeout=2)
+    _write_json(os.path.join(outdir, f"{name}.json"), {
+        "name": name, "kind": "cloud", "src": src, "dst": dst, "sport": s.getsockname()[1], "dport": UDP_PORT, "proto": "udp",
+        "flow_hash": f"{fh:08x}", "start_wall": start_wall, "duration": duration, "sent_up": sent, "asked_kbit": asked, "down": rec})
 
 
 def run_bulk(name: str, src: str, dst: str, duration: float, outdir: str, conns: int, direction: str) -> None:
@@ -489,8 +577,9 @@ def run_abr(name: str, src: str, dst: str, duration: float, outdir: str, ladder:
     print(f"abr {name} done (rebuffer {rebuffer:.1f} s{', terminated' if terminated else ''})", file=sys.stderr, flush=True)
 
 
-def run_web(name: str, src: str, dst: str, duration: float, outdir: str, seed: int) -> None:
-    """Interactive browsing: request a page (20-300 KB) every 1-4 s; record page load time."""
+def run_web(name: str, src: str, dst: str, duration: float, outdir: str, seed: int, kb: tuple = (20, 300), pause: tuple = (1.0, 4.0)) -> None:
+    """Interactive browsing: request a page (20-300 KB) every 1-4 s; record page load time. With `kb` 700-4000 and `pause`
+    3-9 it is somebody who scrolls through short videos."""
     rnd = random.Random(seed)
     fam = _family(dst)
     s = socket.socket(fam, socket.SOCK_STREAM)
@@ -507,7 +596,7 @@ def run_web(name: str, src: str, dst: str, duration: float, outdir: str, seed: i
     terminated = False
     try:
         while time.monotonic() < end:
-            n = rnd.randint(20_000, 300_000)
+            n = rnd.randint(kb[0] * 1000, kb[1] * 1000)
             ts = time.monotonic()
             s.sendall(f"{n}\n".encode())
             got, cut = 0, False
@@ -526,7 +615,7 @@ def run_web(name: str, src: str, dst: str, duration: float, outdir: str, seed: i
                           **({"unfinished": True} if cut else {})})
             if cut:
                 break
-            time.sleep(rnd.uniform(1.0, 4.0))
+            time.sleep(rnd.uniform(*pause))
     except SystemExit:
         terminated = True
     s.close()
@@ -540,7 +629,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("server")
     p.add_argument("--out", required=True)
-    for k in ("voip", "video", "gaming", "bulk", "abr", "web"):
+    for k in ("voip", "video", "gaming", "cloud", "bulk", "abr", "web"):
         p = sub.add_parser(k)
         p.add_argument("--name", required=True)
         p.add_argument("--src", required=True)
@@ -560,6 +649,9 @@ def main(argv=None) -> int:
             p.add_argument("--size-up", type=int, default=110)
             p.add_argument("--pps-down", type=int, default=30)
             p.add_argument("--size-down", type=int, default=320)
+        if k == "cloud":
+            p.add_argument("--fps", type=int, default=60)
+            p.add_argument("--kbps", type=int, default=28000)
         if k == "bulk":
             p.add_argument("--conns", type=int, default=4)
             p.add_argument("--direction", choices=["down", "up"], default="down")
@@ -567,6 +659,9 @@ def main(argv=None) -> int:
             p.add_argument("--ladder", default="1.5,3,6,10")
             p.add_argument("--chunk", type=float, default=2.0)
             p.add_argument("--buffer-target", type=float, default=12.0)
+        if k == "web":
+            p.add_argument("--kb", default="20,300", help="smallest and largest page")
+            p.add_argument("--pause", default="1,4", help="seconds between two pages")
     a = ap.parse_args(argv)
     import signal
 
@@ -588,13 +683,15 @@ def main(argv=None) -> int:
     elif a.cmd == "gaming":
         run_realtime("gaming", a.name, a.src, a.dst, a.duration, a.out, a.pps_up, a.size_up, a.pps_down,
                      a.size_down)
+    elif a.cmd == "cloud":
+        run_cloud(a.name, a.src, a.dst, a.duration, a.out, a.fps, a.kbps)
     elif a.cmd == "bulk":
         run_bulk(a.name, a.src, a.dst, a.duration, a.out, a.conns, a.direction)
     elif a.cmd == "abr":
         run_abr(a.name, a.src, a.dst, a.duration, a.out, [float(x) for x in a.ladder.split(",")], a.chunk,
                 a.buffer_target, a.seed)
     elif a.cmd == "web":
-        run_web(a.name, a.src, a.dst, a.duration, a.out, a.seed)
+        run_web(a.name, a.src, a.dst, a.duration, a.out, a.seed, tuple(int(x) for x in a.kb.split(",")), tuple(float(x) for x in a.pause.split(",")))
     return 0
 
 

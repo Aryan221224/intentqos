@@ -9,7 +9,6 @@ changes, so every arm of an experiment sees the same capacity trace. EMULATION.
 from __future__ import annotations
 
 import json
-import os
 import random
 import subprocess
 import time
@@ -40,7 +39,11 @@ def main() -> int:
                     factor = rnd.uniform(lo, hi)
                     break
             next_t = now + rnd.expovariate(1.0 / cfg["hold_mean_s"])
-        st = TB._read_state()
+        try:
+            st = TB._read_state()
+        except (json.JSONDecodeError, OSError):     # the state file is being rewritten: read it again next tick
+            time.sleep(0.1)
+            continue
         if st.get("down_mbit") and st.get("limit_down"):
             want = (round(st["down_mbit"] * st.get("rate_factor", 1.0) * (factor if cfg.get("enabled", True) else 1.0), 2),
                     st["limit_down"])

@@ -1,0 +1,21 @@
+    4.5s  banner: Installing IntentQoS in 5 s  Stop
+    4.5s  router card: Model | Banana Pi OpenWrt One · IntentQoS's reference router: MediaTek MT7981B (2 x Cortex-A53), 1 GB, Wi-Fi 6, 2.5G WAN | Firmware | OpenWrt 25.12.6 r33311-981c978eff | CPU | aarch64 | Free flash | 81 MB | Router internet | connected | Wi-Fi | not set up yet: Router Setup turns it on | Admin password | none yet: Router Setup sets the one in the kit settings | IntentQoS | not installed
+    6.5s  banner: Installing IntentQoS in 3 s  Stop
+    8.5s  banner: Installing IntentQoS in 1 s  Stop
+   10.6s  job: Set the router's admin password (router_password in the kit settings file; LuCI and SSH use it)
+   10.6s  job: The router's home network (192.168.1.1/24) is the same as the internet router's on its WAN side (192.168.1.108), so it cannot reach the internet. Moving the home network to 192.168.50.1/24: this laptop's connection drops for a few seconds
+   43.0s  job: ✓ The router's home network is 192.168.50.1/24 now (router at 192.168.50.1), and its internet works: yes
+   43.0s  job: Uploading IntentQoS to the router (941 KiB)
+   43.0s  job: router: Banana Pi OpenWrt One (openwrt,one), OpenWrt 25.12.6, CPU aarch64, packages: apk
+   45.0s  job: installing: python3-light python3-codecs python3-email python3-urllib python3-openssl python3-logging kmod-sched-core tc-full (a few minutes on a router)
+   71.4s  job: dependencies ready: Python 3.13, tc utility, iproute2-6.18.0, libbpf 1.6.2, nftables v1.1.6 (Commodore Bullmoose #7)
+   75.4s  job: files installed to /usr/lib/intentqos
+   77.4s  job: configured: LAN br-lan (192.168.50.0/24, console on 192.168.50.1:8080), WAN eth0, plan 100/20 Mbit/s
+   77.4s  job: Wi-Fi on: "IntentQoS" (2.4 and 5 GHz, WPA2, country IN); it comes up a few seconds after setup finishes
+   79.5s  job: Wi-Fi QoS map set (DSCP to access category, RFC 8325); Wi-Fi reloads a few seconds after setup finishes
+  105.7s  job: ⚠ could not install kmod-usb-net-rndis: a phone's USB tethering may not work as the 4G backup (see /tmp/intentqos-install.log)
+  138.0s  job: ⚠ could not install kmod-usb-net-cdc-ncm: a phone's USB tethering may not work as the 4G backup (see /tmp/intentqos-install.log)
+  170.3s  job: ⚠ could not install kmod-usb-net-cdc-ether: a phone's USB tethering may not work as the 4G backup (see /tmp/intentqos-install.log)
+  192.6s  banner: Done: IntentQoS is installed.
+  192.6s  job: engine running
+  194.6s  done card: Router console | http://192.168.50.1:8080/ | Router key | XXXX-XXXX-XXXX-XXXX | Detected | LAN br-lan (192.168.50.0/24), WAN eth0 | Router | Banana Pi OpenWrt One | Firmware | OpenWrt 25.12.6 | Wi-Fi | IntentQoS · password [Wi-Fi password] | 4G backup | not set up | Admin password | set (router_password in the kit settings file) | IntentQoS | 2.0.0 · Python 3.13
