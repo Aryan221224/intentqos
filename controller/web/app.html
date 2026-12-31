@@ -79,7 +79,8 @@ main{flex:1;padding:16px 16px calc(100px + env(safe-area-inset-bottom,0px));disp
 .state .dot{width:12px;height:12px;border-radius:50%;background:var(--sc,var(--a-call));box-shadow:0 0 0 4px color-mix(in srgb,var(--sc,var(--a-call)) 30%,transparent);flex:none}
 .linecard h2{font-size:23px}
 .linecard p{color:var(--indigo-soft);font-size:15px}
-.pipe{height:26px;border-radius:13px;background:rgba(255,255,255,.12);display:flex;overflow:hidden;gap:2px;padding:3px}
+.pipe{height:26px;border-radius:13px;background:rgba(255,255,255,.12);display:flex;overflow:hidden;gap:2px;padding:3px;position:relative}
+.pipe u{position:absolute;top:0;bottom:0;right:0;border-left:2px solid #fff;background:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 5px,transparent 5px 10px)}
 .pipe i{display:block;height:100%;border-radius:9px;min-width:6px;transition:flex-basis .6s ease}
 .pipe-scale{display:flex;justify-content:space-between;font-size:13px;color:var(--indigo-soft);margin-top:-6px}
 .legend{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
@@ -236,7 +237,21 @@ textarea.in{min-height:96px;resize:vertical}
 .signin header p{color:var(--indigo-soft)}
 .signin form,.signin .body{padding:24px;display:grid;gap:14px;align-content:start}
 .labnote{background:var(--marigold-soft);border-radius:14px;padding:12px 14px;font-size:14.5px;display:grid;gap:8px}
-@media (max-width:370px){.quick{gap:4px}.quick .ic{width:48px;height:48px}.legend{grid-template-columns:1fr}}
+/* will it work, the day, answers */
+.will{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.will div{background:var(--well);border-radius:12px;padding:9px 11px;display:grid;gap:1px;align-content:start}
+.will b{font-size:15px;font-weight:600;line-height:1.25} .will small{font-size:13px;color:var(--muted);line-height:1.3}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14.5px;color:var(--c)} .st::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.st.ok{--c:var(--good)} .st.mid{--c:var(--watch)} .st.no{--c:var(--bad)}
+.daystrip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:34px;border-radius:9px;overflow:hidden;background:var(--well)}
+.daystrip i.good{background:color-mix(in srgb,var(--good) 45%,var(--card))} .daystrip i.fair{background:var(--marigold)} .daystrip i.bad{background:var(--bad)}
+.daystrip i.offline{background:repeating-linear-gradient(135deg,var(--bad) 0 3px,var(--card) 3px 6px)}
+.dayend{display:flex;justify-content:space-between;font-size:12.5px;color:var(--faint);margin-top:-8px}
+.reply{background:var(--marigold-soft);border-radius:4px 16px 16px 16px;padding:11px 14px;display:grid;gap:8px} .reply p{font-size:15.5px}
+.pbtn{display:flex;gap:6px;justify-content:flex-end}
+#pl .row small{white-space:normal}
+#offers{display:grid;gap:16px} #offers:empty{display:none}
+@media (max-width:370px){.will{grid-template-columns:1fr}.quick{gap:4px}.quick .ic{width:48px;height:48px}.legend{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -255,7 +270,7 @@ const STR = {
   en: {
     home: "Home", devices: "Devices", boost: "Boost", help: "Help", account: "Account",
     hello: "Namaste, {name}", acct: "Account {acct}, {area}",
-    s_good: "Smooth for everyone", s_busy: "Busy, still smooth", s_slowish: "A little slow right now", s_slow: "Slow right now", s_off: "Your router is offline", s_check: "Checking your connection",
+    s_good: "Smooth for everyone", s_busy: "Busy, still smooth", s_slowish: "A little slow right now", s_slow: "Slow right now", s_line: "The line is slow right now", d_line: "Your provider's line carries {now} of {plan} Mbps at the moment. Calls and games stay smooth; films and downloads get less.", s_off: "Your router is offline", s_check: "Checking your connection",
     d_dl: "Calls and games stay smooth while {n} streaming or downloading.", d_quiet: "Nothing heavy is running. Everything gets full speed.", d_slow: "We're keeping calls first. Downloads may slow down for a while.",
     d_off: "Last seen {ago}. Check that it has power and the fibre light is green.",
     one_device: "1 device is", n_devices: "{n} devices are",
@@ -314,7 +329,7 @@ const STR = {
   hi: {
     home: "होम", devices: "डिवाइस", boost: "बूस्ट", help: "मदद", account: "खाता",
     hello: "नमस्ते, {name}", acct: "खाता {acct}, {area}",
-    s_good: "सबके लिए बढ़िया चल रहा है", s_busy: "व्यस्त है, फिर भी स्मूद", s_slowish: "अभी थोड़ा धीमा है", s_slow: "अभी धीमा है", s_off: "आपका राउटर ऑफ़लाइन है", s_check: "कनेक्शन जाँच रहे हैं",
+    s_good: "सबके लिए बढ़िया चल रहा है", s_busy: "व्यस्त है, फिर भी स्मूद", s_slowish: "अभी थोड़ा धीमा है", s_slow: "अभी धीमा है", s_line: "लाइन अभी धीमी है", d_line: "कंपनी की लाइन अभी {plan} में से केवल {now} Mbps दे रही है। कॉल और गेम ठीक चलेंगे; फ़िल्म और डाउनलोड को कम मिलेगा।", s_off: "आपका राउटर ऑफ़लाइन है", s_check: "कनेक्शन जाँच रहे हैं",
     d_dl: "{n} स्ट्रीम या डाउनलोड कर रहे हैं, फिर भी कॉल और गेम स्मूद हैं।", d_quiet: "अभी कुछ भारी नहीं चल रहा। सबको पूरी स्पीड मिल रही है।", d_slow: "हम कॉल को पहले रख रहे हैं। डाउनलोड कुछ देर धीमे हो सकते हैं।",
     d_off: "आख़िरी बार {ago} दिखा। देखें कि बिजली आ रही है और फ़ाइबर लाइट हरी है।",
     one_device: "1 डिवाइस", n_devices: "{n} डिवाइस",
@@ -371,6 +386,32 @@ const STR = {
     unreachable: "अभी आपके राउटर से संपर्क नहीं हो पा रहा।", wrong: "कुछ गड़बड़ हुई ({code})",
   }
 };
+Object.assign(STR.en, {
+  ask: "Ask, or say what you need", ask_sub: "In your own words. Nothing changes before you say yes.", ask_ph: "Why was my call bad?", ask_check: "Ask", ask_yes: "Yes, do it", ask_off: "Paused. It comes back by itself.", ask_on: "Back online.", ask_no: "No",
+  ex: ["Why was it slow?", "Can I join a video call now?", "Who is using the internet?"],
+  day: "Today at home", day_ok: "Nothing went wrong in the time measured so far.", day_felt: "Everything worked in the time measured so far.", day_slow: "Calls and games went first, films and downloads shared the rest. If it stays like this, tell us.", day_bad: "{n} bad minutes in the last {h} hours.", day_from: "24 hours ago", day_now: "now",
+  will: "Will it work right now?", will_sub: "Worked out on a copy of your home with everything that runs now.", near: "A device near the router", w_yes: "Yes", w_boost: "With a boost", w_reduced: "Not perfectly", w_no: "No",
+  act: {voice_call: "Voice call", video_call: "Video call", group_call: "Group video call", online_class: "Class or exam", game: "Online game", cloud_game: "Cloud gaming", film_hd: "Film in HD", film_4k: "Film in 4K", upload_1gb: "Send 1 GB"},
+  whole: "For the whole home", whole_sub: "One at a time. It ends by itself.", h3: "3 hours", tonight: "Until tonight", on_now: "On, {t} left",
+  wm: {"calls-first": ["Calls first", "Every call in the home comes first."], "games-first": ["Games first", "Lowest delay for every game."], "films-first": ["Films first", "Every TV keeps its picture."], "work-first": ["Work first", "Laptops and desktops come first."]},
+  longer: "+30 min", longer_ok: "30 minutes longer.", anyway: "This would cost somebody", anyway_yes: "Boost anyway", anyway_no: "Leave it",
+  people: "People", people_sub: "Pause or boost everything that belongs to one person.", people_none: "Tap a device and write whose it is: then you can pause or boost a whole person here.", whose: "Whose is it?", whose_ph: "Nobody's", boost1: "Boost 1 h", pausep: "Pause", resumep: "Resume", pp_ok: "{name} is paused for an hour.", pp_back: "{name} is online again.", pb_ok: "{name} is boosted for an hour.",
+  safe: "Protection", guard: "Block known criminal networks", guard_s: "Stops hijacked cameras and TV boxes from calling home. {x}", guard_hit: "Last stopped: {name}, {ago}.", guard_none: "Nothing had to be stopped.", router_ok: "Your router is fine.", router_fix: "Repaired by itself: {what} ({ago}).",
+  wifi: "Wi-Fi", wifi_s: "To change the name or password, open the router's page at home ({url}). It goes back by itself if nobody can join."});
+Object.assign(STR.hi, {
+  ask: "पूछिए, या अपनी ज़रूरत बताइए", ask_sub: "अपने शब्दों में। आपकी हाँ के बिना कुछ नहीं बदलता।", ask_ph: "मेरी कॉल ख़राब क्यों थी?", ask_check: "पूछें", ask_yes: "हाँ, करें", ask_off: "रोक दिया। समय पूरा होने पर खुद चालू होगा।", ask_on: "फिर से चालू।", ask_no: "नहीं",
+  ex: ["इंटरनेट धीमा क्यों था?", "क्या अभी वीडियो कॉल चलेगी?", "इंटरनेट कौन इस्तेमाल कर रहा है?"],
+  day: "आज घर पर", day_ok: "अब तक के समय में कोई दिक्कत नहीं हुई।", day_felt: "अब तक के समय में सब चलता रहा।", day_slow: "कॉल और गेम पहले चले, बाकी स्पीड फ़िल्मों और डाउनलोड ने बाँटी। ऐसा ही रहे तो हमें बताएँ।", day_bad: "पिछले {h} घंटों में {n} ख़राब मिनट।", day_from: "24 घंटे पहले", day_now: "अभी",
+  will: "क्या यह अभी चलेगा?", will_sub: "आपके घर की एक नक़ल पर जाँचा गया, जो कुछ अभी चल रहा है उसके साथ।", near: "राउटर के पास का डिवाइस", w_yes: "हाँ", w_boost: "बूस्ट के साथ", w_reduced: "पूरी तरह नहीं", w_no: "नहीं",
+  act: {voice_call: "वॉइस कॉल", video_call: "वीडियो कॉल", group_call: "ग्रुप वीडियो कॉल", online_class: "क्लास या परीक्षा", game: "ऑनलाइन गेम", cloud_game: "क्लाउड गेम", film_hd: "HD फ़िल्म", film_4k: "4K फ़िल्म", upload_1gb: "1 GB भेजना"},
+  whole: "पूरे घर के लिए", whole_sub: "एक बार में एक। अपने-आप ख़त्म होता है।", h3: "3 घंटे", tonight: "आज रात तक", on_now: "चालू, {t} बाकी",
+  wm: {"calls-first": ["कॉल पहले", "घर की हर कॉल सबसे पहले।"], "games-first": ["गेम पहले", "हर गेम के लिए सबसे कम देरी।"], "films-first": ["फ़िल्में पहले", "हर टीवी की तस्वीर बनी रहे।"], "work-first": ["काम पहले", "लैपटॉप और कंप्यूटर सबसे पहले।"],
+    "work-call": ["ऑफ़िस कॉल", "एक डिवाइस की कॉल ठीक चलती रहे, चाहे बाकी लोग डाउनलोड करें।"], "gaming": ["गेमिंग", "कंसोल या गेमिंग कंप्यूटर के लिए सबसे कम देरी।"], "movie-night": ["मूवी नाइट", "एक टीवी पर 4K फ़िल्म के लिए जगह।"], "big-upload": ["बड़ा अपलोड", "एक डिवाइस के अपलोड को कुछ देर पक्का हिस्सा।"]},
+  longer: "+30 मिनट", longer_ok: "30 मिनट और।", anyway: "इससे किसी को दिक्कत होगी", anyway_yes: "फिर भी बूस्ट करें", anyway_no: "रहने दें",
+  people: "लोग", people_sub: "किसी एक व्यक्ति के सभी डिवाइस रोकें या बूस्ट करें।", people_none: "किसी डिवाइस पर टैप करके लिखें कि वह किसका है: फिर यहाँ पूरे व्यक्ति को रोक या बूस्ट कर सकते हैं।", whose: "यह किसका है?", whose_ph: "किसी का नहीं", boost1: "1 घंटा बूस्ट", pausep: "रोकें", resumep: "चालू करें", pp_ok: "{name} एक घंटे के लिए रुका है।", pp_back: "{name} फिर ऑनलाइन है।", pb_ok: "{name} एक घंटे के लिए बूस्ट है।",
+  safe: "सुरक्षा", guard: "अपराधियों के जाने-पहचाने नेटवर्क रोकें", guard_s: "हैक हुए कैमरे और टीवी बॉक्स को बाहर संपर्क करने से रोकता है। {x}", guard_hit: "पिछली बार रोका: {name}, {ago}।", guard_none: "अब तक कुछ रोकना नहीं पड़ा।", router_ok: "आपका राउटर ठीक है।", router_fix: "अपने-आप ठीक किया: {what} ({ago})।",
+  wifi: "वाई-फ़ाई", wifi_s: "नाम या पासवर्ड बदलने के लिए घर पर राउटर का पेज खोलें ({url})। अगर कोई जुड़ न पाए तो पुराना अपने-आप लौट आता है।"});
+const OFFER_HI = {"video call": "वीडियो कॉल शुरू हुई है", call: "कॉल शुरू हुई है", game: "गेम शुरू हुआ है"};
 const ACT_HI = {"Idle": "खाली", "On a voice call": "वॉइस कॉल पर", "Gaming": "गेम खेल रहा है", "On a video call": "वीडियो कॉल पर", "Streaming video": "वीडियो स्ट्रीमिंग", "Browsing": "ब्राउज़िंग", "Downloading or backing up": "डाउनलोड या बैकअप"};
 const TYPE_NAME = {en: {phone: "Phone", laptop: "Laptop", tv: "TV", console: "Game console", desktop: "Computer", tablet: "Tablet", speaker: "Speaker", camera: "Camera", nas: "Storage (NAS)", other: "Other"},
   hi: {phone: "फ़ोन", laptop: "लैपटॉप", tv: "टीवी", console: "गेम कंसोल", desktop: "कंप्यूटर", tablet: "टैबलेट", speaker: "स्पीकर", camera: "कैमरा", nas: "स्टोरेज (NAS)", other: "अन्य"}};
@@ -448,7 +489,18 @@ window.addEventListener("hashchange", () => { if ($("main")) route(); });
 async function refreshHome() { S.home = await api("GET", "/v1/app/home"); const n = S.home.unread || 0; if ($("unread")) { $("unread").hidden = !n; $("unread").textContent = n; } return S.home; }
 async function refreshLive() { try { S.live = await api("GET", "/v1/app/live/state"); S.liveErr = null; } catch (e) { S.live = null; S.liveErr = e.message; } return S.live; }
 const devs = () => (S.live?.devices || []);
-const devName = (ip) => devs().find(d => d.ip === ip)?.name || ip;
+const devName = (ip) => String(ip || "").startsWith("person:") ? ip.slice(7) : String(ip || "").startsWith("all:") ? (STR[S.lang].wm[ip.slice(4) + "-first"] || STR.en.wm[ip.slice(4) + "-first"] || [ip])[0] : devs().find(d => d.ip === ip)?.name || ip;
+/* a boost; one that would hurt somebody's call comes back with the reason and needs a second yes */
+async function boost(path, body, done) {
+  const r = await fetch("/v1/app/live/api/" + path, {method: "POST", headers: {"Content-Type": "application/json"}, credentials: "same-origin", body: JSON.stringify(body)});
+  const d = await r.json().catch(() => ({}));
+  if (d.ok) { toast(done); closeSheet(); location.hash === "#home" || !location.hash ? route() : location.hash = "home"; return true; }
+  if (!d.can_force) { toast(d.reason || d.error || t("wrong", {code: r.status})); return false; }
+  sheet(`<h2>${t("anyway")}</h2><p>${esc(d.trial?.summary || d.reason || "")}</p><div style="display:grid;gap:10px"><button class="btn accent wide" type="button" id="aw-y">${t("anyway_yes")}</button><button class="btn quiet wide" type="button" id="aw-n">${t("anyway_no")}</button></div>`, () => {
+    $("aw-n").onclick = closeSheet; $("aw-y").onclick = () => boost(path, {...body, force: true}, done);
+  });
+  return false;
+}
 
 /* ------------------------------------------------------------------ home */
 const VIEWS = {};
@@ -458,20 +510,26 @@ function lineState(h) {
   if (!g) return ["s_check", "--a-idle"];
   return {"A+": ["s_good", "--a-call"], A: ["s_good", "--a-call"], B: ["s_busy", "--a-web"], C: ["s_slowish", "--a-web"], D: ["s_slow", "--bad"], F: ["s_slow", "--bad"]}[g] || ["s_check", "--a-idle"];
 }
+/* what the line itself carries now, where a queue has shown it twice to be well below the plan */
+function slowLine(plan) {
+  const e = S.live?.estimator?.down;
+  return e && e.line_kbit && e.line_seen >= 2 && e.line_kbit < 700 * plan ? e.line_kbit / 1000 : null;
+}
 function lineHTML(h) {
-  const [k, col] = lineState(h);
   const plan = h.subscriber.down_mbit || S.live?.config?.nominal_down_mbit || 100;
+  const slow = h.gateway.online ? slowLine(plan) : null;
+  const [k, col] = slow ? ["s_line", "--a-web"] : lineState(h);
   const busy = devs().filter(d => d.flows && d.kbps_dn > 50).sort((a, b) => b.kbps_dn - a.kbps_dn);
   const used = busy.reduce((s, d) => s + d.kbps_dn, 0) / 1000;
   const dl = busy.filter(d => FAM[d.activity] === "dl" || FAM[d.activity] === "stream").length;
   const g = S.live?.grade?.overall?.grade || h.status?.grade;
-  const desc = !h.gateway.online ? t("d_off", {ago: ago(h.gateway.last_seen)}) : (g === "D" || g === "F" || g === "C") ? t("d_slow")
+  const desc = !h.gateway.online ? t("d_off", {ago: ago(h.gateway.last_seen)}) : slow ? t("d_line", {now: nf(slow), plan: nf(plan)}) : (g === "D" || g === "F" || g === "C") ? t("d_slow")
     : dl ? t("d_dl", {n: dl === 1 ? t("one_device") : t("n_devices", {n: dl})}) : t("d_quiet");
   const segs = busy.map(d => `<i style="flex:0 0 ${Math.max(2, d.kbps_dn / 1000 / plan * 100).toFixed(2)}%;background:${famVar(d.activity)}" title="${esc(d.name || d.ip)}: ${mbps(d.kbps_dn)} Mbps"></i>`).join("");
   const online = devs().filter(d => d.flows || d.today_bytes).length || h.status?.devices || 0;
   return `<div class="state" style="--sc:var(${col})"><span class="dot"></span><h2>${t(k)}</h2></div>
     <p>${esc(desc)}</p>
-    ${h.gateway.online ? `<div class="pipe" role="img" aria-label="${esc(t("in_use", {used: nf(used), plan: nf(plan)}))}">${segs}</div>
+    ${h.gateway.online ? `<div class="pipe" role="img" aria-label="${esc(t("in_use", {used: nf(used), plan: nf(plan)}))}">${segs}${slow ? `<u style="left:calc(${(slow / plan * 100).toFixed(1)}% + ${8 + 3 * busy.length}px)"></u>` : ""}</div>
     <div class="pipe-scale"><span>${t("in_use", {used: nf(used), plan: nf(plan)})}</span><span>${t("plan_scale", {plan: nf(plan)})}</span></div>
     ${busy.length ? `<ul class="legend">${busy.slice(0, 6).map(d => `<li><span class="sw" style="background:${famVar(d.activity)}"></span><span>${esc(d.name || d.ip)}</span><em>${mbps(d.kbps_dn)}</em></li>`).join("")}</ul>` : ""}` : ""}
     <div class="linefoot"><span>${t("online", {n: nf(online)})}</span><span>${t("checked", {ago: ago(S.live?.t || h.status?.t)})}</span></div>`;
@@ -486,8 +544,10 @@ VIEWS.home = async () => {
     <div id="offers"></div>
     <section class="panel" id="boosts"></section>
     <section class="panel"><div><h2>${t("ask")}</h2><p class="muted">${t("ask_sub")}</p></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><input class="in" id="ask-t" maxlength="300" placeholder="${esc(t("ask_ph"))}" aria-label="${esc(t("ask"))}" style="flex:1;min-width:200px">
-      <button class="btn sm" type="button" id="ask-go">${t("ask_check")}</button></div><p class="muted" id="ask-out" aria-live="polite"></p></section>
+      <form id="ask-f" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px"><input class="in" id="ask-t" maxlength="300" placeholder="${esc(t("ask_ph"))}" aria-label="${esc(t("ask"))}" autocomplete="off"><button class="btn" type="submit">${t("ask_check")}</button></form>
+      <div class="pills">${STR[S.lang].ex.map(x => `<button type="button" data-ask="${esc(x)}">${esc(x)}</button>`).join("")}</div><div id="ask-out" aria-live="polite"></div></section>
+    <section class="panel" id="day" hidden></section>
+    <section class="panel" id="will" hidden></section>
     <section class="panel" id="speed-card"></section><section class="panel" id="plan"></section>`;
   const draw = async () => {
     const h = await refreshHome();
@@ -499,7 +559,7 @@ VIEWS.home = async () => {
       ${leases.length ? leases.map(leaseHTML).join("") : `<p class="muted">${t("nothing_boosted")}</p>`}`;
     bindLeases();
     const offers = S.live?.offers || [];
-    $("offers").innerHTML = offers.map(o => `<section class="panel"><div><h2>${esc(o.reason)}</h2><p class="muted">${t("offer_hint", {name: esc(o.device)})}</p></div>
+    $("offers").innerHTML = offers.map(o => `<section class="panel"><div><h2>${esc(S.lang === "hi" ? `${o.device} पर ${OFFER_HI[o.kind] || "कॉल शुरू हुई है"} और लाइन व्यस्त है।` : o.reason)}</h2><p class="muted">${t("offer_hint", {name: esc(o.device)})}</p></div>
       <div style="display:flex;gap:8px"><button class="btn sm" type="button" data-offer="${esc(o.id)}">${t("offer_yes")}</button><button class="btn sm quiet" type="button" data-offer-no="${esc(o.id)}">${t("offer_no")}</button></div></section>`).join("");
     document.querySelectorAll("[data-offer]").forEach(b => b.onclick = async () => { try { await api("POST", `/v1/app/live/api/offers/${b.dataset.offer}/accept`, {}); toast(t("b_done")); } catch (e) { toast(e.message); } route(); });
     document.querySelectorAll("[data-offer-no]").forEach(b => b.onclick = async () => { await api("POST", `/v1/app/live/api/offers/${b.dataset.offerNo}/dismiss`, {}).catch(() => {}); route(); });
@@ -513,21 +573,50 @@ VIEWS.home = async () => {
     $("chg").onclick = plansSheet;
   };
   $("q-speed").onclick = runSpeed;
-  const ask = async (confirm) => {
-    const text = $("ask-t").value.trim(); if (!text) return;
+  const ask = async (text) => {
+    if (!text) return;
+    $("ask-out").innerHTML = `<p class="muted"><span class="spin"></span></p>`;
     try {
-      const r = await api("POST", "/v1/app/live/api/intents/parse", {text, confirm});
-      if (confirm) { toast(t("b_done")); $("ask-t").value = ""; $("ask-out").textContent = ""; route(); return; }
-      $("ask-out").innerHTML = `${t("ask_got", {what: `<b>${esc(r.understood)}</b>`})} <button class="btn sm" type="button" id="ask-ok">${t("ask_start")}</button>`;
-      $("ask-ok").onclick = () => ask(true);
-    } catch (e) { $("ask-out").textContent = e.message; }
+      const r = await api("POST", "/v1/app/live/api/ask", {text});
+      $("ask-out").innerHTML = `<div class="reply"><p>${esc(r.text)}</p>${(r.facts || []).map(f => `<p class="muted">${esc(f)}</p>`).join("")}${(r.examples || []).length ? `<div class="pills">${r.examples.map(f => `<button type="button" data-askx="${esc(f)}">${esc(f)}</button>`).join("")}</div>` : ""}
+        ${r.action ? `<div style="display:flex;gap:8px"><button class="btn sm accent" type="button" id="ask-y">${t("ask_yes")}</button><button class="btn sm quiet" type="button" id="ask-n">${t("ask_no")}</button></div>` : ""}</div>`;
+      document.querySelectorAll("[data-askx]").forEach(b => b.onclick = () => { $("ask-t").value = b.dataset.askx; ask(b.dataset.askx); });
+      if (r.action) {
+        $("ask-n").onclick = () => { $("ask-out").innerHTML = ""; };
+        $("ask-y").onclick = r.action.do === "boost" ? () => boost("intents", r.action.request, t("b_done")) : async () => {
+          try { await api("POST", "/v1/app/live" + r.action.path, r.action.body); toast(t(r.action.do === "pause" ? "ask_off" : "ask_on")); $("ask-out").innerHTML = ""; $("ask-t").value = ""; await refreshLive(); } catch (e) { toast(e.message); }
+        };
+      }
+    } catch (e) { $("ask-out").innerHTML = `<p class="muted">${esc(e.message)}</p>`; }
   };
-  $("ask-go").onclick = () => ask(false);
+  $("ask-f").onsubmit = (e) => { e.preventDefault(); ask($("ask-t").value.trim()); };
+  document.querySelectorAll("[data-ask]").forEach(b => b.onclick = () => { $("ask-t").value = b.dataset.ask; ask(b.dataset.ask); });
+  drawDay(); drawWill();
+  S.timers.push(setInterval(drawWill, 15000), setInterval(drawDay, 60000));
   await refreshLive();
   await draw();
   if (!S.usage) api("GET", "/v1/app/live/usage").then(u => { S.usage = u; if (S.view === "home") draw(); }).catch(() => {});
   S.timers.push(setInterval(async () => { await refreshLive(); await draw(); }, 8000));
 };
+async function drawDay() {
+  const w = await api("GET", "/v1/app/live/insights").catch(() => null), el = $("day");
+  if (!el || !w || !w.strip || w.minutes < 5) return;
+  const bad = w.bad.length, c = (w.causes || [])[0];
+  el.hidden = false;
+  el.innerHTML = `<div><h2>${t("day")}</h2><p class="muted">${bad ? t("day_bad", {n: nf(bad), h: nf(Math.max(1, Math.round(w.minutes / 60)))}) : t(w.slow ? "day_felt" : "day_ok")}</p></div>
+    <div class="daystrip" role="img" aria-label="${esc(bad ? t("day_bad", {n: bad, h: Math.max(1, Math.round(w.minutes / 60))}) : t(w.slow ? "day_felt" : "day_ok"))}">${w.strip.map(x => `<i class="${x.state}"></i>`).join("")}</div><div class="dayend"><span>${t("day_from")}</span><span>${t("day_now")}</span></div>
+    ${c ? `<div class="notice watch"><b>${esc(c.what[S.lang] || c.what.en)}</b><span>${esc(c.fix[S.lang] || c.fix.en)}</span></div>` : w.slow ? `<div class="notice watch"><b>${esc(w.slow.what[S.lang] || w.slow.what.en)}</b><span>${t("day_slow")}</span></div>` : ""}`;
+}
+async function drawWill() {
+  const r = await api("GET", "/v1/app/live/ready" + (S.willDev ? "?device=" + encodeURIComponent(S.willDev) : "")).catch(() => null), el = $("will");
+  if (!el || !r || !r.answers || el.contains(document.activeElement)) return;
+  const W = {yes: ["ok", "w_yes"], boost: ["mid", "w_boost"], reduced: ["mid", "w_reduced"], no: ["no", "w_no"]};
+  el.hidden = false;
+  el.innerHTML = `<div><h2>${t("will")}</h2><p class="muted">${t("will_sub")}</p></div>
+    <select class="in" id="wd" aria-label="${esc(t("device"))}"><option value="">${t("near")}</option>${devs().map(d => `<option value="${esc(d.ip)}" ${S.willDev === d.ip ? "selected" : ""}>${esc(d.name || d.ip)}</option>`).join("")}</select>
+    <div class="will">${r.answers.map(a => `<div><b>${esc(STR[S.lang].act[a.key] || a.title)}</b><span class="st ${(W[a.answer] || W.no)[0]}">${t((W[a.answer] || W.no)[1])}</span>${a.answer !== "yes" || a.key === "upload_1gb" ? `<small>${esc((S.lang === "hi" && a.why_hi ? [a.why_hi, ...(a.fix_hi || [])] : [a.why, ...(a.fix || [])]).filter(Boolean).join(S.lang === "hi" ? "। " : ". "))}</small>` : ""}</div>`).join("")}</div>`;
+  $("wd").onchange = (e) => { S.willDev = e.target.value; e.target.blur(); drawWill(); };
+}
 function speedHTML(tst) {
   if (!tst) return `<div class="panel-head"><div><h2>${t("speed")}</h2><p class="muted">${t("speed_sub")}</p></div><span class="sp"></span><button class="btn sm" id="run-speed" type="button">${t("run")}</button></div>`;
   const line = tst.line_mbps ?? tst.mbps;
@@ -552,9 +641,10 @@ function leaseHTML(i) {
   const total = (i.expires - i.start) || 1;
   const st = {satisfied: "a_ok", pending: "a_wait", degraded: "a_deg"}[i.assurance] || "a_inf";
   return `<div class="boost">${ringSVG(Math.max(0, Math.min(1, i.remaining_s / total)))}<div><b>${esc(devName(i.target))}</b><small class="muted">${i.label ? esc(i.label) + ", " : ""}${t(st).toLowerCase()}</small></div>
-    <div style="display:grid;justify-items:end;gap:4px"><span class="clock">${hm(i.remaining_s)}</span><button class="btn sm quiet" type="button" data-end="${esc(i.id)}">${t("end")}</button></div></div>`;
+    <div style="display:grid;justify-items:end;gap:4px"><span class="clock">${hm(i.remaining_s)}</span><span class="pbtn"><button class="btn sm quiet" type="button" data-longer="${esc(i.id)}">${t("longer")}</button><button class="btn sm quiet" type="button" data-end="${esc(i.id)}">${t("end")}</button></span></div></div>`;
 }
 function bindLeases() {
+  document.querySelectorAll("[data-longer]").forEach(b => b.onclick = async () => { try { await api("POST", `/v1/app/live/api/intents/${b.dataset.longer}/extend`, {minutes: 30}); toast(t("longer_ok")); } catch (e) { toast(e.message); } route(); });
   document.querySelectorAll("[data-end]").forEach(b => b.onclick = async () => { await api("DELETE", `/v1/app/live/api/intents/${b.dataset.end}`); toast(t("boost_ended")); route(); });
 }
 async function plansSheet() {
@@ -580,9 +670,10 @@ function devRow(d) {
     <span class="num">${d.flows && d.kbps_dn > 50 ? `<b>${mbps(d.kbps_dn)}</b> Mbps<br>` : ""}${t("today", {gb: gb(d.today_bytes)})}</span></button>`;
 }
 VIEWS.devices = async () => {
-  $("main").innerHTML = `<div><h1>${t("your_devices")}</h1><p class="muted">${t("dev_sub")}</p></div><section class="panel" id="dl"><p class="empty"><span class="spin"></span></p></section>`;
+  $("main").innerHTML = `<div><h1>${t("your_devices")}</h1><p class="muted">${t("dev_sub")}</p></div><section class="panel" id="pl" hidden></section><section class="panel" id="dl"><p class="empty"><span class="spin"></span></p></section>`;
   const draw = async () => {
     const l = await refreshLive();
+    drawPeople();
     if (!l) { $("dl").innerHTML = `<p class="empty">${esc(S.liveErr || t("unreachable"))}</p>`; return; }
     const all = [...(l.devices || [])];
     const busy = all.filter(d => d.flows && d.kbps_dn + d.kbps_up > 50).sort((a, b) => b.kbps_dn - a.kbps_dn);
@@ -594,16 +685,31 @@ VIEWS.devices = async () => {
   await draw();
   S.timers.push(setInterval(draw, 6000));
 };
+async function drawPeople() {
+  const p = await api("GET", "/v1/app/live/people").catch(() => null), el = $("pl");
+  if (!el || !p) return;
+  el.hidden = false;
+  el.innerHTML = `<div><h2>${t("people")}</h2><p class="muted">${t((p.people || []).length ? "people_sub" : "people_none")}</p></div>${(p.people || []).map(x => `<div class="row" style="cursor:default;grid-template-columns:minmax(0,1fr) auto"><span><b>${esc(x.name)}</b>
+    <small>${x.paused ? `<span class="tag paused">${t("paused")}</span>` : x.boost ? `<span class="tag boost">${t("boosted")}</span>` : ""}${x.devices.map(d => esc(d.name || d.ip)).join(", ")} · ${t("today", {gb: gb(x.today_bytes)})}</small></span>
+    <span class="pbtn">${x.paused || x.boost ? "" : `<button class="btn sm quiet" type="button" data-pb="${esc(x.name)}">${t("boost1")}</button>`}<button class="btn sm ${x.paused ? "" : "quiet"}" type="button" data-pp="${esc(x.name)}" data-on="${x.paused ? 1 : 0}">${t(x.paused ? "resumep" : "pausep")}</button></span></div>`).join("")}`;
+  document.querySelectorAll("[data-pb]").forEach(b => b.onclick = () => boost("intents", {target: "person:" + b.dataset.pb, goal: "low_latency", duration_s: 3600}, t("pb_ok", {name: b.dataset.pb})));
+  document.querySelectorAll("[data-pp]").forEach(b => b.onclick = async () => {
+    const on = b.dataset.on === "1", n = b.dataset.pp;
+    try { await api("POST", `/v1/app/live/api/people/${encodeURIComponent(n)}/${on ? "resume" : "pause"}`, on ? {} : {minutes: 60}); toast(t(on ? "pp_back" : "pp_ok", {name: n})); } catch (e) { toast(e.message); }
+    drawPeople();
+  });
+}
 function deviceSheet(ip) {
   const d = devs().find(x => x.ip === ip); if (!d) return;
   sheet(`<div class="panel-head"><span class="tile" style="--tc:${famVar(d.activity)};width:52px;height:52px">${icon(d.type, 28)}</span><div><h2>${esc(d.name || d.ip)}</h2><p class="muted">${esc(act(d.activity || "Idle"))}, ${esc(d.ip)}</p></div></div>
     <form id="rn" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end"><label class="f" for="rn-n">${t("name")}<input class="in" id="rn-n" value="${esc(d.name || "")}" maxlength="40"></label>
       <label class="f" for="rn-t">${t("type")}<select class="in" id="rn-t">${TYPES.map(x => `<option value="${x}" ${x === d.type ? "selected" : ""}>${esc(TYPE_NAME[S.lang][x])}</option>`).join("")}</select></label>
+      <label class="f" for="rn-p" style="grid-column:1/-1">${t("whose")}<input class="in" id="rn-p" value="${esc(d.person || "")}" maxlength="30" placeholder="${esc(t("whose_ph"))}"></label>
       <button class="btn quiet" type="submit" style="grid-column:1/-1">${t("save_name")}</button></form>
     <div style="display:grid;gap:10px"><h3>${d.paused ? t("paused_title") : t("pause_title")}</h3>
       ${d.paused ? `<button class="btn" type="button" id="resume">${t("resume")}</button>` : `<div class="pills">${[[15, "p15"], [60, "p60"], [180, "p180"], [0, "p0"]].map(([m, l]) => `<button type="button" data-pause="${m}">${t(l)}</button>`).join("")}</div>`}</div>
     <button class="btn accent wide" type="button" id="boost-this">${icon("bolt", 20)} ${t("boost_this")}</button>`, () => {
-    $("rn").onsubmit = async (e) => { e.preventDefault(); await api("PUT", `/v1/app/live/api/devices/${ip}`, {name: $("rn-n").value, type: $("rn-t").value}); toast(t("saved")); closeSheet(); route(); };
+    $("rn").onsubmit = async (e) => { e.preventDefault(); await api("PUT", `/v1/app/live/api/devices/${ip}`, {name: $("rn-n").value, type: $("rn-t").value, person: $("rn-p").value.trim()}); toast(t("saved")); closeSheet(); route(); };
     document.querySelectorAll("[data-pause]").forEach(b => b.onclick = async () => { await api("POST", `/v1/app/live/api/devices/${ip}/pause`, {minutes: +b.dataset.pause || null}); toast(t("paused_toast", {name: d.name || d.ip})); closeSheet(); route(); });
     if ($("resume")) $("resume").onclick = async () => { await api("POST", `/v1/app/live/api/devices/${ip}/resume`, {}); toast(t("resumed")); closeSheet(); route(); };
     $("boost-this").onclick = () => { S.picked = ip; closeSheet(); location.hash = "boost"; };
@@ -619,6 +725,7 @@ VIEWS.boost = async () => {
       <div class="step"><b><span>3</span>${t("b_long")}</b><div class="seg" id="bd">${DUR.map(([v, l]) => `<button type="button" data-d="${v}">${t(l)}</button>`).join("")}</div></div>
       <div class="notice good" id="bpv" hidden></div>
       <button class="btn accent wide" type="button" id="bgo" disabled>${t("b_pick")}</button></section>
+    <section class="panel"><div><h2>${t("whole")}</h2><p class="muted">${t("whole_sub")}</p></div><div id="bw"></div></section>
     <section class="panel"><div><h2>${t("modes")}</h2><p class="muted">${t("modes_sub")}</p></div><div id="bm"></div></section>
     <section class="panel"><div class="panel-head"><div><h2>${t("sched")}</h2><p class="muted">${t("sched_sub")}</p></div><span class="sp"></span><button class="btn sm quiet" type="button" id="sc-add">${t("add")}</button></div><div id="bs"></div></section>`;
   const l = await refreshLive();
@@ -646,15 +753,20 @@ VIEWS.boost = async () => {
   document.querySelectorAll("#bg [data-g]").forEach(b => b.onclick = () => { S.goal = b.dataset.g; sync(); preview(); });
   document.querySelectorAll("#bd [data-d]").forEach(b => b.onclick = () => { S.dur = +b.dataset.d; sync(); preview(); });
   $("bgo").onclick = async () => {
-    try { await api("POST", "/v1/app/live/api/intents", body()); toast(t("b_done")); S.picked = null; location.hash = "home"; }
-    catch (e) { toast(e.message); }
+    const b = body();
+    try { if (await boost("intents", b, t("b_done"))) S.picked = null; } catch (e) { toast(e.message); }
   };
   sync(); if (S.picked) preview();
   const modes = await api("GET", "/v1/app/live/modes").catch(() => []);
-  $("bm").innerHTML = (modes || []).map(m => `<div class="row" style="cursor:default"><span class="tile" style="--tc:var(--marigold)">${icon("bolt")}</span><span><b>${esc(m.name)}</b><small style="white-space:normal">${esc(m.text)}</small></span>
+  const on = (l.intents || []).find(i => i.status === "active" && String(i.target).startsWith("all:"));
+  $("bw").innerHTML = (modes || []).filter(m => m.needs_device === false).map(m => { const w = STR[S.lang].wm[m.id] || [m.name, m.text]; return `<div class="row" style="cursor:default;grid-template-columns:minmax(0,1fr) auto"><span><b>${esc(w[0])}</b><small style="white-space:normal">${on && on.target === m.target ? t("on_now", {t: hm(on.remaining_s)}) : esc(w[1])}</small></span>
+    <span class="pbtn">${on && on.target === m.target ? `<button class="btn sm quiet" type="button" data-end="${esc(on.id)}">${t("end")}</button>` : `<button class="btn sm" type="button" data-whole="${esc(m.id)}">${t("h3")}</button><button class="btn sm quiet" type="button" data-whole="${esc(m.id)}" data-until="tonight">${t("tonight")}</button>`}</span></div>`; }).join("");
+  document.querySelectorAll("[data-whole]").forEach(b => b.onclick = () => boost(`modes/${b.dataset.whole}/activate`, b.dataset.until ? {until: "tonight"} : {}, t("started")));
+  bindLeases();
+  $("bm").innerHTML = (modes || []).filter(m => m.needs_device !== false).map(m => `<div class="row" style="cursor:default"><span class="tile" style="--tc:var(--marigold)">${icon("bolt")}</span><span><b>${esc((STR[S.lang].wm[m.id] || [m.name])[0])}</b><small style="white-space:normal">${esc((STR[S.lang].wm[m.id] || [0, m.text])[1])}</small></span>
     <span class="num"><select class="in" id="mm-${m.id}" aria-label="${t("device")}" style="padding:6px 8px;width:128px;font-size:14px">${ds.map(d => `<option value="${esc(d.ip)}">${esc(d.name || d.ip)}</option>`).join("")}</select><br><button class="btn sm" type="button" data-mode="${m.id}" style="margin-top:6px">${t("start")}</button></span></div>`).join("");
   document.querySelectorAll("[data-mode]").forEach(b => b.onclick = async () => {
-    try { await api("POST", `/v1/app/live/api/modes/${b.dataset.mode}/activate`, {target: $(`mm-${b.dataset.mode}`).value}); toast(t("started")); location.hash = "home"; } catch (e) { toast(e.message); }
+    await boost(`modes/${b.dataset.mode}/activate`, {target: $(`mm-${b.dataset.mode}`).value}, t("started"));
   });
   const scs = await api("GET", "/v1/app/live/schedules").catch(() => []);
   const days = S.lang === "hi" ? ["सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि", "रवि"] : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -676,11 +788,13 @@ VIEWS.boost = async () => {
 const VERDICT = {en: {network: "We found a problem in our network in your area. Engineers are working on it; you don't need to restart your router.",
   "home-line": "Your line is not delivering your plan's speed. We'll check it remotely and call you if a technician needs to visit.",
   "gateway-software": "Your router's smart sharing had a problem and was restarted safely. We're watching it.",
+  "router-care": "Your router found a problem that needs a hand at home. The Account page says what to do.",
   "upstream-or-usage": "Your connection gets congested at busy times. We're looking into it and will update you here.",
   "in-home-wifi-or-device": "Your internet connection is working well right now. If one device or room is slow, it may be Wi-Fi coverage. Our team will call you to help."},
   hi: {network: "आपके इलाके में हमारे नेटवर्क में समस्या मिली है। इंजीनियर काम कर रहे हैं; राउटर रीस्टार्ट करने की ज़रूरत नहीं।",
   "home-line": "आपकी लाइन प्लान की स्पीड नहीं दे रही। हम दूर से जाँचेंगे और टेक्नीशियन की ज़रूरत हुई तो कॉल करेंगे।",
   "gateway-software": "राउटर की स्मार्ट शेयरिंग में दिक्कत थी, उसे सुरक्षित रूप से फिर शुरू किया गया। हम नज़र रख रहे हैं।",
+  "router-care": "राउटर को एक दिक्कत मिली है जिसे घर पर ठीक करना होगा। क्या करना है, यह खाता पेज पर लिखा है।",
   "upstream-or-usage": "व्यस्त समय में आपका कनेक्शन भर जाता है। हम देख रहे हैं और यहीं बताएँगे।",
   "in-home-wifi-or-device": "आपका इंटरनेट अभी ठीक चल रहा है। अगर एक डिवाइस या कमरे में धीमा है तो वाई-फ़ाई कवरेज हो सकता है। हमारी टीम कॉल करेगी।"}};
 const CATS = [["slow", "c_slow"], ["calls", "c_calls"], ["gaming", "c_gaming"], ["no_internet", "c_none"], ["other", "c_other"]];
@@ -732,6 +846,7 @@ VIEWS.account = async () => {
       <div class="pills"><button type="button" id="exp">${t("see_data")}</button><button type="button" id="del">${t("del_data")}</button><button type="button" id="griev">${t("griev")}</button></div>
       <p class="faint">${t("griev_line", {mail: esc(pv.grievance)})}</p>
       ${pv.requests.length ? pv.requests.map(r => `<p class="faint">#${r.id} ${esc(r.kind)}, ${esc(r.status)}, ${t("due", {date: day(r.due)})}</p>`).join("") : ""}</section>
+    <section class="panel" id="prot" hidden></section>
     <section class="panel"><div class="step"><b>${t("language")}</b><div class="seg" id="lg"><button type="button" data-l="en" aria-pressed="${S.lang === "en"}">English</button><button type="button" data-l="hi" aria-pressed="${S.lang === "hi"}">हिन्दी</button></div></div>
       <div class="step"><b>${t("theme")}</b><div class="seg" id="th">${[["light", "t_light"], ["dark", "t_dark"], ["auto", "t_auto"]].map(([v, l]) => `<button type="button" data-t="${v}" aria-pressed="${theme === v}">${t(l)}</button>`).join("")}</div></div>
       <button class="btn warn" type="button" id="out">${t("signout")}</button></section>`;
@@ -739,6 +854,17 @@ VIEWS.account = async () => {
     const v = b.getAttribute("aria-checked") !== "true"; b.setAttribute("aria-checked", v);
     try { await api("POST", "/v1/app/privacy", {[b.dataset.k]: v}); toast(t("pv_saved")); } catch (e) { toast(e.message); b.setAttribute("aria-checked", !v); }
   });
+  const prot = async () => {
+    const [g, he, wf] = await Promise.all(["guard", "health", "wifi"].map(x => api("GET", "/v1/app/live/" + x).catch(() => null)));
+    const el = $("prot"); if (!el || !g) return;
+    const hit = (g.stopped || [])[0], fix = (he?.repairs || [])[0], adv = (he?.advice || [])[0];
+    el.hidden = false;
+    el.innerHTML = `<h2>${t("safe")}</h2><div><div class="toggle"><b>${t("guard")}</b><small>${esc(t("guard_s", {x: !g.enabled ? "" : hit ? t("guard_hit", {name: hit.device, ago: ago(hit.t)}) : t("guard_none")}))}</small><button class="switch" type="button" role="switch" id="gd" aria-checked="${!!g.enabled}" aria-label="${esc(t("guard"))}"></button></div></div>
+      ${adv ? `<div class="notice bad"><b>${esc(S.lang === "hi" && adv.what_hi || adv.what)}</b><span>${esc(S.lang === "hi" && adv.what_to_do_hi || adv.what_to_do)}</span></div>` : he ? `<p class="muted">${t("router_ok")}${fix ? " " + esc(t("router_fix", {what: S.lang === "hi" && fix.what_hi || fix.what, ago: ago(fix.t)})) : ""}</p>` : ""}
+      ${(wf?.networks || []).length ? `<div><h3>${t("wifi")}: ${[...new Set(wf.networks.map(n => esc(n.ssid)))].join(", ")}</h3><p class="muted">${esc(t("wifi_s", {url: S.live?.config?.page || "http://192.168.1.1:8080/"}))}</p></div>` : ""}`;
+    $("gd").onclick = async () => { const v = $("gd").getAttribute("aria-checked") !== "true"; $("gd").setAttribute("aria-checked", v); try { await api("POST", "/v1/app/live/api/guard", {enabled: v}); } catch (e) { toast(e.message); } prot(); };
+  };
+  prot();
   $("lg").onclick = (e) => { const b = e.target.closest("[data-l]"); if (!b) return; S.lang = b.dataset.l; try { localStorage.setItem("iqa-lang", S.lang); } catch (x) {} renderShell(); route(); };
   $("th").onclick = (e) => { const b = e.target.closest("[data-t]"); if (!b) return; const v = b.dataset.t; if (v === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = v; try { localStorage.setItem("iqa-theme", v); } catch (x) {} route(); };
   $("exp").onclick = async () => {

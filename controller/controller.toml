@@ -20,5 +20,7 @@ accent = "#3987e5"
 
 [retention]
 raw_hours = 48
+raw_rows = 400000                  # at most so many telemetry records (about 0.8 GB; 240 homes send that in 7 hours)
+agg_rows = 400000                  # and so many shares of the private statistics (about 0.3 GB)
 rollup_days = 90
 events_days = 90

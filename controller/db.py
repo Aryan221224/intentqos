@@ -48,6 +48,8 @@ CREATE TABLE IF NOT EXISTS profiles (id INTEGER PRIMARY KEY, name TEXT, version 
   created_by TEXT, created REAL, UNIQUE(name, version));
 CREATE TABLE IF NOT EXISTS models (id INTEGER PRIMARY KEY, version TEXT UNIQUE, sha256 TEXT, size INTEGER, path TEXT,
   metrics TEXT, signature TEXT, created REAL, note TEXT);
+CREATE TABLE IF NOT EXISTS software (id INTEGER PRIMARY KEY, version TEXT UNIQUE, sha256 TEXT, size INTEGER, path TEXT,
+  metrics TEXT, signature TEXT, created REAL, note TEXT);
 CREATE TABLE IF NOT EXISTS rollouts (id INTEGER PRIMARY KEY, kind TEXT, target TEXT, name TEXT, stages TEXT,
   stage INTEGER DEFAULT 0, status TEXT, guardrails TEXT, created_by TEXT, created REAL, stage_started REAL,
   decisions TEXT DEFAULT '[]', previous TEXT);
@@ -65,11 +67,15 @@ CREATE TABLE IF NOT EXISTS notifications (id INTEGER PRIMARY KEY, subscriber_id 
 CREATE INDEX IF NOT EXISTS notif_sub ON notifications (subscriber_id, t);
 CREATE TABLE IF NOT EXISTS privacy_requests (id INTEGER PRIMARY KEY, subscriber_id INTEGER, kind TEXT, status TEXT,
   created REAL, due REAL, closed REAL, detail TEXT);
-CREATE TABLE IF NOT EXISTS otp (phone TEXT PRIMARY KEY, code_hash TEXT, expires REAL, attempts INTEGER, sent REAL);
+CREATE TABLE IF NOT EXISTS otp (phone TEXT PRIMARY KEY, code_hash TEXT, expires REAL, attempts INTEGER, sent REAL, sends TEXT);
 CREATE TABLE IF NOT EXISTS webhooks (id INTEGER PRIMARY KEY, url TEXT, events TEXT, secret TEXT, created REAL,
   last_status TEXT);
 CREATE TABLE IF NOT EXISTS apikeys (id INTEGER PRIMARY KEY, name TEXT, key_hash TEXT, scopes TEXT, created REAL);
 """
+
+
+# columns added after the first release: (table, column, type)
+ADDED = [("otp", "sends", "TEXT")]
 
 
 class DB:
@@ -82,6 +88,9 @@ class DB:
         with self.wlock:
             c = self.conn()
             c.executescript(SCHEMA)
+            for table, col, typ in ADDED:              # a database made by an earlier version gains the new columns
+                if col not in {r[1] for r in c.execute(f"PRAGMA table_info({table})")}:
+                    c.execute(f"ALTER TABLE {table} ADD COLUMN {col} {typ}")
             c.commit()
 
     def conn(self) -> sqlite3.Connection:

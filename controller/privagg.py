@@ -23,9 +23,9 @@ import sqlite3
 import threading
 import time
 import urllib.request
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 
-from intentqos import privagg
+from intentqos import httpd, privagg
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS agg_shares (role TEXT, task TEXT, report TEXT, gw INTEGER, scope TEXT, t REAL, share TEXT,
@@ -76,7 +76,7 @@ class Aggregators:
         acc = None
         for i in range(0, len(reports), 500):
             chunk = reports[i:i + 500]
-            rows = self.db.q(f"SELECT share FROM agg_shares WHERE role=? AND task=? AND report IN "
+            rows = self.db.q(f"SELECT share FROM agg_shares WHERE role=? AND task=? AND report IN "  # nosec B608 -- column names and placeholders only, values are bound
                              f"({','.join('?' * len(chunk))})", (role, task, *chunk))
             for r in rows:
                 acc = privagg.add(acc, json.loads(r["share"]))
@@ -114,7 +114,7 @@ class Aggregators:
                                      data=json.dumps({"task": task, "reports": ids}).encode(),
                                      headers={"Content-Type": "application/json"})
         try:
-            with urllib.request.urlopen(req, timeout=20) as r:
+            with urllib.request.urlopen(req, timeout=20) as r:  # nosec B310 -- http(s) addresses set by the operator
                 res = json.loads(r.read())
         except (OSError, ValueError):
             return None
@@ -126,8 +126,9 @@ class Aggregators:
         t = time.time() if now is None else now
         return [self.collect("qoo_hist_v1", s, t - hours * 3600, t) for s in scopes]
 
-    def prune(self, keep_s: float = 7 * 86400) -> None:
+    def prune(self, keep_s: float = 7 * 86400, keep_rows: int = 400_000) -> None:
         self.db.x("DELETE FROM agg_shares WHERE t < ?", (time.time() - keep_s,))
+        self.db.x("DELETE FROM agg_shares WHERE rowid <= (SELECT MAX(rowid) FROM agg_shares) - ?", (keep_rows,))      # (0.8 kB each)
 
 
 def _poor_share(total: list[int]) -> dict:
@@ -169,7 +170,7 @@ class Helper:
         with self.lock:
             for i in range(0, len(reports), 500):
                 chunk = reports[i:i + 500]
-                rows += self.c.execute(f"SELECT device, share FROM shares WHERE task=? AND report IN "
+                rows += self.c.execute(f"SELECT device, share FROM shares WHERE task=? AND report IN "  # nosec B608 -- column names and placeholders only, values are bound
                                        f"({','.join('?' * len(chunk))})", (task, *chunk)).fetchall()
         if len({d for d, _ in rows}) < privagg.MIN_BATCH:
             return {"error": f"batch smaller than {privagg.MIN_BATCH} homes", "count": len(rows)}
@@ -179,7 +180,7 @@ class Helper:
         return {"sum": acc, "count": len(rows)}
 
 
-def serve_helper(path: str, host: str, port: int) -> ThreadingHTTPServer:
+def serve_helper(path: str, host: str, port: int) -> httpd.Server:
     h = Helper(path)
 
     class H(BaseHTTPRequestHandler):
@@ -206,14 +207,14 @@ def serve_helper(path: str, host: str, port: int) -> ThreadingHTTPServer:
             self.end_headers()
             self.wfile.write(data)
 
-    srv = ThreadingHTTPServer((host, port), H)
+    srv = httpd.Server((host, port), H, workers=500, per_client=100)
     return srv
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="IntentQoS helper aggregator (run by a party other than the ISP)")
     ap.add_argument("--db", default="helper.db")
-    ap.add_argument("--host", default="0.0.0.0")
+    ap.add_argument("--host", default="0.0.0.0")  # nosec B104 -- home kit: the home network must reach it, and the pages check who asks
     ap.add_argument("--port", type=int, default=8471)
     a = ap.parse_args(argv)
     print(f"helper aggregator on {a.host}:{a.port}, shares in {a.db} (put TLS in front of it in deployment)")

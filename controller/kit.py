@@ -5,10 +5,14 @@ Enabled by `[kit] enabled = true` (IntentQoS Operator Console writes that config
 
   discovery  UDP port 47815: a program broadcasts "IQKIT-DISCOVER"; the controller answers with where it is
              (the address on the interface facing the asker), so nobody types IP addresses.
-  pairing    POST /v1/kit/pair with the 6-digit PIN shown on the Operator Console screen (new PIN on every start,
-             5 wrong PINs lock pairing for 5 minutes). Router Setup gets the controller URL, the operator CA, the
-             release key and a one-time claim code; the router's own agent then enrols over the normal signed
-             protocol. The Test Kit gets the paired routers' addresses and keys and an upload token.
+  pairing    three calls, /v1/kit/pair/start, /finish and /v1/kit/pair, with the 6-digit PIN on the Operator Console
+             screen. The PIN is never sent: SRP (intentqos/srp.py) lets both sides prove they know it, and the proof
+             covers the TLS certificate each side sees, so a fake console on the network can neither learn the PIN nor
+             relay the pairing. Wrong PINs are counted per device (5 lock it out for 5 minutes) and in total (20 in an
+             hour lock pairing until the person at the console presses "Allow pairing"). Router Setup gets the
+             controller URL, the operator CA, the release key and a one-time claim code; the router's own agent then
+             enrols over the normal signed protocol. The Test Kit gets an upload token and, per paired router, a key
+             that only opens the test calls and expires after a week (intentqos/apiauth.py), not the router key.
   results    POST /v1/kit/results (upload token): Test Kit reports, listed on /kit/ and kept in data/kit/results.
   /kit/      the kit's home page (this computer only): PIN, paired devices and their state, the phone QR code,
              test reports, links to the operator console and the app.
@@ -19,6 +23,9 @@ trust model as a router's own admin page on the LAN; an ISP deployment serves th
 """
 from __future__ import annotations
 
+import base64
+import hashlib
+import hmac
 import ipaddress
 import json
 import os
@@ -28,6 +35,8 @@ import socket
 import threading
 import time
 
+from intentqos import apiauth, srp
+
 from . import security as S
 
 DISCOVERY_PORT = 47815
@@ -36,6 +45,8 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS kit_devices (id INTEGER PRIMARY KEY, role TEXT, serial TEXT, name TEXT, lan_ip TEXT,
   router_key TEXT, token_hash TEXT, info TEXT, added REAL, last REAL, UNIQUE(role, serial));
 """
+EXCHANGE_S = 60               # a pairing exchange must finish within this
+TEST_KEY_DAYS = 7             # how long a Test Kit's router key works (renewed with its token)
 HOUSEHOLD = {"account": "SN-100001", "name": "Asha Verma", "phone": "9800000001"}   # fictional, as in the lab
 
 
@@ -72,6 +83,15 @@ def lan_addresses() -> list[str]:
     return good or ["127.0.0.1"]
 
 
+def cert_fingerprint(path: str) -> bytes:
+    """SHA-256 of the server's own TLS certificate (the first one in the PEM file), as a client sees it."""
+    with open(path) as f:
+        m = re.search(r"-----BEGIN CERTIFICATE-----(.+?)-----END CERTIFICATE-----", f.read(), re.S)
+    if not m:
+        raise ValueError(f"no certificate in {path}")
+    return hashlib.sha256(base64.b64decode("".join(m.group(1).split()))).digest()
+
+
 class Kit:
     def __init__(self, ctl, cfg: dict):
         self.ctl, self.cfg, self.db = ctl, cfg, ctl.db
@@ -79,7 +99,10 @@ class Kit:
         self.enabled = bool(self.kcfg.get("enabled"))
         team = re.sub(r"[\s-]", "", str(self.kcfg.get("pin", "")))   # the team's fixed PIN (kit settings file)
         self.pin = team if re.fullmatch(r"[0-9]{6}", team) else f"{secrets.randbelow(10 ** 6):06d}"
-        self.fails: list[float] = []
+        self.fails: list[tuple[float, str]] = []  # wrong PINs: (when, which address)
+        self.exchanges: dict[str, dict] = {}      # pairing exchanges in progress
+        self.starts: dict[str, list[float]] = {}  # exchange starts per address (each costs some CPU)
+        self.cert_fp: bytes | None = None         # tests set it; normally read from the certificate file each time
         self.links: dict[str, list] = {}          # one-scan phone sign-in: token -> [minted, uses]
         self.lock = threading.Lock()
         self.dir = os.path.join(cfg["data_dir"], "kit", "results")
@@ -102,7 +125,7 @@ class Kit:
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         try:
-            s.bind(("0.0.0.0", int(self.kcfg.get("discovery_port", DISCOVERY_PORT))))
+            s.bind(("0.0.0.0", int(self.kcfg.get("discovery_port", DISCOVERY_PORT))))  # nosec B104 -- home kit: the home network must reach it, and the pages check who asks
         except OSError as e:
             print(f"kit discovery not available: {e}", flush=True)
             return
@@ -128,16 +151,86 @@ class Kit:
         return out
 
     # ------------------------------------------------------------ pairing
-    def _check_pin(self, pin: str) -> None:
+    def wrong_pin(self, peer: str) -> None:
+        with self.lock:
+            self.fails.append((time.time(), peer))
+
+    def may_pair(self, peer: str) -> None:
+        """PermissionError while this device, or pairing as a whole, is locked after wrong PINs."""
         t = time.time()
         with self.lock:
-            self.fails = [x for x in self.fails if t - x < 300]
-            if len(self.fails) >= 5:
-                raise PermissionError(f"too many wrong PINs: pairing is locked for {int(300 - (t - self.fails[0]))} s")
-            if not secrets.compare_digest(str(pin).strip(), self.pin):
-                self.fails.append(t)
-                raise PermissionError("wrong PIN: use the 6 digits shown on the Operator Console")
+            self.fails = [x for x in self.fails if t - x[0] < 3600]
+            mine = [x[0] for x in self.fails if x[1] == peer and t - x[0] < 300]
+            if len(mine) >= 5:
+                raise PermissionError(f"too many wrong PINs from this device: wait {int(300 - (t - mine[-5]))} s")
+            if len(self.fails) >= 20:
+                raise PermissionError("many wrong PINs were tried on this network, so pairing is locked: press "
+                                      "Allow pairing on the Operator Console")
+
+    def pairing_locked(self) -> bool:
+        t = time.time()
+        return len([x for x in self.fails if t - x[0] < 3600]) >= 20
+
+    def allow_pairing(self) -> None:
+        with self.lock:
             self.fails.clear()
+
+    def _my_cert(self) -> bytes:
+        if self.cert_fp is not None:
+            return self.cert_fp
+        try:
+            return cert_fingerprint(self.cfg.get("tls_cert") or "")
+        except OSError:
+            raise ValueError("pairing needs the console's TLS certificate, and it has none") from None
+
+    def pair_start(self, body: dict, peer: str) -> dict:
+        self.may_pair(peer)
+        t = time.time()
+        with self.lock:
+            mine = [x for x in self.starts.get(peer, []) if t - x < 60]
+            if len(mine) >= 10:
+                raise PermissionError("too many pairing attempts: wait a minute")
+            self.starts = {k: v for k, v in self.starts.items() if v and t - v[-1] < 60}
+            self.starts[peer] = mine + [t]
+            self.exchanges = {k: v for k, v in self.exchanges.items() if t - v["t"] < EXCHANGE_S}
+            if len(self.exchanges) >= 40:
+                raise PermissionError("too many pairings at once: try again in a minute")
+        srv = srp.Server(self.pin)
+        srv.begin(int(str(body.get("A", "0")), 16))
+        sid = secrets.token_hex(12)
+        with self.lock:
+            self.exchanges[sid] = {"srp": srv, "t": t, "peer": peer, "ok": False}
+        return {"sid": sid, "salt": srv.salt.hex(), "B": f"{srv.B:x}"}
+
+    def _exchange(self, body: dict, peer: str, ok: bool) -> dict:
+        with self.lock:
+            x = self.exchanges.get(str(body.get("sid", "")))
+        if x is None or x["peer"] != peer or x["ok"] is not ok or time.time() - x["t"] > EXCHANGE_S:
+            raise PermissionError("this pairing has expired: start again")
+        return x
+
+    def pair_finish(self, body: dict, peer: str) -> dict:
+        x = self._exchange(body, peer, ok=False)
+        m1 = bytes.fromhex(str(body.get("m1", "")))
+        if not x["srp"].check(m1, self._my_cert()):
+            with self.lock:
+                self.exchanges.pop(str(body["sid"]), None)        # one guess per exchange
+            self.wrong_pin(peer)
+            raise PermissionError("wrong PIN: use the 6 digits shown on the Operator Console (if the PIN is right, "
+                                  "something on this network is pretending to be the console)")
+        x["ok"] = True
+        return {"m2": x["srp"].proof(m1).hex()}
+
+    def pair(self, body: dict, peer: str) -> dict:
+        """The pairing request itself, authenticated with the key of a finished exchange; so is the answer."""
+        x = self._exchange(body, peer, ok=True)
+        payload = str(body.get("payload", ""))
+        if not hmac.compare_digest(srp.message_mac(x["srp"].K, "pair", payload.encode()), str(body.get("mac", ""))):
+            raise PermissionError("this pairing request was changed on the way: start again")
+        with self.lock:
+            self.exchanges.pop(str(body["sid"]), None)
+        out = json.dumps(self.pair_role(json.loads(payload), peer))
+        return {"payload": out, "mac": srp.message_mac(x["srp"].K, "paired", out.encode())}
 
     def household(self) -> dict:
         h = dict(HOUSEHOLD)
@@ -162,8 +255,8 @@ class Kit:
         return self.db.x("INSERT INTO subscribers (account, name, phone, plan_id, region, area, created) VALUES (?,?,?,?,?,?,?)",
                          (h["account"], h["name"], h["phone"], plan_id, "Home kit", "Home kit", time.time()))
 
-    def pair(self, body: dict, peer: str) -> dict:
-        self._check_pin(body.get("pin", ""))
+    def pair_role(self, body: dict, peer: str) -> dict:
+        """What a program gets once it has proved the PIN."""
         role = body.get("role")
         me = local_ip_for(peer)
         if role == "router":
@@ -193,7 +286,8 @@ class Kit:
             with open(os.path.join(self.cfg["data_dir"], "pki", "ca.pem")) as f:
                 ca = f.read()
             return {"ok": True, "token": token, "routers": self.routers(with_keys=True), "ca_pem": ca,
-                    "app": f"http://{me}:{self.app_port}/app/", "console": f"https://{me}:{self.https_port}"}
+                    "app": f"http://{me}:{self.app_port}/app/", "console": f"https://{me}:{self.https_port}",
+                    "lab": self.where(me).get("lab")}
         raise ValueError("role must be 'router' or 'testkit'")
 
     def _remember(self, role, serial, name, lan_ip, key, token_hash, info) -> None:
@@ -213,8 +307,8 @@ class Kit:
                  "gateway_id": g["id"] if g else None, "enrolled": bool(g and g["enrolled"]),
                  "online": bool(g and g["last_seen"] and time.time() - g["last_seen"] < 60),
                  "last_seen": g["last_seen"] if g else None, "engine_version": g["engine_version"] if g else None}
-            if with_keys:
-                d["key"] = r["router_key"]
+            if with_keys and r["router_key"]:
+                d["key"] = apiauth.scoped_key(r["router_key"], "test", time.time() + TEST_KEY_DAYS * 86400)
             out.append(d)
         return out
 
@@ -296,7 +390,7 @@ class Kit:
         d = {"enabled": self.enabled, "addresses": ips, "app_urls": [f"http://{ip}:{self.app_port}/app/" for ip in ips],
              "routers": self.routers(), "household": self.household(), "results": self.results(),
              "testkits": [{"name": r["name"], "last": r["last"]} for r in self.db.q("SELECT name, last FROM kit_devices WHERE role='testkit'")],
-             "demo_otp": bool(self.cfg.get("demo_otp"))}
+             "demo_otp": bool(self.cfg.get("demo_otp")), "pairing_locked": self.pairing_locked()}
         if local:
             d["pin"] = self.pin
             tok = self.phone_link_token()

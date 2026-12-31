@@ -16,17 +16,24 @@ Routes
 from __future__ import annotations
 
 import argparse
+import base64
+import hmac
 import json
 import os
 import re
+import secrets
 import ssl
 import sys
 import threading
 import time
 import tomllib
+import traceback
 import urllib.request
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, urlparse
+from http.server import BaseHTTPRequestHandler
+from urllib.parse import parse_qs, quote, urlparse
+
+from intentqos import httpd
+from intentqos.apiauth import Lockout
 
 from . import security as S
 from .core import CONSENT_DEFAULT, Controller, jdump, jload, mask_phone, now
@@ -51,46 +58,12 @@ DEFAULTS = {"listen": "0.0.0.0:8443", "tls_cert": "", "tls_key": "", "data_dir":
             "kit": {"enabled": False},
             "brand": {"name": "SampleNet Fibre", "short": "SampleNet", "support_phone": "1800-000-000",
                       "grievance_email": "grievance@samplenet.example", "accent": "#3987e5"},
-            "retention": {"raw_hours": 48, "rollup_days": 90, "events_days": 90}}
+            "retention": {"raw_hours": 48, "raw_rows": 400_000, "agg_rows": 400_000, "rollup_days": 90, "events_days": 90}}
 
 
-class Lockout:
-    """Brute-force guard for staff sign-in: 5 failures within 15 minutes, per user name or per client
-    address, block further attempts for 15 minutes."""
-
-    def __init__(self, limit: int = 5, window: float = 900.0):
-        self.limit, self.window = limit, window
-        self.fails: dict[str, list[float]] = {}
-        self.lock = threading.Lock()
-
-    def _recent(self, key: str, t: float) -> list[float]:
-        xs = [x for x in self.fails.get(key, []) if t - x < self.window]
-        self.fails[key] = xs
-        return xs
-
-    def blocked(self, user: str, ip: str) -> int:
-        t = time.time()
-        with self.lock:
-            worst = 0
-            for k in (f"u:{user}", f"ip:{ip}"):
-                xs = self._recent(k, t)
-                if len(xs) >= self.limit:
-                    worst = max(worst, int(self.window - (t - xs[-self.limit])))
-            return worst
-
-    def fail(self, user: str, ip: str) -> None:
-        t = time.time()
-        with self.lock:
-            for k in (f"u:{user}", f"ip:{ip}"):
-                self._recent(k, t).append(t)
-
-    def clear(self, user: str, ip: str) -> None:
-        with self.lock:
-            self.fails.pop(f"u:{user}", None)
-            self.fails.pop(f"ip:{ip}", None)
-
-
-LOCKOUT = Lockout()
+LOCKOUT = Lockout()                                  # staff sign-in: 5 wrong passwords, 15 minutes
+APP_LOCKOUT = Lockout(limit=5, window=900.0)         # subscriber sign-in codes: 5 wrong guesses, whatever the code
+OTP_PER_HOUR = 5                                     # text messages one number can be sent
 
 
 class HTTPError(Exception):
@@ -129,7 +102,7 @@ def make_handler(ctl: Controller):
 
         def _raw(self) -> bytes:
             n = int(self.headers.get("Content-Length") or 0)
-            if n > 4 << 20:
+            if n > 12 << 20:                              # a software package fits, nothing much larger
                 raise HTTPError(413, "request too large")
             return self.rfile.read(n) if n > 0 else b""
 
@@ -147,9 +120,17 @@ def make_handler(ctl: Controller):
             """Cookies carry Secure on the HTTPS listener; the loopback HTTP listener cannot set it."""
             return "" if getattr(self.server, "plain_http", False) else " Secure;"
 
-        def _loopback(self) -> bool:
+        def _this_computer(self) -> bool:
+            """From this computer's own address and under its own name (a page on the internet can point its own name
+            at 127.0.0.1: DNS rebinding)."""
             ip = self._ip()
-            return ip.startswith("127.") or ip in ("::1", "::ffff:127.0.0.1")
+            name = (self.headers.get("Host") or "").rsplit(":", 1)[0].strip("[]").lower()
+            return (ip.startswith("127.") or ip in ("::1", "::ffff:127.0.0.1")) \
+                and (name == "localhost" or name == "::1" or name.startswith("127."))
+
+        def _loopback(self) -> bool:
+            """This computer, and not another site's page that is open in its browser."""
+            return self._this_computer() and (self.headers.get("Sec-Fetch-Site") or "none") in ("same-origin", "none")
 
         def _quick_ok(self) -> bool:
             """Lab quick sign-in: only when the config enables it AND the browser is on this machine."""
@@ -191,6 +172,11 @@ def make_handler(ctl: Controller):
                 raise HTTPError(401, "API key required")
             return k
 
+        def _code_wait(self, phone: str) -> None:
+            wait = APP_LOCKOUT.blocked(phone, self._ip())
+            if wait:
+                raise HTTPError(429, f"too many wrong codes; try again in {wait // 60 + 1} min")
+
         def _csrf(self) -> None:
             if self.command in ("POST", "PUT", "DELETE") and not self.headers.get("Authorization"):
                 if not (self.headers.get("Content-Type") or "").startswith("application/json"):
@@ -215,7 +201,7 @@ def make_handler(ctl: Controller):
             qs = {k: v[0] for k, v in parse_qs(u.query).items()}
             try:
                 raw = self._raw() if method in ("POST", "PUT", "DELETE") else b""
-                if getattr(self.server, "plain_http", False) and not self._loopback() \
+                if getattr(self.server, "plain_http", False) and not self._this_computer() \
                         and not any(p == x or (x.endswith("/") and p.startswith(x)) for x in LAN_OK):
                     raise HTTPError(403, "this page is only available on the Operator Console computer; "
                                          "phones use /app/")
@@ -228,7 +214,7 @@ def make_handler(ctl: Controller):
                         return self._send(200, f.read(), ctype, {"Cache-Control": "no-cache"})
                 if p == "/kit":
                     return self._send(302, b"", headers={"Location": "/kit/"})
-                if p == "/kit/" and not self._loopback():
+                if p == "/kit/" and not self._this_computer():      # the page itself holds no secrets
                     raise HTTPError(403, "the kit page is only available on the Operator Console computer")
                 if p == "/kit/qrcode.js" and method == "GET":
                     with open(os.path.join(HERE, "web", "vendor", "qrcode.js"), "rb") as f:
@@ -284,6 +270,9 @@ def make_handler(ctl: Controller):
                 return self._send(400, {"error": f"{type(e).__name__}: {e}"})
             except BrokenPipeError:
                 return None
+            except Exception as e:  # noqa: BLE001 -- one bad request must not look like a dead server
+                traceback.print_exc()
+                return self._send(500, {"error": f"internal error ({type(e).__name__})"})
 
         # ------------------------------------------------------------ agents
         def _agent(self, method, p, qs, raw):
@@ -299,7 +288,7 @@ def make_handler(ctl: Controller):
                 return self._send(200, {"ok": True})
             m = re.fullmatch(r"/v1/agent/blob/([0-9a-f]{64})", p)
             if m and method == "GET":
-                mod = db.one("SELECT path FROM models WHERE sha256=?", (m.group(1),))
+                mod = db.one("SELECT path FROM models WHERE sha256=? UNION SELECT path FROM software WHERE sha256=?", (m.group(1), m.group(1)))
                 if not mod:
                     raise HTTPError(404, "no such blob")
                 with open(mod["path"], "rb") as f:
@@ -448,7 +437,7 @@ def make_handler(ctl: Controller):
                     return self._send(200, {"ok": True, "ticket": tid})
             if p == "/v1/alerts":
                 st = qs.get("status", "open")
-                rows = db.q("SELECT a.*, s.account, s.name, s.olt, g.serial FROM alerts a JOIN gateways g ON g.id=a.gw JOIN subscribers s "
+                rows = db.q("SELECT a.*, s.account, s.name, s.olt, g.serial FROM alerts a JOIN gateways g ON g.id=a.gw JOIN subscribers s "  # nosec B608 -- column names and placeholders only, values are bound
                             "ON s.id=g.subscriber_id WHERE " + ("a.status IN ('open','ack')" if st == "open" else "1=1")
                             + " ORDER BY CASE a.severity WHEN 'major' THEN 0 WHEN 'minor' THEN 1 ELSE 2 END, a.opened DESC LIMIT 300")
                 return self._send(200, rows)
@@ -504,6 +493,17 @@ def make_handler(ctl: Controller):
                 return self._send(200, [{**r, "metrics": jload(r["metrics"], {}), "path": None, "signature": r["signature"][:16] + "…",
                                          "homes": db.val("SELECT COUNT(*) FROM gateways WHERE model_version=?", (r["version"],))}
                                         for r in db.q("SELECT * FROM models ORDER BY created DESC")])
+            if p == "/v1/software":
+                if method == "POST":
+                    self._staff("rollouts")
+                    try:
+                        blob = base64.b64decode(body["package_b64"], validate=True)
+                        return self._send(200, {"ok": True, **ctl.add_software(str(body["version"])[:40], blob, str(body.get("note", ""))[:200], u["username"])})
+                    except (KeyError, ValueError) as e:
+                        raise HTTPError(400, f"not added: {e}")
+                return self._send(200, [{k: r[k] for k in ("version", "sha256", "size", "created", "note")}
+                                        | {"homes": db.val("SELECT COUNT(*) FROM gateways WHERE engine_version=?", (r["version"],))}
+                                        for r in db.q("SELECT * FROM software ORDER BY created DESC")])
             if p == "/v1/rollouts":
                 if method == "POST":
                     self._staff("rollouts")
@@ -522,6 +522,15 @@ def make_handler(ctl: Controller):
                         r["eval"] = ctl.rollout_eval(r["id"])
                     out.append(r)
                 return self._send(200, out)
+            m = re.fullmatch(r"/v1/rollouts/(\d+)/impact", p)
+            if m:
+                if not db.one("SELECT id FROM rollouts WHERE id=?", (int(m.group(1)),)):
+                    raise HTTPError(404, "no such rollout")
+                return self._send(200, ctl.impact(int(m.group(1)), min(30.0, max(1.0, float(qs.get("days", 7))))))
+            if p == "/v1/export/libreqos":
+                self._staff("rollouts")
+                ctl.audit(u["username"], "staff", "export_libreqos", "", {}, self._ip())
+                return self._send(200, ctl.libreqos(), "text/x-shellscript", {"Content-Disposition": "attachment; filename=libreqos-speeds.sh"})
             m = re.fullmatch(r"/v1/rollouts/(\d+)/(halt|resume|rollback|advance)", p)
             if m and method == "POST":
                 self._staff("rollouts")
@@ -546,7 +555,7 @@ def make_handler(ctl: Controller):
                 grp = qs.get("by", "region")
                 col = {"region": "s.region", "olt": "s.olt", "plan": "p.code", "pop": "s.pop"}.get(grp, "s.region")
                 hrs = float(qs.get("hours", 24))
-                rows = db.q(f"SELECT {col} grp, COUNT(DISTINCT r.gw) homes, COUNT(*) n, AVG(r.p95_add_d) p95_mean, "
+                rows = db.q(f"SELECT {col} grp, COUNT(DISTINCT r.gw) homes, COUNT(*) n, AVG(r.p95_add_d) p95_mean, "  # nosec B608 -- column names and placeholders only, values are bound
                             "SUM(CASE WHEN r.p95_add_d < 50 THEN 1 ELSE 0 END) lat_ok, SUM(CASE WHEN r.jit_d < 40 OR r.jit_d IS NULL THEN 1 ELSE 0 END) jit_ok, "
                             "SUM(CASE WHEN r.grade IN ('C','D','F') THEN 1 ELSE 0 END) poor, AVG(r.ach_d / NULLIF(r.plan_d,0)) util "
                             f"FROM rollup5 r JOIN gateways g ON g.id=r.gw JOIN subscribers s ON s.id=g.subscriber_id LEFT JOIN plans p "
@@ -605,6 +614,8 @@ def make_handler(ctl: Controller):
             if p == "/v1/admin/webhooks":
                 self._staff("integrations")
                 if method == "POST":
+                    if urlparse(str(body.get("url", ""))).scheme not in ("https", "http"):
+                        raise HTTPError(400, "a webhook address starts with https:// (or http:// inside your own network)")
                     db.x("INSERT INTO webhooks (url, events, secret, created) VALUES (?,?,?,?)",
                          (body["url"], body.get("events", "*"), S.token(16), now()))
                     ctl.audit(u["username"], "staff", "webhook_added", body["url"], {}, self._ip())
@@ -633,6 +644,15 @@ def make_handler(ctl: Controller):
                            "resume_automation": ("/api/automation", {"paused": False})}[kind]
                 ctl.audit(u["username"], "staff", kind, f"gw:{gid}", {}, self._ip())
                 return ctl.relay(gid, "POST", path, b, u["username"])
+            if kind in ("restart", "reboot"):
+                self._staff("relay_write")
+                ctl.audit(u["username"], "staff", kind, f"gw:{gid}", {"service": body.get("service"), "force": bool(body.get("force"))}, self._ip())
+                b = {"do": kind, "force": bool(body.get("force")), **({"service": str(body.get("service", ""))} if kind == "restart" else {})}
+                return ctl.call(gid, kind, {"body": b}, u["username"], timeout=30)
+            if kind == "logs":
+                self._staff("home_actions")
+                ctl.audit(u["username"], "staff", "logs", f"gw:{gid}", {}, self._ip())
+                return ctl.call(gid, "logs", {"lines": int(body.get("lines", 200))}, u["username"], timeout=20)
             if kind == "push_config":
                 self._staff("home_actions")
                 ctl.audit(u["username"], "staff", "push_config", f"gw:{gid}", {}, self._ip())
@@ -660,29 +680,38 @@ def make_handler(ctl: Controller):
                 return self._send(200, ctl.cfg["brand"])
             if p == "/v1/app/otp" and method == "POST":
                 phone = re.sub(r"\D", "", str(body.get("phone", "")))[-10:]
-                sub = db.one("SELECT id FROM subscribers WHERE phone LIKE ?", (f"%{phone}",)) if len(phone) == 10 else None
-                if not sub:
-                    time.sleep(0.4)
-                    raise HTTPError(404, "this number is not registered with a broadband account")
+                if len(phone) != 10:
+                    raise HTTPError(400, "enter your 10-digit mobile number")
+                self._code_wait(phone)
                 o = db.one("SELECT * FROM otp WHERE phone=?", (phone,))
                 if o and now() - o["sent"] < 30:
                     raise HTTPError(429, "please wait 30 seconds before asking for another code")
-                code = f"{int.from_bytes(os.urandom(3), 'big') % 1000000:06d}"
-                db.x("INSERT OR REPLACE INTO otp (phone, code_hash, expires, attempts, sent) VALUES (?,?,?,0,?)",
-                     (phone, S.h(phone + code), now() + 300, now()))
-                out = {"ok": True, "sent_to": mask_phone(phone)}
-                if ctl.cfg.get("demo_otp"):
+                sends = [t for t in jload(o["sends"] if o else None, []) if now() - t < 3600]
+                if len(sends) >= OTP_PER_HOUR:
+                    raise HTTPError(429, "too many codes for this number; try again in an hour")
+                code = f"{secrets.randbelow(10 ** 6):06d}"
+                known = db.one("SELECT id FROM subscribers WHERE phone LIKE ?", (f"%{phone}",)) is not None
+                # an unregistered number gets the same answer (its code can never match): otherwise this call tells
+                # anyone which numbers are customers
+                db.x("INSERT OR REPLACE INTO otp (phone, code_hash, expires, attempts, sent, sends) VALUES (?,?,?,0,?,?)",
+                     (phone, S.h(phone + code) if known else "", now() + 300, now(), jdump(sends + [now()])))
+                out = {"ok": True, "sent_to": mask_phone(phone),
+                       "note": "if this number has a broadband account, the code is on its way"}
+                if ctl.cfg.get("demo_otp") and known:
                     out["demo_code"] = code          # no SMS gateway in the demo; never enable in production
                 return self._send(200, out)
             if p == "/v1/app/login" and method == "POST":
                 phone = re.sub(r"\D", "", str(body.get("phone", "")))[-10:]
+                self._code_wait(phone)
                 o = db.one("SELECT * FROM otp WHERE phone=?", (phone,))
-                if not o or o["expires"] < now() or o["attempts"] >= 5:
+                if not o or o["expires"] < now():
                     raise HTTPError(401, "the code has expired; ask for a new one")
-                if S.h(phone + str(body.get("code", ""))) != o["code_hash"]:
-                    db.x("UPDATE otp SET attempts=attempts+1 WHERE phone=?", (phone,))
+                if not hmac.compare_digest(S.h(phone + str(body.get("code", "")).strip()), o["code_hash"] or "-"):
+                    # counted per number and per address, not per code: a new code does not buy new guesses
+                    APP_LOCKOUT.fail(phone, self._ip())
                     raise HTTPError(401, "that code is not right")
-                db.x("DELETE FROM otp WHERE phone=?", (phone,))
+                APP_LOCKOUT.clear(phone, self._ip())
+                db.x("UPDATE otp SET expires=0, code_hash='' WHERE phone=?", (phone,))
                 sub = db.one("SELECT * FROM subscribers WHERE phone LIKE ?", (f"%{phone}",))
                 tok = S.token()
                 db.x("INSERT INTO sessions (token, kind, principal, expires, created) VALUES (?,?,?,?,?)",
@@ -779,7 +808,10 @@ def make_handler(ctl: Controller):
                 return self._send(200, r)
             # live views and actions on the subscriber's own router (pass-through: not stored by the controller)
             live = {"/v1/app/live/state": ("GET", "/api/state"), "/v1/app/live/usage": ("GET", "/api/usage?days=30"),
-                    "/v1/app/live/modes": ("GET", "/api/modes"), "/v1/app/live/schedules": ("GET", "/api/schedules")}
+                    "/v1/app/live/modes": ("GET", "/api/modes"), "/v1/app/live/schedules": ("GET", "/api/schedules"),
+                    "/v1/app/live/insights": ("GET", "/api/insights?hours=24"), "/v1/app/live/people": ("GET", "/api/people"),
+                    "/v1/app/live/health": ("GET", "/api/health"), "/v1/app/live/guard": ("GET", "/api/guard"), "/v1/app/live/wifi": ("GET", "/api/wifi"),
+                    "/v1/app/live/ready": ("GET", "/api/ready" + (f"?device={quote(qs['device'])}" if qs.get("device") else ""))}
             if p in live:
                 mth, path = live[p]
                 r = ctl.relay(g["id"], mth, path, None, f"subscriber {sub['account']}")
@@ -793,18 +825,22 @@ def make_handler(ctl: Controller):
                     body_out["experience"] = {"apps": [{k: a.get(k) for k in ("ip", "device", "label", "qoo")}
                                                        for a in (xp.get("apps") or [])]}
                 return self._send(r.get("status", 200), body_out)
-            m = re.fullmatch(r"/v1/app/live(/api/(?:intents|devices|modes|schedules|offers)(?:/.*)?)", p)
+            m = re.fullmatch(r"/v1/app/live(/api/(?:intents|devices|modes|schedules|offers|people|ask|guard)(?:/.*)?)", p)
             if m and method in ("POST", "PUT", "DELETE"):
                 path = m.group(1)
                 if path.startswith("/api/intents") and method == "POST":
                     body = {**body, "requester": sub["name"].split()[0].lower()}
-                if path.startswith("/api/devices/") and method == "POST":
+                if path == "/api/ask":                       # at home the phone's own address says which device "my call" means
+                    body = {"text": str(body.get("text", ""))[:300], "from_ip": self._ip()}
+                if path.startswith(("/api/devices/", "/api/people/", "/api/guard")) and method == "POST":
                     body = {**body, "by": sub["name"].split()[0]}
                 q = urlparse(self.path).query
                 r = ctl.relay(g["id"], method, path + (f"?{q}" if q else ""), body, f"subscriber {sub['account']}")
                 ctl.audit(sub["account"], "subscriber", "app_action", f"gw:{g['id']}", {"method": method, "path": path}, self._ip())
                 if r.get("offline"):
                     raise HTTPError(503, "your router is offline")
+                if r.get("status", 200) >= 400 and r.get("body") is None:
+                    raise HTTPError(r["status"], "that is not possible from the app")
                 return self._send(r.get("status", 200), r.get("body"))
             raise HTTPError(404, "not found")
 
@@ -817,8 +853,21 @@ def make_handler(ctl: Controller):
             if not kit.enabled:
                 raise HTTPError(404, "kit mode is off")
             auth = self.headers.get("Authorization", "")
-            if p == "/v1/kit/pair" and method == "POST":
-                return self._send(200, kit.pair(body, self._ip()))
+            self._csrf()
+            if p in ("/v1/kit/pair/start", "/v1/kit/pair/finish", "/v1/kit/pair") and method == "POST":
+                if "pin" in body:
+                    raise HTTPError(400, "this kit program is out of date (the PIN is no longer sent): use the programs "
+                                         "of the same kit as the Operator Console")
+                step = {"/v1/kit/pair/start": kit.pair_start, "/v1/kit/pair/finish": kit.pair_finish, "/v1/kit/pair": kit.pair}[p]
+                return self._send(200, step(body, self._ip()))
+            if p == "/v1/kit/allow-pairing" and method == "POST":
+                if not self._loopback():
+                    raise HTTPError(403, "this computer only")
+                kit.allow_pairing()
+                return self._send(200, {"ok": True})
+            if p == "/v1/kit/routers" and method == "GET":        # a paired Test Kit renews its test keys
+                kit.token_ok(auth)
+                return self._send(200, kit.routers(with_keys=True))
             if p == "/v1/kit/status" and method == "GET":
                 if not self._loopback():
                     kit.token_ok(auth)
@@ -934,14 +983,14 @@ def serve(cfg: dict) -> None:
     ctl = Controller(cfg)
     ctl.kit = Kit(ctl, cfg)
     host, port = cfg["listen"].rsplit(":", 1)
-    srv = ThreadingHTTPServer((host, int(port)), make_handler(ctl))
-    srv.daemon_threads = True
+    ctx = None
     if cfg.get("tls_cert"):
         ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         ctx.minimum_version = ssl.TLSVersion.TLSv1_2
         ctx.load_cert_chain(cfg["tls_cert"], cfg["tls_key"])
-        srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
-
+    # every connected router holds one connection open (it waits for commands); several can share an address (CGNAT)
+    srv = httpd.Server((host, int(port)), make_handler(ctl), tls=ctx, workers=4000, per_client=300, idle_s=60)
+    if ctx:
         def reload_cert(path=cfg["tls_cert"], key=cfg["tls_key"]):
             """Pick up a re-issued server certificate (the console re-issues it when the laptop gets a new
             address); new connections use it, the CA routers trust is unchanged."""
@@ -965,8 +1014,7 @@ def serve(cfg: dict) -> None:
         if uhost not in ("127.0.0.1", "localhost", "::1") and not ctl.kit.enabled:
             raise SystemExit("ui_listen serves plain HTTP and must be a loopback address (127.0.0.1:PORT) "
                              "unless [kit] enabled = true (then home devices get only the app)")
-        usrv = ThreadingHTTPServer((uhost, int(uport)), make_handler(ctl))
-        usrv.daemon_threads = True
+        usrv = httpd.Server((uhost, int(uport)), make_handler(ctl), workers=200, per_client=40)
         usrv.plain_http = True
         threading.Thread(target=usrv.serve_forever, daemon=True).start()
         print(f"IntentQoS controller consoles on http://{uhost}:{uport}/ops/ and /app/ "

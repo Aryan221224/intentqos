@@ -99,7 +99,7 @@ code{background:var(--sunken);border-radius:3px;padding:0 4px;overflow-wrap:anyw
 
 /* surfaces */
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:14px 16px;min-width:0}
-.panel>h2,.ph h2{font-size:14.5px;font-weight:600}
+.panel>h2,.panel>.hstack h2,.ph h2{font-size:14.5px;font-weight:600}
 .ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .ph .sp{flex:1}
 .sub{color:var(--text-2);font-size:12.5px;margin:2px 0 10px}
@@ -190,7 +190,7 @@ tr.click:hover td{background:var(--hover)}
 .inc{border:1px solid var(--border);border-left:3px solid var(--c,var(--crit));border-radius:6px;padding:12px 14px;display:grid;gap:6px;background:var(--surface)}
 .inc h3{font-size:15px}
 .inc .meta{font-size:12px;color:var(--text-2)}
-.diag{border-radius:6px;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--c-line,var(--act));display:grid;gap:8px}
+.diag{border-radius:6px;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--c-line,var(--act));display:grid;gap:8px;align-content:start}
 .diag b.verdict{font-size:16px;line-height:1.35;font-weight:600}
 .diag ul{margin:0;padding-left:18px;font-size:13px}
 .where{font-size:12px;font-weight:600;color:var(--c-line,var(--act))}
@@ -242,7 +242,7 @@ pre.mono{font-family:var(--mono);font-size:12px;background:var(--sunken);border-
 .dialog h3{font-size:16px}
 @media (max-width:1200px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi:nth-child(3n){border-right:0}.kpi:nth-child(-n+3){border-bottom:1px solid var(--border)}}
 @media (max-width:900px){
-  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);background:var(--canvas)}
   .appbar{flex-wrap:wrap;padding:8px 12px;height:auto}
   .prod{min-width:0}
   .search{order:5;flex-basis:100%;max-width:none}
@@ -270,11 +270,12 @@ const S = {me: null, perms: new Set(), view: "overview", arg: null, data: {}, ti
 const GR = ["A+", "A", "B", "C", "D", "F"];
 const GCOL = {"A+": "--gAp", "A": "--gA", "B": "--gB", "C": "--gC", "D": "--gD", "F": "--gF"};
 const SEV = {major: "alert", minor: "warn", info: "info"};
-const RULE_NAME = {qoe_poor: "High delay under load", capacity_shortfall: "Line short of plan", blind: "Reflectors not answering",
+const RULE_NAME = {router_health: "Router needs a person", qoe_poor: "High delay under load", capacity_shortfall: "Line short of plan", blind: "Reflectors not answering",
   engine_down: "Engine down", watchdog_trip: "Watchdog trip", apply_failures: "Shaper apply failed", drift: "Classifier drift",
   cpu_high: "High CPU", capture_drops: "Capture drops", lease_degraded: "Priority not met", offline: "Gateway offline"};
 const WHERE = {network: ["Network problem in the area", "--crit"], "home-line": ["This home's line", "--major"], "gateway-software": ["Gateway software", "--major"],
-  "upstream-or-usage": ["Upstream congestion or heavy use", "--minor"], "in-home-wifi-or-device": ["Inside the home: Wi-Fi or one device", "--ok"]};
+  "upstream-or-usage": ["Upstream congestion or heavy use", "--minor"], "in-home-wifi-or-device": ["Inside the home: Wi-Fi or one device", "--ok"],
+  "router-care": ["The router itself", "--major"]};
 const $ = (id) => document.getElementById(id);
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -382,6 +383,7 @@ function navHTML(counts) {
   return out + `<div class="foot">${esc(S.brand.name || "")}<br>Support ${esc(S.brand.support_phone || "")}</div>`;
 }
 async function route() {
+  if (!$("nav")) return;                                     // (still signing in)
   const h = location.hash.slice(1) || "overview";
   const [v, arg] = h.split("/");
   S.view = v; S.arg = arg;
@@ -547,7 +549,9 @@ PAGES.homes = {title: () => "Homes", async render() {
 }};
 
 const CMD_NAME = {relay: "console request", line_test: "line test", install_model: "install model", rollback_model: "roll back model",
-  apply_config: "apply config", set_level: "telemetry level", snapshot: "status snapshot"};
+  apply_config: "apply config", set_level: "telemetry level", snapshot: "status snapshot", restart: "restart a service", reboot: "restart the router", logs: "read the log",
+  install_software: "install software", rollback_software: "take software back"};
+const HEALTH = {ok: ["ok", "works"], warn: ["warn", "watch"], bad: ["alert", "needs attention"]};
 function groupCmds(cs) {            // consecutive console requests by the same person collapse into one row
   const out = [];
   for (const c of cs) {
@@ -568,7 +572,7 @@ PAGES.home = {title: () => "Home", refresh: 15000, async render(id, again) {
   const consent = s.consent || {};
   const html = `
   <section class="cols wl">
-    <div class="diag" style="--c-line:var(${w[1]})"><span class="where">Home or network: ${esc(w[0])}</span><b class="verdict">${esc(dg.verdict)}</b>
+    <div class="diag" style="--c-line:var(${w[1]})"><span class="where">Home or network: ${dg.localisation?.segment === "none" && dg.where === "in-home-wifi-or-device" ? "Nothing wrong on the way; look inside the home" : esc(w[0])}</span><b class="verdict">${esc(dg.verdict)}</b>
       ${dg.evidence.length ? `<ul>${dg.evidence.map(e => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
       ${dg.localisation ? `<div><b style="font-size:13px">Which segment adds the delay: ${esc({"home-wifi": "home Wi-Fi", access: "this home's access line", olt: "the OLT or aggregation", upstream: "upstream routing", none: "none right now", unknown: "not enough data"}[dg.localisation.segment] || dg.localisation.segment)}</b>
         <ul>${dg.localisation.evidence.map(e => `<li>${esc(e)}</li>`).join("")}</ul><span class="sub" style="margin:0">${esc(dg.localisation.method)}; ${dg.localisation.peers} other homes on this OLT compared.</span></div>` : ""}
@@ -577,6 +581,9 @@ PAGES.home = {title: () => "Home", refresh: 15000, async render(id, again) {
       <table class="kv" style="margin-top:8px"><tbody>
       <tr><td>Serial</td><td><span class="id">${esc(g.serial)}</span><br><span class="id muted">${esc(g.device_id)}</span></td></tr>
       <tr><td>Software</td><td>engine ${esc(g.engine_version)}, agent ${esc(g.agent_version)}, ${esc(g.arch || "")}</td></tr>
+      ${r.health ? `<tr><td>Router health</td><td><span class="pill ${(HEALTH[r.health.state] || HEALTH.ok)[0]}">${(HEALTH[r.health.state] || HEALTH.ok)[1]}</span>${r.health.repairs ? ` repaired itself ${r.health.repairs} time${r.health.repairs === 1 ? "" : "s"}${r.health.last ? `, last: ${esc(r.health.last)}` : ""}` : ""}
+        ${[...(r.health.advice || []), ...(r.health.attention || [])].map(x => `<br><span class="muted">${esc(x)}</span>`).join("")}</td></tr>` : ""}
+      ${r.software && r.software.version ? `<tr><td>Last update</td><td>${esc(r.software.version)}: <span class="pill ${r.software.result === "taken back" ? "warn" : r.software.result === "installed" ? "ok" : "info"}">${esc(r.software.result)}</span>${r.software.why ? ` <span class="muted">${esc(r.software.why)}</span>` : ""}</td></tr>` : ""}
       <tr><td>Model</td><td><code>${esc(g.model_version || "–")}</code></td></tr>
       <tr><td>Config</td><td>${esc(d.profile ? `${d.profile.name} v${d.profile.version}` : "default")}, applied v${g.config_version} of v${g.desired_config_version} ${g.config_version === g.desired_config_version ? '<span class="pill ok">in sync</span>' : '<span class="pill warn">pending</span>'}</td></tr>
       <tr><td>Telemetry</td><td>${esc(g.level)}${g.level_until ? ` until ${clock(g.level_until)}` : ""}<br><span class="muted">consent: quality ${consent.quality_improvement ? "yes" : "no"}, support diagnostics ${consent.support_diagnostics ? "yes" : "no"}</span></td></tr>
@@ -590,7 +597,10 @@ PAGES.home = {title: () => "Home", refresh: 15000, async render(id, again) {
       ${can("home_actions") ? `<button class="btn" type="button" data-cmd="request_diagnostics">Ask for diagnostic access</button><button class="btn quiet" type="button" data-cmd="push_config">Re-send config</button>` : ""}
       ${can("relay_write") && !g.simulated ? `<button class="btn quiet" type="button" data-cmd="rollback">Roll back policy</button><button class="btn danger" type="button" data-cmd="safe">Safe baseline</button>` : ""}
       ${can("tickets") ? `<button class="btn quiet" type="button" id="mk-ticket">Open ticket</button>` : ""}
-    </div><div id="cmd-out"></div></section>
+    </div>
+    ${can("relay_write") ? `<div class="hstack" style="margin-top:10px"><label class="sub" for="rc-s" style="margin:0">Remote care</label><select class="t" id="rc-s" style="width:auto"><option value="dns">Name service (DNS)</option><option value="wifi">Wi-Fi</option><option value="internet">Internet connection</option><option value="firewall">Firewall</option><option value="clock">Clock</option><option value="intentqos">IntentQoS</option></select>
+      <button class="btn small" type="button" data-care="restart">Restart it</button><button class="btn small" type="button" data-care="reboot">Restart the router</button><button class="btn small quiet" type="button" data-care="logs">Read the log</button></div>` : ""}
+    <div id="cmd-out"></div></section>
   <section class="cols wl">
     <div class="panel"><h2>Last 2 hours</h2><p class="sub">Delay added under load (p95, ms, left) and download shaping rate vs plan (Mbit/s, right). Red bands: alerts open.</p>
       <canvas class="chart" id="c-home"></canvas>
@@ -628,6 +638,16 @@ PAGES.home = {title: () => "Home", refresh: 15000, async render(id, again) {
     } catch (e) { $("cmd-out").innerHTML = `<p class="sub" style="color:var(--crit)">${esc(e.message)}</p>`; }
     b.disabled = false;
   });
+  document.querySelectorAll("[data-care]").forEach(b => b.onclick = async () => {
+    const k = b.dataset.care, body = {kind: k, ...(k === "restart" ? {service: $("rc-s").value} : {})}, out = $("cmd-out");
+    if (k === "reboot" && !(await ask("Restart this router?", "The home is without internet for about two minutes. The router refuses while somebody is in a call or a game.", "Restart it", true))) return;
+    out.innerHTML = `<p class="sub">Sending to the router…</p>`;
+    try {
+      let r = await api("POST", `/v1/homes/${id}/command`, body);
+      if (r.ok === false && /in use|call|game/.test(r.error || "") && await ask("Somebody is in a call or a game", `${r.error}. Do it anyway?`, "Do it anyway", true)) r = await api("POST", `/v1/homes/${id}/command`, {...body, force: true});
+      out.innerHTML = k === "logs" && r.ok ? `<pre class="mono" style="max-height:340px">${esc((r.lines || []).join("\n"))}</pre>` : `<p class="sub">${r.ok ? (k === "reboot" ? "The router restarts now." : `Restarted: ${esc(r.restarted || "")}.`) : esc(r.error || "It did not work.")}</p>`;
+    } catch (e) { out.innerHTML = `<p class="sub" style="color:var(--crit)">${esc(e.message)}</p>`; }
+  });
   if ($("note-f")) $("note-f").onsubmit = async (e) => { e.preventDefault(); await api("POST", `/v1/homes/${id}/notes`, {text: $("note-t").value}); route(); };
   if ($("mk-ticket")) $("mk-ticket").onclick = async () => { const r = await api("POST", `/v1/homes/${id}/ticket`, {category: "quality", summary: "Opened by support from the home view", diagnostics: true}); toast(`Ticket #${r.ticket} opened.`); route(); };
 }};
@@ -655,8 +675,9 @@ PAGES.tickets = {title: (a) => a ? `Ticket #${a}` : "Tickets", async render(a) {
 
 PAGES.rollouts = {title: () => "Rollouts", refresh: 15000, async render(_a, again) {
   if (again && document.activeElement && document.activeElement.closest("form")) return;
-  const [ro, models, pr] = await Promise.all([api("GET", "/v1/rollouts"), api("GET", "/v1/models"), api("GET", "/v1/profiles")]);
-  $("ctx").textContent = "Staged, signed and guarded: config profiles and classifier models";
+  if (!again) S.help = null;
+  const [ro, models, pr, sw] = await Promise.all([api("GET", "/v1/rollouts"), api("GET", "/v1/models"), api("GET", "/v1/profiles"), api("GET", "/v1/software").catch(() => [])]);
+  $("ctx").textContent = "Staged, signed and guarded: router software, config profiles and classifier models";
   const cur = ro.find(r => ["running", "paused", "halted"].includes(r.status));
   const rcard = (r) => { const ev = r.eval || {}; return `<div class="panel"><div class="hstack"><h2>${esc(r.name)}</h2><span class="pill ${r.status === "running" ? "info" : r.status === "completed" ? "ok" : "alert"}">${esc(r.status)}</span><span class="sp"></span><span class="sub" style="margin:0">${esc(r.kind)} → <code>${esc(r.target)}</code> · by ${esc(r.created_by)} ${ago(r.created)}</span></div>
     <div class="stages" style="margin:10px 0">${r.stages.map((s, i) => `<span class="stage ${i < r.stage || r.status === "completed" ? "done" : i === r.stage ? "cur" : ""}">${s.pct}% · ≥${s.min_minutes} min</span>`).join("→")}</div>
@@ -671,19 +692,35 @@ PAGES.rollouts = {title: () => "Rollouts", refresh: 15000, async render(_a, agai
     <div class="panel"><h2>Config profiles</h2><p class="sub">Only allow-listed keys can be managed remotely; plan rates come from billing.</p>
       <table><thead><tr><th>Profile</th><th>Settings</th><th class="n">Homes</th></tr></thead><tbody>${pr.profiles.map(p => `<tr><td><b>${esc(p.name)}</b> v${p.version}<br><span class="sub" style="margin:0">${esc(p.description)}</span></td><td><code>${esc(Object.entries(p.settings).map(([k, v]) => `${k}=${v}`).join(" "))}</code></td><td class="n">${p.homes}</td></tr>`).join("")}</tbody></table></div>
   </section>
+  <section class="panel"><div class="hstack"><h2>Router software</h2><span class="sp"></span>${can("rollouts") ? `<label class="btn small" for="sw-f">Add a version…</label><input type="file" id="sw-f" accept=".gz,.tgz" hidden>` : ""}</div>
+    <p class="sub">A router runs a new version on trial next to the old one. It stays only if it answers and shapes traffic; otherwise the router goes back by itself and the rollout stops.</p>
+    <table><thead><tr><th>Version</th><th>Note</th><th class="n">Size</th><th class="n">Homes</th><th>Added</th></tr></thead><tbody>${sw.map(x => `<tr><td><code>${esc(x.version)}</code></td><td>${esc(x.note)}</td><td class="n">${Math.round(x.size / 1024)} KB</td><td class="n">${x.homes}</td><td>${dt(x.created)}</td></tr>`).join("") || `<tr><td colspan="5" class="empty">No version added yet. Build one with router/build_update.py.</td></tr>`}</tbody></table></section>
+  <section class="panel" id="help" ${S.help ? "" : "hidden"}>${S.help ? helpHTML(...S.help) : ""}</section>
   ${can("rollouts") ? `<section class="panel"><h2>Start a rollout</h2><form class="form" id="ro-f"><div class="row">
-    <label class="f" for="ro-k">What<select class="t" id="ro-k"><option value="model">Classifier model</option><option value="profile">Config profile</option></select></label>
+    <label class="f" for="ro-k">What<select class="t" id="ro-k"><option value="software">Router software</option><option value="model">Classifier model</option><option value="profile">Config profile</option></select></label>
     <label class="f" for="ro-t">Target<select class="t" id="ro-t"></select></label>
-    <label class="f" for="ro-s">Stages<select class="t" id="ro-s"><option value="5,25,100">5% → 25% → 100%</option><option value="10,50,100">10% → 50% → 100%</option><option value="1,10,100">1% → 10% → 100%</option></select></label>
+    <label class="f" for="ro-s">Stages<select class="t" id="ro-s"><option value="5,25,95">5% → 25% → 95%, keep 5% to compare with</option><option value="5,25,100">5% → 25% → 100%</option><option value="10,50,100">10% → 50% → 100%</option><option value="1,10,100">1% → 10% → 100%</option></select></label>
     <label class="f" for="ro-m">Minutes per stage<input class="t" id="ro-m" type="number" min="1" max="1440" value="3"></label></div>
     <div><button class="btn primary" type="submit" ${cur ? "disabled" : ""}>Start rollout</button> ${cur ? '<span class="sub">Finish or roll back the current rollout first.</span>' : ""}</div></form></section>` : ""}
-  ${ro.filter(r => r !== cur).length ? `<section class="panel"><h2>Earlier rollouts</h2><table><tbody>${ro.filter(r => r !== cur).map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.kind)} → <code>${esc(r.target)}</code></td><td><span class="pill ${r.status === "completed" ? "ok" : "warn"}">${esc(r.status)}</span></td><td>${dt(r.created)}</td></tr>`).join("")}</tbody></table></section>` : ""}`;
+  ${ro.filter(r => r !== cur).length ? `<section class="panel"><h2>Earlier rollouts</h2><div class="tablewrap"><table><tbody>${ro.filter(r => r !== cur).map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.kind)} → <code>${esc(r.target)}</code></td><td><span class="pill ${r.status === "completed" ? "ok" : "warn"}">${esc(r.status)}</span></td><td>${dt(r.created)}</td><td><button class="btn small quiet" type="button" data-help="${r.id}">Did it help?</button></td></tr>`).join("")}</tbody></table></div></section>` : ""}`;
   document.querySelectorAll("[data-ro]").forEach(b => b.onclick = async () => {
     if (b.dataset.ro === "rollback" && !(await ask("Roll back this rollout?", "Every home that received it goes back to its previous model or profile.", "Roll back", true))) return;
     await api("POST", `/v1/rollouts/${b.dataset.id}/${b.dataset.ro}`); toast("Done."); route();
   });
+  document.querySelectorAll("[data-help]").forEach(b => b.onclick = async () => {
+    const el = $("help"); el.hidden = false; el.innerHTML = `<h2>Did it help?</h2><p class="sub">Comparing the changed homes with the ones most like them…</p>`; el.scrollIntoView({block: "nearest"});
+    const r = await api("GET", `/v1/rollouts/${b.dataset.help}/impact`).catch(e => ({verdict: "too early", why: e.message, measures: {}}));
+    S.help = [ro.find(x => x.id === +b.dataset.help), r]; el.innerHTML = helpHTML(...S.help);
+  });
+  if ($("sw-f")) $("sw-f").onchange = async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const v = (f.name.match(/(\d+\.\d+[\w.+-]*?)\.(tar\.gz|tgz)$/) || [])[1];
+    if (!v) { toast("The file name must hold the version, e.g. intentqos-update-2.1.0.tar.gz"); return; }
+    const b = new Uint8Array(await f.arrayBuffer()); let bin = ""; for (let i = 0; i < b.length; i += 32768) bin += String.fromCharCode(...b.subarray(i, i + 32768));
+    try { await api("POST", "/v1/software", {version: v, package_b64: btoa(bin), note: f.name}); toast(`Version ${v} added and signed.`); route(); } catch (err) { toast(err.message); }
+  };
   if ($("ro-f")) {
-    const fill = () => { $("ro-t").innerHTML = $("ro-k").value === "model" ? models.map(m => `<option value="${esc(m.version)}">${esc(m.version)}</option>`).join("") : pr.profiles.map(p => `<option value="${p.id}">${esc(p.name)} v${p.version}</option>`).join(""); };
+    const fill = () => { $("ro-t").innerHTML = $("ro-k").value === "software" ? sw.map(x => `<option value="${esc(x.version)}">${esc(x.version)}</option>`).join("") : $("ro-k").value === "model" ? models.map(m => `<option value="${esc(m.version)}">${esc(m.version)}</option>`).join("") : pr.profiles.map(p => `<option value="${p.id}">${esc(p.name)} v${p.version}</option>`).join(""); };
     $("ro-k").onchange = fill; fill();
     $("ro-f").onsubmit = async (e) => {
       e.preventDefault();
@@ -694,13 +731,25 @@ PAGES.rollouts = {title: () => "Rollouts", refresh: 15000, async render(_a, agai
   }
 }};
 
+/* the matched-home study: changed homes against the ones most like them, over the same hours */
+function helpHTML(ro, r) {
+  const V = {better: ["ok", "It helped"], worse: ["alert", "It made things worse"], "no clear effect": ["info", "No clear effect"], "too early": ["warn", "Too early to say"]}[r.verdict] || ["info", r.verdict];
+  const d = r.measures?.delay_ms, b = r.measures?.bad_min_day;
+  const f1 = x => { const s = x.toFixed(1); return s === "-0.0" ? "0.0" : s; };
+  const row = (n, m, u) => `<tr><td>${n}</td><td class="n">${m.before.toFixed(1)} → ${m.after.toFixed(1)} ${u}</td><td class="n">${m.like_before.toFixed(1)} → ${m.like_after.toFixed(1)} ${u}</td><td class="n"><b>${m.effect > 0 ? "+" : ""}${f1(m.effect)} ${u}</b></td><td class="n">${f1(m.low)} to ${f1(m.high)}</td><td class="n">${m.p < .002 ? "below 0.002" : m.p.toFixed(3)}</td></tr>`;
+  return `<div class="hstack"><h2>Did it help? ${esc(ro?.name || "")}</h2><span class="pill ${V[0]}">${V[1]}</span></div><p style="max-width:85ch">${esc(r.text || r.why || "")}</p>
+    ${d ? `<div class="tablewrap"><table><thead><tr><th></th><th class="n">${r.homes} changed homes</th><th class="n">Homes most like them</th><th class="n">Effect of the change</th><th class="n">Likely range</th><th class="n">Chance alone</th></tr></thead><tbody>${row("Added delay, p95", d, "ms")}${row("Bad connection per day", b, "min")}</tbody></table></div>
+    <p class="sub" style="margin-top:8px">Each changed home is compared with the four most like it that were not changed, over the same hours of the day, so a good or bad week for everybody does not count.${r.left_out ? ` ${r.left_out} home${r.left_out === 1 ? "" : "s"} had no like and ${r.left_out === 1 ? "is" : "are"} left out.` : ""}${r.check ? ` Check: the same calculation with a pretended start in the week before gives ${r.check.effect > 0 ? "+" : ""}${r.check.effect.toFixed(1)} ms; it should be near zero.` : ""}</p>` : ""}`;
+}
 PAGES.reports = {title: () => "Reports", async render() {
   $("ctx").textContent = "From 5-minute rollups of every home's telemetry";
   $("content").innerHTML = `<section class="panel"><form class="hstack" id="rp-f"><label class="f" for="rp-by">Group by<select class="t" id="rp-by" style="width:auto"><option value="region">Region</option><option value="pop">PoP</option><option value="olt">OLT</option><option value="plan">Plan</option></select></label>
     <label class="f" for="rp-h">Period<select class="t" id="rp-h" style="width:auto"><option value="1">Last hour</option><option value="6">6 hours</option><option value="24" selected>24 hours</option><option value="168">7 days</option></select></label>
     <span class="sp"></span><a class="btn quiet" id="rp-csv" href="#">Download CSV</a></form>
     <p class="sub" style="margin-top:12px">TRAI's 2024 wireline benchmarks are latency below 50 ms and jitter below 40 ms. The gateway measures the delay it can control (added under load, at the access link), so these columns are a proxy, not the regulator's end-to-end test.</p>
-    <div class="tablewrap"><table><thead><tr><th>Group</th><th class="n">Homes</th><th class="n">Samples</th><th class="n">Delay added p95, mean</th><th class="n">Below 50 ms</th><th class="n">Jitter below 40 ms</th><th class="n">Grade C or worse</th><th class="n">Plan used at peak</th></tr></thead><tbody id="rp-b"></tbody></table></div></section>`;
+    <div class="tablewrap"><table><thead><tr><th>Group</th><th class="n">Homes</th><th class="n">Samples</th><th class="n">Delay added p95, mean</th><th class="n">Below 50 ms</th><th class="n">Jitter below 40 ms</th><th class="n">Grade C or worse</th><th class="n">Plan used at peak</th></tr></thead><tbody id="rp-b"></tbody></table></div></section>
+  <section class="panel"><h2>Line speeds for a shaper at your edge</h2><p class="sub" style="max-width:85ch">Homes whose line carries less than their plan, with the speed their router measured in the last day, as commands for LibreQoS (the circuit id is the account number). A shaper at the edge keeps delay low only when it knows the line's real speed.</p>
+    <a class="btn" href="/v1/export/libreqos">Download the commands</a></section>`;
   const load = async () => {
     const by = $("rp-by").value, h = $("rp-h").value;
     $("rp-csv").href = `/v1/reports/qoe?by=${by}&hours=${h}&format=csv`;

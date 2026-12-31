@@ -6,6 +6,8 @@ import hashlib
 import json
 import math
 import os
+import random
+import shlex
 import threading
 import time
 import urllib.request
@@ -34,14 +36,15 @@ ALERT_TEXT = {
 }
 SEVERITY = {"qoe_poor": "minor", "capacity_shortfall": "major", "blind": "minor", "engine_down": "major",
             "watchdog_trip": "major", "apply_failures": "minor", "drift": "info", "cpu_high": "minor",
-            "capture_drops": "minor", "lease_degraded": "minor", "offline": "major"}
-OPEN_AFTER = {"qoe_poor": 4, "capacity_shortfall": 4, "blind": 2, "cpu_high": 4, "lease_degraded": 4}
+            "capture_drops": "minor", "lease_degraded": "minor", "offline": "major", "router_health": "minor"}
+OPEN_AFTER = {"router_health": 2, "qoe_poor": 4, "capacity_shortfall": 4, "blind": 2, "cpu_high": 4, "lease_degraded": 4}
 CLOSE_AFTER = 4
 NETWORK_RULES = ("capacity_shortfall", "qoe_poor", "offline")
 CONSUMER_VERDICT = {
     "network": "We found a problem in our network in your area. Engineers are working on it; you don't need to restart your router.",
     "home-line": "Your line is not delivering your plan's speed. We'll check it remotely and call you if a technician needs to visit.",
     "gateway-software": "Your router's smart sharing had a problem and has been restarted safely. We're watching it.",
+    "router-care": "Your router found a problem that needs a hand at home. The Account page of this app says what to do.",
     "upstream-or-usage": "Your connection gets congested at busy times. We're looking into it and will update you here.",
     "in-home-wifi-or-device": "Your internet connection is working well right now. If one device or room is slow, it may be Wi-Fi "
                               "coverage; our team will call you to help.",
@@ -120,6 +123,7 @@ class Controller:
                           (jdump([{"keyid": release.keyid(self.key.pub), "sig": m["signature"]}]), m["id"]))
         self.nonces = S.NonceCache()
         self.cv = threading.Condition()
+        self.sw_seen: dict[int, str] = {}
         self.cmd_events: dict[int, threading.Event] = {}
         self.seen: dict = {}
         self.streaks: dict[tuple, int] = {}
@@ -193,6 +197,7 @@ class Controller:
                 for e in r.get("events", []):
                     self.event(g["id"], e["kind"], e["level"], e["msg"], e["t"])
                 self.evaluate(g, r)
+                self._software_result(g, r.get("software"))
             with self.lock:
                 self.ingest_count += len(recs)
         st = body.get("state", {})
@@ -212,7 +217,8 @@ class Controller:
         level = "standard" if consent.get("quality_improvement") else "basic"
         return {"commands": cmds, "interval": self.interval(), "level": level}
 
-    SIGNED_KINDS = {"apply_config": "config", "install_model": "model"}
+    SIGNED_KINDS = {"apply_config": "config", "install_model": "model", "install_software": "software", "rollback_software": "care",
+                    "restart": "care", "reboot": "care"}
 
     def next_release_seq(self) -> int:
         with self.lock:
@@ -256,11 +262,11 @@ class Controller:
             res = r.get("result", {})
             self.db.x("UPDATE commands SET status=?, done=?, result=? WHERE id=?",
                       ("done" if res.get("ok") else "failed", now(), jdump(res), c["id"]))
-            if c["kind"] in ("apply_config", "install_model", "rollback_model", "set_level"):
+            if c["kind"] in ("apply_config", "install_model", "rollback_model", "set_level", "install_software", "rollback_software", "restart", "reboot"):
                 self.event(g["id"], "command", "info" if res.get("ok") else "warn",
                            f"{c['kind']} {'applied' if res.get('ok') else 'FAILED'}"
                            + (f": {res.get('error')}" if res.get("error") else ""))
-            if c["rollout_id"]:
+            if c["rollout_id"] and not (res.get("ok") and res.get("trial")):      # a trial's outcome comes later, by itself
                 self.db.x("UPDATE rollout_members SET status=? WHERE rollout_id=? AND gw=?",
                           ("ok" if res.get("ok") else "failed", c["rollout_id"], g["id"]))
             if c["kind"] == "line_test" and res.get("ok"):
@@ -375,6 +381,8 @@ class Controller:
         checks["cpu_high"] = ((r.get("cpu") or 0) > 70, ALERT_TEXT["cpu_high"].format(cpu=r.get("cpu")))
         checks["lease_degraded"] = (any(i.get("assurance") in ("degraded", "infeasible") for i in r.get("intents", [])),
                                     ALERT_TEXT["lease_degraded"])
+        need = (r.get("health") or {}).get("advice") or []            # what the router could not repair by itself
+        checks["router_health"] = (bool(need), "; ".join(map(str, need))[:300])
         for rule, (active, text) in checks.items():
             s = self._streak(gid, rule, active)
             if active and s >= OPEN_AFTER.get(rule, 1):
@@ -479,6 +487,38 @@ class Controller:
         self.audit(by, "staff" if by != "system" else "system", "incident_notified", inc["scope"], {"id": iid, "subscribers": len(subs)})
         return len(subs)
 
+    # ================================================================== software
+    def add_software(self, version: str, blob: bytes, note: str, by: str) -> dict:
+        """A signed IntentQoS version routers can be told to try. (Release signatures as for models.)"""
+        if self.db.one("SELECT id FROM software WHERE version=?", (version,)):
+            raise ValueError("this version is already here")
+        d = os.path.join(self.cfg["data_dir"], "software")
+        os.makedirs(d, exist_ok=True)
+        path = os.path.join(d, f"intentqos-{hashlib.sha256(version.encode()).hexdigest()[:12]}.tar.gz")
+        with open(path, "wb") as f:
+            f.write(blob)
+        sha = hashlib.sha256(blob).hexdigest()
+        self.db.x("INSERT INTO software (version, sha256, size, path, metrics, signature, created, note) VALUES (?,?,?,?,'{}',?,?,?)",
+                  (version, sha, len(blob), path, jdump(self.key.targets_sigs({"version": version, "sha256": sha, "size": len(blob)})), now(), note))
+        self.audit(by, "staff", "software_added", version, {"size": len(blob)})
+        return {"version": version, "sha256": sha, "size": len(blob)}
+
+    def _software_result(self, g: dict, sw: dict | None) -> None:
+        """What became of a trial, reported by the router after its restart. One that took itself back counts as a
+        failure in the staged update, which then stops and goes back everywhere."""
+        if not sw or sw.get("result") not in ("installed", "taken back"):
+            return
+        key = f"{sw.get('version')}|{sw.get('t')}"
+        if self.sw_seen.get(g["id"]) == key:
+            return
+        self.sw_seen[g["id"]] = key
+        good = sw["result"] == "installed"
+        ro = self.db.one("SELECT m.rollout_id FROM rollout_members m JOIN rollouts r ON r.id=m.rollout_id WHERE m.gw=? AND r.kind='software' "
+                         "AND r.target=? ORDER BY r.id DESC LIMIT 1", (g["id"], str(sw.get("version"))))
+        if ro:
+            self.db.x("UPDATE rollout_members SET status=? WHERE rollout_id=? AND gw=?", ("ok" if good else "failed", ro["rollout_id"], g["id"]))
+        self.event(g["id"], "software", "info" if good else "warn", f"software {sw.get('version')} {sw['result']}" + (f": {sw['why']}" if sw.get("why") else ""))
+
     # ================================================================== rollouts
     def _bucket(self, serial: str, rid: int) -> float:
         return int(hashlib.sha256(f"{rid}:{serial}".encode()).hexdigest()[:8], 16) / 0xFFFFFFFF * 100
@@ -489,6 +529,8 @@ class Controller:
             raise ValueError("no such profile")
         if kind == "model" and not self.db.one("SELECT id FROM models WHERE version=?", (target,)):
             raise ValueError("no such model")
+        if kind == "software" and not self.db.one("SELECT id FROM software WHERE version=?", (target,)):
+            raise ValueError("no such software version")
         if self.db.one("SELECT id FROM rollouts WHERE status IN ('running','paused')"):
             raise ValueError("another rollout is running; finish or halt it first")
         gr = {"max_p95_increase_ms": 5.0, "max_p95_increase_rel": 0.2, "p_value": 0.05, "max_failure_rate": 0.05,
@@ -506,7 +548,7 @@ class Controller:
         pct = stages[stage]["pct"]
         prev = jload(r["previous"], {})
         have = {m["gw"] for m in self.db.q("SELECT gw FROM rollout_members WHERE rollout_id=?", (rid,))}
-        for g in self.db.q("SELECT id, serial, profile_id, model_version FROM gateways WHERE device_id IS NOT NULL"):
+        for g in self.db.q("SELECT id, serial, profile_id, model_version, engine_version FROM gateways WHERE device_id IS NOT NULL"):
             if g["id"] in have or self._bucket(g["serial"], rid) >= pct:
                 continue
             self.db.x("INSERT INTO rollout_members (rollout_id, gw, stage, assigned, status) VALUES (?,?,?,?,?)",
@@ -516,9 +558,10 @@ class Controller:
                 self.db.x("UPDATE gateways SET profile_id=? WHERE id=?", (int(r["target"]), g["id"]))
                 self.push_config(g["id"], f"rollout {r['name']}", rid)
             else:
-                prev[str(g["id"])] = g["model_version"]
-                m = self.db.one("SELECT * FROM models WHERE version=?", (r["target"],))
-                self.enqueue(g["id"], "install_model", {"body": {"version": m["version"], "sha256": m["sha256"],
+                sw = r["kind"] == "software"
+                prev[str(g["id"])] = g["engine_version"] if sw else g["model_version"]
+                m = self.db.one(f"SELECT * FROM {'software' if sw else 'models'} WHERE version=?", (r["target"],))  # nosec B608 -- one of two table names
+                self.enqueue(g["id"], "install_software" if sw else "install_model", {"body": {"version": m["version"], "sha256": m["sha256"],
                                                                  "size": m["size"], "targets_sigs": model_sigs(m)},
                                                         "by": f"rollout {r['name']}"}, f"rollout {r['name']}", rid)
         self.db.x("UPDATE rollouts SET previous=?, stage=?, stage_started=? WHERE id=?", (jdump(prev), stage, now(), rid))
@@ -555,6 +598,36 @@ class Controller:
                 "fail": n_fail, "members": len(members), "breach": breach,
                 "acked": sum(1 for m in members.values() if m["status"] in ("ok", "failed"))}
 
+    def impact(self, rid: int, days: float = 7.0) -> dict:
+        """Did this rollout help? Its homes against the ones most like them that did not get it (impact.py)."""
+        from .impact import study
+        # (the first hour is not counted: an update restarts the engine)
+        on = {m["gw"]: m["assigned"] + 3600 for m in self.db.q("SELECT gw, assigned FROM rollout_members WHERE rollout_id=? AND status='ok'", (rid,))}
+        got = {m["gw"] for m in self.db.q("SELECT gw FROM rollout_members WHERE rollout_id=?", (rid,))}
+        others = [g["id"] for g in self.db.q("SELECT id FROM gateways WHERE device_id IS NOT NULL") if g["id"] not in got]
+        others = random.Random(rid).sample(others, min(len(others), 3000))
+        rows = []
+        if on:
+            t0, t1, keep = min(on.values()) - days * 86400, max(on.values()) + days * 86400, set(on) | set(others)
+            rows = [r for r in self.db.q("SELECT gw, CAST(t / 3600 AS INTEGER) * 3600 AS t, AVG(p95_add_d) AS p95_add_d, AVG(ach_d) AS ach_d, "
+                                         "AVG(plan_d) AS plan_d, AVG(grade IN ('D','F')) AS bad FROM rollup5 WHERE t >= ? AND t < ? "
+                                         "GROUP BY gw, CAST(t / 3600 AS INTEGER)", (t0, t1)) if r["gw"] in keep]
+        return study(rows, on, days)
+
+    def libreqos(self) -> str:
+        """Homes whose line carries less than their plan, as speed overrides for LibreQoS: a shaper at the provider's edge
+        can only keep a home's delay low if it knows the real speed of its line, and the router at home measures it."""
+        out = ["#!/bin/sh", f"# measured line speeds from IntentQoS, {time.strftime('%Y-%m-%d %H:%M')}; the circuit id is the account number"]
+        for r in self.db.q("SELECT s.account, l.rec FROM latest l JOIN gateways g ON g.id=l.gw JOIN subscribers s ON s.id=g.subscriber_id WHERE l.t >= ? "
+                           "ORDER BY s.account", (now() - 86400,)):
+            rec = jload(r["rec"], {})
+            line, plan = rec.get("line") or {}, rec.get("plan") or {}
+            if all(line.get(k) and plan.get(k) for k in "du") and any(line[k] < 0.95 * plan[k] for k in "du"):
+                dn, up = (max(1, round(min(line[k], plan[k]) / 1000)) for k in "du")
+                out.append(f"/opt/libreqos/src/bin/lqos_overrides adjustments add-circuit-speed --circuit-id {shlex.quote(r['account'])} "
+                           f"--max-download-bandwidth {dn} --max-upload-bandwidth {up}")
+        return "\n".join(out) + "\n"
+
     def rollout_tick(self) -> None:
         for r in self.db.q("SELECT * FROM rollouts WHERE status='running'"):
             stages = jload(r["stages"], [])
@@ -589,6 +662,8 @@ class Controller:
             if r["kind"] == "profile":
                 self.db.x("UPDATE gateways SET profile_id=? WHERE id=?", (prev.get(str(gid)), gid))
                 self.push_config(gid, f"rollback of {r['name']}", rid)
+            elif r["kind"] == "software":
+                self.enqueue(gid, "rollback_software", {"body": {"do": "rollback_software"}}, f"rollback of {r['name']}", rid)
             else:
                 self.enqueue(gid, "rollback_model", {"version": prev.get(str(gid))}, f"rollback of {r['name']}", rid)
             n += 1
@@ -631,10 +706,11 @@ class Controller:
         r = self.cfg.get("retention", {})
         t = now()
         self.db.x("DELETE FROM telemetry WHERE t < ?", (t - r.get("raw_hours", 48) * 3600,))
+        self.db.x("DELETE FROM telemetry WHERE rowid <= (SELECT MAX(rowid) FROM telemetry) - ?", (r.get("raw_rows", 400_000),))      # (about 0.8 GB)
         self.db.x("DELETE FROM rollup5 WHERE t < ?", (t - r.get("rollup_days", 90) * 86400,))
         self.db.x("DELETE FROM events WHERE t < ?", (t - r.get("events_days", 90) * 86400,))
         self.db.x("DELETE FROM sessions WHERE expires < ?", (t,))
-        self.agg.prune(r.get("agg_days", 7) * 86400)
+        self.agg.prune(r.get("agg_days", 7) * 86400, r.get("agg_rows", 400_000))
 
     def fleet_summary(self) -> dict:
         t = now()
@@ -711,7 +787,7 @@ class Controller:
         if q:
             where.append("(s.account LIKE ? OR s.name LIKE ? OR s.phone LIKE ? OR g.serial LIKE ? OR s.olt LIKE ? OR s.area LIKE ?)")
             args += [f"%{q}%"] * 6
-        rows = self.db.q("SELECT g.id, g.serial, g.online, g.simulated, g.last_seen, g.config_version, g.desired_config_version, "
+        rows = self.db.q("SELECT g.id, g.serial, g.online, g.simulated, g.last_seen, g.config_version, g.desired_config_version, "  # nosec B608 -- column names and placeholders only, values are bound
                          "g.model_version, g.level, s.id sub_id, s.account, s.name, s.phone, s.region, s.olt, s.area, p.code plan, "
                          "p.down_mbit, l.rec FROM gateways g LEFT JOIN subscribers s ON s.id=g.subscriber_id LEFT JOIN plans p "
                          "ON p.id=s.plan_id LEFT JOIN latest l ON l.gw=g.id WHERE " + " AND ".join(where) + " ORDER BY s.account LIMIT ?",
@@ -788,6 +864,11 @@ class Controller:
             ev.append(f"Last report {round((now() - (g['last_seen'] or now())) / 60)} min ago")
             actions = ["Ask the customer to check the router's power and fibre lights", "Check the ONT/port status",
                        "Book a technician if it stays offline"]
+        elif (rec.get("health") or {}).get("advice"):
+            need = rec["health"]["advice"]                          # what the router found and cannot repair by itself
+            verdict, where = f"The router needs a person: {need[0].split(': ')[0]}.", "router-care"
+            ev += need[1:]
+            actions = [need[0].split(": ", 1)[-1], "Read the router's log", "Restart the service concerned, then look again"]
         elif rec.get("engine_down") or "engine_down" in alerts:
             verdict, where = "The QoS engine is not running; the watchdog keeps the gateway in its safe state.", "gateway-software"
             actions = ["Restart the QoS service remotely", "Check the gateway's last events", "Escalate to tier 2 if it recurs"]
@@ -807,7 +888,10 @@ class Controller:
             ev.append(f"Grade {rec.get('grade', '–')}, delay added under load p95 {rec.get('p95_add_d', '–')} ms, "
                       f"shaping at {round((rec.get('rate_d') or 0) / 1000)} of {round(plan / 1000)} Mbit/s plan")
             actions = ["Ask which device and which room", "Suggest prioritising the device for calls or games",
-                       "The gateway cannot see Wi-Fi airtime: use the Wi-Fi tools for coverage"]
+                       "Open the live console: its Wi-Fi page shows signal and air time of every device"]
+        line = (rec.get("line") or {}).get("d")
+        if line and plan and line < 0.95 * plan:
+            ev.append(f"The router measured {line / 1000:.0f} of {plan / 1000:.0f} Mbit/s on this line")
         for k in ("blind", "drift", "lease_degraded", "cpu_high", "watchdog_trip", "apply_failures"):
             if k in alerts:
                 ev.append(alerts[k]["detail"])
@@ -844,9 +928,9 @@ class Controller:
         wifi = (xp.get("bottlenecks") or {}).get("wifi", 0)
         lan = xp.get("lan_rtt_p99_max")
         if g is not None:
-            ev.append(f"Internet path floor G {g} ms" + (f" (OLT peers median {pg} ms)" if pg is not None else ""))
+            ev.append(f"Internet path floor G {g} ms" + (f" (OLT peers median {pg:.1f} ms)" if pg is not None else ""))
         if v99 is not None:
-            ev.append(f"Queueing above the floor V p99 {v99} ms" + (f" (OLT peers median {pv} ms)" if pv is not None else ""))
+            ev.append(f"Queueing above the floor V p99 {v99} ms" + (f" (OLT peers median {pv:.1f} ms)" if pv is not None else ""))
         if lan is not None:
             ev.append(f"Slowest in-home round trip p99 {lan} ms; {wifi} device(s) limited by Wi-Fi")
         busy_peers = sum(1 for p in peers if (p.get("v99") or 0) > 30)
@@ -968,7 +1052,7 @@ class Controller:
                 req = urllib.request.Request(hk["url"], data=body, method="POST",
                                              headers={"Content-Type": "application/json", "X-IQ-Webhook-Signature": sig})
                 try:
-                    with urllib.request.urlopen(req, timeout=5) as r:
+                    with urllib.request.urlopen(req, timeout=5) as r:  # nosec B310 -- http(s) addresses set by the operator
                         st = str(r.status)
                 except Exception as e:  # noqa: BLE001
                     st = f"error: {e}"[:120]

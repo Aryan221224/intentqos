@@ -4,11 +4,11 @@ from __future__ import annotations
 import hashlib
 import hmac
 import os
-import threading
 import time
 
 from intentqos import ed25519, release
-from intentqos.agent import canonical, sign_request
+from intentqos.agent import canonical
+from intentqos.apiauth import NonceCache, sign_request
 
 ROLES = {
     # role: what the role may do (checked in server.py)
@@ -42,25 +42,6 @@ def token(n: int = 24) -> str:
 
 def h(s: str) -> str:
     return hashlib.sha256(s.encode()).hexdigest()
-
-
-class NonceCache:
-    """Rejects a (device, nonce) seen within the signature validity window: no request replay."""
-
-    def __init__(self, window_s: int = 300):
-        self.window = window_s
-        self.seen: dict[str, float] = {}
-        self.lock = threading.Lock()
-
-    def check(self, key: str) -> bool:
-        now = time.time()
-        with self.lock:
-            if len(self.seen) > 200_000:
-                self.seen = {k: t for k, t in self.seen.items() if now - t < self.window}
-            if key in self.seen and now - self.seen[key] < self.window:
-                return False
-            self.seen[key] = now
-            return True
 
 
 def verify_agent(secret_hex: str, method: str, path: str, body: bytes, ts: str, nonce: str, sig: str,

@@ -17,7 +17,6 @@ Scenario control (localhost only):  POST http://127.0.0.1:8095/scenario
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 import os
@@ -35,7 +34,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from controller.server import load_config  # noqa: E402
 from intentqos.agent import canonical, sign_request  # noqa: E402
-from intentqos import privagg  # noqa: E402
+from intentqos import __version__, privagg  # noqa: E402
 
 DEV_SETS = {
     "light": [("Phone", "phone"), ("Phone", "phone"), ("TV", "tv")],
@@ -61,11 +60,13 @@ class Home:
         self.config_version = 0
         self.model = "2026.10.01"
         self.prev_model = None
+        self.engine, self.prev_engine, self.software = __version__, None, None
         self.level = "standard"
         self.results: list = []
         self.next_t = time.time() + self.rnd.uniform(0, 15)
         self.devs = [dict(name=n, type=t, ip=f"192.168.1.{10 + i}") for i, (n, t) in enumerate(DEV_SETS[spec["household"]])]
         self.base_add = self.rnd.uniform(0.5, 4.0)
+        self.repairs = self.rnd.choice([0, 0, 0, 0, 1, 2])
         self.events: list = []
 
 
@@ -89,6 +90,7 @@ class Fleet:
                 h.dev_id, h.secret = st.get("dev_id"), st.get("secret")
                 h.model, h.prev_model = st.get("model", h.model), st.get("prev_model")
                 h.config_version = st.get("config_version", 0)
+                h.engine = st.get("engine", h.engine)
         self._saved = 0.0
         self.scen: list[dict] = []
         self.lock = threading.Lock()
@@ -105,12 +107,12 @@ class Fleet:
             hd.update({"X-IQ-Device": h.dev_id, "X-IQ-Time": ts, "X-IQ-Nonce": nonce,
                        "X-IQ-Signature": sign_request(bytes.fromhex(h.secret), "POST", path, data, ts, nonce)})
         req = urllib.request.Request(self.url + path, data=data, headers=hd, method="POST")
-        with urllib.request.urlopen(req, timeout=15, context=self.ctx) as r:
+        with urllib.request.urlopen(req, timeout=15, context=self.ctx) as r:  # nosec B310 -- http(s) addresses set by the operator
             return json.loads(r.read())
 
     def enroll(self, h: Home) -> None:
         r = self._post(None, "/v1/agent/enroll", {"serial": h.s["serial"], "claim_code": h.s["claim"], "hw_model": "SIM-ONT",
-                                                  "arch": "simulated", "agent_version": "1.0.0", "engine": {"intentqos": "1.0.0"}},
+                                                  "arch": "simulated", "agent_version": __version__, "engine": {"intentqos": h.engine}},
                        signed=False)
         h.dev_id, h.secret = r["device_id"], r["secret"]
 
@@ -141,12 +143,13 @@ class Fleet:
         p95 = h.base_add + r.expovariate(1 / 2.5) * (1 + 2 * load)
         if cap < plan_d * 0.6:
             p95 += r.uniform(25, 90) if cong else r.uniform(10, 40)
-        if h.model.endswith("-exp"):
+        if h.model.endswith("-exp") or h.engine.endswith("-exp"):
             p95 += r.uniform(15, 45)
         grade = "A+" if p95 < 5 else "A" if p95 < 30 else "B" if p95 < 60 else "C" if p95 < 200 else "D"
         state = "bloat" if (cap < plan_d * 0.6 and r.random() < 0.4) else ("high" if busy else "low")
-        tin = {"voice": round(r.uniform(50, 300)), "video": round(ach * r.uniform(0, 0.15)),
-               "besteffort": round(ach * r.uniform(0.2, 0.6))}
+        tv = r.uniform(0.3, 0.6) if h.s["household"] in ("family", "streamer") and load > 0.3 else 0.0
+        tin = {"voice": round(r.uniform(50, 300)), "video": round(ach * r.uniform(0, 0.15)), "stream": round(ach * tv), "intent": 0, "l4s": 0,
+               "besteffort": round(ach * r.uniform(0.1, 0.25))}
         tin["bulk"] = max(0, round(ach - sum(tin.values())))
         rec = {"t": round(t, 1), "n": 30, "grade": grade, "p95_add_d": round(p95, 1), "p95_add_u": round(h.base_add * r.uniform(0.5, 2), 1),
                "add_d": round(p95 * 0.5, 2), "add_u": round(h.base_add * 0.4, 2), "add_d_max": round(p95 * 1.6, 1),
@@ -157,11 +160,15 @@ class Fleet:
                "flows": int(5 + load * 30 * r.uniform(0.5, 1.5)), "devices": max(1, int(len(h.devs) * load + 0.5)),
                "leases": 1 if (h.s["household"] == "wfh" and 0.3 < load and r.random() < 0.3) else 0, "tin_d": tin,
                "est": {"d": state, "u": "low", "blind": False, "enabled": True}, "plan": {"d": plan_d, "u": plan_u},
+               "line": {"d": round(cap), "u": plan_u} if cap < plan_d else {},       # (a slower line than the plan shows in its queue)
+               "software": h.software,
+               "health": {"state": "bad" if h.s.get("sick") else "ok", "attention": [], "repairs": h.repairs, "last": "name lookups do not answer" if h.repairs else None,
+                          "advice": [h.s["sick"]] if h.s.get("sick") else []},
                "safety": {"rollbacks": 0, "fail": 0, "shield": 0, "changes": int(r.uniform(0, 12))},
                "paused": False, "cap": {"drops": 0, "backend": "native helper"}, "cpu": round(r.uniform(1.5, 6) * (1 + load), 1),
                "rss": round(r.uniform(22, 30), 1),
                "classifier": {"mode": "ml", "abstain": 0, "ml": 0, "drift": 0},
-               "versions": {"engine": "1.0.0", "agent": "1.0.0", "config": h.config_version, "model": h.model},
+               "versions": {"engine": h.engine, "agent": __version__, "config": h.config_version, "model": h.model},
                "level": h.level, "simulated": True, "events": h.events[-5:]}
         h.events = []
         # simulated passive ΔQ: the path floor is the home's base delay; congestion at the OLT adds V on most
@@ -213,6 +220,17 @@ class Fleet:
         if k == "rollback_model":
             h.model = a.get("version") or h.prev_model or "2026.10.01"
             return {"ok": True, "version": h.model}
+        if k in ("install_software", "rollback_software"):
+            h.engine, h.prev_engine = (a["version"], h.engine) if k == "install_software" else (h.prev_engine or __version__, None)
+            h.software = {"version": h.engine, "result": "installed", "t": round(time.time())}
+            h.events.append({"t": time.time(), "kind": "engine", "level": "info", "msg": f"IntentQoS {h.engine} started"})
+            return {"ok": True, "version": h.engine}
+        if k in ("restart", "reboot"):
+            a = a.get("body") or a
+            h.events.append({"t": time.time(), "kind": "health", "level": "info", "msg": f"the provider restarted {a.get('service') or 'the router'}"})
+            return {"ok": True, "restarted": a.get("service")} if k == "restart" else {"ok": True, "rebooting": True}
+        if k == "logs":
+            return {"ok": True, "lines": ["(simulated home: nothing here comes from a real router)"]}
         if k == "set_level":
             h.level = a.get("level", h.level)
             return {"ok": True, "level": h.level}
@@ -240,7 +258,7 @@ class Fleet:
                 h.next_t = t + 15
                 return
             body = {"records": [self.record(h, t)], "results": h.results, "buffered": 0, "dropped": 0,
-                    "state": {"config_version": h.config_version, "model_version": h.model, "level": h.level, "agent": "1.0.0"}}
+                    "state": {"config_version": h.config_version, "model_version": h.model, "level": h.level, "agent": __version__}}
             h.results = []
             resp = self._post(h, "/v1/agent/sync", body)
             for c in resp.get("commands", []):
@@ -265,7 +283,7 @@ class Fleet:
 
     def save(self) -> None:
         doc = {h.s["serial"]: {"dev_id": h.dev_id, "secret": h.secret, "model": h.model, "prev_model": h.prev_model,
-                               "config_version": h.config_version} for h in self.homes if h.dev_id}
+                               "config_version": h.config_version, "engine": h.engine} for h in self.homes if h.dev_id}
         tmp = self.state_path + ".tmp"
         fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)     # holds device secrets
         with os.fdopen(fd, "w") as f:
