@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 954.47 287.52" width="954.47" height="287.52" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="What three weeks changed">
+<rect width="954.47" height="287.52" fill="#FFFFFF"/>
+<path d="M262 28.2L262 253.2" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="262" y="21.75" font-size="10" fill="#556579" text-anchor="middle">0</text>
+<path d="M382 28.2L382 253.2" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="382" y="21.75" font-size="10" fill="#556579" text-anchor="middle">25</text>
+<path d="M502 28.2L502 253.2" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="502" y="21.75" font-size="10" fill="#556579" text-anchor="middle">50</text>
+<path d="M622 28.2L622 253.2" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="622" y="21.75" font-size="10" fill="#556579" text-anchor="middle">75</text>
+<path d="M742 28.2L742 253.2" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="742" y="21.75" font-size="10" fill="#556579" text-anchor="middle">100 %</text>
+<text x="252" y="44.11" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Line falls: until the call is good</text>
+<rect x="262" y="32.2" width="4.51" height="16" rx="2.26" fill="#1B64BE"/>
+<text x="756" y="44.11" font-size="11" font-weight="500" fill="#556579">never</text>
+<path d="M854 40.2L866.93 40.2" fill="none" stroke="#9AA6B4" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M872 40.2L864.76 43.44L864.76 36.96Z" fill="#9AA6B4"/>
+<text x="882" y="44.11" font-size="11" font-weight="700" fill="#1E293B">0.3 s</text>
+<text x="252" y="69.11" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">What you hear after it</text>
+<rect x="262" y="57.2" width="8.05" height="16" rx="4" fill="#1B64BE"/>
+<text x="756" y="69.11" font-size="11" font-weight="500" fill="#556579">1,259 ms</text>
+<path d="M854 65.2L866.93 65.2" fill="none" stroke="#9AA6B4" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M872 65.2L864.76 68.44L864.76 61.96Z" fill="#9AA6B4"/>
+<text x="882" y="69.11" font-size="11" font-weight="700" fill="#1E293B">21 ms</text>
+<text x="252" y="94.11" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">TV stands still</text>
+<rect x="262" y="82.2" width="2" height="16" rx="1" fill="#1B64BE"/>
+<text x="756" y="94.11" font-size="11" font-weight="500" fill="#556579">14.9 s</text>
+<path d="M854 90.2L866.93 90.2" fill="none" stroke="#9AA6B4" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M872 90.2L864.76 93.44L864.76 86.96Z" fill="#9AA6B4"/>
+<text x="882" y="94.11" font-size="11" font-weight="700" fill="#1E293B">0 s</text>
+<text x="252" y="119.11" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Instructions a second at rest</text>
+<rect x="262" y="107.2" width="137.46" height="16" rx="4" fill="#1B64BE"/>
+<text x="756" y="119.11" font-size="11" font-weight="500" fill="#556579">65 million</text>
+<path d="M854 115.2L866.93 115.2" fill="none" stroke="#9AA6B4" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M872 115.2L864.76 118.44L864.76 111.96Z" fill="#9AA6B4"/>
+<text x="882" y="119.11" font-size="11" font-weight="700" fill="#1E293B">18.5 million</text>
+<text x="252" y="144.1" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Quiet, slow line: call</text>
+<rect x="262" y="132.2" width="207.79" height="16" rx="4" fill="#1B64BE"/>
+<text x="756" y="144.1" font-size="11" font-weight="500" fill="#556579">23 ms</text>
+<path d="M854 140.2L866.93 140.2" fill="none" stroke="#9AA6B4" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M872 140.2L864.76 143.44L864.76 136.96Z" fill="#9AA6B4"/>
+<text x="882" y="144.1" font-size="11" font-weight="700" fill="#1E293B">10 ms</text>
+<text x="252" y="169.1" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Line comes back: download</text>
+<rect x="262" y="157.2" width="348.63" height="16" rx="4" fill="#1B64BE"/>
+<text x="756" y="169.1" font-size="11" font-weight="500" fill="#556579">9.5 s</text>
+<path d="M854 165.2L866.93 165.2" fill="none" stroke="#9AA6B4" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M872 165.2L864.76 168.44L864.76 161.96Z" fill="#9AA6B4"/>
+<text x="882" y="169.1" font-size="11" font-weight="700" fill="#1E293B">6.9 s</text>
+<text x="252" y="194.1" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Everybody at once: a slow page</text>
+<rect x="262" y="182.2" width="406.67" height="16" rx="4" fill="#1B64BE"/>
+<text x="756" y="194.1" font-size="11" font-weight="500" fill="#556579">144 ms</text>
+<path d="M854 190.2L866.93 190.2" fill="none" stroke="#9AA6B4" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M872 190.2L864.76 193.44L864.76 186.96Z" fill="#9AA6B4"/>
+<text x="882" y="194.1" font-size="11" font-weight="700" fill="#1E293B">122 ms</text>
+<text x="252" y="219.1" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Instructions per packet</text>
+<rect x="262" y="207.2" width="423.75" height="16" rx="4" fill="#1B64BE"/>
+<text x="756" y="219.1" font-size="11" font-weight="500" fill="#556579">25,600</text>
+<path d="M854 215.2L866.93 215.2" fill="none" stroke="#9AA6B4" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M872 215.2L864.76 218.44L864.76 211.96Z" fill="#9AA6B4"/>
+<text x="882" y="219.1" font-size="11" font-weight="700" fill="#1E293B">22,600</text>
+<text x="252" y="244.1" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Everybody at once: call</text>
+<rect x="262" y="232.2" width="425.45" height="16" rx="4" fill="#1B64BE"/>
+<text x="756" y="244.1" font-size="11" font-weight="500" fill="#556579">13.2 ms</text>
+<path d="M854 240.2L866.93 240.2" fill="none" stroke="#9AA6B4" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M872 240.2L864.76 243.44L864.76 236.96Z" fill="#9AA6B4"/>
+<text x="882" y="244.1" font-size="11" font-weight="700" fill="#1E293B">11.7 ms</text>
+<text x="12" y="272.82" font-size="10.2" fill="#556579">Not everything is lower: on a restless line the others now hear the call after 124 ms instead of 79, because the download gets 66 % of the line instead of 39.</text>
+</svg>

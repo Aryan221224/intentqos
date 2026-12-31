@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1070.17 395.05" width="1070.17" height="395.05" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="The same evening, twice">
+<rect width="1070.17" height="395.05" fill="#FFFFFF"/>
+<rect x="232" y="12.6" width="360" height="34" rx="9" fill="#FCE9E7"/>
+<text x="412" y="34.39" font-size="13.5" font-weight="700" fill="#5E1710" text-anchor="middle">The provider's router alone</text>
+<rect x="616" y="12.6" width="360" height="34" rx="9" fill="#DDF0DE"/>
+<text x="796" y="34.39" font-size="13.5" font-weight="700" fill="#173F19" text-anchor="middle">With IntentQoS 2.1</text>
+<g transform="translate(12 74.6) scale(1.4167)" fill="none" stroke="#0B2A4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14v10.5h-14z"/><path d="M2 19h20l-1.6 -4h-16.8z"/></g>
+<text x="62" y="88.57" font-size="14" font-weight="700" fill="#1E293B">The call</text>
+<text x="62" y="105.5" font-size="11" fill="#556579">delay</text>
+<rect x="232" y="58.6" width="360" height="68" rx="9" fill="#FFF7F6"/>
+<text x="350" y="102.18" font-size="27" font-weight="700" fill="#C0392B" text-anchor="middle">258 ms</text>
+<text x="432" y="97.79" font-size="11.8" font-weight="500" fill="#1E293B">people talk over each other</text>
+<rect x="616" y="58.6" width="360" height="68" rx="9" fill="#F5FBF5"/>
+<text x="734" y="102.18" font-size="27" font-weight="700" fill="#2E7D32" text-anchor="middle">12 ms</text>
+<text x="816" y="97.79" font-size="11.8" font-weight="500" fill="#1E293B">like in one room</text>
+<g transform="translate(12 152.6) scale(1.4167)" fill="none" stroke="#0B2A4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 1 0 18a9 9 0 0 1 0 -18z"/><path d="M3 12h18"/><path d="M12 3c3 3 3.800 6 3.800 9s-.8 6 -3.800 9c-3 -3 -3.800 -6 -3.800 -9s.8 -6 3.800 -9z"/></g>
+<text x="62" y="166.57" font-size="14" font-weight="700" fill="#1E293B">A web page</text>
+<text x="62" y="183.5" font-size="11" fill="#556579">a slow one</text>
+<rect x="232" y="136.6" width="360" height="68" rx="9" fill="#FFF7F6"/>
+<text x="350" y="180.19" font-size="27" font-weight="700" fill="#C0392B" text-anchor="middle">2.3 s</text>
+<text x="432" y="175.79" font-size="11.8" font-weight="500" fill="#1E293B">one waits and taps again</text>
+<rect x="616" y="136.6" width="360" height="68" rx="9" fill="#F5FBF5"/>
+<text x="734" y="180.19" font-size="27" font-weight="700" fill="#2E7D32" text-anchor="middle">0.12 s</text>
+<text x="816" y="175.79" font-size="11.8" font-weight="500" fill="#1E293B">it is simply there</text>
+<g transform="translate(12 230.6) scale(1.4167)" fill="none" stroke="#0B2A4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5h19v12h-19z"/><path d="M8 20.5h8"/><path d="M12 16.5v4"/></g>
+<text x="62" y="244.57" font-size="14" font-weight="700" fill="#1E293B">The films</text>
+<text x="62" y="261.5" font-size="11" fill="#556579">Mbit/s of picture</text>
+<rect x="232" y="214.6" width="360" height="68" rx="9" fill="#FFF7F6"/>
+<text x="350" y="258.19" font-size="27" font-weight="700" fill="#C0392B" text-anchor="middle">14</text>
+<text x="432" y="253.79" font-size="11.8" font-weight="500" fill="#1E293B">less than 4K</text>
+<rect x="616" y="214.6" width="360" height="68" rx="9" fill="#F5FBF5"/>
+<text x="734" y="258.19" font-size="27" font-weight="700" fill="#2E7D32" text-anchor="middle">22</text>
+<text x="816" y="253.79" font-size="11.8" font-weight="500" fill="#1E293B">4K on both</text>
+<g transform="translate(12 308.6) scale(1.4167)" fill="none" stroke="#0B2A4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a5 5 0 0 1 5 5v1.5a3 3 0 0 1 -5.5 1.7l-1.2 -1.7h-6.6l-1.2 1.7a3 3 0 0 1 -5.5 -1.7v-1.5a5 5 0 0 1 5 -5z"/><path d="M7 11v3"/><path d="M5.5 12.5h3"/><path d="M16 11.6h.1"/><path d="M18 13.4h.1"/></g>
+<text x="62" y="322.57" font-size="14" font-weight="700" fill="#1E293B">Game in the cloud</text>
+<text x="62" y="339.5" font-size="11" fill="#556579">pictures too late</text>
+<rect x="232" y="292.6" width="360" height="68" rx="9" fill="#FFF7F6"/>
+<text x="350" y="336.19" font-size="27" font-weight="700" fill="#C0392B" text-anchor="middle">97 %</text>
+<text x="432" y="331.79" font-size="11.8" font-weight="500" fill="#1E293B">cannot be played</text>
+<rect x="616" y="292.6" width="360" height="68" rx="9" fill="#F5FBF5"/>
+<text x="734" y="336.19" font-size="27" font-weight="700" fill="#2E7D32" text-anchor="middle">0 %</text>
+<text x="816" y="331.79" font-size="11.8" font-weight="500" fill="#1E293B">as if it ran at home</text>
+<text x="232" y="380.29" font-size="10.4" fill="#556579">Worst delay (99 of 100 packets are faster), medians of five runs, test network. The cloud game is a run of its own. What gives way is the torrent: 34 instead of 76 Mbit/s.</text>
+</svg>

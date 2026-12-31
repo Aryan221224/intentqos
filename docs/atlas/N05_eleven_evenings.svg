@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 965.2 340.92" width="965.2" height="340.92" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Eleven evenings">
+<rect width="965.2" height="340.92" fill="#FFFFFF"/>
+<text x="52.6" y="23.51" font-size="11.8" font-weight="700" fill="#1E293B">Scenario</text>
+<text x="274.6" y="23.51" font-size="11.8" font-weight="700" fill="#1E293B">What happens</text>
+<text x="672.6" y="23.51" font-size="11.8" font-weight="700" fill="#1E293B">What counts</text>
+<rect x="12.6" y="31.32" width="940" height="27" rx="5" fill="#F5F7FA"/>
+<ellipse cx="28.6" cy="44.82" rx="9.5" ry="9.5" fill="#1F6FB2"/>
+<text x="28.6" y="48.59" font-size="9.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="52.6" y="48.83" font-size="11.3" font-weight="700" fill="#1E293B">Big download in a call</text>
+<text x="274.6" y="48.65" font-size="10.8" fill="#1E293B">call, pages; at 10 s an ISO file and a backup</text>
+<text x="672.6" y="48.65" font-size="10.8" fill="#1E293B">the call's delay</text>
+<rect x="12.6" y="58.32" width="940" height="27" rx="5" fill="#FFFFFF"/>
+<ellipse cx="28.6" cy="71.82" rx="9.5" ry="9.5" fill="#1F6FB2"/>
+<text x="28.6" y="75.59" font-size="9.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="52.6" y="75.83" font-size="11.3" font-weight="700" fill="#1E293B">The line falls to a fifth</text>
+<text x="274.6" y="75.65" font-size="10.8" fill="#1E293B">100 to 20 Mbit/s in a busy evening</text>
+<text x="672.6" y="75.65" font-size="10.8" fill="#1E293B">seconds until the call is good again</text>
+<rect x="12.6" y="85.32" width="940" height="27" rx="5" fill="#F5F7FA"/>
+<ellipse cx="28.6" cy="98.82" rx="9.5" ry="9.5" fill="#1F6FB2"/>
+<text x="28.6" y="102.59" font-size="9.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="52.6" y="102.83" font-size="11.3" font-weight="700" fill="#1E293B">Three TVs and a game</text>
+<text x="274.6" y="102.65" font-size="10.8" fill="#1E293B">films, a game, an update in the background</text>
+<text x="672.6" y="102.65" font-size="10.8" fill="#1E293B">pictures of the game, standstills</text>
+<rect x="12.6" y="112.32" width="940" height="27" rx="5" fill="#FFFFFF"/>
+<ellipse cx="28.6" cy="125.82" rx="9.5" ry="9.5" fill="#1F6FB2"/>
+<text x="28.6" y="129.59" font-size="9.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="52.6" y="129.83" font-size="11.3" font-weight="700" fill="#1E293B">Two calls, one thin line</text>
+<text x="274.6" y="129.65" font-size="10.8" fill="#1E293B">"my work call first"</text>
+<text x="672.6" y="129.65" font-size="10.8" fill="#1E293B">does the boost hold?</text>
+<rect x="12.6" y="139.32" width="940" height="27" rx="5" fill="#F5F7FA"/>
+<ellipse cx="28.6" cy="152.82" rx="9.5" ry="9.5" fill="#1F6FB2"/>
+<text x="28.6" y="156.6" font-size="9.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="52.6" y="156.83" font-size="11.3" font-weight="700" fill="#1E293B">The engine is killed</text>
+<text x="274.6" y="156.65" font-size="10.8" fill="#1E293B">then no answer to any probe</text>
+<text x="672.6" y="156.65" font-size="10.8" fill="#1E293B">does the call notice?</text>
+<rect x="12.6" y="166.32" width="940" height="27" rx="5" fill="#FFFFFF"/>
+<ellipse cx="28.6" cy="179.82" rx="9.5" ry="9.5" fill="#1F6FB2"/>
+<text x="28.6" y="183.6" font-size="9.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="52.6" y="183.83" font-size="11.3" font-weight="700" fill="#1E293B">Everybody at once</text>
+<text x="274.6" y="183.65" font-size="10.8" fill="#1E293B">call, game, two 4K TVs, pages, 24 torrents, backup, camera</text>
+<text x="672.6" y="183.65" font-size="10.8" fill="#1E293B">everybody's worst moment</text>
+<rect x="12.6" y="193.32" width="940" height="27" rx="5" fill="#F5F7FA"/>
+<ellipse cx="28.6" cy="206.82" rx="9.5" ry="9.5" fill="#1F6FB2"/>
+<text x="28.6" y="210.6" font-size="9.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+<text x="52.6" y="210.83" font-size="11.3" font-weight="700" fill="#1E293B">Game in the cloud</text>
+<text x="274.6" y="210.65" font-size="10.8" fill="#1E293B">28 Mbit/s, 60 pictures a second, beside a call and torrents</text>
+<text x="672.6" y="210.65" font-size="10.8" fill="#1E293B">pictures that come too late</text>
+<rect x="12.6" y="220.32" width="940" height="27" rx="5" fill="#FFFFFF"/>
+<ellipse cx="28.6" cy="233.82" rx="9.5" ry="9.5" fill="#1F6FB2"/>
+<text x="28.6" y="237.6" font-size="9.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+<text x="52.6" y="237.83" font-size="11.3" font-weight="700" fill="#1E293B">The line comes back</text>
+<text x="274.6" y="237.65" font-size="10.8" fill="#1E293B">slow for a while, then full speed</text>
+<text x="672.6" y="237.65" font-size="10.8" fill="#1E293B">seconds without the speed that is there</text>
+<rect x="12.6" y="247.32" width="940" height="27" rx="5" fill="#F5F7FA"/>
+<ellipse cx="28.6" cy="260.82" rx="9.5" ry="9.5" fill="#1F6FB2"/>
+<text x="28.6" y="264.59" font-size="9.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">9</text>
+<text x="52.6" y="264.83" font-size="11.3" font-weight="700" fill="#1E293B">A quiet evening</text>
+<text x="274.6" y="264.65" font-size="10.8" fill="#1E293B">a film, a call, a game: a tenth of the line</text>
+<text x="672.6" y="264.65" font-size="10.8" fill="#1E293B">do pieces of the film hurt the call?</text>
+<rect x="12.6" y="274.32" width="940" height="27" rx="5" fill="#FFFFFF"/>
+<ellipse cx="28.6" cy="287.82" rx="9.5" ry="9.5" fill="#1F6FB2"/>
+<text x="28.6" y="291.59" font-size="9.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">10</text>
+<text x="52.6" y="291.83" font-size="11.3" font-weight="700" fill="#1E293B">A quiet evening, slow line</text>
+<text x="274.6" y="291.65" font-size="10.8" fill="#1E293B">the same on 40 of 100 Mbit/s</text>
+<text x="672.6" y="291.65" font-size="10.8" fill="#1E293B">queues nobody would look for</text>
+<rect x="12.6" y="301.32" width="940" height="27" rx="5" fill="#F5F7FA"/>
+<ellipse cx="28.6" cy="314.82" rx="9.5" ry="9.5" fill="#1F6FB2"/>
+<text x="28.6" y="318.59" font-size="9.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">11</text>
+<text x="52.6" y="318.83" font-size="11.3" font-weight="700" fill="#1E293B">A restless line</text>
+<text x="274.6" y="318.65" font-size="10.8" fill="#1E293B">15 to 60 Mbit/s, new every second or two, standstills</text>
+<text x="672.6" y="318.65" font-size="10.8" fill="#1E293B">talk, and how much of the line</text>
+</svg>

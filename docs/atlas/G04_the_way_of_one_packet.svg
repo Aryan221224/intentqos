@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 931.05 475.43" width="931.05" height="475.43" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="The way of one packet">
+<rect width="931.05" height="475.43" fill="#FFFFFF"/>
+<path d="M59.14 54.33L59.14 462.93" fill="none" stroke="#A3ADB9" stroke-width="1.1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M197.14 54.33L197.14 462.93" fill="none" stroke="#A3ADB9" stroke-width="1.1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M335.14 54.33L335.14 462.93" fill="none" stroke="#A3ADB9" stroke-width="1.1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M473.14 54.33L473.14 462.93" fill="none" stroke="#A3ADB9" stroke-width="1.1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M611.14 54.33L611.14 462.93" fill="none" stroke="#A3ADB9" stroke-width="1.1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M749.14 54.33L749.14 462.93" fill="none" stroke="#A3ADB9" stroke-width="1.1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M887.14 54.33L887.14 462.93" fill="none" stroke="#A3ADB9" stroke-width="1.1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M62.14 102.33L189.89 102.33" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M195.14 102.33L187.64 105.71L187.64 98.95Z" fill="#334155"/>
+<path d="M199.14 118.33L217.14 118.33L217.14 138.83L205.32 138.83" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M200.14 138.83L207.55 135.5L207.55 142.17Z" fill="#334155"/>
+<path d="M200.14 165.83L327.89 165.83" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M333.14 165.83L325.64 169.21L325.64 162.45Z" fill="#334155"/>
+<path d="M337.14 181.83L355.14 181.83L355.14 202.33L343.32 202.33" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M338.14 202.33L345.55 199L345.55 205.67Z" fill="#334155"/>
+<path d="M338.14 229.33L465.89 229.33" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M471.14 229.33L463.64 232.71L463.64 225.95Z" fill="#334155"/>
+<rect x="393.76" y="240.33" width="158.75" height="39.6" rx="5" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="473.14" y="256.28" font-size="10" fill="#4D3B00" text-anchor="middle">waits at most for the packet</text>
+<text x="473.14" y="269.08" font-size="10" fill="#4D3B00" text-anchor="middle">being sent, not for downloads</text>
+<path d="M476.14 304.43L603.89 304.43" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M609.14 304.43L601.64 307.81L601.64 301.05Z" fill="#334155"/>
+<path d="M613.14 320.43L631.14 320.43L631.14 340.93L619.32 340.93" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M614.14 340.93L621.55 337.6L621.55 344.26Z" fill="#334155"/>
+<path d="M614.14 380.43L741.89 380.43" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M747.14 380.43L739.64 383.81L739.64 377.05Z" fill="#334155"/>
+<path d="M752.14 419.43L879.89 419.43" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M885.14 419.43L877.64 422.81L877.64 416.05Z" fill="#334155"/>
+<path d="M884.14 445.93L66.38 445.93" fill="none" stroke="#334155" stroke-width="1.35" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M61.14 445.93L68.63 442.55L68.63 449.31Z" fill="#334155"/>
+<rect x="12.65" y="12.65" width="92.98" height="41.68" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="59.14" y="31.03" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">Provider</text>
+<text x="59.14" y="44.84" font-size="10.5" fill="#1E293B" text-anchor="middle">end of the line</text>
+<rect x="149.37" y="12.65" width="95.54" height="41.68" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="197.14" y="31.03" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">Internet port</text>
+<text x="197.14" y="44.84" font-size="10.5" fill="#1E293B" text-anchor="middle">eth0</text>
+<rect x="294.82" y="12.65" width="80.64" height="41.68" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="335.14" y="31.03" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">nftables</text>
+<text x="335.14" y="44.84" font-size="10.5" fill="#173F19" text-anchor="middle">which lane?</text>
+<rect x="419.68" y="12.65" width="106.92" height="41.68" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="473.14" y="31.03" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">Download tree</text>
+<text x="473.14" y="44.84" font-size="10.5" fill="#173F19" text-anchor="middle">on br-lan</text>
+<rect x="558.49" y="12.65" width="105.3" height="41.68" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="611.14" y="31.03" font-size="12" font-weight="700" fill="#0A3F39" text-anchor="middle">Counter</text>
+<text x="611.14" y="44.84" font-size="10.5" fill="#0A3F39" text-anchor="middle">eBPF on the port</text>
+<rect x="694.43" y="12.65" width="109.41" height="41.68" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="749.14" y="31.03" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Wi-Fi</text>
+<text x="749.14" y="44.84" font-size="10.5" fill="#0B2A4A" text-anchor="middle">4 lanes of its own</text>
+<rect x="855.88" y="12.65" width="62.52" height="41.68" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="887.14" y="31.03" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">Laptop</text>
+<text x="887.14" y="44.84" font-size="10.5" fill="#1E293B" text-anchor="middle">the call</text>
+<rect x="83.17" y="72.83" width="89.94" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="128.14" y="84.13" font-size="10" fill="#1E293B" text-anchor="middle">packet, no queue</text>
+<text x="128.14" y="96.63" font-size="10" fill="#1E293B" text-anchor="middle">in front of it</text>
+<rect x="219.14" y="114.58" width="131.88" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="223.14" y="125.88" font-size="10" fill="#1E293B">parcels of several packets</text>
+<text x="223.14" y="138.38" font-size="10" fill="#1E293B">cut to 2 ms of the line</text>
+<rect x="200.14" y="148.83" width="132" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="266.14" y="160.13" font-size="10" fill="#1E293B" text-anchor="middle">routed, address translated</text>
+<rect x="357.14" y="178.08" width="152.52" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="361.14" y="189.38" font-size="10" fill="#1E293B">connection found: class video,</text>
+<text x="361.14" y="201.88" font-size="10" fill="#1E293B">priority 1:20, mark AF41</text>
+<rect x="369.01" y="212.33" width="70.26" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="404.14" y="223.63" font-size="10" fill="#1E293B" text-anchor="middle">into lane 1:20</text>
+<rect x="527.99" y="287.43" width="28.29" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="542.14" y="298.73" font-size="10" fill="#1E293B" text-anchor="middle">sent</text>
+<rect x="633.14" y="316.68" width="104.67" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="637.14" y="327.98" font-size="10" fill="#1E293B">size, time, round trip</text>
+<text x="637.14" y="340.48" font-size="10" fill="#1E293B">inside the home</text>
+<rect x="622.67" y="350.93" width="114.93" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="680.14" y="362.23" font-size="10" fill="#1E293B" text-anchor="middle">AF41 becomes the</text>
+<text x="680.14" y="374.73" font-size="10" fill="#1E293B" text-anchor="middle">video lane of the Wi-Fi</text>
+<rect x="774.92" y="389.93" width="86.43" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="818.14" y="401.23" font-size="10" fill="#1E293B" text-anchor="middle">two turns for</text>
+<text x="818.14" y="413.73" font-size="10" fill="#1E293B" text-anchor="middle">a device in a call</text>
+<rect x="323.39" y="428.93" width="299.5" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="473.14" y="440.23" font-size="10" fill="#1E293B" text-anchor="middle">answer: the same on the way up, with the upload tree on eth0</text>
+</svg>

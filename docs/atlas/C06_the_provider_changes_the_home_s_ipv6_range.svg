@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 981.3 153.73" width="981.3" height="153.73" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="The provider changes the home&#x27;s IPv6 range">
+<rect width="981.3" height="153.73" fill="#FFFFFF"/>
+<rect x="12.65" y="12.65" width="172" height="62" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="98.65" y="34.47" font-size="12" font-weight="700" fill="#0A3F39" text-anchor="middle">Every 30 s</text>
+<text x="98.65" y="48.28" font-size="10.5" fill="#0A3F39" text-anchor="middle">read the ranges on the</text>
+<text x="98.65" y="61.72" font-size="10.5" fill="#0A3F39" text-anchor="middle">home side of the router</text>
+<rect x="208.65" y="12.65" width="172" height="62" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="294.65" y="34.47" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Changed?</text>
+<text x="294.65" y="48.28" font-size="10.5" fill="#0B2A4A" text-anchor="middle">old ones are kept while</text>
+<text x="294.65" y="61.72" font-size="10.5" fill="#0B2A4A" text-anchor="middle">devices still use them</text>
+<rect x="404.65" y="12.65" width="172" height="62" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="490.65" y="34.47" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">Table follows</text>
+<text x="490.65" y="48.28" font-size="10.5" fill="#173F19" text-anchor="middle">new list of home addresses;</text>
+<text x="490.65" y="61.72" font-size="10.5" fill="#173F19" text-anchor="middle">connections carry on</text>
+<rect x="600.65" y="12.65" width="172" height="62" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="686.65" y="34.47" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">Counter follows</text>
+<text x="686.65" y="48.28" font-size="10.5" fill="#173F19" text-anchor="middle">the helper starts again with</text>
+<text x="686.65" y="61.72" font-size="10.5" fill="#173F19" text-anchor="middle">the new list</text>
+<rect x="796.65" y="12.65" width="172" height="62" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="882.65" y="41.19" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">Said in the log</text>
+<text x="882.65" y="55" font-size="10.5" fill="#1E293B" text-anchor="middle">old and new range</text>
+<path d="M184.65 43.65L203.34 43.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M208.65 43.65L201.07 47.08L201.07 40.22Z" fill="#5B6675"/>
+<path d="M380.65 43.65L399.34 43.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M404.65 43.65L397.07 47.08L397.07 40.22Z" fill="#5B6675"/>
+<path d="M576.65 43.65L595.34 43.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M600.65 43.65L593.07 47.08L593.07 40.22Z" fill="#5B6675"/>
+<path d="M772.65 43.65L791.34 43.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M796.65 43.65L789.07 47.08L789.07 40.22Z" fill="#5B6675"/>
+<rect x="12.65" y="96.65" width="956" height="44.43" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="23.65" y="116.03" font-size="11.5" font-weight="700" fill="#5E1A12">Without this</text>
+<text x="23.65" y="130" font-size="10.8" fill="#5E1A12">the new addresses would be strangers: their traffic would still be shaped, but as one lump, without labels, boosts or names.</text>
+</svg>

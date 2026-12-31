@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 886.82 177.77" width="886.82" height="177.77" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Low-delay lane: how long packets wait">
+<rect width="886.82" height="177.77" fill="#FFFFFF"/>
+<path d="M124.9 36.57L124.9 146.57" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="124.9" y="163.12" font-size="10" fill="#556579" text-anchor="middle">0</text>
+<path d="M244.9 36.57L244.9 146.57" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="244.9" y="163.12" font-size="10" fill="#556579" text-anchor="middle">2</text>
+<path d="M364.9 36.57L364.9 146.57" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="364.9" y="163.12" font-size="10" fill="#556579" text-anchor="middle">4</text>
+<path d="M484.9 36.57L484.9 146.57" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="484.9" y="163.12" font-size="10" fill="#556579" text-anchor="middle">6</text>
+<path d="M604.9 36.57L604.9 146.57" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="604.9" y="163.12" font-size="10" fill="#556579" text-anchor="middle">8 ms</text>
+<text x="114.9" y="68.08" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">L4S download</text>
+<path d="M154.9 64.07L190.9 64.07" fill="none" stroke="#1B64BE" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="154.9" cy="64.07" rx="7" ry="7" fill="#FFFFFF"/>
+<ellipse cx="154.9" cy="64.07" rx="5.6" ry="5.6" fill="#1B64BE"/>
+<ellipse cx="190.9" cy="64.07" rx="5" ry="5" fill="#FFFFFF" stroke="#1B64BE" stroke-width="2.2"/>
+<text x="203.9" y="67.98" font-size="11" font-weight="600" fill="#1E293B">0.5 ms usual, 1.1 ms for one in a hundred</text>
+<text x="814.9" y="67.98" font-size="11" font-weight="500" fill="#1E293B">86.0 Mbit/s</text>
+<text x="114.9" y="123.08" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">Ordinary download</text>
+<path d="M268.9 119.07L490.9 119.07" fill="none" stroke="#6B7480" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="268.9" cy="119.07" rx="7" ry="7" fill="#FFFFFF"/>
+<ellipse cx="268.9" cy="119.07" rx="5.6" ry="5.6" fill="#6B7480"/>
+<ellipse cx="490.9" cy="119.07" rx="5" ry="5" fill="#FFFFFF" stroke="#6B7480" stroke-width="2.2"/>
+<text x="503.9" y="122.98" font-size="11" font-weight="600" fill="#1E293B">2.4 ms usual, 6.1 ms for one in a hundred</text>
+<text x="814.9" y="122.98" font-size="11" font-weight="500" fill="#1E293B">85.1 Mbit/s</text>
+<ellipse cx="130.9" cy="18.57" rx="5" ry="5" fill="#6B7480"/>
+<text x="140.9" y="22.34" font-size="10.6" font-weight="500" fill="#1E293B">median</text>
+<ellipse cx="210.9" cy="18.57" rx="4.6" ry="4.6" fill="#FFFFFF" stroke="#6B7480" stroke-width="2.2"/>
+<text x="220.9" y="22.34" font-size="10.6" font-weight="500" fill="#1E293B">99 of 100 are faster</text>
+</svg>

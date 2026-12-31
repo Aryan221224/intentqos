@@ -4,15 +4,22 @@ The kit runs IntentQoS for real: on a real router, on a real home line, with the
 household. Each device gets its own double-click program. The programs find each other on the home network
 and pair with a 6-digit PIN, so together they work as one system.
 
-![The hardware setup](img/kit-hardware-setup.png)
+![The bench: every device, port and cable](img/bench-wiring.png)
+
+**One double-click.** On the operator laptop, **IntentQoS Start** brings the whole bench up in order (Operator
+Console, Router Setup, a check of the 4G backup line, Test Kit), each program in its own window, with a checklist.
+The 4G backup is an Android phone plugged into the router's USB port with USB tethering on: the router fails over
+to it by itself, so there is no second laptop and no cable to move. Step-by-step setup: [BENCH_SETUP.md](BENCH_SETUP.md).
 
 | Device | Program (Windows file name) | What it does |
 |---|---|---|
-| **Router** (GL.iNet GL-MT3000 or any OpenWrt router) | nothing to copy: **IntentQoS Router Setup** installs it from any laptop | the IntentQoS engine, watchdog and agent; the router console on `http://<router>:8080/` |
+| **Operator laptop** | `IntentQoS Start.exe` | the one double-click: starts the three programs below in order and shows what is done and what needs a person |
+| **Router** (Banana Pi OpenWrt One, or any OpenWrt router) | nothing to copy: **IntentQoS Router Setup** installs it from any laptop | the IntentQoS engine, watchdog and agent; the router console on `http://<router>:8080/` |
 | **Operator laptop** | `IntentQoS Operator Console.exe` | the fleet controller, the operator console, the phone-app server and the kit's pairing service. It carries its own Python, so nothing needs installing. |
 | **Any laptop on the router** (once) | `IntentQoS Router Setup.exe` | finds the router, installs IntentQoS over SSH, detects its ports, pairs it with the console. Also updates and uninstalls. |
 | **Test laptop** | `IntentQoS Test Kit.exe` | runs each test with IntentQoS off and then on, guides the fibre → 4G failover test, writes the report and sends it to the console |
-| **Bridge laptop** | `IntentQoS 4G Bridge.exe` | shares a phone's USB-tethered 4G over the Ethernet port, so the router's WAN cable can be moved to 4G |
+| **Phone B** (Android) | nothing: USB tethering on, plugged into the router's USB-A port | the router's 4G backup line; IntentQoS fails over to it when the fibre stops answering (3 s) and back when it answers again (10 s) |
+| **Bridge laptop** (only with an iPhone) | `IntentQoS 4G Bridge.exe` | shares a phone's USB-tethered 4G over the Ethernet port, so the router's WAN cable can be moved to 4G |
 | **Phone** | nothing to install: scan the QR code on the console, then **Add to Home screen** | the SampleNet Home app: status, devices, pause, boost a work call, speed test |
 
 Linux builds have the same programs (`intentqos-console`, `intentqos-router-setup`, `intentqos-testkit`,
@@ -49,12 +56,39 @@ Experiments page has **Play the 80 s demo** to play it again.
 
 ## Before you start
 
-* **Router.** A GL.iNet GL-MT3000, or any router running OpenWrt 21.02 or newer (24.10 and 25.12 tested, both
-  opkg and apk firmware), with SSH on and its own internet connection. The installer downloads Python, `tc`
+* **Router.** The reference router is the **Banana Pi OpenWrt One** (see below). Any router running OpenWrt
+  21.02 or newer works too (24.10 and 25.12 tested, both opkg and apk firmware), with SSH on and its own
+  internet connection. The installer downloads Python, `tc`
   and nftables from the router's package feed (about 20 MB of flash). For GL.iNet firmware, the SSH password is
   the admin-panel password. Hardware acceleration ("Network Acceleration" in the GL.iNet panel) must be off,
   or packets skip the shaper. The installer turns off OpenWrt's flow offloading and the router's own QoS, and
   puts both back when you uninstall.
+
+### The Banana Pi OpenWrt One
+
+Unbox it, cable its **2.5G port (WAN)** to a LAN port of your ISP router, power it from its USB-C supply, and
+cable the laptop to its **1G port (LAN)**. Then double-click **IntentQoS Router Setup**; nothing is set up on the
+router by hand. On a new OpenWrt One, Router Setup:
+
+* signs in with no password (a new OpenWrt router has none) and sets `router_password` from the kit settings
+  file, so LuCI and SSH are protected;
+* turns the Wi-Fi on (2.4 and 5 GHz, WPA2/WPA3, country `IN`) with `wifi_name` and `wifi_password` from the kit
+  settings file; Wi-Fi that already has a password is left as it is;
+* moves the router's home network from 192.168.1.0/24 to 192.168.50.0/24 when the ISP router also uses
+  192.168.1.x (as Airtel's and many others do), because the router cannot reach the internet when both sides
+  use the same addresses; the laptop reconnects by itself within seconds;
+* if the router runs a release candidate or snapshot of OpenWrt whose package feed no longer has the kernel
+  modules IntentQoS needs (early OpenWrt One units shipped with 24.10.0-rc2), offers **Update the router's
+  firmware**: one click downloads the official image for this board from downloads.openwrt.org (the newest
+  release of the same series, e.g. 24.10.8), checks it against the SHA-256 that openwrt.org publishes, has the
+  router validate it (`sysupgrade -T`), writes it keeping the router's settings, waits for the router to come
+  back (about 4 minutes) and carries on with the install. Do not unplug the router while it writes.
+* then installs IntentQoS as on any router. The OpenWrt One has no vendor acceleration to turn off.
+
+**Router recovery.** If a firmware update is interrupted (power cut), the OpenWrt One keeps a second copy of
+OpenWrt on a separate NOR flash chip, selected with the boot switch on the board; see the OpenWrt One page on
+openwrt.org (Recovery) to boot it and write the firmware again.
+
 * **Laptops.** Windows 10 or 11 (or Linux). The programs are not code-signed, so the first time Windows may say
   "Windows protected your PC": choose **More info → Run anyway**.
 * **Network.** The operator laptop, the test laptop and the phone join the router's Wi-Fi or LAN. The 4G Bridge
@@ -89,6 +123,21 @@ Experiments page has **Play the 80 s demo** to play it again.
    4. When it asks, move the router's WAN cable from the ISP router to the bridge laptop, and press
       **Cable moved**.
 
+## The 4G backup line on the router
+
+Router Setup installs the USB tethering drivers (`kmod-usb-net-rndis`, `-cdc-ncm`, `-cdc-ether`) and makes the
+phone a second WAN interface, `iq4g` (DHCP from the phone, metric 20, in the firewall's wan zone), below the fibre
+(`wan`, metric 10). A hotplug script points `iq4g` at the phone's device whatever it is called. The engine's
+failover watcher probes the internet through the fibre port once a second; after 3 s without an answer (or with
+the link down) it routes through the phone, and back after 10 s of answers through the fibre. It pings; on a line that
+has never answered a ping (some networks drop them) it also asks for a name and for a connection, and the engine's own delay
+probes count as well. When the engine itself had no processor time for some seconds, that pause does not count as silence. The
+upload shaper moves to the active line, which starts at 6 Mbit/s down and 2 up, or at four fifths of what the phone's line carried
+the last time that somebody used it, and the estimator finds out the rest. `POST /api/failover-drill {"seconds": N}` (router
+key, at most 300 s, 0 ends it) makes the fibre count as failed: the Test Kit's failover test uses it, so nobody
+touches a cable (`failover = pull` in the settings file asks for a cable pull instead, for the camera). Uninstall
+removes `iq4g`, the hotplug script and the metric, and takes the phone out of the firewall zone.
+
 ## How the pieces talk
 
 ```
@@ -97,16 +146,22 @@ Experiments page has **Play the 80 s demo** to play it again.
    Test Kit ─────┼────────────────────────────▶  Operator Console (controller) ◀──────────────────────
                  │                                     ▲  HTTPS 8443 /v1/agent/* (outbound from the router,
    Router Setup ──── SSH 22 (install) ──▶ Router ──────┘  signed requests, operator CA, Ed25519-signed configs)
-   Test Kit ──────── HTTP 8080 /api/state, /api/bypass (router key) ──▶ Router
+   Test Kit ──────── HTTP 8080 /api/state, /api/bypass, /api/failover-drill (test key, every call signed) ──▶ Router
+   IntentQoS Start ─ starts the programs; reads Router Setup's status file; asks the router about its 4G line
    Test Kit ──────── HTTPS 8446 RPM endpoints, UDP 8447 capacity ──▶ Operator Console (home-network test)
 ```
 
 * **Pairing.**
-  * A program finds the console by broadcast, or by an address you type, and sends the PIN.
+  * A program finds the console by broadcast, or by an address you type, and *proves* that it knows the PIN. The PIN
+    itself is never sent, so a false console on the network learns nothing from being asked (SRP-6a,
+    [SECURITY.md](SECURITY.md)).
   * The console answers with its certificate authority, its release key and a one-time claim code. The
     router's agent then enrols over the same signed protocol an ISP fleet uses
     ([AGENT_PROTOCOL.md](AGENT_PROTOCOL.md)).
-  * Five wrong PINs lock pairing for five minutes. A new PIN is made on every start.
+  * Five wrong PINs lock that device out for five minutes; twenty in an hour lock pairing for everybody until somebody
+    presses **Allow pairing** on the console. A new PIN is made on every start, unless the settings file sets one.
+  * The Test Kit gets a key of its own from the console. It opens the calls a test needs and nothing else, lasts a week and
+    is renewed by itself.
 * **Moving laptops.** The console issues itself a new certificate for its current addresses on every start.
   If the laptop gets a new address, the router asks the home network where the console is and switches to the
   new address. It switches only after that address proves, over TLS with the console's own CA, that it is the
@@ -146,6 +201,11 @@ Linux uses `~/.local/share/intentqos/` instead of `%LOCALAPPDATA%\IntentQoS\`.
 * The router installer also sets the Wi-Fi QoS map (`iw_qos_map_set`, see below); uninstall puts the old value
   back. Pass `--no-qos-map` to the installer to leave Wi-Fi alone.
 
+**Two things that look alike.** Router Setup's **Update** installs a new version over the network cable while you watch. An
+operator's update (Operator Console → Rollouts → software) installs itself on many routers with nobody there: the new
+version runs next to the old one, has to answer and really shape traffic three times in a row, and otherwise the old one
+returns by itself.
+
 ## What the Test Kit reports
 
 Each comparison (IntentQoS off, then on) now carries, besides delay percentiles and throughput:
@@ -173,7 +233,9 @@ Each comparison (IntentQoS off, then on) now carries, besides delay percentiles 
 | "the router has no internet connection" | connect the router's WAN first; the installer downloads packages from the router's feed |
 | Router paired but the console shows it waiting | the console window must be open; check the firewall prompt was allowed (Windows Firewall, rule `IntentQoS-Operator-Console`) |
 | Phone cannot open the app | phone must be on the router's Wi-Fi (not mobile data); use the address under the QR code |
-| Test shows no difference | turn off GL.iNet Network Acceleration; check the plan speeds in Router Setup; run while the home is otherwise quiet |
+| Test shows no difference | check the plan speeds in Router Setup; GL.iNet routers: turn off Network Acceleration; run while the home is otherwise quiet |
+| Router Setup lost the router after "Moving the home network" | unplug and plug in the laptop's cable (or rejoin the Wi-Fi) and run Router Setup again: it looks at 192.168.50.1 |
+| "This router's firmware cannot install the kernel modules" | press **Update the router's firmware** (the laptop needs internet); it installs IntentQoS afterwards |
 | 4G Bridge: "phone not found" | a different USB cable (some charge only), USB tethering on, unlock the phone |
 | "Home network only" says the console has no test endpoints | update the Operator Console; allow its firewall prompt (rules `…-Lab`, `…-LabUDP`) |
 
@@ -186,7 +248,28 @@ Each comparison (IntentQoS off, then on) now carries, besides delay percentiles 
     relay, uninstall and reinstall.
   * The dependency install was also tested on OpenWrt 24.10.4 (opkg). The engine imports cleanly on Python 3.9,
     the version on GL.iNet's OpenWrt 21.02-based firmware.
-  * Not yet tested on a physical GL-MT3000.
+  * **Banana Pi OpenWrt One, first-time setup** (`results-systemsim/openwrt-one/REPORT.md`): Router Setup in
+    hands-off mode against an emulated new OpenWrt One (official OpenWrt images, board identity, ports and radios
+    as a new unit has them) behind an ISP router on 192.168.1.x. An early unit on 24.10.0-rc2: one click (the
+    firmware update to 24.10.8), 10 minutes in all. A current unit on 25.12.6: no clicks, about 2 minutes. Admin
+    password, address clash, Wi-Fi, install and uninstall checked on the router afterwards.
+  * **On a physical OpenWrt One** (9 December 2026, the kit of that day, a real line and the team's own devices): a work
+    call's worst delay fell from 945 to 47 ms and with everybody online from 1158 to 64 ms; the switch to 4G took 2.0 s,
+    but the call then waited up to 2 s, and responsiveness (RPM) was lower with IntentQoS than without. In emulation the
+    present version has neither problem (RPM 1,580 against 168 without QoS), but why RPM fell on the router that day is not
+    known. For the call after the switch there is a possible cause, now repaired and not proven: a mobile network that lets no
+    ICMP timestamps through made that version hold back the wrong direction. **Version 2.1 has not been on the physical router yet.**
+  * **One double-click, nothing typed or pressed** (2.1, emulated OpenWrt One, phone and laptop; Linux programs;
+    `results-systemsim/openwrt-one/ONE_CLICK.md`): a factory-new router was set up, paired and under test after 2 min 35 s, on a
+    network that lets no ping through; the final report with the 4G drill was there after 8 minutes. Over an installation made by
+    an earlier kit the new version ran and reported to the same console after 80 s.
+  * **A download that breaks off** while the router fetches its packages is tried again, and an installation that stops is
+    started once more by itself.
+  * **Self-repair** (2.1, `systemsim/openwrt-one/repair_check.py`): a stopped DNS service, failing name lookups, removed
+    shaping or packet rules, dead helpers and a dead engine, on a quiet router and on one whose processor was full.
+  * **Software updates** (2.1, emulated OpenWrt One with the official firmware, `systemsim/openwrt-one/update_check.py`):
+    a good update, one that never answers, one that answers but does not shape, and a power cut in the middle. The router
+    worked at the end of each, without anybody touching it.
 * **Operator Console.** The Linux build was run in full: it unpacks its own Python, creates the certificates and
   database, and serves the kit. The Windows build is compiled from the same code and checked statically, but was
   not run here (no Windows machine available).
@@ -195,7 +278,7 @@ Each comparison (IntentQoS off, then on) now carries, besides delay percentiles 
   * game while downloads run: 59 → 33 ms
   * everyone online: 87 → 14 ms
 
-  These are emulation numbers, like everything else in this project until the hardware trial.
+  These are emulation numbers.
 * **Test Kit additions (2.0).** QoO, ΔQ, the report and the home-network endpoints have Go tests
   (`go test -tags testkit ./kit`); the capacity test and the RPM procedure ran end to end on loopback against
   the console's lab endpoints, including refusal of a wrong certificate. Not yet run on a real line or Wi-Fi.

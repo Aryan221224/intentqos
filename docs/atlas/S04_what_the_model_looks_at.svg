@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 722.33 254" width="722.33" height="254" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="What the model looks at">
+<rect width="722.33" height="254" fill="#FFFFFF"/>
+<path d="M197.09 12.5L197.09 241.5" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="188.09" y="27.41" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Mean size of the first 16 packets</text>
+<rect x="197.09" y="15.5" width="470.4" height="16" rx="4" fill="#1B64BE"><title>Mean size of the first 16 packets: 19.6 %</title></rect>
+<rect x="197.09" y="15.5" width="4" height="16" fill="#1B64BE"><title>Mean size of the first 16 packets: 19.6 %</title></rect>
+<text x="674.49" y="27.41" font-size="11" font-weight="700" fill="#1E293B">19.6 %</text>
+<text x="188.09" y="50.41" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Largest of the first 16</text>
+<rect x="197.09" y="38.5" width="254.64" height="16" rx="4" fill="#1B64BE"><title>Largest of the first 16: 10.6 %</title></rect>
+<rect x="197.09" y="38.5" width="4" height="16" fill="#1B64BE"><title>Largest of the first 16: 10.6 %</title></rect>
+<text x="458.73" y="50.41" font-size="11" font-weight="700" fill="#1E293B">10.6 %</text>
+<text x="188.09" y="73.41" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Gap between the first 16</text>
+<rect x="197.09" y="61.5" width="199.92" height="16" rx="4" fill="#1B64BE"><title>Gap between the first 16: 8.3 %</title></rect>
+<rect x="197.09" y="61.5" width="4" height="16" fill="#1B64BE"><title>Gap between the first 16: 8.3 %</title></rect>
+<text x="404.01" y="73.41" font-size="11" font-weight="700" fill="#1E293B">8.3 %</text>
+<text x="188.09" y="96.41" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">UDP or not</text>
+<rect x="197.09" y="84.5" width="142.32" height="16" rx="4" fill="#1B64BE"><title>UDP or not: 5.9 %</title></rect>
+<rect x="197.09" y="84.5" width="4" height="16" fill="#1B64BE"><title>UDP or not: 5.9 %</title></rect>
+<text x="346.41" y="96.41" font-size="11" font-weight="700" fill="#1E293B">5.9 %</text>
+<text x="188.09" y="119.41" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Bytes so far</text>
+<rect x="197.09" y="107.5" width="139.68" height="16" rx="4" fill="#1B64BE"><title>Bytes so far: 5.8 %</title></rect>
+<rect x="197.09" y="107.5" width="4" height="16" fill="#1B64BE"><title>Bytes so far: 5.8 %</title></rect>
+<text x="343.77" y="119.41" font-size="11" font-weight="700" fill="#1E293B">5.8 %</text>
+<text x="188.09" y="142.41" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Spread of sizes, up</text>
+<rect x="197.09" y="130.5" width="96.24" height="16" rx="4" fill="#1B64BE"><title>Spread of sizes, up: 4 %</title></rect>
+<rect x="197.09" y="130.5" width="4" height="16" fill="#1B64BE"><title>Spread of sizes, up: 4 %</title></rect>
+<text x="300.33" y="142.41" font-size="11" font-weight="700" fill="#1E293B">4 %</text>
+<text x="188.09" y="165.41" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Share up among the first 16</text>
+<rect x="197.09" y="153.5" width="90.24" height="16" rx="4" fill="#1B64BE"><title>Share up among the first 16: 3.8 %</title></rect>
+<rect x="197.09" y="153.5" width="4" height="16" fill="#1B64BE"><title>Share up among the first 16: 3.8 %</title></rect>
+<text x="294.33" y="165.41" font-size="11" font-weight="700" fill="#1E293B">3.8 %</text>
+<text x="188.09" y="188.41" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Mean size, up</text>
+<rect x="197.09" y="176.5" width="88.32" height="16" rx="4" fill="#1B64BE"><title>Mean size, up: 3.7 %</title></rect>
+<rect x="197.09" y="176.5" width="4" height="16" fill="#1B64BE"><title>Mean size, up: 3.7 %</title></rect>
+<text x="292.41" y="188.41" font-size="11" font-weight="700" fill="#1E293B">3.7 %</text>
+<text x="188.09" y="211.41" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Pauses, down</text>
+<rect x="197.09" y="199.5" width="77.04" height="16" rx="4" fill="#1B64BE"><title>Pauses, down: 3.2 %</title></rect>
+<rect x="197.09" y="199.5" width="4" height="16" fill="#1B64BE"><title>Pauses, down: 3.2 %</title></rect>
+<text x="281.13" y="211.41" font-size="11" font-weight="700" fill="#1E293B">3.2 %</text>
+<text x="188.09" y="234.41" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">How uneven the bursts are, down</text>
+<rect x="197.09" y="222.5" width="71.52" height="16" rx="4" fill="#1B64BE"><title>How uneven the bursts are, down: 3 %</title></rect>
+<rect x="197.09" y="222.5" width="4" height="16" fill="#1B64BE"><title>How uneven the bursts are, down: 3 %</title></rect>
+<text x="275.61" y="234.41" font-size="11" font-weight="700" fill="#1E293B">3 %</text>
+</svg>

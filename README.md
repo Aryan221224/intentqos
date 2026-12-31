@@ -14,30 +14,50 @@ logged and reversible, and an independent watchdog restores a safe state if the 
 system (router console, household app, operator fleet console, home kit) in your browser, on recordings of the real
 software, with a tour of what is new. What is real and what is simulated there is stated on the page.
 
-**Reviewing this project? Start with [`docs/JUDGES.md`](docs/JUDGES.md)** (five minutes).
+**Reviewing this project? Start with [`docs/JUDGES.md`](docs/JUDGES.md)** (five minutes). **Rather look than read?** The
+[drawings](docs/atlas/README.md) show every part: architecture, flows, states, and graphs of what was measured.
 
-**New in 2.0** ([`docs/INNOVATIONS.md`](docs/INNOVATIONS.md) has what each one does, what was measured, and
-what is emulation or simulated):
+**New in 2.1** ([`docs/INNOVATIONS.md`](docs/INNOVATIONS.md) has every item, where the idea comes from, what was measured
+and what is still unproven):
+
+* **Every app gets what it needs** instead of a fixed share: a cloud game, a call and a 4K film work side by side while a
+  torrent takes what is left.
+* **The line's speed is read from the queue** that forms when it drops, so a call is good again within a second or so; a line
+  that recovers is used again within seconds; and a line that is slow while nobody loads it is noticed as well.
+* **Restless lines**: on a Wi-Fi that others share, or a mobile network, the speed changes every second or two. A call then waits
+  94 ms at worst instead of 1,414.
+* **Any network**: it also works where the internet tells only round trips, and where it lets no ping through at all.
+* **Ask it** in English, Hindi or both: "why was my call bad?", "TV ko 1 ghante ke liye band karo". Answers come from its own
+  diary and measurements, without a language model, and nothing leaves the house.
+* **Every change is tried on a copy of the home first**; "will it work right now?" answers for calls, classes, games and films.
+* **It looks after itself**: some thirty readings, repairs from the gentlest up, software updates that take themselves back
+  when they do not work, plain words when a person is needed.
+* **Less work for the router**: the kernel counts by itself. A quiet home costs 18 million instructions a second instead of 65,
+  a packet on a full line 22,600 instead of 25,600, of which 10,000 are the router's own forwarding.
+* **Security throughout**: the router key and the pairing PIN are proved, never sent; an order that changes settings, software or
+  services is signed for one router and expires; [`docs/SECURITY.md`](docs/SECURITY.md) comes with a script that tries to break in.
+* For the operator: remote care with consent, "did it help?" by comparing like homes, a TR-181 object for the gateway's own
+  USP agent, line speeds for LibreQoS.
+
+<details><summary>New in 2.0 (November 2026)</summary>
 
 * The control loop chooses its settings by predicted **Quality of Outcome** of the live apps and refuses plans
   that would hurt a call, a game or a boosted device.
 * **IPv4 and IPv6 as one home**: a device's IPv6 addresses (privacy addresses included) are grouped with its IPv4
   address from the router's neighbour table, so a boost, a pause or a fair share covers the whole device; the
-  ISP-delegated IPv6 prefix is found and followed at run time; fragments and extension headers are parsed in all
-  three capture paths. ([`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md#ipv4-and-ipv6) says what is verified.)
+  ISP-delegated IPv6 prefix is found and followed at run time. ([`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md#ipv4-and-ipv6)
+  says what is verified.)
 * **Experience sensing from headers**: passive round trips from TCP timestamps (split into internet and
   in-home parts) and QUIC spin bits, ECN and L4S, retransmissions, video frame bursts; per-app QoO and ΔQ.
-* An opt-in **kernel flow engine** (eBPF at tc) that keeps the same per-flow statistics without copying
-  packets to user space and applies class decisions before netfilter.
 * A **whole-home bottleneck locator** (Wi-Fi or the line, per device) and an RFC 8325 Wi-Fi QoS map.
-* An **L4S lane**, `cake_mq` and DualPI2 support where the kernel has them.
 * A **drift-aware classifier**: per-phase forests by flow age, one-sided adaptive conformal sets, weak labels.
 * The **Test Kit** reports QoO, ΔQ, RPM (IETF responsiveness), home-network capacity (RFC 9097 method) and a
   percentile summary next to TRAI's 2024 reference values.
-* **CAMARA Quality-on-Demand** at the router and at the operator (the access-network part is simulated),
-  proactive boost offers, and requests in plain words (English and some Hindi) confirmed before they apply.
+* **CAMARA Quality-on-Demand** at the router and at the operator (the access-network part is simulated).
 * **Private fleet statistics** (two secret shares, totals only for 5+ homes), TUF-style signed instructions,
   always-valid sequential rollout tests, a TR-181 data model, and ΔQ fault localisation.
+
+</details>
 
 ![Gateway console, Experience view](docs/img/gateway-experience.png)
 
@@ -67,9 +87,9 @@ computer; it is off by default in the code.
 
 | Part | Runs on | Used by | What it does |
 |---|---|---|---|
-| **Gateway** | the home router (OpenWrt / prplOS, ARM or MIPS) | engineers; households through the app | classification, capacity estimation, shaping with a safety shield, intent leases, watchdog, agent. One 601 KiB `.ipk` (most of it the phase-wise model) plus a 76-142 KB static C capture helper per CPU; pure-Python model runtime. Under the lab's full household load (call, ISO download, backup, three TVs, game, browsing; about 25 flows at 100 Mbit/s) the 2.0 engine uses **2 % of one x86 core** (1.9–2.3 %, down from 4.3–4.6 % before the CPU work in [`docs/ROUTER_PROFILE.md`](docs/ROUTER_PROFILE.md)), plus 0.2 % for the capture helper, and spawns about one process every ten seconds instead of 16 a second. On the emulated router-class CPU it was the limit (see the full-system test); a physical router run is still to do. [`docs/ROUTER_PROFILE.md`](docs/ROUTER_PROFILE.md) |
-| **Fleet controller** | the ISP's data centre | network operations, support desk, change management, billing systems | zero-touch enrolment, alerts, OLT incident correlation, "home or network?" diagnosis, remote console, signed config and model rollouts with an always-valid sequential guard, private per-OLT QoO statistics, CAMARA Quality-on-Demand, TRAI-style QoE reports, roles and audit, northbound API and webhooks. [`docs/CONTROLLER.md`](docs/CONTROLLER.md) |
-| **Subscriber app** | the subscriber's phone (ISP-branded, English and हिन्दी) | the household | status in plain words, what each device is using, pause, boost, speed test from the router, outage notices, plan and renewal, reports with replies, DPDP privacy controls. [`docs/CONSUMER_APP.md`](docs/CONSUMER_APP.md) |
+| **Gateway** | the home router (OpenWrt / prplOS, ARM or MIPS) | engineers; households through the app | classification, capacity estimation, shaping with a safety shield, intent leases, diary and answers, repairs, watchdog, agent. One package of about 0.7 MB (most of it the model) plus a small static helper per CPU; pure-Python model runtime. On an emulated OpenWrt One a quiet home costs 18 million instructions a second and a packet 22,600 (10,000 of them the router's own forwarding), so a full 100 Mbit/s line should take about a third of one of its two cores; **that has not been measured on the chip**. [`docs/ROUTER_PROFILE.md`](docs/ROUTER_PROFILE.md) |
+| **Fleet controller** | the ISP's data centre | network operations, support desk, change management, billing systems | zero-touch enrolment, alerts, OLT incident correlation, "home or network?" diagnosis, remote console, signed settings, model and software rollouts with an always-valid sequential guard, remote care with consent, private per-OLT QoO statistics, CAMARA Quality-on-Demand, TRAI-style QoE reports, roles and audit, northbound API and webhooks. [`docs/CONTROLLER.md`](docs/CONTROLLER.md) |
+| **Subscriber app** | the subscriber's phone (ISP-branded, English and हिन्दी) | the household | status in plain words, questions in your own words, what each device is using, pause, boost, speed test from the router, outage notices, plan and renewal, reports with replies, DPDP privacy controls. [`docs/CONSUMER_APP.md`](docs/CONSUMER_APP.md) |
 
 The router talks to the controller over an outbound-only, signed protocol that maps onto TR-369/USP
 ([`docs/AGENT_PROTOCOL.md`](docs/AGENT_PROTOCOL.md)). Who uses what and why: [`docs/PRODUCT.md`](docs/PRODUCT.md).
@@ -86,62 +106,59 @@ On your own router and devices, without an ISP: the home kit, [`docs/KIT.md`](do
 
 ## Results at a glance
 
-> **Two result sets.** The table below is the clean-lab set (`results/`, an emulated 100/20 Mbit/s
-> wired line, earlier engine version). The current evidence is the harder, field-calibrated emulation
-> of an Indian fibre home in the evening (Wi-Fi stalls, BBR servers, 4G failover, router-class CPU):
-> [`results-india_ftth_evening/REPORT.md`](results-india_ftth_evening/REPORT.md), with the method and
-> the eight engine faults it exposed in [`docs/FIELD_EMULATION.md`](docs/FIELD_EMULATION.md).
-> Headline there (median of 10 runs per arm): upload call delay p99 60.6 → 19.1 ms; download call delay
-> p99 after a 4G failover 255 ms (no QoS) → 96 ms; classifier accuracy 99.3 % vs 66.9 % for rules on
-> emulated flows. Both sets are emulation, not hardware tests.
+The same household and the same traffic on the same 100/20 Mbit/s line: without anything, with the two free tools that people
+who know about slow lines install, with our version 2.0 (as published until 9 December), and with this one. Medians of five runs each; a "worst delay" is
+the 99th percentile, one way.
 
-| Metric (median of seeds) | No QoS | Static QoS | IntentQoS rules | IntentQoS ML |
-|---|---|---|---|---|
-| S1 ISO download + backup during a call: call delay p99, upload (ms) | 113 | 19 | 15 | **17** |
-| S1: call delay p99, download (ms) | 33 | 48 | 30 | **24** |
-| S1: web page load p95 (ms) | 135 | 139 | 142 | **76** |
-| S1: ISO download goodput (Mbit/s) | 56 | 81 | 80 | **79** |
-| S2 link drops 100 to 20 Mbit/s: call delay p99 once settled (ms) | 219 | 93 | 62 | **47** |
-| S2: call quality (MOS) after the drop | 2.24 | 2.76 | 3.97 | **3.90** |
-| S2: time until call delay is back within 30 ms (s) | 16 | 15 | 4.3 | **4.9** |
-| S2: TV rebuffering (s) | 11 | 13 | 18 | **3.1** |
-| S3 three TVs + game + update: game delay p99, download (ms) | 147 | 60 | 27 | **45** |
-| S3: mean TV bitrate (Mbit/s) | 11 | 8.5 | 7.4 | **12** |
-| S3: game-update download (Mbit/s) | 60 | 58 | 54 | **25** (38 with the bulk-friendly profile) |
-| S3: update seconds with no progress (s) | 0.0 | 0.0 | 0.0 | **0.0** |
+<!-- results -->
+| | No QoS | SQM (CAKE) | cake-autorate | IntentQoS 2.0 | IntentQoS 2.1 |
+|---|---|---|---|---|---|
+| **Everybody at once** (call, game, two 4K TVs, browsing, torrent, backup): worst delay of the call (ms) | 258 | 10 | 78 | 13 | **12** |
+| picture on the TVs (Mbit/s) | 14 | 20 | 18 | 21 | **22** |
+| a slow web page opens in (ms) | 2,333 | 130 | 364 | 144 | **122** |
+| what gives way: the torrent (Mbit/s) | 76 | 38 | 56 | 40 | **34** |
+| **The line falls to a fifth** in the middle of a call: until the call is good again (s) | never | never | 2.9 | never | **0.3** |
+| worst delay from then on, what you hear (ms) | 1,258 | 1,258 | 21 | 1,259 | **21** |
+| worst delay from then on, what the others hear (ms) | 1,004 | 1,007 | 106 | 13 | **19** |
+| the TV stands still for (s) | 3.3 | 18 | 8.6 | 15 | **0** |
+| **The line gets its speed back**: until the download has it too (s) | 0.2 | 0.2 | 8.0 | 9.5 | **6.9** |
+| **The line is slow and nobody loads it** (one film, one call, one game): worst delay of the call (ms) | 141 | 127 | 128 | 23 | **10** |
+| **The line is never the same for long** (a Wi-Fi that others share, a mobile network): worst delay of the call, what you hear (ms) | 1,414 | 1,487 | 83 | 94 | **94** |
+| what the others hear (ms) | 758 | 921 | 255 | 79 | **124** |
+| how much of the line a download gets (%) | 93 | 94 | 72 | 39 | **66** |
+| **A cloud game** beside a call, a 4K TV and a torrent: pictures that come too late (%) | 97 | 30 | 69 | 0.4 | **0** |
+| **A big download** during a call: worst delay of the call (ms) | 259 | 10 | 72 | 12 | **10** |
+| speed of the download (Mbit/s) | 89 | 83 | 92 | 83 | **83** |
+<!-- /results -->
 
-| S4 two calls on 10/3 Mbit/s | without lease | with lease on the work call |
-|---|---|---|
-| Work call (laptop) video delay p99, upload (ms) | 34 | **23** |
-| Work call (laptop) video loss, upload | 13.6% | **0.0%** |
-| Other call (phone) MOS, upload | 4.36 | **4.36** |
-| Backup worst 1-second goodput (Mbit/s) | 0.4 | **0.0** |
+**On a steady line SQM looks after calls just as well.** The difference is what happens when the line changes, when a game runs
+in the cloud, and on the TVs. What gives way is the torrent, and a download gets 10 % less than with cake-autorate, which lets
+the line run full and pays with delay. On a line that changes every second the call waits 94 ms, with cake-autorate 83.
 
-S5 fault injection: after `kill -9` of the engine the watchdog installed the safe state in **1.8 s** (median of 10 runs, clean-lab set, heartbeat timeout 2 s at the time; the router default is now 8 s after the full-system test showed 2-3 s tripped on a loaded router-class CPU).
+Version 2.0 did not follow a falling line in this kind of network, where only some of the addresses that it asks for the delay
+give timestamps. Where all of them did, as in our lab until December, the call was good again after 3.8 s.
 
-**Does the ML help?** Where the class decides the outcome, yes: it recognises adaptive video that
-rules lump in with downloads, so TVs rebuffer 3 s instead of 18 s after a link drop and stream at
-12 instead of 7.4 Mbit/s in S3, and web pages load in 76 instead of 142 ms during a big download.
-Serving streaming above bulk costs the update download (25 vs 54 Mbit/s); that split is an operator
-setting, and the bulk-friendly profile measured 38 Mbit/s with TVs still at 10.4 Mbit/s and no
-rebuffering. [`docs/FINDINGS.md`](docs/FINDINGS.md) reads every number plainly, including where
-IntentQoS does **not** help (the rule arm's lower game delay in S3, the cost of a lease to the other
-call).
+[`docs/FINDINGS.md`](docs/FINDINGS.md) reads every number plainly, including those that do not favour IntentQoS. Ranges, tests
+and figures: [`results-2.1/REPORT.md`](results-2.1/REPORT.md).
 
-Full statistics, figures and method: [`results/REPORT.md`](results/REPORT.md)
-(also `results/report.html`). Classifier evaluation: [`docs/CLASSIFIER_REPORT.md`](docs/CLASSIFIER_REPORT.md).
-**All network conditions are emulated** and labelled as such; see
-[`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md).
+**All network conditions are emulated**, on a real Linux 6.18 kernel with real TCP; see
+[`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md). One afternoon on a physical OpenWrt One (9 December 2026, the version
+of that day): with everybody online the worst delay of a call fell from 1158 to 64 ms.
+
+Earlier sets, kept as they were: [`results/`](results/REPORT.md) (October, a clean lab whose kernel had neither CAKE nor
+`fq_codel`: 160 runs, also with the rule classifier alone), [`results-india_ftth_evening/`](results-india_ftth_evening/REPORT.md)
+(an Indian fibre home in the evening, with Wi-Fi stalls, BBR servers, 4G failover and a router-class CPU; the method is in
+[`docs/FIELD_EMULATION.md`](docs/FIELD_EMULATION.md)). Classifier: [`docs/CLASSIFIER_REPORT.md`](docs/CLASSIFIER_REPORT.md).
 
 ## What is in the box
 
 | Brief asks for | Where |
 |---|---|
-| Traffic-class and link-capacity estimator | `intentqos/classifier.py`, `features.py`, `estimator.py`, `ml/` |
-| Dynamic QoS policy engine and enforcement | `intentqos/policy.py` (with safety shield), `enforce.py` (CAKE or HTB + nftables), `daemon.py` |
+| Traffic-class and link-capacity estimator | `intentqos/classifier.py`, `features.py`, `context.py`, `apps.py`, `estimator.py`, `ml/` |
+| Dynamic QoS policy engine and enforcement | `intentqos/needs.py`, `policy.py` (with safety shield), `twin.py` (tries changes first), `enforce.py` (class tree with CAKE queues + nftables), `daemon.py` |
 | Dashboard: latency, jitter, loss, throughput, queue depth, fairness | Console **Monitor** view (`intentqos/web/console.html`), `GET /metrics` (Prometheus) |
 | Automated baseline-vs-optimised experiments | `testbed/run_eval.py`, `scenarios.py`, `report.py`; run from the console's **Experiments** view via `testbed/labd.py` |
-| API / UI for temporary service intent | `intentqos/intents.py` (leases), `console.py` (modes, schedules), `api.py` (`POST /api/intents`), console **Prioritise** view |
+| API / UI for temporary service intent | `intentqos/intents.py` (leases), `questions.py` (in words), `console.py` (modes, schedules), `api.py` (`POST /api/intents`), console **Prioritise** view, the phone app |
 | Architecture diagram | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md); live version in the console's **System** view |
 | Setup guide with versions, commands, verification | [`docs/SETUP.md`](docs/SETUP.md); verification steps run live in **System → Setup check** (`GET /api/setup-check`) |
 | Scripted demo that resets, injects, collects, reports | `scripts/demo.py`, `make eval report` |
@@ -153,7 +170,7 @@ Full statistics, figures and method: [`results/REPORT.md`](results/REPORT.md)
 
 ```bash
 sudo make lab              # testbed + engine + watchdog + lab server; console at http://localhost:8090/
-make test                  # unit tests (139; a few need root, tc or scikit-learn and skip without them)
+make test                  # about 690 tests, four minutes (some need root, tc, node or scikit-learn and skip without)
 pip install -r requirements.txt   # only to retrain the model or rebuild the report figures
 ```
 
@@ -176,51 +193,50 @@ Deploy on a real router: [`docs/SETUP.md`](docs/SETUP.md#b-real-gateway).
 ## How it works
 
 ```
- every 250 ms:  tc counters ─► capacity estimator (delay rise per direction) ─► shaper rate
- every 500 ms:  headers ─► flow table ─► classifier (user fix > ML if confident > rules)
-                intent leases (expire, budget, bargain) ─┐
-                                                         ▼
-                policy: floors + intent grants + realtime reservation ─► SHIELD ─► tc/nft (verify, else roll back)
- always:        watchdog: stale heartbeat ─► known-safe state
+ 5 x a second:   shaper counters + delay probes ─► capacity estimator (how fast does the queue grow?) ─► shaper rate
+ every 500 ms:   flow counters from the kernel ─► classifier (user fix > ML if confident > rules) ─► what each app needs
+                 intent leases (expire, budget, bargain) ─┐
+                                                          ▼
+                 policy: floors + leases + needs ─► tried on a copy of the home ─► SHIELD ─► tc/nft (verify, else roll back)
+ every minute:   one row in the diary: how it was, and why
+ always:         watchdog: stale heartbeat ─► known-safe state
 ```
 
-- **Classification without payload.** 27 statistics of packet sizes, inter-arrival times,
-  direction and burst structure. Ports and addresses are not used. A random forest with
-  isotonic calibration gives a real probability; split-conformal prediction gives a set of
-  labels with a 90 % coverage guarantee, and when that set has more than one label the
-  model abstains and the deterministic rule baseline decides. One click in the console
-  corrects a label at once and stores the example for retraining; a Page-Hinkley detector
-  flags drift.
-- **Capacity from delay, not speed tests.** ICMP timestamp probes give one-way delay up and
-  down separately. When the *minimum* delay over 400 ms rises 15 ms above the unloaded
-  baseline under load (a standing queue, not a spike), the shaper is cut below what the link
-  just delivered; when loaded and healthy it probes up in small steps. Re-implemented from
-  the published design of cake-autorate.
-- **Policy that cannot starve anyone.** Floors first (bulk 5 %, best effort 10 %, voice and
-  video 5 % each), then intent grants, then measured realtime demand × 1.3 (capped at 60 %),
-  then the rest to best effort and bulk (2:1 by default; `policy.remainder_bulk_share` is an operator
-  setting pushed per home). A shield enforces rate bounds, step limits and a
-  change budget; a starved class triggers rollback.
-- **Intents as leases.** Expiry (≤ 8 h), a per-person daily budget, admission control
-  (≤ 60 % of the link for all leases), conflicts resolved by weighted Nash bargaining, and a
-  live assurance check ("Working", "Not meeting its goal", "Link too slow for this").
-- **Enforcement you can inspect.** CAKE (`diffserv4`, per-host isolation) on stock kernels,
-  HTB with floors otherwise; nftables verdict maps with timeouts map each flow to a class
-  and a DSCP code point (so Wi-Fi WMM honours it). Every change is applied, read back and
-  committed, or rolled back.
+- **Classification without payload.** 27 statistics of packet sizes, inter-arrival times, direction and burst structure. A
+  random forest with isotonic calibration gives a real probability; split-conformal prediction gives a set of labels with a
+  90 % coverage guarantee, and when that set has more than one label the model abstains and the deterministic rule baseline
+  decides. The model sees no ports and no addresses; who owns the server's address gives the app its name and settles what the
+  pattern alone leaves open (a film that fills its buffer looks like a download). One click corrects a label at once and
+  stores the example for retraining; a Page-Hinkley detector flags drift.
+- **Capacity from delay, not speed tests.** ICMP timestamp probes give one-way delay up and down separately. When the
+  *minimum* delay over 400 ms rises (a standing queue, not a spike), the speed at which it grows says how much too much is
+  being sent: one reading gives the line's speed. The shaper lets the queue drain and goes straight there. A line that seems
+  to have more to give is asked in small steps, more often when it was recently faster. The idea of following delay is
+  cake-autorate's; the method is our own.
+- **Policy that cannot starve anyone.** Every class keeps a floor (bulk 5 %, pages 10 %, voice, video and TV 5 % each), then
+  leases, then calls and games, then the next picture step of the TVs, then the rest. What a class does not use, the kernel
+  lends to the others at once. A shield enforces rate bounds, step limits and a change budget; a starved class triggers a
+  rollback.
+- **Intents as leases.** Expiry (≤ 8 h), a per-person daily budget, admission control (≤ 60 % of the link for all leases),
+  conflicts resolved by weighted Nash bargaining, and a live assurance check ("Working", "Not meeting its goal", "Link too
+  slow for this"). A lease that would break somebody's call is held back, with the reason.
+- **Enforcement you can inspect.** A tree of seven classes with CAKE queues inside (fair per device, then per connection);
+  nftables maps with timeouts give each flow its class and a DSCP code point (so Wi-Fi WMM honours it). Every change is
+  applied, read back and committed, or rolled back.
 
 ## Repository layout
 
 ```
-intentqos/        the engine (capture, features, classifier, treemodel, estimator, policy, enforce,
-                  intents, manage, metrics, console services, api, daemon, watchdog, agent, ed25519,
-                  uciconf, web/console.html)
-router/           iq-capture.c, static binaries (router/bin), OpenWrt package and init script,
-                  build_ipk.py, packages (router/dist), container image for prplOS LCM
+intentqos/        the engine: the control loop (capture, features, classifier, context, apps, estimator, needs, policy, twin,
+                  enforce, intents, daemon, watchdog), what it tells people (insights, questions, ready, offers), how it looks
+                  after itself (vitals, healer, care, remote, airwaves), agent, usp, apiauth, srp, web/console.html
+router/           iq-capture.c and iq-flow.bpf.c (counting in the kernel, delay probes), static binaries (router/bin), OpenWrt
+                  package and init script, build_ipk.py, build_update.py, packages (router/dist), container image for prplOS LCM
+kit/              the home kit's programs for laptops (Go): Router Setup, Operator Console, Test Kit, 4G Bridge, Start
 controller/       fleet controller: core, server, db, security, pki, seed, simfleet, web/ops.html,
                   web/app.html (consumer app)
 testbed/          namespace testbed, traffic generators, delay line, scenarios, evaluation, report,
-                  labd.py (the console's lab server)
+                  labd.py (the console's lab server), rivals.py (SQM and cake-autorate on the same line), soak.py (days on end)
 scripts/          stack.sh (whole system, or one part), demo, replay recorder and builder, figure rendering
 launcher/         Windows launchers (Go): build.py, wsl-setup.sh; built exes go to dist/
 ml/               dataset recorder and generator, trainer (calibration + conformal)
@@ -230,8 +246,11 @@ deploy/           systemd units (hardened)
 docs/             JUDGES.md (start here), product, router profile, agent protocol, controller, consumer app, deployment,
                   architecture, modules, setup, limitations, demo runbook, classifier report,
                   UX brief, console-replay.html
-results/          clean-lab set: REPORT.md, report.html, figures, summary.json (raw runs: regenerate with testbed.run_eval)
+results-2.1/      this version against no QoS, SQM, cake-autorate and version 2.0: REPORT.md, report.html, figures, summary.json
+results/          clean-lab set of October: REPORT.md, report.html, figures, summary.json (raw runs: regenerate with testbed.run_eval)
 results-india_ftth_evening/  field-calibrated set: REPORT.md, report.html, figures, classifier accuracy
+systemsim/        real Linux 6.18 in virtual time (uml), an emulated OpenWrt One (openwrt-one), the reference USP agent (usp)
+showcase/         IntentQoS Live: the website that runs every page in the browser (scripts/build_showcase.py)
 tests/            unit tests (CI: .github/workflows/ci.yml)
 ```
 

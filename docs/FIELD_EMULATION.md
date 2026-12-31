@@ -58,5 +58,36 @@ The test harness and emulator had faults too, found the same way and fixed befor
 ## Results
 
 See `results-india_ftth_evening/REPORT.md` (all metrics, medians, IQR, bootstrap CIs, Mann-Whitney tests) and
-`results-india_ftth_evening/CLASSIFIER_FIELD.md` (classifier accuracy on this traffic). A summary is added
-below once the runs complete.
+`results-india_ftth_evening/CLASSIFIER_FIELD.md` (classifier accuracy on this traffic) for October, and
+`results-2.1-city/REPORT.md` for December.
+<!-- summary -->
+### October: the first version, ten runs per arm
+
+The kernel of that lab had neither CAKE nor `fq_codel`, so "static QoS" (fixed shares at 90 % of the plan) is weaker than SQM.
+
+| | No QoS | Static QoS | IntentQoS, rules only | IntentQoS |
+|---|---|---|---|---|
+| A big download during a call: worst delay of the call (ms) | 42 | 43 | 36 | **26** |
+| a slow web page opens in (ms) | 129 | 170 | 224 | **69** |
+| The fibre fails and 4G takes over: until the call is good again (s) | never | never | 2.5 | **3.6** |
+| the TV stands still for (s) | 11 | 13 | 20 | **4.6** |
+| the download after it (Mbit/s) | 14 | 13 | 11 | **4.3** |
+| Three TVs and a game: picture on the TVs (Mbit/s) | 8.8 | 5.7 | 6.0 | **9.5** |
+| worst delay of the game (ms) | 57 | 29 | 21 | **33** |
+
+"Never" means: not within the 34 s that were left. The download paid for the TV, and in the last row static shares and the rules
+alone served the game better than the model did.
+
+### December: version 2.1, five runs per arm, on a kernel with CAKE
+
+| | No QoS | SQM (CAKE) | cake-autorate | IntentQoS 2.0 | IntentQoS 2.1 |
+|---|---|---|---|---|---|
+| Everybody at once: worst delay of the call (ms) | 68 | 36 | 64 | 45 | **38** |
+| A big download during a call: worst delay of the call (ms) | 66 | 19.5 | 60 | 15.9 | **18.3** |
+| The fibre fails and 4G takes over: until the call is good again (s) | never | never | 3.4 | 3.3 | **3.6** |
+| delay of the call from then on, 95 of 100 packets (ms) | 142 | 273 | 113 | 48 | **42** |
+| the TV stands still for (s) | 6.0 | 13.3 | 7.6 | 0.0 | **0.0** |
+
+[`FINDINGS.md`](FINDINGS.md) has the whole table and what it means. The router's processor budget of October (20 % of one core)
+was not set in December: in virtual time a processor share says nothing.
+<!-- /summary -->

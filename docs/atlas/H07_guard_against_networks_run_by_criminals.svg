@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1007.3 155.3" width="1007.3" height="155.3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Guard against networks run by criminals">
+<rect width="1007.3" height="155.3" fill="#FFFFFF"/>
+<rect x="12.65" y="14.65" width="210" height="56" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="117.65" y="33.47" font-size="12" font-weight="700" fill="#4D3B00" text-anchor="middle">Two public lists, once a day</text>
+<text x="117.65" y="47.28" font-size="10.5" fill="#4D3B00" text-anchor="middle">The Spamhaus Project: DROP</text>
+<text x="117.65" y="60.72" font-size="10.5" fill="#4D3B00" text-anchor="middle">abuse.ch: Feodo Tracker</text>
+<path d="M296.65 12.65L458.65 12.65L480.65 42.65L458.65 72.65L296.65 72.65L274.65 42.65Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="377.65" y="34.15" font-size="11.4" font-weight="700" fill="#0B2A4A" text-anchor="middle">Is the list believable?</text>
+<text x="377.65" y="47.1" font-size="9.8" fill="#0B2A4A" text-anchor="middle">never home addresses, nor</text>
+<text x="377.65" y="59.64" font-size="9.8" fill="#0B2A4A" text-anchor="middle">a large part of the internet</text>
+<rect x="542.65" y="14.65" width="190" height="56" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="637.65" y="33.47" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">Own firewall table</text>
+<text x="637.65" y="47.28" font-size="10.5" fill="#173F19" text-anchor="middle">IPv4 and IPv6,</text>
+<text x="637.65" y="60.72" font-size="10.5" fill="#173F19" text-anchor="middle">blocked in both directions</text>
+<rect x="794.65" y="14.65" width="200" height="56" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="894.65" y="33.47" font-size="12" font-weight="700" fill="#5A3600" text-anchor="middle">The household hears</text>
+<text x="894.65" y="47.28" font-size="10.5" fill="#5A3600" text-anchor="middle">"The camera tried to reach a</text>
+<text x="894.65" y="60.72" font-size="10.5" fill="#5A3600" text-anchor="middle">network of criminals"</text>
+<path d="M222.65 42.65L269.34 42.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M274.65 42.65L267.07 46.08L267.07 39.22Z" fill="#5B6675"/>
+<path d="M480.65 42.65L537.34 42.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M542.65 42.65L535.07 46.08L535.07 39.22Z" fill="#5B6675"/>
+<path d="M732.65 42.65L789.34 42.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M794.65 42.65L787.07 46.08L787.07 39.22Z" fill="#5B6675"/>
+<rect x="274.65" y="110.65" width="206" height="32" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="377.65" y="130.48" font-size="10.8" fill="#1E293B" text-anchor="middle">Keep yesterday's list</text>
+<path d="M377.65 72.65L377.65 105.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M377.65 110.65L374.22 103.07L381.08 103.07Z" fill="#5B6675"/>
+<rect x="499.38" y="34.9" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="511.65" y="46.2" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="367.7" y="83.9" width="19.9" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="377.65" y="95.2" font-size="10" fill="#334155" text-anchor="middle">no</text>
+</svg>

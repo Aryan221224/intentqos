@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1051.3 349.15" width="1051.3" height="349.15" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Where the counter sits in the kernel">
+<rect width="1051.3" height="349.15" fill="#FFFFFF"/>
+<rect x="122.65" y="12.5" width="806" height="238" rx="12" fill="#F5F7FA" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="134.65" y="30.76" font-size="12" font-weight="700" fill="#1E293B">Linux kernel of the router</text>
+<rect x="12.65" y="52.5" width="86" height="158" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="55.65" y="122.78" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">Devices</text>
+<text x="55.65" y="135.95" font-size="10" fill="#1E293B" text-anchor="middle">TV, phone,</text>
+<text x="55.65" y="148.75" font-size="10" fill="#1E293B" text-anchor="middle">laptop, ...</text>
+<rect x="952.65" y="52.5" width="86" height="158" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="995.65" y="122.78" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">Internet</text>
+<text x="995.65" y="135.95" font-size="10" fill="#1E293B" text-anchor="middle">over fibre</text>
+<text x="995.65" y="148.75" font-size="10" fill="#1E293B" text-anchor="middle">or 4G</text>
+<rect x="140.65" y="52.5" width="138" height="54" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="209.65" y="70.78" font-size="11.5" font-weight="700" fill="#0A3F39" text-anchor="middle">tc_up_acct</text>
+<text x="209.65" y="83.95" font-size="10" fill="#0A3F39" text-anchor="middle">on the home port,</text>
+<text x="209.65" y="96.75" font-size="10" fill="#0A3F39" text-anchor="middle">coming in</text>
+<rect x="302.65" y="52.5" width="138" height="54" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="371.65" y="70.78" font-size="11.5" font-weight="700" fill="#173F19" text-anchor="middle">nftables</text>
+<text x="371.65" y="83.95" font-size="10" fill="#173F19" text-anchor="middle">connection to class,</text>
+<text x="371.65" y="96.75" font-size="10" fill="#173F19" text-anchor="middle">class to lane + DSCP</text>
+<rect x="464.65" y="52.5" width="138" height="54" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="533.65" y="83.58" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">Routing, NAT</text>
+<rect x="626.65" y="52.5" width="138" height="54" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="695.65" y="70.78" font-size="11.5" font-weight="700" fill="#173F19" text-anchor="middle">Upload shaper</text>
+<text x="695.65" y="83.95" font-size="10" fill="#173F19" text-anchor="middle">on the internet</text>
+<text x="695.65" y="96.75" font-size="10" fill="#173F19" text-anchor="middle">port</text>
+<rect x="140.65" y="156.5" width="138" height="54" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="209.65" y="174.78" font-size="11.5" font-weight="700" fill="#0A3F39" text-anchor="middle">tc_down_acct</text>
+<text x="209.65" y="187.95" font-size="10" fill="#0A3F39" text-anchor="middle">on the home port,</text>
+<text x="209.65" y="200.75" font-size="10" fill="#0A3F39" text-anchor="middle">after the shaper</text>
+<rect x="302.65" y="156.5" width="138" height="54" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="371.65" y="174.78" font-size="11.5" font-weight="700" fill="#173F19" text-anchor="middle">Download shaper</text>
+<text x="371.65" y="187.95" font-size="10" fill="#173F19" text-anchor="middle">on the home</text>
+<text x="371.65" y="200.75" font-size="10" fill="#173F19" text-anchor="middle">bridge (br-lan)</text>
+<rect x="464.65" y="156.5" width="138" height="54" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="533.65" y="174.78" font-size="11.5" font-weight="700" fill="#173F19" text-anchor="middle">nftables</text>
+<text x="533.65" y="187.95" font-size="10" fill="#173F19" text-anchor="middle">the same two</text>
+<text x="533.65" y="200.75" font-size="10" fill="#173F19" text-anchor="middle">look-ups</text>
+<rect x="626.65" y="156.5" width="138" height="54" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="695.65" y="187.58" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">Routing, NAT</text>
+<path d="M98.65 79.36L134.63 79.48" fill="none" stroke="#1F6FB2" stroke-width="2" stroke-linejoin="round"/>
+<path d="M140.65 79.5L132.04 83.47L132.06 75.47Z" fill="#1F6FB2"/>
+<path d="M278.65 79.5L296.63 79.5" fill="none" stroke="#1F6FB2" stroke-width="2" stroke-linejoin="round"/>
+<path d="M302.65 79.5L294.05 83.5L294.05 75.5Z" fill="#1F6FB2"/>
+<path d="M440.65 79.5L458.63 79.5" fill="none" stroke="#1F6FB2" stroke-width="2" stroke-linejoin="round"/>
+<path d="M464.65 79.5L456.05 83.5L456.05 75.5Z" fill="#1F6FB2"/>
+<path d="M602.65 79.5L620.63 79.5" fill="none" stroke="#1F6FB2" stroke-width="2" stroke-linejoin="round"/>
+<path d="M626.65 79.5L618.05 83.5L618.05 75.5Z" fill="#1F6FB2"/>
+<path d="M764.65 79.5L946.63 79.36" fill="none" stroke="#1F6FB2" stroke-width="2" stroke-linejoin="round"/>
+<path d="M952.65 79.36L944.05 83.37L944.05 75.37Z" fill="#1F6FB2"/>
+<path d="M952.65 183.64L770.67 183.5" fill="none" stroke="#0F8B7E" stroke-width="2" stroke-linejoin="round"/>
+<path d="M764.65 183.5L773.25 179.51L773.25 187.51Z" fill="#0F8B7E"/>
+<path d="M626.65 183.5L608.67 183.5" fill="none" stroke="#0F8B7E" stroke-width="2" stroke-linejoin="round"/>
+<path d="M602.65 183.5L611.25 179.5L611.25 187.5Z" fill="#0F8B7E"/>
+<path d="M464.65 183.5L446.67 183.5" fill="none" stroke="#0F8B7E" stroke-width="2" stroke-linejoin="round"/>
+<path d="M440.65 183.5L449.25 179.5L449.25 187.5Z" fill="#0F8B7E"/>
+<path d="M302.65 183.5L284.67 183.5" fill="none" stroke="#0F8B7E" stroke-width="2" stroke-linejoin="round"/>
+<path d="M278.65 183.5L287.25 179.5L287.25 187.5Z" fill="#0F8B7E"/>
+<path d="M140.65 183.5L104.67 183.62" fill="none" stroke="#0F8B7E" stroke-width="2" stroke-linejoin="round"/>
+<path d="M98.65 183.64L107.24 179.61L107.26 187.61Z" fill="#0F8B7E"/>
+<text x="130.65" y="46.05" font-size="10" font-weight="600" fill="#1F6FB2">upload</text>
+<text x="142.65" y="228.05" font-size="10" font-weight="600" fill="#0F8B7E">download</text>
+<rect x="140.65" y="280.5" width="300" height="56" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="290.65" y="299.78" font-size="11.5" font-weight="700" fill="#4D3B00" text-anchor="middle">Map of connections</text>
+<text x="290.65" y="312.95" font-size="10" fill="#4D3B00" text-anchor="middle">written by the counter, one entry per connection,</text>
+<text x="290.65" y="325.75" font-size="10" fill="#4D3B00" text-anchor="middle">per direction: bytes, packets, times</text>
+<rect x="502.65" y="280.5" width="200" height="56" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="602.65" y="299.78" font-size="11.5" font-weight="700" fill="#0A3F39" text-anchor="middle">iq-capture</text>
+<text x="602.65" y="312.95" font-size="10" fill="#0A3F39" text-anchor="middle">reads the map every half second,</text>
+<text x="602.65" y="325.75" font-size="10" fill="#0A3F39" text-anchor="middle">one line per connection</text>
+<rect x="764.65" y="280.5" width="164" height="56" rx="9" fill="#0B2A4A" stroke="#0B2A4A" stroke-width="1.3"/>
+<text x="846.65" y="299.78" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Engine</text>
+<text x="846.65" y="312.95" font-size="10" fill="#FFFFFF" text-anchor="middle">decides, writes the</text>
+<text x="846.65" y="325.75" font-size="10" fill="#FFFFFF" text-anchor="middle">classes back</text>
+<path d="M157.21 106.5L157.21 124.5C157.21 128.35 154.06 131.5 150.21 131.5L138.65 131.5C134.8 131.5 131.65 134.65 131.65 138.5L131.65 304C131.65 306.48 133.68 308.5 136.15 308.5L135.34 308.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M140.65 308.5L133.07 311.93L133.07 305.07Z" fill="#5B6675"/>
+<path d="M237.25 210.5L237.25 275.19" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M237.25 280.5L233.82 272.92L240.68 272.92Z" fill="#5B6675"/>
+<path d="M440.65 308.5L497.34 308.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M502.65 308.5L495.07 311.93L495.07 305.07Z" fill="#5B6675"/>
+<path d="M702.65 308.5L759.34 308.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M764.65 308.5L757.07 311.93L757.07 305.07Z" fill="#5B6675"/>
+<path d="M846.65 280.5L846.65 269.5C846.65 265.65 843.5 262.5 839.65 262.5L540.65 262.5C536.8 262.5 533.65 259.35 533.65 255.5L533.65 215.81" fill="none" stroke="#2E7D32" stroke-width="1.4" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M533.65 210.5L537.08 218.08L530.22 218.08Z" fill="#2E7D32"/>
+</svg>

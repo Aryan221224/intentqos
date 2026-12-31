@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1045.3 263.12" width="1045.3" height="263.12" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="The rest of the device settles it">
+<rect width="1045.3" height="263.12" fill="#FFFFFF"/>
+<rect x="12.65" y="12.65" width="246" height="92" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="23.65" y="49.78" font-size="11.8" font-weight="700" fill="#0A3F39">The address tells</text>
+<text x="23.65" y="63.24" font-size="10.2" fill="#0A3F39">Netflix's servers: a film. Steam's at full speed:</text>
+<text x="23.65" y="76.29" font-size="10.2" fill="#0A3F39">a download. A meeting server: a call.</text>
+<rect x="270.65" y="12.65" width="246" height="92" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="281.65" y="43.26" font-size="11.8" font-weight="700" fill="#0B2A4A">Sixty pictures a second and a controller</text>
+<text x="281.65" y="56.71" font-size="10.2" fill="#0B2A4A">Large frames one way, small steady packets</text>
+<text x="281.65" y="69.76" font-size="10.2" fill="#0B2A4A">the other: a game played in the cloud. Treated</text>
+<text x="281.65" y="82.82" font-size="10.2" fill="#0B2A4A">like a video call.</text>
+<rect x="528.65" y="12.65" width="246" height="92" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="539.65" y="49.78" font-size="11.8" font-weight="700" fill="#5A3600">Nobody is home</text>
+<text x="539.65" y="63.24" font-size="10.2" fill="#5A3600">A camera's upload counts as live video. When</text>
+<text x="539.65" y="76.29" font-size="10.2" fill="#5A3600">somebody is home it is an ordinary upload.</text>
+<rect x="786.65" y="12.65" width="246" height="92" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="797.65" y="43.26" font-size="11.8" font-weight="700" fill="#2E2260">A download does not pause</text>
+<text x="797.65" y="56.71" font-size="10.2" fill="#2E2260">Bursts with rests in between are pages (small</text>
+<text x="797.65" y="69.76" font-size="10.2" fill="#2E2260">bursts) or a film's buffer (large ones). 25 MB</text>
+<text x="797.65" y="82.82" font-size="10.2" fill="#2E2260">without a rest is more than any page.</text>
+<rect x="12.65" y="116.65" width="246" height="92" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="23.65" y="153.78" font-size="11.8" font-weight="700" fill="#5E1A12">Eight busy connections at once</text>
+<text x="23.65" y="167.24" font-size="10.2" fill="#5E1A12">One big download: a torrent, a game launcher,</text>
+<text x="23.65" y="180.29" font-size="10.2" fill="#5E1A12">a sync. It ends below four.</text>
+<rect x="270.65" y="116.65" width="246" height="92" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="281.65" y="153.78" font-size="11.8" font-weight="700" fill="#2E2260">Three connections to one server</text>
+<text x="281.65" y="167.24" font-size="10.2" fill="#2E2260">They are one app. The label most of them</text>
+<text x="281.65" y="180.29" font-size="10.2" fill="#2E2260">have counts for all.</text>
+<rect x="528.65" y="116.65" width="246" height="92" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="539.65" y="153.78" font-size="11.8" font-weight="700" fill="#173F19">It is a TV</text>
+<text x="539.65" y="167.24" font-size="10.2" fill="#173F19">What looks like a download is a player filling</text>
+<text x="539.65" y="180.29" font-size="10.2" fill="#173F19">its buffer: a film.</text>
+<rect x="786.65" y="116.65" width="246" height="92" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="797.65" y="153.78" font-size="11.8" font-weight="700" fill="#1E293B">A small stream beside a video call</text>
+<text x="797.65" y="167.24" font-size="10.2" fill="#1E293B">From the same server: the call's sound, not a</text>
+<text x="797.65" y="180.29" font-size="10.2" fill="#1E293B">game.</text>
+<rect x="12.65" y="220.65" width="1020" height="29.82" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="239.4" font-size="10.8" fill="#1E293B">Never touched: calls, games somebody is really playing, and everything the household has named itself.</text>
+</svg>

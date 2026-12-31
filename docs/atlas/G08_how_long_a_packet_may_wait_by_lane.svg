@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995.3 219.12" width="995.3" height="219.12" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="How long a packet may wait, by lane">
+<rect width="995.3" height="219.12" fill="#FFFFFF"/>
+<rect x="12.65" y="12.65" width="232" height="148" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="26.65" y="45.75" font-size="20" font-weight="700" fill="#0A3F39">5 ms</text>
+<text x="26.65" y="66.91" font-size="12" font-weight="700" fill="#0A3F39">The usual limit</text>
+<text x="26.65" y="85.31" font-size="10.5" fill="#0A3F39">CoDel's rule for a normal line: tell the</text>
+<text x="26.65" y="99.17" font-size="10.5" fill="#0A3F39">sender when packets have waited 5 ms</text>
+<text x="26.65" y="113.03" font-size="10.5" fill="#0A3F39">for a while.</text>
+<rect x="258.65" y="12.65" width="232" height="148" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="272.65" y="45.75" font-size="20" font-weight="700" fill="#0B2A4A">1.5 packets</text>
+<text x="272.65" y="66.91" font-size="12" font-weight="700" fill="#0B2A4A">On a slow line</text>
+<text x="272.65" y="85.31" font-size="10.5" fill="#0B2A4A">At 1 Mbit/s one packet needs 12 ms by</text>
+<text x="272.65" y="99.17" font-size="10.5" fill="#0B2A4A">itself: the limit grows to 18 ms, or almost</text>
+<text x="272.65" y="113.03" font-size="10.5" fill="#0B2A4A">empty queues would drop.</text>
+<rect x="504.65" y="12.65" width="232" height="148" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="518.65" y="45.75" font-size="20" font-weight="700" fill="#2E2260">4 per connection</text>
+<text x="518.65" y="66.91" font-size="12" font-weight="700" fill="#2E2260">In a crowd</text>
+<text x="518.65" y="85.31" font-size="10.5" fill="#2E2260">24 connections of a torrent at 36 Mbit/s</text>
+<text x="518.65" y="99.17" font-size="10.5" fill="#2E2260">need 32 ms. At 5 ms every fifth packet</text>
+<text x="518.65" y="113.03" font-size="10.5" fill="#2E2260">was lost after it had used the line.</text>
+<rect x="750.65" y="12.65" width="232" height="148" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="764.65" y="45.75" font-size="20" font-weight="700" fill="#5E1A12">200 ms</text>
+<text x="764.65" y="66.91" font-size="12" font-weight="700" fill="#5E1A12">For the living</text>
+<text x="764.65" y="85.31" font-size="10.5" fill="#5E1A12">Voice, games and video: what waited</text>
+<text x="764.65" y="99.17" font-size="10.5" fill="#5E1A12">longer is of no use. Pictures of a call</text>
+<text x="764.65" y="113.03" font-size="10.5" fill="#5E1A12">once waited 5 s on a line fallen to 1</text>
+<text x="764.65" y="126.89" font-size="10.5" fill="#5E1A12">Mbit/s.</text>
+<rect x="12.65" y="176.65" width="970" height="29.82" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="23.65" y="195.4" font-size="10.8" fill="#1E293B">A kernel without these queues gets plain ones, cut every half second to 10 to 25 ms of what their lane really sends.</text>
+</svg>

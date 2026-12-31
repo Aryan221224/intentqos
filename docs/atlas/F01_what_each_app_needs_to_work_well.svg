@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 788.77 358.63" width="788.77" height="358.63" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="What each app needs to work well">
+<rect width="788.77" height="358.63" fill="#FFFFFF"/>
+<text x="131.07" y="23.21" font-size="11.5" font-weight="700" fill="#1E293B">Mbit/s it is given room for</text>
+<text x="511.07" y="23.21" font-size="11.5" font-weight="700" fill="#1E293B">How the number comes about</text>
+<text x="117.07" y="57.39" font-size="12" font-weight="700" fill="#1E293B" text-anchor="end">Voice call</text>
+<path d="M131.07 35.13L131.07 73.13" fill="none" stroke="#A3ADB9" stroke-width="1" stroke-linejoin="round"/>
+<rect x="131.07" y="41.13" width="3" height="24" rx="3" fill="#2E7D32"/>
+<text x="142.07" y="57.21" font-size="11.5" font-weight="700" fill="#1E293B">0.12</text>
+<text x="511.07" y="51.03" font-size="11" font-weight="600" fill="#1E293B">0.12 Mbit/s each way, or 1.3 times what it uses</text>
+<text x="511.07" y="65.82" font-size="10.4" fill="#556579">Its packets go first</text>
+<text x="117.07" y="96.39" font-size="12" font-weight="700" fill="#1E293B" text-anchor="end">Game</text>
+<path d="M131.07 74.13L131.07 112.13" fill="none" stroke="#A3ADB9" stroke-width="1" stroke-linejoin="round"/>
+<rect x="131.07" y="80.13" width="3.96" height="24" rx="3" fill="#2E7D32"/>
+<text x="143.03" y="96.21" font-size="11.5" font-weight="700" fill="#1E293B">0.3</text>
+<text x="511.07" y="90.03" font-size="11" font-weight="600" fill="#1E293B">0.3 down, 0.2 up, or 1.5 times what it uses</text>
+<text x="511.07" y="104.82" font-size="10.4" fill="#556579">Its packets go first</text>
+<text x="117.07" y="135.39" font-size="12" font-weight="700" fill="#1E293B" text-anchor="end">Video call</text>
+<path d="M131.07 113.13L131.07 151.13" fill="none" stroke="#A3ADB9" stroke-width="1" stroke-linejoin="round"/>
+<rect x="131.07" y="119.13" width="33" height="24" rx="3" fill="#1F6FB2"/>
+<text x="172.07" y="135.21" font-size="11.5" font-weight="700" fill="#1E293B">2.5</text>
+<text x="511.07" y="129.03" font-size="11" font-weight="600" fill="#1E293B">2.5 down, 1.5 up at least, 1.35 times what it uses</text>
+<text x="511.07" y="143.82" font-size="10.4" fill="#556579">Room for an HD picture even when it is squeezed now</text>
+<text x="117.07" y="174.39" font-size="12" font-weight="700" fill="#1E293B" text-anchor="end">Game in the cloud</text>
+<path d="M131.07 152.13L131.07 190.13" fill="none" stroke="#A3ADB9" stroke-width="1" stroke-linejoin="round"/>
+<rect x="131.07" y="158.13" width="158.4" height="24" rx="3" fill="#1F6FB2"/>
+<text x="297.47" y="174.21" font-size="11.5" font-weight="700" fill="#1E293B">12</text>
+<text x="511.07" y="168.03" font-size="11" font-weight="600" fill="#1E293B">12 Mbit/s at least</text>
+<text x="511.07" y="182.82" font-size="10.4" fill="#556579">A video call with a controller</text>
+<text x="117.07" y="213.39" font-size="12" font-weight="700" fill="#1E293B" text-anchor="end">Film on a phone</text>
+<path d="M131.07 191.13L131.07 229.13" fill="none" stroke="#A3ADB9" stroke-width="1" stroke-linejoin="round"/>
+<rect x="131.07" y="197.13" width="55.44" height="24" rx="3" fill="#6B4FBB"/>
+<text x="194.51" y="213.21" font-size="11.5" font-weight="700" fill="#1E293B">4.2</text>
+<text x="511.07" y="207.03" font-size="11" font-weight="600" fill="#1E293B">next quality step x 1.4: 3 to 8 Mbit/s of picture</text>
+<text x="511.07" y="221.82" font-size="10.4" fill="#556579">The step up needs 1.4 times the bitrate</text>
+<text x="117.07" y="252.39" font-size="12" font-weight="700" fill="#1E293B" text-anchor="end">Film on a TV</text>
+<path d="M131.07 230.13L131.07 268.13" fill="none" stroke="#A3ADB9" stroke-width="1" stroke-linejoin="round"/>
+<rect x="131.07" y="236.13" width="295.68" height="24" rx="3" fill="#6B4FBB"/>
+<text x="434.75" y="252.21" font-size="11.5" font-weight="700" fill="#1E293B">22.4</text>
+<text x="511.07" y="246.03" font-size="11" font-weight="600" fill="#1E293B">next quality step x 1.4: up to 25 Mbit/s of picture</text>
+<text x="511.07" y="260.82" font-size="10.4" fill="#556579">HD to 4K, one step above what it shows now</text>
+<text x="117.07" y="291.39" font-size="12" font-weight="700" fill="#1E293B" text-anchor="end">Pages</text>
+<path d="M131.07 269.13L131.07 307.13" fill="none" stroke="#A3ADB9" stroke-width="1" stroke-linejoin="round"/>
+<rect x="131.07" y="275.13" width="90" height="24" rx="3" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="176.07" y="290.68" font-size="10" font-weight="500" fill="#0A3F39" text-anchor="middle">shares the rest</text>
+<text x="511.07" y="285.03" font-size="11" font-weight="600" fill="#1E293B">no fixed need</text>
+<text x="511.07" y="299.82" font-size="10.4" fill="#556579">Two thirds of what is left, first in line for it</text>
+<text x="117.07" y="330.39" font-size="12" font-weight="700" fill="#1E293B" text-anchor="end">Downloads</text>
+<path d="M131.07 308.13L131.07 346.13" fill="none" stroke="#A3ADB9" stroke-width="1" stroke-linejoin="round"/>
+<rect x="131.07" y="314.13" width="90" height="24" rx="3" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="176.07" y="329.68" font-size="10" font-weight="500" fill="#1E293B" text-anchor="middle">shares the rest</text>
+<text x="511.07" y="324.03" font-size="11" font-weight="600" fill="#1E293B">no fixed need</text>
+<text x="511.07" y="338.82" font-size="10.4" fill="#556579">One third of what is left, and all that nobody uses</text>
+</svg>

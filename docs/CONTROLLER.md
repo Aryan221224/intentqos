@@ -35,6 +35,17 @@ Researched from the platforms ISPs use for home networks and QoE (sources at the
 | Least privilege and accountability | DPDP Rules 2025 (access control, logging, 1-year logs) | Roles viewer / support / noc / admin; every view of a home and every action in the audit log, visible to the subscriber in "See my data" |
 | Integrations | Calix/Plume APIs | Northbound API (API key): create/update subscribers and plans (a plan change re-configures the router), provision gateways and claim codes, incidents, fleet QoE; signed webhooks (alert, incident, ticket, rollout events) |
 
+## Remote care, software and proof (2.1)
+
+| What the operator does | How it behaves | Where |
+|---|---|---|
+| Sees how the router is | Each home reports its own health: what needs attention, what it repaired by itself, and what only a person can do ("The router needs a person: …"). This feeds the diagnosis card and an alert of its own | Homes → home view |
+| Restarts a service or the router | Signed for this one router. Refused while somebody is in a call or a game unless the operator insists. Asks before it does it | Homes → Remote care |
+| Reads the router's log | Only while the household allows detailed diagnostics; device names, passwords, visited names and full addresses are taken out on the router | Homes → Remote care |
+| Updates the software | Upload → signed → 5 % → 25 % → 95 % of the homes, 5 % stay behind to compare with. Every router tries the new version next to the old one and goes back by itself if it does not answer or does not shape traffic | Rollouts |
+| Asks "did it help?" | Homes that got the change are compared, hour by hour, with the homes most like them that did not. Answer: by how much, how sure, and whether the same calculation finds nothing in the weeks before. In a study with a known effect: found in 60 of 60, false alarms 3 and 4 of 60 | Rollouts → Did it help? (`controller/impact.py`) |
+| Uses the measured line speeds elsewhere | Download for LibreQoS (`GET /v1/export/libreqos`): homes whose line carries less than their plan, with the speed their router measured, as `lqos_overrides` commands for a shaper at the provider's edge | Reports |
+
 ## Alert rules (per home, from telemetry)
 
 | Rule | Opens when | Severity |
@@ -47,6 +58,7 @@ Researched from the platforms ISPs use for home networks and QoE (sources at the
 | Classifier drift | Page-Hinkley alarm on the router | info |
 | High CPU | > 70% for 4 records | minor |
 | Priority not met | a lease is degraded or infeasible | minor |
+| Router health | the router reports for 2 records that something needs a person | minor |
 | Offline | no report for 4 intervals (60 s) | major |
 
 Alerts close after 4 clean records. Every rule is visible to support with the measured value.

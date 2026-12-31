@@ -29,6 +29,42 @@ capture helper was the x86-64 build and the estimator used user-space receive ti
 falls back to them automatically). Emulated CPU figures are not a prediction of real ARM performance;
 a run on a physical router (e.g. a Cortex-A53 OpenWrt device) is the next validation step.
 
+## Version 2.1: counted in instructions, not in seconds (Dec 2026)
+
+An emulated ARM router tells the wrong story in seconds: QEMU spends thousands of host instructions on a clock read that
+costs a real Cortex-A53 a handful. So a small QEMU plugin (`systemsim/openwrt-one/iprof.c`, `instructions.py`) counts the
+**instructions** the emulated OpenWrt One executes, per kernel function, with the official OpenWrt 25.12.6 kernel. Those
+numbers carry over to the real chip, except for cache misses. (This turned one "improvement" around: sending packets in
+groups looked a third faster in emulated time, cost *more* instructions with CAKE queues, and added up to 2 ms of delay. It
+was taken out again.)
+
+| | Without IntentQoS | Version 2.0 | Version 2.1 |
+|---|---|---|---|
+| Nobody at home, instructions a second | 2.9 million | 64.6 million | **18.5 million** |
+| A download over four connections that fills the line, instructions a packet | about 10,000 | 25,600 | **22,600** |
+| The same over sixteen connections | about 9,700 | 29,800 | **28,100** |
+
+(Medians of three to six counts on 30 December 2026, one version after the other on the same router. Nothing else may run on
+the computer that emulates it: its processors then wait for each other, and the waiting is counted as well.)
+
+Where the packet's share goes, and what changed:
+
+| Part | 2.0 | 2.1 | How |
+|---|---|---|---|
+| Counting flows | about 2,270 (a copy of every header, then a program) | **about 700** | the kernel counts by itself: `iq-capture` loads `iq-flow.bpf.o` with plain system calls (no `tc`, no libbpf) and attaches it by TCX on Linux 6.6 and later, so nothing stays behind however it ends. It takes over from the packet ring only after counting the same traffic within 10 % |
+| Class and priority of a packet | about 2,100 | **about 760 to 970** | one look-up by connection and one by class instead of a comparison per class; the rules for paused devices exist only while somebody is paused |
+| The programs (engine and helpers) | about 5,400 | **about 2,900** | no copy of every header any more |
+| Shaping at 100 Mbit/s | 7,150 to 7,350 | the same | the class tree with CAKE queues costs what one CAKE costs (7,000); with `fq_codel` queues it is 4,850 to 5,130 |
+| Delay probes, and the meter that reads the line's speed from pieces of a film | three Python threads, no meter | one small native process | `iq-capture -P`, at most every second in a quiet home; the meter reads one counter a hundred times a second, only while the probes are quick (somebody talks or plays, or the line is busy). Both together then take 3 to 6 million instructions a second |
+
+A Cortex-A53 at 1.3 GHz executes very roughly a billion instructions a second per core, so a 100 Mbit/s line should take
+about a third of one of the OpenWrt One's two cores. That is an estimate from counted instructions, **not a measurement on
+the chip**.
+
+When the router is the limit all the same (a line faster than it can shape), the engine notices: packets that fill a core at
+the moment a queue forms mean the router, not the provider's line. It then settles a tenth below what the router can do,
+does not report the provider as slow, and changes to queues that need less work.
+
 ## CPU overhead: where the time went and what changed (Nov 2026)
 
 The brief scores CPU overhead, and the full-system emulation showed the router CPU, not memory, as the limit. The
@@ -66,10 +102,10 @@ engine CPU was measured before these changes; it has not been measured again, an
 
 ```
 make router          # cross-compile iq-capture for aarch64, armv7, mipsel, x86-64 (musl, static)
-make ipk             # router/dist/intentqos_1.0.0-1_all.ipk + iq-capture_1.0.0-1_<arch>.ipk
+make ipk             # router/dist/intentqos_<version>-1_all.ipk + iq-capture_<version>-1_<arch>.ipk
 ```
 
-`intentqos_…_all.ipk` (324 KiB, 1.2 MB installed) contains the engine, watchdog, agent, console, model,
+`intentqos_…_all.ipk` (851 KiB, 3.0 MB installed, 1.6 MB of it the model) contains the engine, watchdog, agent, console, model,
 `/etc/config/intentqos` (UCI), `/etc/init.d/intentqos` (procd: engine, watchdog and agent as three
 supervised instances) and `/usr/sbin/intentqos-uci`. It depends on `python3-light`, `tc-full`,
 `kmod-sched-cake`, `kmod-sched-htb`, `nftables` and `iq-capture`. `router/openwrt/Makefile` is the
@@ -80,9 +116,10 @@ On prplOS the engine can also run as an LCM container (`router/container/Dockerf
 
 ## What a production port would still change
 
-- Capture in eBPF at the TC hook is now built (`capture.backend = ebpf`, see `docs/INNOVATIONS.md`) but
-  verified only in emulation on Linux 6.18; it needs testing on router kernels (5.15, 6.6) and SoCs. The
-  router SoC's flow-offload counters are the other route.
+- Counting in the kernel has run on Linux 6.12 (the OpenWrt One's own kernel, emulated) and 6.18; older router kernels need
+  `kmod-sched-bpf` and have not been tried. The router SoC's flow-offload counters are the other route.
+- The kernel's software fast path would save about 2,400 of the 9,500 instructions of forwarding a packet. The marks for it
+  exist (`iq-capture -M`); it is not wired in.
 - The control loop (estimator, policy) in C or Rust, as the community did for cake-autorate
   (C and Rust rewrites exist), to fit 64 MB routers without Python at all.
 - Hardware QoS offload where the SoC provides it (the shaper itself is single-threaded in Linux).

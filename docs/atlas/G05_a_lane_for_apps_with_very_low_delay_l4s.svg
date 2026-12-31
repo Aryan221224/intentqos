@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1019.3 261.25" width="1019.3" height="261.25" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="A lane for apps with very low delay (L4S)">
+<rect width="1019.3" height="261.25" fill="#FFFFFF"/>
+<rect x="12.65" y="46.65" width="148" height="60" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="86.65" y="67.47" font-size="12" font-weight="700" fill="#0A3F39" text-anchor="middle">Packet says</text>
+<text x="86.65" y="81.28" font-size="10.5" fill="#0A3F39" text-anchor="middle">"I understand L4S"</text>
+<text x="86.65" y="94.72" font-size="10.5" fill="#0A3F39" text-anchor="middle">(ECN mark ECT 1)</text>
+<path d="M228.65 44.65L326.65 44.65L348.65 76.65L326.65 108.65L228.65 108.65L206.65 76.65Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="277.65" y="74.37" font-size="11.6" font-weight="700" fill="#0B2A4A" text-anchor="middle">A call or</text>
+<text x="277.65" y="87.57" font-size="10" fill="#0B2A4A" text-anchor="middle">a game already first?</text>
+<rect x="404.65" y="12.65" width="178" height="48" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="493.65" y="34.19" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">Stays first</text>
+<text x="493.65" y="48" font-size="10.5" fill="#173F19" text-anchor="middle">voice or video lane</text>
+<rect x="404.65" y="80.65" width="178" height="60" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="493.65" y="101.47" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Low-delay lane</text>
+<text x="493.65" y="115.28" font-size="10.5" fill="#0B2A4A" text-anchor="middle">shares the line with films</text>
+<text x="493.65" y="128.72" font-size="10.5" fill="#0B2A4A" text-anchor="middle">and downloads by turns</text>
+<rect x="634.65" y="80.65" width="170" height="60" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="719.65" y="101.47" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">More than 1 ms</text>
+<text x="719.65" y="115.28" font-size="10.5" fill="#1E293B" text-anchor="middle">of waiting: marked (CE),</text>
+<text x="719.65" y="128.72" font-size="10.5" fill="#1E293B" text-anchor="middle">not dropped</text>
+<rect x="856.65" y="80.65" width="150" height="60" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="931.65" y="101.47" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">Sender slows</text>
+<text x="931.65" y="115.28" font-size="10.5" fill="#173F19" text-anchor="middle">a little at once,</text>
+<text x="931.65" y="128.72" font-size="10.5" fill="#173F19" text-anchor="middle">nothing is lost</text>
+<path d="M160.65 76.65L201.34 76.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M206.65 76.65L199.07 80.08L199.07 73.22Z" fill="#5B6675"/>
+<path d="M348.65 76.65L369.65 76.65C373.5 76.65 376.65 73.5 376.65 69.65L376.65 43.65C376.65 39.8 379.8 36.65 383.65 36.65L399.34 36.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M404.65 36.65L397.07 40.08L397.07 33.22Z" fill="#5B6675"/>
+<path d="M348.65 76.65L369.65 76.65C373.5 76.65 376.65 79.8 376.65 83.65L376.65 103.65C376.65 107.5 379.8 110.65 383.65 110.65L399.34 110.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M404.65 110.65L397.07 114.08L397.07 107.22Z" fill="#5B6675"/>
+<path d="M582.65 110.65L629.34 110.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M634.65 110.65L627.07 114.08L627.07 107.22Z" fill="#5B6675"/>
+<path d="M804.65 110.65L851.34 110.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M856.65 110.65L849.07 114.08L849.07 107.22Z" fill="#5B6675"/>
+<path d="M931.65 140.65L931.65 153.65C931.65 157.5 928.5 160.65 924.65 160.65L93.65 160.65C89.8 160.65 86.65 157.5 86.65 153.65L86.65 111.96" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M86.65 106.65L90.08 114.23L83.22 114.23Z" fill="#5B6675"/>
+<text x="12.65" y="194.73" font-size="11.5" font-weight="700" fill="#1E293B">Measured in the test network: waiting time of the L4S connection</text>
+<text x="148.65" y="217.56" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">in its lane</text>
+<rect x="158.65" y="204.65" width="75" height="18" rx="3" fill="#2E7D32"/>
+<text x="241.65" y="217.56" font-size="11" font-weight="700" fill="#1E293B">0.5 ms</text>
+<text x="148.65" y="243.56" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">in the ordinary lane</text>
+<rect x="158.65" y="230.65" width="360" height="18" rx="3" fill="#64748B"/>
+<text x="526.65" y="243.56" font-size="11" font-weight="700" fill="#1E293B">2.4 ms</text>
+<rect x="634.65" y="184.65" width="372" height="57.23" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="645.65" y="204.04" font-size="11.5" font-weight="700" fill="#1E293B">Needs</text>
+<text x="645.65" y="217.6" font-size="10.4" fill="#1E293B">Linux 5.16 for the 1 ms mark (OpenWrt 24.10 and later). DualPI2 from</text>
+<text x="645.65" y="230.92" font-size="10.4" fill="#1E293B">Linux 6.17 can be switched on. Not yet tried on the physical router.</text>
+<rect x="364.38" y="46.9" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="376.65" y="58.2" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="366.7" y="88.9" width="19.9" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="376.65" y="100.2" font-size="10" fill="#334155" text-anchor="middle">no</text>
+<rect x="449.56" y="152.9" width="86.18" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="492.65" y="164.2" font-size="10" fill="#334155" text-anchor="middle">the next packets</text>
+</svg>

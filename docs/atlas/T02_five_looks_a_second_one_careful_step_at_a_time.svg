@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620.7 402" width="620.7" height="402" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Five looks a second, one careful step at a time">
+<rect width="620.7" height="402" fill="#FFFFFF"/>
+<path d="M413.18 66.47L421.29 69.18L429.23 72.09L436.98 75.2L435.95 74.75" fill="none" stroke="#9AA6B4" stroke-width="3" stroke-linejoin="round"/>
+<path d="M444.54 78.5L429.69 79.04L434.85 67.24Z" fill="#9AA6B4"/>
+<path d="M538.38 171.74L539.99 177.53L541.24 183.37L542.13 189.23L542.67 195.11L542.85 201L542.67 206.89L542.13 212.77L541.24 218.63L539.99 224.47L540.88 221.23" fill="none" stroke="#9AA6B4" stroke-width="3" stroke-linejoin="round"/>
+<path d="M538.38 230.26L535.75 215.64L548.16 219.08Z" fill="#9AA6B4"/>
+<path d="M449.46 321.19L442.04 324.62L434.42 327.86L426.6 330.9L427.44 330.61" fill="none" stroke="#9AA6B4" stroke-width="3" stroke-linejoin="round"/>
+<path d="M418.61 333.75L429.06 323.2L433.38 335.32Z" fill="#9AA6B4"/>
+<path d="M207.52 335.53L199.41 332.82L191.48 329.91L183.72 326.8L184.75 327.25" fill="none" stroke="#9AA6B4" stroke-width="3" stroke-linejoin="round"/>
+<path d="M176.16 323.5L191.01 322.96L185.86 334.76Z" fill="#9AA6B4"/>
+<path d="M82.32 230.26L80.71 224.47L79.46 218.63L78.57 212.77L78.03 206.89L77.85 201L78.03 195.11L78.57 189.23L79.46 183.37L80.71 177.53L79.82 180.77" fill="none" stroke="#9AA6B4" stroke-width="3" stroke-linejoin="round"/>
+<path d="M82.32 171.74L84.95 186.36L72.54 182.92Z" fill="#9AA6B4"/>
+<path d="M171.24 80.81L178.66 77.38L186.29 74.14L194.1 71.1L193.26 71.39" fill="none" stroke="#9AA6B4" stroke-width="3" stroke-linejoin="round"/>
+<path d="M202.1 68.25L191.64 78.8L187.32 66.68Z" fill="#9AA6B4"/>
+<rect x="214.35" y="13" width="192" height="76" rx="14" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="2"/>
+<g transform="translate(226.35 37) scale(1.1667)" fill="none" stroke="#0F8B7E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12c2.6 -4.4 5.8 -6.6 9.5 -6.6s6.900 2.2 9.5 6.600c-2.6 4.4 -5.800 6.6 -9.5 6.6s-6.9 -2.2 -9.5 -6.6z"/><path d="M12 9a3 3 0 0 1 0 6a3 3 0 0 1 0 -6z"/></g>
+<text x="264.35" y="38.15" font-size="14.5" font-weight="700" fill="#0A3F39">Sense</text>
+<text x="264.35" y="57.91" font-size="11" font-weight="500" fill="#0A3F39">who sends what,</text>
+<text x="264.35" y="72.91" font-size="11" font-weight="500" fill="#0A3F39">how late are answers</text>
+<rect x="415.7" y="88" width="192" height="76" rx="14" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="2"/>
+<g transform="translate(427.7 112) scale(1.1667)" fill="none" stroke="#6B4FBB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.500h16v11.500h-9l-4.500 4v-4h-2.500z"/><path d="M8 8.800h8"/><path d="M8 12h5"/></g>
+<text x="465.7" y="113.15" font-size="14.5" font-weight="700" fill="#2E2260">Understand</text>
+<text x="465.7" y="132.91" font-size="11" font-weight="500" fill="#2E2260">call, game, film,</text>
+<text x="465.7" y="147.91" font-size="11" font-weight="500" fill="#2E2260">page or download?</text>
+<rect x="415.7" y="238" width="192" height="76" rx="14" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="2"/>
+<g transform="translate(427.7 262) scale(1.1667)" fill="none" stroke="#1F6FB2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a9 9 0 1 1 16 0z"/><path d="M12 14.5l4 -5"/></g>
+<text x="465.7" y="263.15" font-size="14.5" font-weight="700" fill="#0B2A4A">Decide</text>
+<text x="465.7" y="282.9" font-size="11" font-weight="500" fill="#0B2A4A">how fast is the line,</text>
+<text x="465.7" y="297.9" font-size="11" font-weight="500" fill="#0B2A4A">who needs what?</text>
+<rect x="214.35" y="313" width="192" height="76" rx="14" fill="#FDF1E1" stroke="#C77700" stroke-width="2"/>
+<g transform="translate(226.35 337) scale(1.1667)" fill="none" stroke="#C77700" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 2.8v5.6c0 4.8 -3.2 8.3 -7.5 10c-4.3 -1.7 -7.5 -5.2 -7.5 -10v-5.6z"/><path d="M8.8 12l2.3 2.3l4.2 -4.4"/></g>
+<text x="264.35" y="338.15" font-size="14.5" font-weight="700" fill="#5A3600">Guard</text>
+<text x="264.35" y="357.9" font-size="11" font-weight="500" fill="#5A3600">would it hurt anybody?</text>
+<text x="264.35" y="372.9" font-size="11" font-weight="500" fill="#5A3600">can it be undone?</text>
+<rect x="13" y="238" width="192" height="76" rx="14" fill="#E7F4E8" stroke="#2E7D32" stroke-width="2"/>
+<g transform="translate(25 262) scale(1.1667)" fill="none" stroke="#2E7D32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.500l-8 11.500h6l-1 7.500l8 -11.500h-6z"/></g>
+<text x="63" y="263.15" font-size="14.5" font-weight="700" fill="#173F19">Act</text>
+<text x="63" y="282.9" font-size="11" font-weight="500" fill="#173F19">seven lanes</text>
+<text x="63" y="297.9" font-size="11" font-weight="500" fill="#173F19">in the kernel</text>
+<rect x="13" y="88" width="192" height="76" rx="14" fill="#F1F3F6" stroke="#4A5566" stroke-width="2"/>
+<g transform="translate(25 112) scale(1.1667)" fill="none" stroke="#4A5566" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.500h8l5 5v14h-13z"/><path d="M14 2.500v5h5"/><path d="M9 12.500h7"/><path d="M9 16h7"/></g>
+<text x="63" y="113.15" font-size="14.5" font-weight="700" fill="#1E293B">Explain</text>
+<text x="63" y="132.91" font-size="11" font-weight="500" fill="#1E293B">say what was done</text>
+<text x="63" y="147.91" font-size="11" font-weight="500" fill="#1E293B">and why</text>
+<text x="310.35" y="197.07" font-size="34" font-weight="700" fill="#0B2A4A" text-anchor="middle">0.2 s</text>
+<text x="310.35" y="219.26" font-size="12" font-weight="500" fill="#556579" text-anchor="middle">per look at the line</text>
+<text x="310.35" y="237.26" font-size="12" font-weight="500" fill="#556579" text-anchor="middle">0.5 s per look at the apps</text>
+</svg>

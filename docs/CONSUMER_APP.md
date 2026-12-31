@@ -7,6 +7,21 @@ device is using right now, under one plain sentence ("Smooth for everyone", "Bus
 Sign-in is the broadband account's mobile number and a one-time code (in the lab the code is shown on
 screen because there is no SMS gateway).
 
+When the provider's line itself carries much less than the plan, the app says so in the same place ("The line is slow right
+now: 19 of 100 Mbps") and draws the limit into the pipe: the most common question in a busy home is whether it is the
+provider or somebody upstairs.
+
+## New in 2.1
+
+| On the screen | What is behind it |
+|---|---|
+| **Ask, or say what you need** in English, Hindi or both: "why was my call bad?", "who is downloading?", "TV ko 1 ghante ke liye band karo" | The router's own answers (`intentqos/questions.py`), from its diary, counters and readings; no language model, nothing leaves the house. Whatever would change something waits for "Yes, do it" |
+| **Today at home**: the last 24 hours as a strip, with the main cause of the bad minutes and what to do | `insights.py`: one row a minute, kept in memory for a day |
+| **Will it work right now?** for calls, classes, games, films and sending a file, on any device | started on a copy of the home (`twin.py`, `ready.py`) next to everything that runs |
+| **People**: boost or pause everything that belongs to one person | "Whose is it?" on the device's page |
+| **For the whole home**: calls, games, films or work first, for three hours or until tonight; a boost can be made longer | one at a time, returns by itself; a boost that would break somebody's call is held back with the reason |
+| **Protection and router health** in Account: the guard switch, what the router repaired by itself, and the one thing a person has to do, if any | `guard.py`, `healer.py` |
+
 ## What subscribers expect from their provider's app (researched)
 
 | Feature | Seen in | Here |
@@ -23,9 +38,9 @@ screen because there is no SMS gateway).
 | The app in the subscriber's language | MyJio, Airtel Thanks, JioHome (Hindi and other Indian languages) | English and हिन्दी throughout (switch in the top bar or Account), Mukta typeface for both scripts, numbers and dates in the Indian format |
 | Privacy controls and transparency | DPDP Act 2023 and DPDP Rules 2025 (notice, granular consent, withdrawal as easy as consent, access, erasure, grievance within 90 days) | Separate toggles for quality improvement, support diagnostics and offers; "See my data" with **who accessed my data** (from the audit log) and a full JSON download; erasure and grievance requests with 30-day due dates; diagnostic sessions only after an in-app "Allow for 60 minutes" |
 
-Out of scope for this prototype, but expected in a full ISP app: Wi-Fi name and password, guest
-network, parental content filters and bill payment. On an OpenWrt router the first two
-are UCI settings the agent could change through the same signed-command channel.
+Out of scope for this prototype, but expected in a full ISP app: a guest network, parental content filters and bill payment.
+The Wi-Fi's name and password can be changed on the router's own page at home, and only there: a change that nobody confirms
+from the new network within three minutes is undone, so a typing mistake cannot lock the family out.
 
 ## How it works
 

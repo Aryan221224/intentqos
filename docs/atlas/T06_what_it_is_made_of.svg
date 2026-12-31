@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1005.4 360.4" width="1005.4" height="360.4" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="What it is made of">
+<rect width="1005.4" height="360.4" fill="#FFFFFF"/>
+<rect x="12.7" y="12.7" width="980" height="50" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.4"/>
+<text x="32.7" y="42.67" font-size="14" font-weight="700" fill="#1E293B">People</text>
+<text x="202.7" y="41.75" font-size="11.4" font-weight="500" fill="#1E293B">Household app (web, English and Hindi)</text>
+<text x="470.7" y="41.75" font-size="11.4" font-weight="500" fill="#1E293B">Operator console</text>
+<text x="738.7" y="41.75" font-size="11.4" font-weight="500" fill="#1E293B">Kit: one double-click</text>
+<rect x="12.7" y="69.7" width="980" height="50" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.4"/>
+<text x="32.7" y="99.67" font-size="14" font-weight="700" fill="#0B2A4A">Operator</text>
+<text x="202.7" y="98.75" font-size="11.4" font-weight="500" fill="#0B2A4A">Python, HTTPS, SQLite</text>
+<text x="470.7" y="98.75" font-size="11.4" font-weight="500" fill="#0B2A4A">Signed orders (Ed25519)</text>
+<text x="738.7" y="98.75" font-size="11.4" font-weight="500" fill="#0B2A4A">TR-369, CAMARA, webhooks</text>
+<rect x="12.7" y="126.7" width="980" height="50" rx="9" fill="#0B2A4A" stroke="#0B2A4A" stroke-width="1.4"/>
+<text x="32.7" y="156.67" font-size="14" font-weight="700" fill="#FFFFFF">Router: engine</text>
+<text x="202.7" y="155.75" font-size="11.4" font-weight="500" fill="#FFFFFF">Python, standard library only: over 50 modules</text>
+<text x="470.7" y="155.75" font-size="11.4" font-weight="500" fill="#FFFFFF">Random forest in pure Python, 1.6 MB</text>
+<text x="738.7" y="155.75" font-size="11.4" font-weight="500" fill="#FFFFFF">Watchdog, agent, home doctor</text>
+<rect x="12.7" y="183.7" width="980" height="50" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.4"/>
+<text x="32.7" y="213.67" font-size="14" font-weight="700" fill="#0A3F39">Router: helper</text>
+<text x="202.7" y="212.75" font-size="11.4" font-weight="500" fill="#0A3F39">C program, no libraries, 104 kB</text>
+<text x="470.7" y="212.75" font-size="11.4" font-weight="500" fill="#0A3F39">Asks and times the delay probes</text>
+<text x="738.7" y="212.75" font-size="11.4" font-weight="500" fill="#0A3F39">Loads the counter into the kernel</text>
+<rect x="12.7" y="240.7" width="980" height="50" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.4"/>
+<text x="32.7" y="270.67" font-size="14" font-weight="700" fill="#173F19">Linux kernel</text>
+<text x="202.7" y="269.75" font-size="11.4" font-weight="500" fill="#173F19">Seven lanes: HTB, CAKE, fq_codel</text>
+<text x="470.7" y="269.75" font-size="11.4" font-weight="500" fill="#173F19">nftables maps: which lane?</text>
+<text x="738.7" y="269.75" font-size="11.4" font-weight="500" fill="#173F19">eBPF: counts without copying</text>
+<rect x="12.7" y="297.7" width="980" height="50" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.4"/>
+<text x="32.7" y="327.67" font-size="14" font-weight="700" fill="#1E293B">Hardware</text>
+<text x="202.7" y="326.75" font-size="11.4" font-weight="500" fill="#1E293B">OpenWrt One: two ARM cores, Wi-Fi 6, USB</text>
+<text x="470.7" y="326.75" font-size="11.4" font-weight="500" fill="#1E293B">also ARMv7, MIPS, x86-64</text>
+<text x="738.7" y="326.75" font-size="11.4" font-weight="500" fill="#1E293B">Android phone for 4G</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 919.3 273.2" width="919.3" height="273.2" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Delays that add up">
+<rect width="919.3" height="273.2" fill="#FFFFFF"/>
+<rect x="12.65" y="12.55" width="188" height="152" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.1"/>
+<path d="M26.65 128.55L26.65 128.55L29.32 128.55L31.98 128.55L34.65 128.55L37.32 128.55L39.98 128.54L42.65 127.56L45.32 121.07L47.98 107.25L50.65 90.76L53.32 77.1L55.98 69L58.65 66.55L61.32 68.48L63.98 73.21L66.65 79.38L69.32 86L71.98 92.44L74.65 98.34L77.32 103.55L79.98 108.02L82.65 111.79L85.32 114.93L87.98 117.51L90.65 119.62L93.32 121.33L95.98 122.72L98.65 123.84L101.32 124.75L103.98 125.48L106.65 126.06L109.32 126.54L111.98 126.92L114.65 127.22L117.32 127.47L119.98 127.67L122.65 127.83L125.32 127.96L127.98 128.07L130.65 128.16L133.32 128.23L135.98 128.28L138.65 128.33L141.32 128.37L143.98 128.4L146.65 128.43L149.32 128.45L151.98 128.46L154.65 128.48L157.32 128.49L159.98 128.5L162.65 128.51L165.32 128.51L167.98 128.52L170.65 128.53L173.32 128.53L175.98 128.53L178.65 128.54L181.32 128.54L183.98 128.54L186.65 128.54L186.65 128.55Z" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M26.65 128.55L186.65 128.55" fill="none" stroke="#8C96A3" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="106.65" y="30.74" font-size="11.8" font-weight="700" fill="#1E293B" text-anchor="middle">Wi-Fi or cable</text>
+<text x="106.65" y="146.1" font-size="10" fill="#556579" text-anchor="middle">2 to 10 ms</text>
+<text x="217.65" y="94.36" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">+</text>
+<rect x="234.65" y="12.55" width="188" height="152" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.1"/>
+<path d="M248.65 128.55L248.65 128.55L251.32 128.55L253.98 128.55L256.65 128.55L259.32 128.55L261.98 128.55L264.65 128.55L267.32 128.55L269.98 128.55L272.65 128.4L275.32 127.23L277.98 123.6L280.65 116.79L283.32 107.44L285.98 97L288.65 86.99L291.32 78.55L293.98 72.29L296.65 68.38L299.32 66.68L301.98 66.86L304.65 68.53L307.32 71.29L309.98 74.79L312.65 78.73L315.32 82.87L317.98 87.03L320.65 91.09L323.32 94.95L325.98 98.57L328.65 101.91L331.32 104.96L333.98 107.72L336.65 110.2L339.32 112.41L341.98 114.38L344.65 116.13L347.32 117.67L349.98 119.02L352.65 120.22L355.32 121.26L357.98 122.18L360.65 122.98L363.32 123.68L365.98 124.29L368.65 124.82L371.32 125.29L373.98 125.7L376.65 126.05L379.32 126.36L381.98 126.63L384.65 126.87L387.32 127.08L389.98 127.26L392.65 127.41L395.32 127.55L397.98 127.67L400.65 127.78L403.32 127.87L405.98 127.95L408.65 128.02L408.65 128.55Z" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M248.65 128.55L408.65 128.55" fill="none" stroke="#8C96A3" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="328.65" y="30.74" font-size="11.8" font-weight="700" fill="#1E293B" text-anchor="middle">Our queue</text>
+<text x="328.65" y="146.1" font-size="10" fill="#556579" text-anchor="middle">0 to 15 ms</text>
+<text x="439.65" y="94.36" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">+</text>
+<rect x="456.65" y="12.55" width="188" height="152" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.1"/>
+<path d="M470.65 128.55L470.65 128.55L473.32 128.55L475.98 128.55L478.65 128.55L481.32 128.55L483.98 128.55L486.65 128.55L489.32 128.55L491.98 128.55L494.65 128.55L497.32 128.55L499.98 128.55L502.65 128.55L505.32 128.55L507.98 128.55L510.65 128.53L513.32 128.14L515.98 126.17L518.65 121.37L521.32 113.55L523.98 103.72L526.65 93.38L529.32 83.91L531.98 76.23L534.65 70.79L537.32 67.64L539.98 66.56L542.65 67.21L545.32 69.21L547.98 72.17L550.65 75.77L553.32 79.74L555.98 83.86L558.65 87.96L561.32 91.94L563.98 95.72L566.65 99.25L569.32 102.5L571.98 105.46L574.65 108.14L577.32 110.56L579.98 112.71L582.65 114.63L585.32 116.33L587.98 117.83L590.65 119.15L593.32 120.32L595.98 121.34L598.65 122.24L601.32 123.02L603.98 123.71L606.65 124.31L609.32 124.84L611.98 125.3L614.65 125.7L617.32 126.05L619.98 126.36L622.65 126.63L625.32 126.86L627.98 127.07L630.65 127.25L630.65 128.55Z" fill="#EFEAFB" stroke="#6B4BB8" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M470.65 128.55L630.65 128.55" fill="none" stroke="#8C96A3" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="550.65" y="30.74" font-size="11.8" font-weight="700" fill="#1E293B" text-anchor="middle">Way to the internet</text>
+<text x="550.65" y="146.1" font-size="10" fill="#556579" text-anchor="middle">15 to 25 ms</text>
+<text x="661.65" y="94.36" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">=</text>
+<rect x="678.65" y="12.55" width="228" height="152" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.1"/>
+<path d="M692.65 128.55L692.65 128.55L695.98 128.55L699.32 128.55L702.65 128.55L705.98 128.55L709.32 128.55L712.65 128.55L715.98 128.55L719.32 128.55L722.65 128.55L725.98 128.55L729.32 128.55L732.65 128.54L735.98 128.27L739.32 126.48L742.65 121.57L745.98 113.14L749.32 102.3L752.65 90.84L755.98 80.4L759.32 72.1L762.65 66.4L765.98 63.32L769.32 62.57L772.65 63.72L775.98 66.29L779.32 69.86L782.65 74.04L785.98 78.54L789.32 83.12L792.65 87.61L795.98 91.91L799.32 95.94L802.65 99.66L805.98 103.05L809.32 106.11L812.65 108.86L815.98 111.3L819.32 113.47L822.65 115.38L825.98 117.06L829.32 118.54L832.65 119.83L835.98 120.95L839.32 121.94L842.65 122.79L845.98 123.54L849.32 124.18L852.65 124.75L855.98 125.24L859.32 125.66L862.65 126.03L865.98 126.35L869.32 126.63L872.65 126.88L875.98 127.09L879.32 127.27L882.65 127.43L885.98 127.57L889.32 127.69L892.65 127.8L892.65 128.55Z" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M692.65 128.55L892.65 128.55" fill="none" stroke="#8C96A3" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="792.65" y="30.74" font-size="11.8" font-weight="700" fill="#1E293B" text-anchor="middle">What the app feels</text>
+<text x="792.65" y="146.1" font-size="10" fill="#556579" text-anchor="middle">20 to 45 ms</text>
+<rect x="12.65" y="184.55" width="288.67" height="76" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="23.65" y="213.32" font-size="11.5" font-weight="700" fill="#0B2A4A">Forecast</text>
+<text x="23.65" y="226.89" font-size="10.4" fill="#0B2A4A">Swap the middle part for the one a new plan would</text>
+<text x="23.65" y="240.2" font-size="10.4" fill="#0B2A4A">give: the call's delay before anybody feels it.</text>
+<rect x="315.32" y="184.55" width="288.67" height="76" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="326.32" y="213.32" font-size="11.5" font-weight="700" fill="#2E2260">Whose fault?</text>
+<text x="326.32" y="226.89" font-size="10.4" fill="#2E2260">The part that grew is named: Wi-Fi, our queue, or the</text>
+<text x="326.32" y="240.2" font-size="10.4" fill="#2E2260">way outside.</text>
+<rect x="617.98" y="184.55" width="288.67" height="76" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="628.98" y="206.66" font-size="11.5" font-weight="700" fill="#1E293B">How exact?</text>
+<text x="628.98" y="220.23" font-size="10.4" fill="#1E293B">13 points for each part: 0.8 % off at the median, 1.4 %</text>
+<text x="628.98" y="233.54" font-size="10.4" fill="#1E293B">for the slowest packets, against 60,000 random</text>
+<text x="628.98" y="246.86" font-size="10.4" fill="#1E293B">draws.</text>
+</svg>

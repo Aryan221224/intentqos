@@ -1,0 +1,27 @@
+IntentQoS 2.1.0: scripts/security_check.py against the emulated OpenWrt One and the Operator Console that the delivered kit had set up, 31 December 2026
+
+router
+  held    the right key opens the router: HTTP 200
+  held    reading needs the key: 7 calls refused
+  held    changing needs the key: 8 calls refused
+  held    a repeated request is refused: HTTP 200, then 401
+  held    a changed request is refused: other path 401, other body 401, an hour old 401
+  held    the key itself is not taken: HTTP 400
+  held    a test key does tests only: usage 403, safe mode 403, after its end 401
+  held    broken and oversized requests are refused: 100 MB 400, junk 400, bad length 400
+  held    other sites cannot frame the page
+  held    files outside the web folder stay closed: HTTP 404, 404
+  held    silent connections do not freeze it: answered in 0.1 s
+
+11 of 11 attacks were stopped
+
+console
+  held    old TLS versions are refused: 1.2 and 1.3 only
+  held    staff, customer and partner pages need a sign-in: 7 calls refused
+  held    a stranger cannot speak as a router: HTTP [401, 401, 401]
+  held    a foreign page cannot read the PIN: HTTP 401
+  held    pairing needs the right PIN, proved and not sent: PIN sent 400, wrong PIN 401, forged value 400
+  held    files outside the web folder stay closed: HTTP 404, 404
+  held    silent connections do not freeze it: answered in 0.0 s
+
+7 of 7 attacks were stopped

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 916.43 346.82" width="916.43" height="346.82" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Everybody at once">
+<rect width="916.43" height="346.82" fill="#FFFFFF"/>
+<text x="12" y="23.51" font-size="11.8" font-weight="700" fill="#1E293B">The call: worst delay, ms</text>
+<path d="M124 34.32L124 162.32" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="115" y="50.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">No QoS</text>
+<rect x="124" y="37.32" width="304.11" height="18" rx="4" fill="#6B7480"><title>No QoS: 258</title></rect>
+<rect x="124" y="37.32" width="4" height="18" fill="#6B7480"><title>No QoS: 258</title></rect>
+<text x="435.11" y="50.22" font-size="11" font-weight="700" fill="#1E293B">258</text>
+<text x="115" y="76.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">SQM (CAKE)</text>
+<rect x="124" y="63.32" width="12.36" height="18" rx="4" fill="#00B894"><title>SQM (CAKE): 10</title></rect>
+<rect x="124" y="63.32" width="4" height="18" fill="#00B894"><title>SQM (CAKE): 10</title></rect>
+<text x="143.36" y="76.22" font-size="11" font-weight="700" fill="#1E293B">10</text>
+<text x="115" y="102.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">cake-autorate</text>
+<rect x="124" y="89.32" width="91.81" height="18" rx="4" fill="#F47230"><title>cake-autorate: 78</title></rect>
+<rect x="124" y="89.32" width="4" height="18" fill="#F47230"><title>cake-autorate: 78</title></rect>
+<text x="222.81" y="102.22" font-size="11" font-weight="700" fill="#1E293B">78</text>
+<text x="115" y="128.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">IntentQoS 2.0</text>
+<rect x="124" y="115.32" width="15.57" height="18" rx="4" fill="#84B9F3"><title>IntentQoS 2.0: 13</title></rect>
+<rect x="124" y="115.32" width="4" height="18" fill="#84B9F3"><title>IntentQoS 2.0: 13</title></rect>
+<text x="146.57" y="128.22" font-size="11" font-weight="700" fill="#1E293B">13</text>
+<text x="115" y="154.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">IntentQoS 2.1</text>
+<rect x="124" y="141.32" width="13.82" height="18" rx="4" fill="#1B64BE"><title>IntentQoS 2.1: 12</title></rect>
+<rect x="124" y="141.32" width="4" height="18" fill="#1B64BE"><title>IntentQoS 2.1: 12</title></rect>
+<text x="144.82" y="154.22" font-size="11" font-weight="700" fill="#1E293B">12</text>
+<text x="502" y="23.51" font-size="11.8" font-weight="700" fill="#1E293B">A slow web page, ms</text>
+<path d="M614 34.32L614 162.32" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="605" y="50.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">No QoS</text>
+<rect x="614" y="37.32" width="247.29" height="18" rx="4" fill="#6B7480"><title>No QoS: 2,333</title></rect>
+<rect x="614" y="37.32" width="4" height="18" fill="#6B7480"><title>No QoS: 2,333</title></rect>
+<text x="868.29" y="50.22" font-size="11" font-weight="700" fill="#1E293B">2,333</text>
+<text x="605" y="76.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">SQM (CAKE)</text>
+<rect x="614" y="63.32" width="13.82" height="18" rx="4" fill="#00B894"><title>SQM (CAKE): 130</title></rect>
+<rect x="614" y="63.32" width="4" height="18" fill="#00B894"><title>SQM (CAKE): 130</title></rect>
+<text x="634.82" y="76.22" font-size="11" font-weight="700" fill="#1E293B">130</text>
+<text x="605" y="102.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">cake-autorate</text>
+<rect x="614" y="89.32" width="38.61" height="18" rx="4" fill="#F47230"><title>cake-autorate: 364</title></rect>
+<rect x="614" y="89.32" width="4" height="18" fill="#F47230"><title>cake-autorate: 364</title></rect>
+<text x="659.61" y="102.22" font-size="11" font-weight="700" fill="#1E293B">364</text>
+<text x="605" y="128.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">IntentQoS 2.0</text>
+<rect x="614" y="115.32" width="15.28" height="18" rx="4" fill="#84B9F3"><title>IntentQoS 2.0: 144</title></rect>
+<rect x="614" y="115.32" width="4" height="18" fill="#84B9F3"><title>IntentQoS 2.0: 144</title></rect>
+<text x="636.28" y="128.22" font-size="11" font-weight="700" fill="#1E293B">144</text>
+<text x="605" y="154.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">IntentQoS 2.1</text>
+<rect x="614" y="141.32" width="12.88" height="18" rx="4" fill="#1B64BE"><title>IntentQoS 2.1: 122</title></rect>
+<rect x="614" y="141.32" width="4" height="18" fill="#1B64BE"><title>IntentQoS 2.1: 122</title></rect>
+<text x="633.88" y="154.22" font-size="11" font-weight="700" fill="#1E293B">122</text>
+<text x="12" y="195.5" font-size="11.8" font-weight="700" fill="#1E293B">Picture on the TVs, Mbit/s</text>
+<path d="M124 206.32L124 334.32" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="115" y="222.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">No QoS</text>
+<rect x="124" y="209.32" width="171.39" height="18" rx="4" fill="#6B7480"><title>No QoS: 14</title></rect>
+<rect x="124" y="209.32" width="4" height="18" fill="#6B7480"><title>No QoS: 14</title></rect>
+<text x="302.39" y="222.22" font-size="11" font-weight="700" fill="#1E293B">14</text>
+<text x="115" y="248.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">SQM (CAKE)</text>
+<rect x="124" y="235.32" width="246.05" height="18" rx="4" fill="#00B894"><title>SQM (CAKE): 20.1</title></rect>
+<rect x="124" y="235.32" width="4" height="18" fill="#00B894"><title>SQM (CAKE): 20.1</title></rect>
+<text x="377.05" y="248.22" font-size="11" font-weight="700" fill="#1E293B">20.1</text>
+<text x="115" y="274.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">cake-autorate</text>
+<rect x="124" y="261.32" width="225.01" height="18" rx="4" fill="#F47230"><title>cake-autorate: 18.4</title></rect>
+<rect x="124" y="261.32" width="4" height="18" fill="#F47230"><title>cake-autorate: 18.4</title></rect>
+<text x="356.01" y="274.22" font-size="11" font-weight="700" fill="#1E293B">18.4</text>
+<text x="115" y="300.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">IntentQoS 2.0</text>
+<rect x="124" y="287.32" width="254.15" height="18" rx="4" fill="#84B9F3"><title>IntentQoS 2.0: 20.8</title></rect>
+<rect x="124" y="287.32" width="4" height="18" fill="#84B9F3"><title>IntentQoS 2.0: 20.8</title></rect>
+<text x="385.15" y="300.22" font-size="11" font-weight="700" fill="#1E293B">20.8</text>
+<text x="115" y="326.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">IntentQoS 2.1</text>
+<rect x="124" y="313.32" width="267.1" height="18" rx="4" fill="#1B64BE"><title>IntentQoS 2.1: 21.8</title></rect>
+<rect x="124" y="313.32" width="4" height="18" fill="#1B64BE"><title>IntentQoS 2.1: 21.8</title></rect>
+<text x="398.1" y="326.22" font-size="11" font-weight="700" fill="#1E293B">21.8</text>
+<text x="502" y="195.5" font-size="11.8" font-weight="700" fill="#1E293B">What gives way: the torrent, Mbit/s</text>
+<path d="M614 206.32L614 334.32" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="605" y="222.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">No QoS</text>
+<rect x="614" y="209.32" width="270.06" height="18" rx="4" fill="#6B7480"><title>No QoS: 76</title></rect>
+<rect x="614" y="209.32" width="4" height="18" fill="#6B7480"><title>No QoS: 76</title></rect>
+<text x="891.06" y="222.22" font-size="11" font-weight="700" fill="#1E293B">76</text>
+<text x="605" y="248.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">SQM (CAKE)</text>
+<rect x="614" y="235.32" width="134.93" height="18" rx="4" fill="#00B894"><title>SQM (CAKE): 38</title></rect>
+<rect x="614" y="235.32" width="4" height="18" fill="#00B894"><title>SQM (CAKE): 38</title></rect>
+<text x="755.93" y="248.22" font-size="11" font-weight="700" fill="#1E293B">38</text>
+<text x="605" y="274.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">cake-autorate</text>
+<rect x="614" y="261.32" width="196.61" height="18" rx="4" fill="#F47230"><title>cake-autorate: 56</title></rect>
+<rect x="614" y="261.32" width="4" height="18" fill="#F47230"><title>cake-autorate: 56</title></rect>
+<text x="817.61" y="274.22" font-size="11" font-weight="700" fill="#1E293B">56</text>
+<text x="605" y="300.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">IntentQoS 2.0</text>
+<rect x="614" y="287.32" width="141.14" height="18" rx="4" fill="#84B9F3"><title>IntentQoS 2.0: 40</title></rect>
+<rect x="614" y="287.32" width="4" height="18" fill="#84B9F3"><title>IntentQoS 2.0: 40</title></rect>
+<text x="762.14" y="300.22" font-size="11" font-weight="700" fill="#1E293B">40</text>
+<text x="605" y="326.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">IntentQoS 2.1</text>
+<rect x="614" y="313.32" width="119.89" height="18" rx="4" fill="#1B64BE"><title>IntentQoS 2.1: 34</title></rect>
+<rect x="614" y="313.32" width="4" height="18" fill="#1B64BE"><title>IntentQoS 2.1: 34</title></rect>
+<text x="740.89" y="326.22" font-size="11" font-weight="700" fill="#1E293B">34</text>
+</svg>

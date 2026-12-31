@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1055.3 263.3" width="1055.3" height="263.3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="An update for thousands of homes that stops by itself">
+<rect width="1055.3" height="263.3" fill="#FFFFFF"/>
+<rect x="12.65" y="102.65" width="120" height="40" rx="8" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="72.65" y="127.98" font-size="15" font-weight="700" fill="#0B2A4A" text-anchor="middle">5 %</text>
+<text x="72.65" y="160.38" font-size="10.5" font-weight="500" fill="#556579" text-anchor="middle">stage 1</text>
+<path d="M177.97 96.65L243.33 96.65L262.65 119.65L243.33 142.65L177.97 142.65L158.65 119.65Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="210.65" y="116.91" font-size="11.2" font-weight="700" fill="#0B2A4A" text-anchor="middle">Guard</text>
+<text x="210.65" y="130.49" font-size="10.5" fill="#0B2A4A" text-anchor="middle">all right?</text>
+<path d="M132.65 119.65L153.34 119.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M158.65 119.65L151.07 123.08L151.07 116.22Z" fill="#5B6675"/>
+<path d="M262.65 119.65L283.34 119.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M288.65 119.65L281.07 123.08L281.07 116.22Z" fill="#5B6675"/>
+<rect x="288.65" y="72.65" width="120" height="70" rx="8" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="348.65" y="112.98" font-size="15" font-weight="700" fill="#0B2A4A" text-anchor="middle">25 %</text>
+<text x="348.65" y="160.38" font-size="10.5" font-weight="500" fill="#556579" text-anchor="middle">stage 2</text>
+<path d="M453.97 96.65L519.33 96.65L538.65 119.65L519.33 142.65L453.97 142.65L434.65 119.65Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="486.65" y="116.91" font-size="11.2" font-weight="700" fill="#0B2A4A" text-anchor="middle">Guard</text>
+<text x="486.65" y="130.49" font-size="10.5" fill="#0B2A4A" text-anchor="middle">all right?</text>
+<path d="M408.65 119.65L429.34 119.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M434.65 119.65L427.07 123.08L427.07 116.22Z" fill="#5B6675"/>
+<path d="M538.65 119.65L559.34 119.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M564.65 119.65L557.07 123.08L557.07 116.22Z" fill="#5B6675"/>
+<rect x="564.65" y="28.65" width="120" height="114" rx="8" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="624.65" y="90.98" font-size="15" font-weight="700" fill="#173F19" text-anchor="middle">95 %</text>
+<text x="624.65" y="160.38" font-size="10.5" font-weight="500" fill="#556579" text-anchor="middle">stage 3</text>
+<text x="210.65" y="90.2" font-size="10" fill="#556579">yes: next stage</text>
+<text x="624.65" y="174.2" font-size="10" fill="#556579" text-anchor="middle">5 % stay behind to compare with</text>
+<rect x="712.65" y="12.65" width="330" height="98" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="723.65" y="45.38" font-size="11.5" font-weight="700" fill="#5A3600">The guard stops when</text>
+<text x="723.65" y="59.15" font-size="10.6" fill="#5A3600">the updated homes' delay is 5 ms and 20 % worse than the</text>
+<text x="723.65" y="72.72" font-size="10.6" fill="#5A3600">others', and the test is sure (always-valid p below 0.05)</text>
+<text x="723.65" y="86.28" font-size="10.6" fill="#5A3600">or more than 5 % of the homes could not take the update</text>
+<rect x="712.65" y="122.65" width="330" height="52" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="723.65" y="145.95" font-size="11.5" font-weight="700" fill="#5E1A12">Then</text>
+<text x="723.65" y="159.72" font-size="10.6" fill="#5E1A12">every home goes back to what it had before.</text>
+<rect x="12.65" y="196.65" width="247" height="54" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="136.15" y="221.24" font-size="11.6" font-weight="700" fill="#4D3B00" text-anchor="middle">What can be rolled out</text>
+<text x="136.15" y="234.64" font-size="10.2" fill="#4D3B00" text-anchor="middle">settings, a model, new software</text>
+<rect x="273.65" y="196.65" width="247" height="54" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="397.15" y="221.24" font-size="11.6" font-weight="700" fill="#2E2260" text-anchor="middle">Why not an ordinary test?</text>
+<text x="397.15" y="234.64" font-size="10.2" fill="#2E2260" text-anchor="middle">looked at often, it finds harm by chance</text>
+<rect x="534.65" y="196.65" width="247" height="54" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="658.15" y="221.24" font-size="11.6" font-weight="700" fill="#1E293B" text-anchor="middle">One at a time</text>
+<text x="658.15" y="234.64" font-size="10.2" fill="#1E293B" text-anchor="middle">so that every effect has one cause</text>
+<rect x="795.65" y="196.65" width="247" height="54" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="919.15" y="221.24" font-size="11.6" font-weight="700" fill="#0B2A4A" text-anchor="middle">Which homes?</text>
+<text x="919.15" y="234.64" font-size="10.2" fill="#0B2A4A" text-anchor="middle">by a number drawn from serial and update</text>
+</svg>

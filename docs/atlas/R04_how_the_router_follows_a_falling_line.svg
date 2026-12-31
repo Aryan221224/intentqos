@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1038.88 284.9" width="1038.88" height="284.9" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="How the router follows a falling line">
+<rect width="1038.88" height="284.9" fill="#FFFFFF"/>
+<path d="M68.23 238.7L768.23 238.7" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="61.23" y="242.25" font-size="10" fill="#556579" text-anchor="end">0</text>
+<path d="M68.23 198.7L768.23 198.7" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="61.23" y="202.25" font-size="10" fill="#556579" text-anchor="end">20</text>
+<path d="M68.23 158.7L768.23 158.7" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="61.23" y="162.25" font-size="10" fill="#556579" text-anchor="end">40</text>
+<path d="M68.23 118.7L768.23 118.7" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="61.23" y="122.25" font-size="10" fill="#556579" text-anchor="end">60</text>
+<path d="M68.23 78.7L768.23 78.7" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="61.23" y="82.25" font-size="10" fill="#556579" text-anchor="end">80</text>
+<path d="M68.23 38.7L768.23 38.7" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="61.23" y="42.25" font-size="10" fill="#556579" text-anchor="end">100 Mbit/s</text>
+<path d="M159.53 238.7L159.53 242.7" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="159.53" y="255.25" font-size="10" fill="#556579" text-anchor="middle">0</text>
+<path d="M311.71 238.7L311.71 242.7" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="311.71" y="255.25" font-size="10" fill="#556579" text-anchor="middle">5</text>
+<path d="M463.88 238.7L463.88 242.7" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="463.88" y="255.25" font-size="10" fill="#556579" text-anchor="middle">10</text>
+<path d="M616.06 238.7L616.06 242.7" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="616.06" y="255.25" font-size="10" fill="#556579" text-anchor="middle">15</text>
+<path d="M768.23 238.7L768.23 242.7" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="768.23" y="255.25" font-size="10" fill="#556579" text-anchor="middle">20 s</text>
+<text x="768.23" y="270.25" font-size="10" fill="#556579" text-anchor="end">seconds after the fall</text>
+<path d="M68.23 38.7L159.53 38.7L159.53 198.7L768.23 198.7L768.23 198.7" fill="none" stroke="#111827" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M74.44 58.7L74.44 58.7L89.65 58.7L89.65 58.7L104.87 58.7L104.87 58.7L120.09 58.7L120.09 58.7L135.3 58.7L135.3 58.7L150.52 58.7L150.52 58.7L165.74 58.7L165.74 58.7L180.96 58.7L180.96 58.7L196.17 58.7L196.17 58.7L211.39 58.7L211.39 58.7L226.61 58.7L226.61 58.7L241.83 58.7L241.83 58.7L257.04 58.7L257.04 58.7L272.26 58.7L272.26 58.7L287.48 58.7L287.48 58.7L302.7 58.7L302.7 58.7L317.91 58.7L317.91 58.7L333.13 58.7L333.13 58.7L348.35 58.7L348.35 58.7L363.57 58.7L363.57 58.7L378.78 58.7L378.78 58.7L394 58.7L394 58.7L409.22 58.7L409.22 58.7L424.44 58.7L424.44 58.7L439.65 58.7L439.65 58.7L454.87 58.7L454.87 58.7L470.09 58.7L470.09 58.7L485.3 58.7L485.3 58.7L500.52 58.7L500.52 58.7L515.74 58.7L515.74 58.7L530.96 58.7L530.96 58.7L546.17 58.7L546.17 58.7L561.39 58.7L561.39 58.7L576.61 58.7L576.61 58.7L591.83 58.7L591.83 58.7L607.04 58.7L607.04 58.7L622.26 58.7L622.26 58.7L637.48 58.7L637.48 58.7L652.7 58.7L652.7 58.7L667.91 58.7L667.91 58.7L683.13 58.7L683.13 58.7L698.35 58.7L698.35 58.7L713.57 58.7L713.57 58.7L728.78 58.7L728.78 58.7L744 58.7L744 58.7L759.22 58.7L759.22 58.7" fill="none" stroke="#84B9F3" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M74.46 58.7L104.9 58.7L104.9 58.7L135.33 58.7L135.33 58.7L165.76 58.7L165.76 208.1L165.77 208.1L165.77 208.13L201.99 208.13L201.99 206.63L232.42 206.63L232.42 200.62L262.86 200.62L262.86 197.68L299.38 197.68L299.38 200.4L329.81 200.4L329.81 200.4L360.25 200.4L360.25 200.4L390.68 200.4L390.68 200.4L421.12 200.4L421.12 200.4L451.55 200.4L451.55 200.4L481.99 200.4L481.99 200.4L512.42 200.4L512.42 200.4L542.86 200.4L542.86 199.41L573.29 199.41L573.29 202.26L605.25 202.26L605.25 200.23L635.68 200.23L635.68 200.23L666.12 200.23L666.12 200.23L696.55 200.23L696.55 200.23L726.99 200.23L726.99 200.23L757.42 200.23L757.42 200.23" fill="none" stroke="#1B64BE" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="171.53" y="138.53" font-size="10.8" font-weight="600" fill="#1E293B">cut after 0.2 s</text>
+<path d="M68.23 18.7L86.23 18.7" fill="none" stroke="#111827" stroke-width="2.4" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<text x="92.23" y="22.53" font-size="10.8" font-weight="500" fill="#1E293B">what the line carries</text>
+<path d="M214.92 18.7L232.92 18.7" fill="none" stroke="#84B9F3" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="238.92" y="22.53" font-size="10.8" font-weight="500" fill="#1E293B">IntentQoS 2.0</text>
+<path d="M327.74 18.7L345.74 18.7" fill="none" stroke="#1B64BE" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="351.74" y="22.53" font-size="10.8" font-weight="500" fill="#1E293B">IntentQoS 2.1</text>
+<rect x="796.23" y="38.7" width="230" height="71.31" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="807.23" y="58.08" font-size="11.5" font-weight="700" fill="#5E1A12">Version 2.0</text>
+<text x="807.23" y="71.85" font-size="10.6" fill="#5E1A12">After the fall only 20 of the 90 Mbit/s it</text>
+<text x="807.23" y="85.42" font-size="10.6" fill="#5E1A12">allows arrive. That looked like a quiet</text>
+<text x="807.23" y="98.98" font-size="10.6" fill="#5E1A12">line, so it did nothing.</text>
+<rect x="796.23" y="132.7" width="230" height="71.31" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="807.23" y="152.08" font-size="11.5" font-weight="700" fill="#173F19">Version 2.1</text>
+<text x="807.23" y="165.85" font-size="10.6" fill="#173F19">Sees the queue after two late answers,</text>
+<text x="807.23" y="179.42" font-size="10.6" fill="#173F19">reads 20 Mbit/s from what arrives,</text>
+<text x="807.23" y="192.98" font-size="10.6" fill="#173F19">empties the queue, stays just below.</text>
+</svg>

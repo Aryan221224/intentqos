@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1109.3 219.12" width="1109.3" height="219.12" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Leaving a crowded Wi-Fi channel, and coming back if it was wrong">
+<rect width="1109.3" height="219.12" fill="#FFFFFF"/>
+<rect x="12.65" y="52.65" width="142" height="64" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="83.65" y="75.4" font-size="11.8" font-weight="700" fill="#0A3F39" text-anchor="middle">Neighbours use a</text>
+<text x="83.65" y="89.15" font-size="10.5" fill="#0A3F39" text-anchor="middle">quarter of the air for</text>
+<text x="83.65" y="102.59" font-size="10.5" fill="#0A3F39" text-anchor="middle">half an hour</text>
+<path d="M218.65 54.65L306.65 54.65L328.65 84.65L306.65 114.65L218.65 114.65L196.65 84.65Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="262.65" y="82.05" font-size="11.6" font-weight="700" fill="#0B2A4A" text-anchor="middle">Is it quiet?</text>
+<text x="262.65" y="95.74" font-size="10.5" fill="#0B2A4A" text-anchor="middle">no call, no game</text>
+<rect x="374.65" y="52.65" width="142" height="64" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="445.65" y="75.4" font-size="11.8" font-weight="700" fill="#0B2A4A" text-anchor="middle">Look around</text>
+<text x="445.65" y="89.15" font-size="10.5" fill="#0B2A4A" text-anchor="middle">how full is each</text>
+<text x="445.65" y="102.59" font-size="10.5" fill="#0B2A4A" text-anchor="middle">channel?</text>
+<rect x="562.65" y="52.65" width="150" height="64" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="637.65" y="75.4" font-size="11.8" font-weight="700" fill="#173F19" text-anchor="middle">Move</text>
+<text x="637.65" y="89.15" font-size="10.5" fill="#173F19" text-anchor="middle">devices are told first</text>
+<text x="637.65" y="102.59" font-size="10.5" fill="#173F19" text-anchor="middle">and stay connected</text>
+<path d="M780.65 50.65L898.65 50.65L920.65 84.65L898.65 118.65L780.65 118.65L758.65 84.65Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="839.65" y="75.26" font-size="11.4" font-weight="700" fill="#0B2A4A" text-anchor="middle">After 5 minutes:</text>
+<text x="839.65" y="88.9" font-size="10.5" fill="#0B2A4A" text-anchor="middle">really better, and</text>
+<text x="839.65" y="102.34" font-size="10.5" fill="#0B2A4A" text-anchor="middle">nobody lost?</text>
+<path d="M154.65 84.65L191.34 84.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M196.65 84.65L189.07 88.08L189.07 81.22Z" fill="#5B6675"/>
+<path d="M328.65 84.65L369.34 84.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M374.65 84.65L367.07 88.08L367.07 81.22Z" fill="#5B6675"/>
+<path d="M516.65 84.65L557.34 84.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M562.65 84.65L555.07 88.08L555.07 81.22Z" fill="#5B6675"/>
+<path d="M712.65 84.65L753.34 84.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M758.65 84.65L751.07 88.08L751.07 81.22Z" fill="#5B6675"/>
+<rect x="970.65" y="12.65" width="126" height="52" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="1033.65" y="36.12" font-size="11.8" font-weight="700" fill="#173F19" text-anchor="middle">Keep</text>
+<text x="1033.65" y="49.87" font-size="10.5" fill="#173F19" text-anchor="middle">written down</text>
+<rect x="970.65" y="104.65" width="126" height="52" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="1033.65" y="128.12" font-size="11.8" font-weight="700" fill="#5A3600" text-anchor="middle">Go back</text>
+<text x="1033.65" y="141.87" font-size="10.5" fill="#5A3600" text-anchor="middle">not again today</text>
+<path d="M920.65 84.65L939.65 84.65C943.5 84.65 946.65 81.5 946.65 77.65L946.65 45.65C946.65 41.8 949.8 38.65 953.65 38.65L965.34 38.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M970.65 38.65L963.07 42.08L963.07 35.22Z" fill="#5B6675"/>
+<path d="M920.65 84.65L939.65 84.65C943.5 84.65 946.65 87.8 946.65 91.65L946.65 123.65C946.65 127.5 949.8 130.65 953.65 130.65L965.34 130.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M970.65 130.65L963.07 134.08L963.07 127.22Z" fill="#5B6675"/>
+<path d="M262.65 114.65L262.65 137.65C262.65 141.5 259.5 144.65 255.65 144.65L90.65 144.65C86.8 144.65 83.65 141.5 83.65 137.65L83.65 121.96" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M83.65 116.65L87.08 124.23L80.22 124.23Z" fill="#5B6675"/>
+<rect x="12.65" y="176.65" width="1084" height="29.82" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="23.65" y="195.4" font-size="10.8" fill="#1E293B">Never a channel shared with radar: moving there means a minute without Wi-Fi. Tried with OpenWrt's own Wi-Fi service on simulated radios: the device followed after 0.1 s without a new connection.</text>
+<rect x="339.38" y="76.9" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="351.65" y="88.2" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="521.77" y="70.65" width="35.75" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="539.65" y="81.95" font-size="10" fill="#334155" text-anchor="middle">15 %</text>
+<text x="539.65" y="94.45" font-size="10" fill="#334155" text-anchor="middle">better</text>
+<rect x="934.38" y="54.9" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="946.65" y="66.2" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="936.7" y="100.9" width="19.9" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="946.65" y="112.2" font-size="10" fill="#334155" text-anchor="middle">no</text>
+<rect x="160.9" y="136.9" width="27.49" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="174.65" y="148.2" font-size="10" fill="#334155" text-anchor="middle">wait</text>
+</svg>

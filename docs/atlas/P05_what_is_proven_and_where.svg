@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 863.36 418.61" width="863.36" height="418.61" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="What is proven, and where">
+<rect width="863.36" height="418.61" fill="#FFFFFF"/>
+<text x="279.76" y="23.02" font-size="11.3" font-weight="700" fill="#1E293B" text-anchor="middle">Automatic tests</text>
+<text x="443.76" y="23.02" font-size="11.3" font-weight="700" fill="#1E293B" text-anchor="middle">Test network</text>
+<text x="607.76" y="23.02" font-size="11.3" font-weight="700" fill="#1E293B" text-anchor="middle">Emulated OpenWrt One</text>
+<text x="771.76" y="23.02" font-size="11.3" font-weight="700" fill="#1E293B" text-anchor="middle">Physical OpenWrt One</text>
+<text x="183.76" y="46.98" font-size="11.2" font-weight="600" fill="#1E293B" text-anchor="end">Shaping by class</text>
+<rect x="200.76" y="31.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M212.76 43.21L216.36 47.01L222.76 39.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="364.76" y="31.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M376.76 43.21L380.36 47.01L386.76 39.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="528.76" y="31.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M540.76 43.21L544.36 47.01L550.76 39.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="692.76" y="31.01" width="158" height="24" rx="4" fill="#1F6FB2"/>
+<path d="M704.76 43.21L708.36 47.01L714.76 39.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<text x="722.76" y="46.63" font-size="10.2" font-weight="600" fill="#FFFFFF">9 December</text>
+<text x="183.76" y="73.98" font-size="11.2" font-weight="600" fill="#1E293B" text-anchor="end">Speed of the line from its queue</text>
+<rect x="200.76" y="58.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M212.76 70.21L216.36 74.01L222.76 66.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="364.76" y="58.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M376.76 70.21L380.36 74.01L386.76 66.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="528.76" y="58.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M540.76 70.21L544.36 74.01L550.76 66.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="692.76" y="58.01" width="158" height="24" rx="4" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="183.76" y="100.98" font-size="11.2" font-weight="600" fill="#1E293B" text-anchor="end">Counting inside the kernel</text>
+<rect x="200.76" y="85.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M212.76 97.21L216.36 101.01L222.76 93.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="364.76" y="85.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M376.76 97.21L380.36 101.01L386.76 93.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="528.76" y="85.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M540.76 97.21L544.36 101.01L550.76 93.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="692.76" y="85.01" width="158" height="24" rx="4" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="183.76" y="127.98" font-size="11.2" font-weight="600" fill="#1E293B" text-anchor="end">Networks without pings</text>
+<rect x="200.76" y="112.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M212.76 124.21L216.36 128.01L222.76 120.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="364.76" y="112.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M376.76 124.21L380.36 128.01L386.76 120.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="528.76" y="112.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M540.76 124.21L544.36 128.01L550.76 120.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="692.76" y="112.01" width="158" height="24" rx="4" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="183.76" y="154.98" font-size="11.2" font-weight="600" fill="#1E293B" text-anchor="end">App recognition</text>
+<rect x="200.76" y="139.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M212.76 151.21L216.36 155.01L222.76 147.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="364.76" y="139.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M376.76 151.21L380.36 155.01L386.76 147.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="528.76" y="139.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M540.76 151.21L544.36 155.01L550.76 147.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="692.76" y="139.01" width="158" height="24" rx="4" fill="#1F6FB2"/>
+<path d="M704.76 151.21L708.36 155.01L714.76 147.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<text x="722.76" y="154.63" font-size="10.2" font-weight="600" fill="#FFFFFF">9 December</text>
+<text x="183.76" y="181.98" font-size="11.2" font-weight="600" fill="#1E293B" text-anchor="end">Fibre to 4G and back</text>
+<rect x="200.76" y="166.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M212.76 178.21L216.36 182.01L222.76 174.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="364.76" y="166.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M376.76 178.21L380.36 182.01L386.76 174.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="528.76" y="166.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M540.76 178.21L544.36 182.01L550.76 174.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="692.76" y="166.01" width="158" height="24" rx="4" fill="#1F6FB2"/>
+<path d="M704.76 178.21L708.36 182.01L714.76 174.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<text x="722.76" y="181.63" font-size="10.2" font-weight="600" fill="#FFFFFF">9 December</text>
+<text x="183.76" y="208.98" font-size="11.2" font-weight="600" fill="#1E293B" text-anchor="end">Repairs by itself</text>
+<rect x="200.76" y="193.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M212.76 205.21L216.36 209.01L222.76 201.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="364.76" y="193.01" width="158" height="24" rx="4" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<rect x="528.76" y="193.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M540.76 205.21L544.36 209.01L550.76 201.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="692.76" y="193.01" width="158" height="24" rx="4" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="183.76" y="235.98" font-size="11.2" font-weight="600" fill="#1E293B" text-anchor="end">Updates on trial</text>
+<rect x="200.76" y="220.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M212.76 232.21L216.36 236.01L222.76 228.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="364.76" y="220.01" width="158" height="24" rx="4" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<rect x="528.76" y="220.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M540.76 232.21L544.36 236.01L550.76 228.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="692.76" y="220.01" width="158" height="24" rx="4" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="183.76" y="262.98" font-size="11.2" font-weight="600" fill="#1E293B" text-anchor="end">Wi-Fi: channel, turns, undo</text>
+<rect x="200.76" y="247.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M212.76 259.21L216.36 263.01L222.76 255.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="364.76" y="247.01" width="158" height="24" rx="4" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<rect x="528.76" y="247.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M540.76 259.21L544.36 263.01L550.76 255.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<text x="558.76" y="262.63" font-size="10.2" font-weight="600" fill="#FFFFFF">simulated radios</text>
+<rect x="692.76" y="247.01" width="158" height="24" rx="4" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="183.76" y="289.98" font-size="11.2" font-weight="600" fill="#1E293B" text-anchor="end">L4S lane</text>
+<rect x="200.76" y="274.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M212.76 286.21L216.36 290.01L222.76 282.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="364.76" y="274.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M376.76 286.21L380.36 290.01L386.76 282.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="528.76" y="274.01" width="158" height="24" rx="4" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<rect x="692.76" y="274.01" width="158" height="24" rx="4" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="183.76" y="316.98" font-size="11.2" font-weight="600" fill="#1E293B" text-anchor="end">TR-369 service</text>
+<rect x="200.76" y="301.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M212.76 313.21L216.36 317.01L222.76 309.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="364.76" y="301.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M376.76 313.21L380.36 317.01L386.76 309.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<text x="394.76" y="316.63" font-size="10.2" font-weight="600" fill="#FFFFFF">reference agent</text>
+<rect x="528.76" y="301.01" width="158" height="24" rx="4" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<rect x="692.76" y="301.01" width="158" height="24" rx="4" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="183.76" y="343.98" font-size="11.2" font-weight="600" fill="#1E293B" text-anchor="end">Diary, questions, forecasts</text>
+<rect x="200.76" y="328.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M212.76 340.21L216.36 344.01L222.76 336.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="364.76" y="328.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M376.76 340.21L380.36 344.01L386.76 336.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="528.76" y="328.01" width="158" height="24" rx="4" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<rect x="692.76" y="328.01" width="158" height="24" rx="4" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="183.76" y="370.98" font-size="11.2" font-weight="600" fill="#1E293B" text-anchor="end">Operator's console</text>
+<rect x="200.76" y="355.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M212.76 367.21L216.36 371.01L222.76 363.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="364.76" y="355.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M376.76 367.21L380.36 371.01L386.76 363.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<text x="394.76" y="370.63" font-size="10.2" font-weight="600" fill="#FFFFFF">240 simulated homes</text>
+<rect x="528.76" y="355.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M540.76 367.21L544.36 371.01L550.76 363.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="692.76" y="355.01" width="158" height="24" rx="4" fill="#1F6FB2"/>
+<path d="M704.76 367.21L708.36 371.01L714.76 363.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<text x="722.76" y="370.63" font-size="10.2" font-weight="600" fill="#FFFFFF">9 December</text>
+<text x="183.76" y="397.98" font-size="11.2" font-weight="600" fill="#1E293B" text-anchor="end">One double-click</text>
+<rect x="200.76" y="382.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M212.76 394.21L216.36 398.01L222.76 390.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="364.76" y="382.01" width="158" height="24" rx="4" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<rect x="528.76" y="382.01" width="158" height="24" rx="4" fill="#2E7D32"/>
+<path d="M540.76 394.21L544.36 398.01L550.76 390.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="692.76" y="382.01" width="158" height="24" rx="4" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+</svg>

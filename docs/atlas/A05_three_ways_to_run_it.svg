@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1001 381" width="1001" height="381" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Three ways to run it">
+<rect width="1001" height="381" fill="#FFFFFF"/>
+<rect x="12.5" y="12.5" width="312" height="356" rx="12" fill="#F5F7FA" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="24.5" y="30.76" font-size="12" font-weight="700" fill="#1E293B">Home kit</text>
+<text x="84.37" y="30.05" font-size="10" fill="#556579">one real router, one laptop</text>
+<rect x="344.5" y="12.5" width="312" height="356" rx="12" fill="#F5F7FA" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="356.5" y="30.76" font-size="12" font-weight="700" fill="#1E293B">Lab on one laptop</text>
+<text x="468.14" y="30.05" font-size="10" fill="#556579">no router needed</text>
+<rect x="676.5" y="12.5" width="312" height="356" rx="12" fill="#F5F7FA" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="688.5" y="30.76" font-size="12" font-weight="700" fill="#1E293B">At an operator</text>
+<text x="779.93" y="30.05" font-size="10" fill="#556579">many homes</text>
+<rect x="26.5" y="48.5" width="284" height="60" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<g transform="translate(40.46 67.5) scale(0.917)" fill="none" stroke="#4A5566" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14v10.5h-14z"/><path d="M2 19h20l-1.6 -4h-16.8z"/></g>
+<text x="181.5" y="69.78" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">Laptop</text>
+<text x="181.5" y="82.95" font-size="10" fill="#1E293B" text-anchor="middle">IntentQoS Start: console, Router Setup, Test Kit,</text>
+<text x="181.5" y="95.75" font-size="10" fill="#1E293B" text-anchor="middle">one double-click</text>
+<rect x="26.5" y="138.5" width="284" height="60" rx="9" fill="#0B2A4A" stroke="#0B2A4A" stroke-width="1.3"/>
+<g transform="translate(35.36 157.5) scale(0.917)" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h18v6h-18z"/><path d="M7 13v-8"/><path d="M17 13v-8"/><path d="M7 16h.1"/><path d="M10 16h.1"/><path d="M13.5 16h4.5"/></g>
+<text x="181.5" y="166.18" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">OpenWrt router</text>
+<text x="181.5" y="179.35" font-size="10" fill="#FFFFFF" text-anchor="middle">Banana Pi OpenWrt One: engine, watchdog, agent</text>
+<rect x="26.5" y="228.5" width="137" height="60" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="95" y="256.18" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">Fibre modem</text>
+<text x="95" y="269.35" font-size="10" fill="#1E293B" text-anchor="middle">on the WAN port</text>
+<rect x="173.5" y="228.5" width="137" height="60" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="242" y="256.18" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">Android phone</text>
+<text x="242" y="269.35" font-size="10" fill="#1E293B" text-anchor="middle">4G on the USB port</text>
+<rect x="26.5" y="300.5" width="137" height="54" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="95" y="325.18" font-size="11.5" font-weight="700" fill="#2E2260" text-anchor="middle">Phones</text>
+<text x="95" y="338.35" font-size="10" fill="#2E2260" text-anchor="middle">household app, Wi-Fi</text>
+<rect x="173.5" y="300.5" width="137" height="54" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="242" y="325.18" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">TVs, laptops</text>
+<text x="242" y="338.35" font-size="10" fill="#1E293B" text-anchor="middle">Wi-Fi and cable</text>
+<path d="M168.5 113.81L168.5 133.19" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M168.5 138.5L165.07 130.92L171.93 130.92Z" fill="#5B6675"/>
+<path d="M168.5 108.5L171.93 116.08L165.07 116.08Z" fill="#5B6675"/>
+<path d="M95 203.81L95 223.19" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M95 228.5L91.57 220.92L98.43 220.92Z" fill="#5B6675"/>
+<path d="M95 198.5L98.43 206.08L91.57 206.08Z" fill="#5B6675"/>
+<path d="M242 203.81L242 223.19" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M242 228.5L238.57 220.92L245.43 220.92Z" fill="#5B6675"/>
+<path d="M242 198.5L245.43 206.08L238.57 206.08Z" fill="#5B6675"/>
+<rect x="358.5" y="48.5" width="284" height="60" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<g transform="translate(380.71 67.5) scale(0.917)" fill="none" stroke="#4A5566" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14v10.5h-14z"/><path d="M2 19h20l-1.6 -4h-16.8z"/></g>
+<text x="513.5" y="76.18" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">Browser</text>
+<text x="513.5" y="89.35" font-size="10" fill="#1E293B" text-anchor="middle">household page :8090, operator page :8088</text>
+<rect x="358.5" y="138.5" width="284" height="150" rx="12" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="370.5" y="156.41" font-size="11" font-weight="700" fill="#1E293B">Linux (or WSL 2 on Windows)</text>
+<rect x="368.5" y="164.5" width="128" height="52" rx="9" fill="#0B2A4A" stroke="#0B2A4A" stroke-width="1.3"/>
+<text x="432.5" y="188.18" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Engine</text>
+<text x="432.5" y="201.35" font-size="10" fill="#FFFFFF" text-anchor="middle">watchdog, agent</text>
+<rect x="504.5" y="164.5" width="128" height="52" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="568.5" y="188.18" font-size="11.5" font-weight="700" fill="#173F19" text-anchor="middle">Test network</text>
+<text x="568.5" y="201.35" font-size="10" fill="#173F19" text-anchor="middle">8 devices, 1 modem</text>
+<rect x="368.5" y="224.5" width="128" height="52" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="432.5" y="248.18" font-size="11.5" font-weight="700" fill="#0B2A4A" text-anchor="middle">Controller</text>
+<text x="432.5" y="261.35" font-size="10" fill="#0B2A4A" text-anchor="middle">port 8443</text>
+<rect x="504.5" y="224.5" width="128" height="52" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="568.5" y="248.18" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">240 homes</text>
+<text x="568.5" y="261.35" font-size="10" fill="#1E293B" text-anchor="middle">simulated</text>
+<path d="M500.5 113.81L500.5 133.19" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M500.5 138.5L497.07 130.92L503.93 130.92Z" fill="#5B6675"/>
+<path d="M500.5 108.5L503.93 116.08L497.07 116.08Z" fill="#5B6675"/>
+<rect x="358.5" y="300.5" width="284" height="54" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="500.5" y="318.78" font-size="11.5" font-weight="700" fill="#5A3600" text-anchor="middle">Real parts, emulated line</text>
+<text x="500.5" y="331.95" font-size="10" fill="#5A3600" text-anchor="middle">kernel, engine and page are real; speed,</text>
+<text x="500.5" y="344.75" font-size="10" fill="#5A3600" text-anchor="middle">delay and buffers are set by hand</text>
+<rect x="690.5" y="48.5" width="284" height="60" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<g transform="translate(712.57 67.5) scale(0.917)" fill="none" stroke="#1F6FB2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v6.5h-16z"/><path d="M4 13.5h16v6.5h-16z"/><path d="M7.5 7.2h.1"/><path d="M7.5 16.7h.1"/><path d="M11 7.2h6"/><path d="M11 16.7h6"/></g>
+<text x="845.5" y="76.18" font-size="11.5" font-weight="700" fill="#0B2A4A" text-anchor="middle">Controller</text>
+<text x="845.5" y="89.35" font-size="10" fill="#0B2A4A" text-anchor="middle">one HTTPS service, SQLite, staff roles, audit</text>
+<rect x="690.5" y="138.5" width="137" height="60" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="759" y="166.18" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">Agent</text>
+<text x="759" y="179.35" font-size="10" fill="#1E293B" text-anchor="middle">in each router</text>
+<rect x="837.5" y="138.5" width="137" height="60" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="906" y="166.18" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">TR-369 agent</text>
+<text x="906" y="179.35" font-size="10" fill="#1E293B" text-anchor="middle">the gateway's own</text>
+<rect x="690.5" y="228.5" width="284" height="60" rx="9" fill="#0B2A4A" stroke="#0B2A4A" stroke-width="1.3"/>
+<g transform="translate(712.62 247.5) scale(0.917)" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h18v6h-18z"/><path d="M7 13v-8"/><path d="M17 13v-8"/><path d="M7 16h.1"/><path d="M10 16h.1"/><path d="M13.5 16h4.5"/></g>
+<text x="845.5" y="249.78" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Home routers</text>
+<text x="845.5" y="262.95" font-size="10" fill="#FFFFFF" text-anchor="middle">OpenWrt 21.02 to 25.12, prplOS, GL.iNet;</text>
+<text x="845.5" y="275.75" font-size="10" fill="#FFFFFF" text-anchor="middle">ARM64, ARMv7, MIPS (little-endian), x86-64</text>
+<path d="M759 113.81L759 133.19" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M759 138.5L755.57 130.92L762.43 130.92Z" fill="#5B6675"/>
+<path d="M759 108.5L762.43 116.08L755.57 116.08Z" fill="#5B6675"/>
+<path d="M906 113.81L906 133.19" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M906 138.5L902.57 130.92L909.43 130.92Z" fill="#5B6675"/>
+<path d="M906 108.5L909.43 116.08L902.57 116.08Z" fill="#5B6675"/>
+<path d="M759 203.81L759 223.19" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M759 228.5L755.57 220.92L762.43 220.92Z" fill="#5B6675"/>
+<path d="M759 198.5L762.43 206.08L755.57 206.08Z" fill="#5B6675"/>
+<path d="M906 203.81L906 223.19" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M906 228.5L902.57 220.92L909.43 220.92Z" fill="#5B6675"/>
+<path d="M906 198.5L909.43 206.08L902.57 206.08Z" fill="#5B6675"/>
+<rect x="690.5" y="300.5" width="284" height="54" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="832.5" y="318.78" font-size="11.5" font-weight="700" fill="#5E1A12" text-anchor="middle">Not done yet</text>
+<text x="832.5" y="331.95" font-size="10" fill="#5E1A12" text-anchor="middle">not built for RDK-B; 2.1 not yet run on</text>
+<text x="832.5" y="344.75" font-size="10" fill="#5E1A12" text-anchor="middle">the physical router</text>
+<rect x="92.51" y="115.75" width="151.99" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="168.5" y="127.05" font-size="10" fill="#334155" text-anchor="middle">set up over SSH, tests, reports</text>
+</svg>

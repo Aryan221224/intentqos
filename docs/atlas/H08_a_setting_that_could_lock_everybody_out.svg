@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 957.3 232.95" width="957.3" height="232.95" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="A setting that could lock everybody out">
+<rect width="957.3" height="232.95" fill="#FFFFFF"/>
+<rect x="12.65" y="52.65" width="184" height="58" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="104.65" y="79.19" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">In force</text>
+<text x="104.65" y="93" font-size="10.5" fill="#173F19" text-anchor="middle">name and password</text>
+<rect x="256.65" y="52.65" width="184" height="58" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="348.65" y="79.19" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">New one is tried</text>
+<text x="348.65" y="93" font-size="10.5" fill="#0B2A4A" text-anchor="middle">the old one is kept beside it</text>
+<path d="M522.65 48.65L678.65 48.65L700.65 81.65L678.65 114.65L522.65 114.65L500.65 81.65Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="600.65" y="72.93" font-size="11.5" font-weight="700" fill="#0B2A4A" text-anchor="middle">Confirmed from a device</text>
+<text x="600.65" y="86.1" font-size="10" fill="#0B2A4A" text-anchor="middle">on the new Wi-Fi, within</text>
+<text x="600.65" y="98.9" font-size="10" fill="#0B2A4A" text-anchor="middle">three minutes?</text>
+<rect x="760.65" y="12.65" width="184" height="58" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="852.65" y="39.19" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">It stays</text>
+<text x="852.65" y="53" font-size="10.5" fill="#173F19" text-anchor="middle">written down for good</text>
+<rect x="760.65" y="96.65" width="184" height="58" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="852.65" y="116.47" font-size="12" font-weight="700" fill="#5A3600" text-anchor="middle">Undone</text>
+<text x="852.65" y="130.28" font-size="10.5" fill="#5A3600" text-anchor="middle">the old one is back; devices</text>
+<text x="852.65" y="143.72" font-size="10.5" fill="#5A3600" text-anchor="middle">connect again by themselves</text>
+<path d="M196.65 81.65L251.34 81.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M256.65 81.65L249.07 85.08L249.07 78.22Z" fill="#5B6675"/>
+<path d="M440.65 81.65L495.34 81.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M500.65 81.65L493.07 85.08L493.07 78.22Z" fill="#5B6675"/>
+<path d="M700.65 81.65L723.65 81.65C727.5 81.65 730.65 78.5 730.65 74.65L730.65 48.65C730.65 44.8 733.8 41.65 737.65 41.65L755.34 41.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M760.65 41.65L753.07 45.08L753.07 38.22Z" fill="#5B6675"/>
+<path d="M700.65 81.65L723.65 81.65C727.5 81.65 730.65 84.8 730.65 88.65L730.65 118.65C730.65 122.5 733.8 125.65 737.65 125.65L755.34 125.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M760.65 125.65L753.07 129.08L753.07 122.22Z" fill="#5B6675"/>
+<rect x="12.65" y="176.65" width="932" height="43.65" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="23.65" y="195.4" font-size="10.8" fill="#1E293B">Tried with OpenWrt's own Wi-Fi service on simulated radios: not confirmed, the old password was back and the device connected again after 2.3 s. The password is never</text>
+<text x="23.65" y="209.22" font-size="10.8" fill="#1E293B">shown, logged or sent anywhere.</text>
+<rect x="205.09" y="73.9" width="43.11" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="226.65" y="85.2" font-size="10" fill="#334155" text-anchor="middle">change</text>
+<rect x="718.38" y="52.9" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="730.65" y="64.2" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="720.7" y="96.9" width="19.9" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="730.65" y="108.2" font-size="10" fill="#334155" text-anchor="middle">no</text>
+</svg>

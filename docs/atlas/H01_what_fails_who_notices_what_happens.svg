@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 977.3 346.09" width="977.3" height="346.09" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="What fails, who notices, what happens">
+<rect width="977.3" height="346.09" fill="#FFFFFF"/>
+<text x="12.65" y="23.7" font-size="12" font-weight="700" fill="#1E293B">What fails</text>
+<text x="330.65" y="23.7" font-size="12" font-weight="700" fill="#1E293B">Who notices</text>
+<text x="544.65" y="23.7" font-size="12" font-weight="700" fill="#1E293B">What happens</text>
+<rect x="12.65" y="33.44" width="284" height="36" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="55.52" font-size="11.5" fill="#1E293B">The model is unsure or gone</text>
+<rect x="330.65" y="33.44" width="180" height="36" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="420.65" y="55.63" font-size="11.8" font-weight="700" fill="#2E2260" text-anchor="middle">Classifier</text>
+<rect x="544.65" y="33.44" width="420" height="36" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="555.65" y="55.52" font-size="11.5" fill="#1E293B">Simple rules decide</text>
+<path d="M296.65 51.44L325.11 51.44" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M330.65 51.44L322.73 55.06L322.73 47.82Z" fill="#334155"/>
+<path d="M510.65 51.44L539.11 51.44" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M544.65 51.44L536.73 55.06L536.73 47.82Z" fill="#334155"/>
+<rect x="12.65" y="77.44" width="284" height="36" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="99.52" font-size="11.5" fill="#1E293B">A plan would hurt somebody</text>
+<rect x="330.65" y="77.44" width="180" height="36" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="420.65" y="99.63" font-size="11.8" font-weight="700" fill="#5A3600" text-anchor="middle">Shield, forecast</text>
+<rect x="544.65" y="77.44" width="420" height="36" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="555.65" y="99.52" font-size="11.5" fill="#1E293B">Corrected or refused, with the reason</text>
+<path d="M296.65 95.44L325.11 95.44" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M330.65 95.44L322.73 99.06L322.73 91.82Z" fill="#334155"/>
+<path d="M510.65 95.44L539.11 95.44" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M544.65 95.44L536.73 99.06L536.73 91.82Z" fill="#334155"/>
+<rect x="12.65" y="121.44" width="284" height="36" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="143.52" font-size="11.5" fill="#1E293B">The kernel did not take a change</text>
+<rect x="330.65" y="121.44" width="180" height="36" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="420.65" y="143.63" font-size="11.8" font-weight="700" fill="#173F19" text-anchor="middle">Read-back</text>
+<rect x="544.65" y="121.44" width="420" height="36" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="555.65" y="143.52" font-size="11.5" fill="#1E293B">The last good plan again</text>
+<path d="M296.65 139.44L325.11 139.44" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M330.65 139.44L322.73 143.06L322.73 135.82Z" fill="#334155"/>
+<path d="M510.65 139.44L539.11 139.44" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M544.65 139.44L536.73 143.06L536.73 135.82Z" fill="#334155"/>
+<rect x="12.65" y="165.44" width="284" height="36" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="187.52" font-size="11.5" fill="#1E293B">No answer to the delay probes</text>
+<rect x="330.65" y="165.44" width="180" height="36" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="420.65" y="187.63" font-size="11.8" font-weight="700" fill="#0B2A4A" text-anchor="middle">Estimator</text>
+<rect x="544.65" y="165.44" width="420" height="36" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="555.65" y="187.52" font-size="11.5" fill="#1E293B">Hold; under load 30 % less every 2 s</text>
+<path d="M296.65 183.44L325.11 183.44" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M330.65 183.44L322.73 187.06L322.73 179.82Z" fill="#334155"/>
+<path d="M510.65 183.44L539.11 183.44" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M544.65 183.44L536.73 187.06L536.73 179.82Z" fill="#334155"/>
+<rect x="12.65" y="209.44" width="284" height="36" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="231.52" font-size="11.5" fill="#1E293B">The counter in the kernel fails</text>
+<rect x="330.65" y="209.44" width="180" height="36" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="420.65" y="231.63" font-size="11.8" font-weight="700" fill="#0A3F39" text-anchor="middle">Capture</text>
+<rect x="544.65" y="209.44" width="420" height="36" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="555.65" y="231.52" font-size="11.5" fill="#1E293B">The packet ring goes on, then the Python loop</text>
+<path d="M296.65 227.44L325.11 227.44" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M330.65 227.44L322.73 231.06L322.73 223.82Z" fill="#334155"/>
+<path d="M510.65 227.44L539.11 227.44" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M544.65 227.44L536.73 231.06L536.73 223.82Z" fill="#334155"/>
+<rect x="12.65" y="253.44" width="284" height="36" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="275.52" font-size="11.5" fill="#1E293B">The engine hangs or dies</text>
+<rect x="330.65" y="253.44" width="180" height="36" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="420.65" y="275.63" font-size="11.8" font-weight="700" fill="#5E1A12" text-anchor="middle">Watchdog, 8 s</text>
+<rect x="544.65" y="253.44" width="420" height="36" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="555.65" y="275.52" font-size="11.5" fill="#1E293B">Safe plan: 85 % of the plan speed, never above the last one</text>
+<path d="M296.65 271.44L325.11 271.44" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M330.65 271.44L322.73 275.06L322.73 267.82Z" fill="#334155"/>
+<path d="M510.65 271.44L539.11 271.44" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M544.65 271.44L536.73 275.06L536.73 267.82Z" fill="#334155"/>
+<rect x="12.65" y="297.44" width="284" height="36" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="319.52" font-size="11.5" fill="#1E293B">The program is removed</text>
+<rect x="330.65" y="297.44" width="180" height="36" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="420.65" y="319.63" font-size="11.8" font-weight="700" fill="#1E293B" text-anchor="middle">Uninstaller</text>
+<rect x="544.65" y="297.44" width="420" height="36" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="555.65" y="319.52" font-size="11.5" fill="#1E293B">All queues, rules and settings gone: the router as before</text>
+<path d="M296.65 315.44L325.11 315.44" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M330.65 315.44L322.73 319.06L322.73 311.82Z" fill="#334155"/>
+<path d="M510.65 315.44L539.11 315.44" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M544.65 315.44L536.73 319.06L536.73 311.82Z" fill="#334155"/>
+</svg>

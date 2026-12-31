@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 829.01 460.13" width="829.01" height="460.13" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="How a router talks to the operator">
+<rect width="829.01" height="460.13" fill="#FFFFFF"/>
+<path d="M89.01 54.33L89.01 447.63" fill="none" stroke="#A3ADB9" stroke-width="1.1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M419.01 54.33L419.01 447.63" fill="none" stroke="#A3ADB9" stroke-width="1.1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M749.01 54.33L749.01 447.63" fill="none" stroke="#A3ADB9" stroke-width="1.1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<rect x="12.5" y="127.33" width="804.01" height="117" rx="6" fill="none" stroke="#9AA6B4" stroke-width="1"/>
+<rect x="12.5" y="127.33" width="100.06" height="17" rx="6" fill="#E6EBF1" stroke="#9AA6B4" stroke-width="1"/>
+<text x="20.5" y="139.48" font-size="10" font-weight="600" fill="#1E293B">every 15 seconds</text>
+<rect x="12.5" y="254.33" width="804.01" height="141.5" rx="6" fill="none" stroke="#9AA6B4" stroke-width="1"/>
+<rect x="12.5" y="254.33" width="69.31" height="17" rx="6" fill="#E6EBF1" stroke="#9AA6B4" stroke-width="1"/>
+<text x="20.5" y="266.48" font-size="10" font-weight="600" fill="#1E293B">in between</text>
+<path d="M422.01 89.83L741.76 89.83" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M747.01 89.83L739.51 93.21L739.51 86.45Z" fill="#334155"/>
+<path d="M746.01 116.33L426.25 116.33" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M421.01 116.33L428.5 112.95L428.5 119.71Z" fill="#334155"/>
+<path d="M416.01 166.83L96.25 166.83" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M91.01 166.83L98.5 163.45L98.5 170.21Z" fill="#334155"/>
+<path d="M422.01 205.83L741.76 205.83" fill="none" stroke="#2E7D32" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M747.01 205.83L739.51 209.21L739.51 202.45Z" fill="#2E7D32"/>
+<path d="M746.01 232.33L426.25 232.33" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M421.01 232.33L428.5 228.95L428.5 235.71Z" fill="#334155"/>
+<path d="M422.01 293.83L741.76 293.83" fill="none" stroke="#334155" stroke-width="1.35" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M747.01 293.83L739.51 297.21L739.51 290.45Z" fill="#334155"/>
+<path d="M746.01 320.33L426.25 320.33" fill="none" stroke="#2E7D32" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M421.01 320.33L428.5 316.95L428.5 323.71Z" fill="#2E7D32"/>
+<path d="M421.01 336.33L439.01 336.33L439.01 356.83L427.19 356.83" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M422.01 356.83L429.42 353.5L429.42 360.16Z" fill="#334155"/>
+<path d="M422.01 383.83L741.76 383.83" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M747.01 383.83L739.51 387.21L739.51 380.45Z" fill="#334155"/>
+<rect x="390.2" y="405.83" width="387.6" height="26.8" rx="5" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="584.01" y="421.78" font-size="10" fill="#4D3B00" text-anchor="middle">No answer? Try again after 5 s, then longer, up to 2 minutes. Shaping goes on.</text>
+<rect x="38.5" y="12.65" width="101.01" height="41.68" rx="9" fill="#0B2A4A" stroke="#0B2A4A" stroke-width="1.3"/>
+<text x="89.01" y="31.03" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Engine</text>
+<text x="89.01" y="44.84" font-size="10.5" fill="#FFFFFF" text-anchor="middle">works alone too</text>
+<rect x="376.22" y="12.65" width="85.57" height="41.68" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="419.01" y="31.03" font-size="12" font-weight="700" fill="#0A3F39" text-anchor="middle">Agent</text>
+<text x="419.01" y="44.84" font-size="10.5" fill="#0A3F39" text-anchor="middle">own process</text>
+<rect x="707.51" y="12.65" width="83" height="41.68" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="749.01" y="31.03" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Controller</text>
+<text x="749.01" y="44.84" font-size="10.5" fill="#0B2A4A" text-anchor="middle">the operator</text>
+<rect x="469.55" y="72.83" width="228.91" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="584.01" y="84.13" font-size="10" fill="#1E293B" text-anchor="middle">first time: serial number + one-time claim code</text>
+<rect x="463.13" y="99.33" width="241.76" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="584.01" y="110.63" font-size="10" fill="#1E293B" text-anchor="middle">device number, secret, the operator's release key</text>
+<rect x="161" y="149.83" width="186" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="254.01" y="161.13" font-size="10" fill="#1E293B" text-anchor="middle">how is it? (signed, on the router itself)</text>
+<rect x="456.01" y="176.33" width="256" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="584.01" y="187.63" font-size="10" fill="#2E7D32" text-anchor="middle">reports, kept up to 2 h when the line was down;</text>
+<text x="584.01" y="200.13" font-size="10" fill="#2E7D32" text-anchor="middle">HMAC signature over everything, number used once</text>
+<rect x="480.7" y="215.33" width="206.61" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="584.01" y="226.63" font-size="10" fill="#1E293B" text-anchor="middle">waiting orders, what the household allows</text>
+<rect x="498.01" y="276.83" width="171.99" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="584.01" y="288.13" font-size="10" fill="#1E293B" text-anchor="middle">anything for me? (waits up to 25 s)</text>
+<rect x="457.4" y="303.33" width="253.21" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="584.01" y="314.63" font-size="10" fill="#2E7D32" text-anchor="middle">an order, signed for this router: arrives in about 0.1 s</text>
+<rect x="441.01" y="332.58" width="132.97" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="445.01" y="343.88" font-size="10" fill="#1E293B">checks signature, number,</text>
+<text x="445.01" y="356.38" font-size="10" fill="#1E293B">time, then does it</text>
+<rect x="566.78" y="366.83" width="34.46" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="584.01" y="378.13" font-size="10" fill="#1E293B" text-anchor="middle">result</text>
+</svg>

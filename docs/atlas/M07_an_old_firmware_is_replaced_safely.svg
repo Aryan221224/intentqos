@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1061.3 137.12" width="1061.3" height="137.12" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="An old firmware is replaced, safely">
+<rect width="1061.3" height="137.12" fill="#FFFFFF"/>
+<rect x="12.65" y="12.65" width="156" height="62" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="90.65" y="34.97" font-size="11.6" font-weight="700" fill="#0A3F39" text-anchor="middle">Old version?</text>
+<text x="90.65" y="48.17" font-size="10" fill="#0A3F39" text-anchor="middle">packages missing in</text>
+<text x="90.65" y="60.97" font-size="10" fill="#0A3F39" text-anchor="middle">the feed</text>
+<rect x="188.65" y="12.65" width="156" height="62" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="266.65" y="34.97" font-size="11.6" font-weight="700" fill="#4D3B00" text-anchor="middle">Official image</text>
+<text x="266.65" y="48.17" font-size="10" fill="#4D3B00" text-anchor="middle">same series, newest,</text>
+<text x="266.65" y="60.97" font-size="10" fill="#4D3B00" text-anchor="middle">from openwrt.org</text>
+<rect x="364.65" y="12.65" width="156" height="62" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="442.65" y="34.97" font-size="11.6" font-weight="700" fill="#5A3600" text-anchor="middle">Fingerprint</text>
+<text x="442.65" y="48.17" font-size="10" fill="#5A3600" text-anchor="middle">must be the one</text>
+<text x="442.65" y="60.97" font-size="10" fill="#5A3600" text-anchor="middle">openwrt.org names</text>
+<rect x="540.65" y="12.65" width="156" height="62" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="618.65" y="34.97" font-size="11.6" font-weight="700" fill="#5A3600" text-anchor="middle">Router checks it</text>
+<text x="618.65" y="48.17" font-size="10" fill="#5A3600" text-anchor="middle">is it made for</text>
+<text x="618.65" y="60.97" font-size="10" fill="#5A3600" text-anchor="middle">this board?</text>
+<rect x="716.65" y="12.65" width="156" height="62" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="794.65" y="34.97" font-size="11.6" font-weight="700" fill="#173F19" text-anchor="middle">Written</text>
+<text x="794.65" y="48.17" font-size="10" fill="#173F19" text-anchor="middle">settings are kept;</text>
+<text x="794.65" y="60.97" font-size="10" fill="#173F19" text-anchor="middle">do not unplug</text>
+<rect x="892.65" y="12.65" width="156" height="62" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="970.65" y="34.97" font-size="11.6" font-weight="700" fill="#1E293B" text-anchor="middle">Back online</text>
+<text x="970.65" y="48.17" font-size="10" fill="#1E293B" text-anchor="middle">setup goes on</text>
+<text x="970.65" y="60.97" font-size="10" fill="#1E293B" text-anchor="middle">by itself</text>
+<path d="M168.65 43.65L183.34 43.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M188.65 43.65L181.07 47.08L181.07 40.22Z" fill="#5B6675"/>
+<path d="M344.65 43.65L359.34 43.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M364.65 43.65L357.07 47.08L357.07 40.22Z" fill="#5B6675"/>
+<path d="M520.65 43.65L535.34 43.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M540.65 43.65L533.07 47.08L533.07 40.22Z" fill="#5B6675"/>
+<path d="M696.65 43.65L711.34 43.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M716.65 43.65L709.07 47.08L709.07 40.22Z" fill="#5B6675"/>
+<path d="M872.65 43.65L887.34 43.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M892.65 43.65L885.07 47.08L885.07 40.22Z" fill="#5B6675"/>
+<rect x="12.65" y="94.65" width="1036" height="29.82" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="23.65" y="113.4" font-size="10.8" fill="#1E293B">Power cut in the middle? The OpenWrt One has a second copy of OpenWrt on another chip, chosen with a switch on the board.</text>
+</svg>

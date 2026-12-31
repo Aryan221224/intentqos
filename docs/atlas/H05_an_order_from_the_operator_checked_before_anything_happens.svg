@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1017.3 240.53" width="1017.3" height="240.53" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="An order from the operator, checked before anything happens">
+<rect width="1017.3" height="240.53" fill="#FFFFFF"/>
+<rect x="12.65" y="12.65" width="160" height="66" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="92.65" y="36.47" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Operator signs</text>
+<text x="92.65" y="50.28" font-size="10.5" fill="#0B2A4A" text-anchor="middle">kind, router, number,</text>
+<text x="92.65" y="63.72" font-size="10.5" fill="#0B2A4A" text-anchor="middle">from, until, contents</text>
+<path d="M234.65 14.65L345.65 14.65L367.65 45.65L345.65 76.65L234.65 76.65L212.65 45.65Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="290.15" y="43.34" font-size="10.8" font-weight="700" fill="#0B2A4A" text-anchor="middle">Signature right?</text>
+<text x="290.15" y="55.92" font-size="9.6" fill="#0B2A4A" text-anchor="middle">Ed25519</text>
+<path d="M172.65 45.65L207.34 45.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M212.65 45.65L205.07 49.08L205.07 42.22Z" fill="#5B6675"/>
+<path d="M401.65 14.65L512.65 14.65L534.65 45.65L512.65 76.65L401.65 76.65L379.65 45.65Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="457.15" y="43.34" font-size="10.8" font-weight="700" fill="#0B2A4A" text-anchor="middle">For this router?</text>
+<text x="457.15" y="55.92" font-size="9.6" fill="#0B2A4A" text-anchor="middle">its own number</text>
+<path d="M367.65 45.65L374.34 45.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M379.65 45.65L372.07 49.08L372.07 42.22Z" fill="#5B6675"/>
+<path d="M568.65 14.65L679.65 14.65L701.65 45.65L679.65 76.65L568.65 76.65L546.65 45.65Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="624.15" y="43.34" font-size="10.8" font-weight="700" fill="#0B2A4A" text-anchor="middle">Newer than the last?</text>
+<text x="624.15" y="55.92" font-size="9.6" fill="#0B2A4A" text-anchor="middle">the counter only grows</text>
+<path d="M534.65 45.65L541.34 45.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M546.65 45.65L539.07 49.08L539.07 42.22Z" fill="#5B6675"/>
+<path d="M735.65 14.65L846.65 14.65L868.65 45.65L846.65 76.65L735.65 76.65L713.65 45.65Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="791.15" y="43.34" font-size="10.8" font-weight="700" fill="#0B2A4A" text-anchor="middle">Still valid?</text>
+<text x="791.15" y="55.92" font-size="9.6" fill="#0B2A4A" text-anchor="middle">15 minutes</text>
+<path d="M701.65 45.65L708.34 45.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M713.65 45.65L706.07 49.08L706.07 42.22Z" fill="#5B6675"/>
+<rect x="892.65" y="16.65" width="112" height="58" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="948.65" y="36.47" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">Done</text>
+<text x="948.65" y="50.28" font-size="10.5" fill="#173F19" text-anchor="middle">answer goes</text>
+<text x="948.65" y="63.72" font-size="10.5" fill="#173F19" text-anchor="middle">back</text>
+<path d="M868.65 45.65L887.34 45.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M892.65 45.65L885.07 49.08L885.07 42.22Z" fill="#5B6675"/>
+<rect x="216.65" y="114.65" width="644" height="32" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="538.65" y="134.56" font-size="11" fill="#5E1A12" text-anchor="middle">Refused and written into the log, the operator is told</text>
+<path d="M290.15 76.65L290.15 109.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M290.15 114.65L286.72 107.07L293.58 107.07Z" fill="#5B6675"/>
+<path d="M457.15 76.65L457.15 109.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M457.15 114.65L453.72 107.07L460.58 107.07Z" fill="#5B6675"/>
+<path d="M624.15 76.65L624.15 109.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M624.15 114.65L620.72 107.07L627.58 107.07Z" fill="#5B6675"/>
+<path d="M791.15 76.65L791.15 109.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M791.15 114.65L787.72 107.07L794.58 107.07Z" fill="#5B6675"/>
+<rect x="12.65" y="170.65" width="486" height="57.23" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="23.65" y="190.04" font-size="11.5" font-weight="700" fill="#5A3600">Software and models need more</text>
+<text x="23.65" y="203.6" font-size="10.4" fill="#5A3600">k of n release keys must have signed, and the fingerprint (SHA-256) of the file must be the</text>
+<text x="23.65" y="216.92" font-size="10.4" fill="#5A3600">signed one. Then it is tried, not trusted.</text>
+<rect x="518.65" y="170.65" width="486" height="57.23" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="529.65" y="190.04" font-size="11.5" font-weight="700" fill="#1E293B">What needs no signature</text>
+<text x="529.65" y="203.6" font-size="10.4" fill="#1E293B">a line test, a report now, the model used before (it was signed when it came); logs only when</text>
+<text x="529.65" y="216.92" font-size="10.4" fill="#1E293B">the household allows it. Calls to the router's page only from a fixed list.</text>
+<rect x="280.2" y="87.9" width="19.9" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="290.15" y="99.2" font-size="10" fill="#334155" text-anchor="middle">no</text>
+<rect x="447.2" y="87.9" width="19.9" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="457.15" y="99.2" font-size="10" fill="#334155" text-anchor="middle">no</text>
+<rect x="614.2" y="87.9" width="19.9" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="624.15" y="99.2" font-size="10" fill="#334155" text-anchor="middle">no</text>
+<rect x="781.2" y="87.9" width="19.9" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="791.15" y="99.2" font-size="10" fill="#334155" text-anchor="middle">no</text>
+</svg>

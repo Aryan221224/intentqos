@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 958.98 238.3" width="958.98" height="238.3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="What is taken for what">
+<rect width="958.98" height="238.3" fill="#FFFFFF"/>
+<text x="122.33" y="22.53" font-size="10.8" font-weight="600" fill="#1E293B" text-anchor="middle">Voice call</text>
+<text x="214.33" y="22.53" font-size="10.8" font-weight="600" fill="#1E293B" text-anchor="middle">Game</text>
+<text x="306.33" y="22.53" font-size="10.8" font-weight="600" fill="#1E293B" text-anchor="middle">Video call</text>
+<text x="398.33" y="22.53" font-size="10.8" font-weight="600" fill="#1E293B" text-anchor="middle">Film</text>
+<text x="490.33" y="22.53" font-size="10.8" font-weight="600" fill="#1E293B" text-anchor="middle">Pages</text>
+<text x="582.33" y="22.53" font-size="10.8" font-weight="600" fill="#1E293B" text-anchor="middle">Download</text>
+<text x="64.33" y="54.53" font-size="10.8" font-weight="600" fill="#1E293B" text-anchor="end">Voice call</text>
+<rect x="77.33" y="35.7" width="90" height="30" rx="3" fill="#1B64BE"/>
+<text x="122.33" y="54.6" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">97.0 %</text>
+<rect x="169.33" y="35.7" width="90" height="30" rx="3" fill="#CCE3FD"/>
+<text x="214.33" y="54.6" font-size="11" font-weight="500" fill="#1E293B" text-anchor="middle">3.0 %</text>
+<rect x="261.33" y="35.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<rect x="353.33" y="35.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<rect x="445.33" y="35.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<rect x="537.33" y="35.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<text x="64.33" y="86.53" font-size="10.8" font-weight="600" fill="#1E293B" text-anchor="end">Game</text>
+<rect x="77.33" y="67.7" width="90" height="30" rx="3" fill="#CCE3FD"/>
+<text x="122.33" y="86.6" font-size="11" font-weight="500" fill="#1E293B" text-anchor="middle">0.9 %</text>
+<rect x="169.33" y="67.7" width="90" height="30" rx="3" fill="#1B64BE"/>
+<text x="214.33" y="86.6" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">99.1 %</text>
+<rect x="261.33" y="67.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<rect x="353.33" y="67.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<rect x="445.33" y="67.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<rect x="537.33" y="67.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<text x="64.33" y="118.53" font-size="10.8" font-weight="600" fill="#1E293B" text-anchor="end">Video call</text>
+<rect x="77.33" y="99.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<rect x="169.33" y="99.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<rect x="261.33" y="99.7" width="90" height="30" rx="3" fill="#1B64BE"/>
+<text x="306.33" y="118.6" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">100 %</text>
+<rect x="353.33" y="99.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<rect x="445.33" y="99.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<rect x="537.33" y="99.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<text x="64.33" y="150.53" font-size="10.8" font-weight="600" fill="#1E293B" text-anchor="end">Film</text>
+<rect x="77.33" y="131.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<rect x="169.33" y="131.7" width="90" height="30" rx="3" fill="#CCE3FD"/>
+<text x="214.33" y="150.6" font-size="11" font-weight="500" fill="#1E293B" text-anchor="middle">1.5 %</text>
+<rect x="261.33" y="131.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<rect x="353.33" y="131.7" width="90" height="30" rx="3" fill="#1B64BE"/>
+<text x="398.33" y="150.6" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">88.7 %</text>
+<rect x="445.33" y="131.7" width="90" height="30" rx="3" fill="#9DC8F7"/>
+<text x="490.33" y="150.6" font-size="11" font-weight="500" fill="#1E293B" text-anchor="middle">9.8 %</text>
+<rect x="537.33" y="131.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<text x="64.33" y="182.53" font-size="10.8" font-weight="600" fill="#1E293B" text-anchor="end">Pages</text>
+<rect x="77.33" y="163.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<rect x="169.33" y="163.7" width="90" height="30" rx="3" fill="#CCE3FD"/>
+<text x="214.33" y="182.6" font-size="11" font-weight="500" fill="#1E293B" text-anchor="middle">1.5 %</text>
+<rect x="261.33" y="163.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<rect x="353.33" y="163.7" width="90" height="30" rx="3" fill="#CCE3FD"/>
+<text x="398.33" y="182.6" font-size="11" font-weight="500" fill="#1E293B" text-anchor="middle">0.5 %</text>
+<rect x="445.33" y="163.7" width="90" height="30" rx="3" fill="#1B64BE"/>
+<text x="490.33" y="182.6" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">98.0 %</text>
+<rect x="537.33" y="163.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<text x="64.33" y="214.53" font-size="10.8" font-weight="600" fill="#1E293B" text-anchor="end">Download</text>
+<rect x="77.33" y="195.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<rect x="169.33" y="195.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<rect x="261.33" y="195.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<rect x="353.33" y="195.7" width="90" height="30" rx="3" fill="#F5F7FA"/>
+<rect x="445.33" y="195.7" width="90" height="30" rx="3" fill="#CCE3FD"/>
+<text x="490.33" y="214.6" font-size="11" font-weight="500" fill="#1E293B" text-anchor="middle">1.0 %</text>
+<rect x="537.33" y="195.7" width="90" height="30" rx="3" fill="#1B64BE"/>
+<text x="582.33" y="214.6" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">99.0 %</text>
+<rect x="656.33" y="34.7" width="290" height="72.08" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="667.33" y="54.08" font-size="11.5" font-weight="700" fill="#1E293B">The largest mistake</text>
+<text x="667.33" y="68.05" font-size="10.8" fill="#1E293B">One film in ten looks like pages: small pieces with</text>
+<text x="667.33" y="81.87" font-size="10.8" fill="#1E293B">rests. The rules about the whole device correct this</text>
+<text x="667.33" y="95.7" font-size="10.8" fill="#1E293B">for TVs, and for servers known to send films.</text>
+<rect x="656.33" y="126.7" width="290" height="72.08" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="667.33" y="146.08" font-size="11.5" font-weight="700" fill="#1E293B">Beside it</text>
+<text x="667.33" y="160.05" font-size="10.8" fill="#1E293B">Pages taken for a download: none. Downloads</text>
+<text x="667.33" y="173.87" font-size="10.8" fill="#1E293B">taken for pages: 1 %, until 25 MB have come</text>
+<text x="667.33" y="187.7" font-size="10.8" fill="#1E293B">without a rest.</text>
+</svg>

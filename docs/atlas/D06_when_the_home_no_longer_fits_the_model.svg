@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 923.3 232.4" width="923.3" height="232.4" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="When the home no longer fits the model">
+<rect width="923.3" height="232.4" fill="#FFFFFF"/>
+<rect x="12.65" y="101.75" width="190" height="56" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="107.65" y="120.57" font-size="12" font-weight="700" fill="#0A3F39" text-anchor="middle">Feedback</text>
+<text x="107.65" y="134.38" font-size="10.5" fill="#0A3F39" text-anchor="middle">a household's correction,</text>
+<text x="107.65" y="147.82" font-size="10.5" fill="#0A3F39" text-anchor="middle">a known meeting server</text>
+<rect x="248.65" y="39.75" width="190" height="56" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="343.65" y="58.57" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Longer lists of labels</text>
+<text x="343.65" y="72.38" font-size="10.5" fill="#0B2A4A" text-anchor="middle">after every miss, so that the</text>
+<text x="343.65" y="85.82" font-size="10.5" fill="#0B2A4A" text-anchor="middle">true one is in it again</text>
+<rect x="248.65" y="163.75" width="190" height="56" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="343.65" y="182.57" font-size="12" font-weight="700" fill="#2E2260" text-anchor="middle">Unsure more often?</text>
+<text x="343.65" y="196.38" font-size="10.5" fill="#2E2260" text-anchor="middle">a running test over all</text>
+<text x="343.65" y="209.82" font-size="10.5" fill="#2E2260" text-anchor="middle">connections of the home</text>
+<rect x="484.65" y="39.75" width="190" height="56" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="579.65" y="58.57" font-size="12" font-weight="700" fill="#5A3600" text-anchor="middle">Careful answers</text>
+<text x="579.65" y="72.38" font-size="10.5" fill="#5A3600" text-anchor="middle">keep, meeting server, same</text>
+<text x="579.65" y="85.82" font-size="10.5" fill="#5A3600" text-anchor="middle">app, simple rules</text>
+<rect x="484.65" y="163.75" width="190" height="56" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="579.65" y="182.57" font-size="12" font-weight="700" fill="#5E1A12" text-anchor="middle">Drift</text>
+<text x="579.65" y="196.38" font-size="10.5" fill="#5E1A12" text-anchor="middle">one line in the log, a note</text>
+<text x="579.65" y="209.82" font-size="10.5" fill="#5E1A12" text-anchor="middle">to the operator</text>
+<rect x="720.65" y="163.75" width="190" height="56" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="815.65" y="182.57" font-size="12" font-weight="700" fill="#4D3B00" text-anchor="middle">Corrections</text>
+<text x="815.65" y="196.38" font-size="10.5" fill="#4D3B00" text-anchor="middle">numbers and label only,</text>
+<text x="815.65" y="209.82" font-size="10.5" fill="#4D3B00" text-anchor="middle">kept on the router</text>
+<rect x="720.65" y="39.75" width="190" height="56" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="815.65" y="58.57" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">New model</text>
+<text x="815.65" y="72.38" font-size="10.5" fill="#173F19" text-anchor="middle">trained with them, signed,</text>
+<text x="815.65" y="85.82" font-size="10.5" fill="#173F19" text-anchor="middle">tried in a few homes first</text>
+<path d="M202.65 129.75L218.65 129.75C222.5 129.75 225.65 126.6 225.65 122.75L225.65 74.75C225.65 70.9 228.8 67.75 232.65 67.75L243.34 67.75" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M248.65 67.75L241.07 71.18L241.07 64.32Z" fill="#5B6675"/>
+<path d="M202.65 129.75L218.65 129.75C222.5 129.75 225.65 132.9 225.65 136.75L225.65 184.75C225.65 188.6 228.8 191.75 232.65 191.75L243.34 191.75" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M248.65 191.75L241.07 195.18L241.07 188.32Z" fill="#5B6675"/>
+<path d="M438.65 67.75L479.34 67.75" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M484.65 67.75L477.07 71.18L477.07 64.32Z" fill="#5B6675"/>
+<path d="M343.65 95.75L343.65 158.44" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M343.65 163.75L340.22 156.17L347.08 156.17Z" fill="#5B6675"/>
+<path d="M438.65 191.75L479.34 191.75" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M484.65 191.75L477.07 195.18L477.07 188.32Z" fill="#5B6675"/>
+<path d="M674.65 191.75L715.34 191.75" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M720.65 191.75L713.07 195.18L713.07 188.32Z" fill="#5B6675"/>
+<path d="M815.65 163.75L815.65 101.06" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M815.65 95.75L819.08 103.33L812.22 103.33Z" fill="#5B6675"/>
+<path d="M815.65 39.75L815.65 26.75C815.65 22.9 812.5 19.75 808.65 19.75L114.65 19.75C110.8 19.75 107.65 22.9 107.65 26.75L107.65 96.44" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M107.65 101.75L104.22 94.17L111.08 94.17Z" fill="#5B6675"/>
+<rect x="449.38" y="184" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="461.65" y="195.3" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="449.14" y="12" width="87.03" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="492.65" y="23.3" font-size="10" fill="#334155" text-anchor="middle">goes on learning</text>
+</svg>

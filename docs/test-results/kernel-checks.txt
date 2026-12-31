@@ -1,0 +1,57 @@
+IntentQoS 2.1.0 on a real Linux 6.18.71 kernel (user mode, virtual time; systemsim/uml), 31 December 2026
+
+== python3 -m unittest tests.test_kernel_engine tests.test_rules_live tests.test_prober tests.test_restart_shaper
+kernel flow engine on iqb (single interface: LAN round trips include this interface's queue), TCX links
+.......
+----------------------------------------------------------------------
+Ran 33 tests in 183.220s
+
+OK
+
+== python3 -m testbed.livecheck      (the whole engine beside a call, a TV in 4K, a torrent and a phone)
+  ok      engine starts
+  ok      flows are measured: {"backend": "native helper", "kernel_drops": 0, "packets": 324615}
+  ok      class tree with per-device queues: cake (per device, then per connection) for streaming, web and downloads; fq_codel with L4S marking for the rest
+  ok      the call works while a torrent runs: {"desktop bulk": 100.0, "tv1 streaming": 100.0, "laptop video": 100.0, "phone web": 100.0, "laptop voip": 100.0}
+  ok      the torrent is one download
+  ok      the TV's need is known: {"dev": "192.168.50.12", "label": "streaming", "class": "stream", "need_down": 35000, "need_up": 601, "uses_down": 34248, "uses_up": 463, "why": "room for best 4K (35 Mbit/s)"}
+          Voice call: yes (100) there is room for it 
+          Video call: yes (100) there is room for it 
+          Group video call: yes (100) there is room for it 
+          Online class or exam: yes (100) there is room for it 
+          Online game: yes (100) there is room for it 
+          Cloud gaming: yes (100) there is room for it 
+          Film in HD: yes (100) there is room for it 
+          Film in 4K: yes (100) there is room for it 
+          Send 1 GB: yes (100) about 9 min at 14 Mbit/s 
+  ok      answers for nine activities
+  ok      a question gets an answer: Yes, that will work. There is room for it.
+  ok      in Hindi too: अभी लाइन इस्तेमाल कर रहे हैं: desktop (60 Mbit/s, डाउनलोड), tv1 (28 Mbit/s, फ़िल्म), laptop (4 Mbit/s, वीडियो कॉल).
+  ok      a boost is tried on the copy first: Nobody would notice a difference.
+  ok      a download can be boosted
+  ok      and the call beside it still works: call [88.7, 99.9]
+  ok      the copy checked its own forecast: {"checked": 1, "median_error": 0.0}
+  ok      removed shaping comes back by itself: after 1 s; [{'t': 1798677978, 'fault': 'shaping', 'what': 'the traffic shaping was removed by another program', 'what_hi': 'किसी दूसरे प्रोग्राम ने ट्रैफ़िक शेपिंग हटा दी', 'did': ['put the shaping back'], 'result': 'checking'}]
+  ok      the guard stops a listed address and nothing else: reached before, now, and another address: [True, False, True]; {"enabled": true, "networks": 1, "updated": 1798677988, "stopped": [], "credit": "Lists: DROP (c) The Spamhaus Project, www.spamhaus.org; Feodo Tracker, abuse.c
+  ok      and says which device tried: [{"t": 1798678002, "device": "phone", "address": "203.0.113.66"}]
+  ok      switched off, the way is free again
+  ok      QoS switched off for a test: the cause is found: call at [27, 42]; causes ['qos_off'] after 192 s; IntentQoS was switched off for a test (livecheck), and desktop filled the line.
+          asked: The video call on laptop was poor for 2 min between 00:48 and 00:50. IntentQoS was switched off for a test (livecheck), and desktop filled the line. Nothing to do: it switches itself on again when the test ends.
+  ok      the far end gets slow: the cause is found: call at []; causes ['far', 'qos_off', 'line_full'] after 262 s; The way to the internet was slow (190 ms there and back) although nothing waited at your router: the problem was beyond your home.
+          asked: The video call on laptop was poor for 2 min between 00:51 and 00:53. The way to the internet was slow (190 ms there and back) although nothing waited at your router: the problem was beyond your home. Nothing to do at home. If it stays, tell your provider.
+  ok      no internet: the cause is found: call at []; causes ['outage', 'far', 'qos_off'] after 192 s; There was no internet connection.
+          asked: There was no internet connection for 2 min between 00:55 and 00:57. If it happens again, restart the provider's box and call the provider.
+20 of 20 worked
+
+== python3 -m testbed.l4scheck       (a call beside downloads, 100/20 Mbit/s)
+an ordinary download: ordinary waits 2.4 ms (p99 6.1) at 85.1 Mbit/s; call p99 10.0 ms
+an L4S download: L4S waits 0.5 ms (p99 1.1) at 86.0 Mbit/s; call p99 10.0 ms
+both at once: ordinary waits 2.4 ms (p99 7.1) at 47.3 Mbit/s; L4S waits 0.8 ms (p99 1.3) at 38.6 Mbit/s; call p99 10.0 ms
+
+== python3 -m testbed.rpmcheck       (responsiveness under load, the Test Kit's own code; first downloads, then uploads)
+noqos          RPM 169 (new connections 256, inside a download 82); TCP 233.8 ms, TLS 234.8 ms, request 235.5 ms, inside 735.1 ms; 94.9 Mbit/s over 4 connections
+sqm            RPM 1573 (new connections 2920, inside a download 226); TCP 20.1 ms, TLS 21.4 ms, request 20.2 ms, inside 265.9 ms; 85.1 Mbit/s over 4 connections
+adaptive_ml    RPM 1581 (new connections 2999, inside a download 163); TCP 20 ms, TLS 20 ms, request 20 ms, inside 367.8 ms; 85.1 Mbit/s over 4 connections
+noqos          RPM 163 (new connections 254, inside a download 73); TCP 235.8 ms, TLS 237.1 ms, request 237 ms, inside 820.4 ms; 18.8 Mbit/s over 4 connections
+sqm            RPM 1487 (new connections 2793, inside a download 182); TCP 20.3 ms, TLS 23.3 ms, request 20.9 ms, inside 329.5 ms; 17.8 Mbit/s over 4 connections
+adaptive_ml    RPM 1604 (new connections 2999, inside a download 208); TCP 20 ms, TLS 20 ms, request 20 ms, inside 287.9 ms; 17.8 Mbit/s over 4 connections

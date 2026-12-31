@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 895.3 286.05" width="895.3" height="286.05" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="The bench: every device, port and cable">
+<rect width="895.3" height="286.05" fill="#FFFFFF"/>
+<rect x="12.65" y="55.75" width="150" height="70" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="87.65" y="82.21" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">Internet router</text>
+<text x="87.65" y="95.52" font-size="10" fill="#1E293B" text-anchor="middle">fibre or campus network</text>
+<text x="87.65" y="108.32" font-size="10" fill="#1E293B" text-anchor="middle">any LAN port</text>
+<rect x="342.65" y="29.75" width="220" height="176" rx="9" fill="#0B2A4A"/>
+<text x="452.65" y="52.19" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">OpenWrt One</text>
+<text x="452.65" y="67.3" font-size="10" fill="#D6E3F1" text-anchor="middle">Banana Pi, OpenWrt 25.12</text>
+<rect x="352.65" y="78.75" width="74" height="22" rx="4" fill="#FFFFFF"/>
+<text x="389.65" y="93.37" font-size="10.2" font-weight="700" fill="#0B2A4A" text-anchor="middle">2.5G  WAN</text>
+<rect x="352.65" y="114.75" width="74" height="22" rx="4" fill="#FFFFFF"/>
+<text x="389.65" y="129.37" font-size="10.2" font-weight="700" fill="#0B2A4A" text-anchor="middle">1G  LAN</text>
+<rect x="352.65" y="150.75" width="74" height="22" rx="4" fill="#FFFFFF"/>
+<text x="389.65" y="165.37" font-size="10.2" font-weight="700" fill="#0B2A4A" text-anchor="middle">USB-A</text>
+<rect x="476.65" y="150.75" width="76" height="22" rx="4" fill="#FFFFFF"/>
+<text x="514.65" y="165.23" font-size="9.8" font-weight="700" fill="#0B2A4A" text-anchor="middle">USB-C power</text>
+<path d="M162.65 90.75L262.15 90.75C262.43 90.75 262.65 90.53 262.65 90.25L262.65 90.25C262.65 89.97 262.88 89.75 263.15 89.75L352.65 89.75" fill="none" stroke="#C99A00" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="12.65" y="143.75" width="150" height="56" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<g transform="translate(23.95 160.75) scale(0.917)" fill="none" stroke="#8C96A3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2.5h10a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1 -1.5 1.5h-10a1.5 1.5 0 0 1 -1.5 -1.5v-16a1.5 1.5 0 0 1 1.5 -1.5z"/><path d="M10.5 18.5h3"/></g>
+<text x="100.65" y="169.87" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">Android phone B</text>
+<text x="100.65" y="182.78" font-size="9.6" fill="#1E293B" text-anchor="middle">4G, USB tethering on</text>
+<path d="M162.65 171.75L277.65 171.75C280.4 171.75 282.65 169.5 282.65 166.75L282.65 166.75C282.65 164 284.9 161.75 287.65 161.75L352.65 161.75" fill="none" stroke="#2E7D32" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="672.65" y="15.75" width="210" height="62" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<g transform="translate(703.69 35.75) scale(0.917)" fill="none" stroke="#1F6FB2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14v10.5h-14z"/><path d="M2 19h20l-1.6 -4h-16.8z"/></g>
+<text x="790.65" y="38.21" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Laptop A</text>
+<text x="790.65" y="51.52" font-size="10" fill="#0B2A4A" text-anchor="middle">IntentQoS Start: console,</text>
+<text x="790.65" y="64.32" font-size="10" fill="#0B2A4A" text-anchor="middle">setup, tests</text>
+<path d="M352.65 125.75L318.65 125.75L318.65 19.75L612.65 19.75L612.65 46.75L672.65 46.75" fill="none" stroke="#1F6FB2" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="672.65" y="99.75" width="210" height="46" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="777.65" y="120.61" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">TV or laptop B</text>
+<text x="777.65" y="133.92" font-size="10" fill="#1E293B" text-anchor="middle">Wi-Fi "IntentQoS"</text>
+<rect x="672.65" y="163.75" width="210" height="46" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="777.65" y="184.61" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">Phone A</text>
+<text x="777.65" y="197.92" font-size="10" fill="#1E293B" text-anchor="middle">Wi-Fi: the app and a real call</text>
+<path d="M562.65 122.75L611.65 122.75C615.5 122.75 621.8 122.75 625.65 122.75L667.34 122.75" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M672.65 122.75L665.07 126.18L665.07 119.32Z" fill="#5B6675"/>
+<path d="M562.65 122.75L611.65 122.75C615.5 122.75 618.65 125.9 618.65 129.75L618.65 179.75C618.65 183.6 621.8 186.75 625.65 186.75L667.34 186.75" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M672.65 186.75L665.07 190.18L665.07 183.32Z" fill="#5B6675"/>
+<rect x="12.65" y="229.75" width="870" height="43.65" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="23.65" y="248.5" font-size="10.8" fill="#1E293B">Only three cables and the power supply. The router's 1G port also takes a USB-Ethernet adapter on the laptop. Nothing has to be moved during the tests: the drill</text>
+<text x="23.65" y="262.32" font-size="10.8" fill="#1E293B">switches to 4G by itself.</text>
+<rect x="206.36" y="83" width="76.57" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="244.65" y="94.3" font-size="10" fill="#334155" text-anchor="middle">Ethernet cable</text>
+<rect x="208.4" y="165" width="80.5" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="248.65" y="176.3" font-size="10" fill="#334155" text-anchor="middle">USB data cable</text>
+<rect x="452.63" y="12" width="120.04" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="512.65" y="23.3" font-size="10" fill="#334155" text-anchor="middle">Ethernet cable, or Wi-Fi</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1011.2 367.3" width="1011.2" height="367.3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="The project in numbers">
+<rect width="1011.2" height="367.3" fill="#FFFFFF"/>
+<rect x="12.6" y="12.6" width="236" height="150" rx="12" fill="#F5F7FA"/>
+<text x="32.6" y="76.09" font-size="38" font-weight="700" fill="#1B64BE">0.3 s</text>
+<text x="32.6" y="111" font-size="12.4" font-weight="700" fill="#1E293B">until a call is good again</text>
+<text x="32.6" y="129.5" font-size="11" fill="#556579">after the line fell to a fifth</text>
+<rect x="262.6" y="12.6" width="236" height="150" rx="12" fill="#F5F7FA"/>
+<text x="282.6" y="76.09" font-size="38" font-weight="700" fill="#2E7D32">0</text>
+<text x="282.6" y="111" font-size="12.4" font-weight="700" fill="#1E293B">bytes of contents read</text>
+<text x="282.6" y="129.5" font-size="11" fill="#556579">sizes, times and directions only</text>
+<rect x="512.6" y="12.6" width="236" height="150" rx="12" fill="#F5F7FA"/>
+<text x="532.6" y="76.09" font-size="38" font-weight="700" fill="#1B64BE">99 %</text>
+<text x="532.6" y="111" font-size="12.4" font-weight="700" fill="#1E293B">of connections in the right lane</text>
+<text x="532.6" y="129.5" font-size="11" fill="#556579">on sessions never seen before</text>
+<rect x="762.6" y="12.6" width="236" height="150" rx="12" fill="#F5F7FA"/>
+<text x="782.6" y="76.09" font-size="38" font-weight="700" fill="#1B64BE">7</text>
+<text x="782.6" y="111" font-size="12.4" font-weight="700" fill="#1E293B">lanes in the kernel</text>
+<text x="782.6" y="129.5" font-size="11" fill="#556579">each with a floor</text>
+<rect x="12.6" y="176.6" width="236" height="150" rx="12" fill="#F5F7FA"/>
+<text x="32.6" y="240.09" font-size="38" font-weight="700" fill="#2E7D32">687</text>
+<text x="32.6" y="275" font-size="12.4" font-weight="700" fill="#1E293B">automatic tests</text>
+<text x="32.6" y="293.5" font-size="11" fill="#556579">and 18 security checks</text>
+<rect x="262.6" y="176.6" width="236" height="150" rx="12" fill="#F5F7FA"/>
+<text x="282.6" y="240.09" font-size="38" font-weight="700" fill="#2E7D32">485</text>
+<text x="282.6" y="275" font-size="12.4" font-weight="700" fill="#1E293B">measured runs behind the charts</text>
+<text x="282.6" y="293.5" font-size="11" fill="#556579">11 scenarios, 5 ways to run a home</text>
+<rect x="512.6" y="176.6" width="236" height="150" rx="12" fill="#F5F7FA"/>
+<text x="532.6" y="240.09" font-size="38" font-weight="700" fill="#1B64BE">1</text>
+<text x="532.6" y="275" font-size="12.4" font-weight="700" fill="#1E293B">double-click</text>
+<text x="532.6" y="293.5" font-size="11" fill="#556579">router, console, phone, tests, report</text>
+<rect x="762.6" y="176.6" width="236" height="150" rx="12" fill="#F5F7FA"/>
+<text x="782.6" y="240.09" font-size="38" font-weight="700" fill="#1B64BE">2</text>
+<text x="782.6" y="275" font-size="12.4" font-weight="700" fill="#1E293B">languages</text>
+<text x="782.6" y="293.5" font-size="11" fill="#556579">English and Hindi, on the router</text>
+<text x="12.6" y="352.43" font-size="10.8" fill="#556579">All of it emulation. On the physical router only the version of 9 December has been measured.</text>
+</svg>

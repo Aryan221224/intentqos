@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1065.3 207.3" width="1065.3" height="207.3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Counting poor calls without knowing whose">
+<rect width="1065.3" height="207.3" fill="#FFFFFF"/>
+<rect x="12.65" y="12.65" width="132" height="50" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="78.65" y="35.19" font-size="12" font-weight="700" fill="#0A3F39" text-anchor="middle">Home 1</text>
+<text x="78.65" y="49" font-size="10.5" fill="#0A3F39" text-anchor="middle">3 poor calls</text>
+<rect x="12.65" y="78.65" width="132" height="50" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="78.65" y="101.19" font-size="12" font-weight="700" fill="#0A3F39" text-anchor="middle">Home 2</text>
+<text x="78.65" y="115" font-size="10.5" fill="#0A3F39" text-anchor="middle">0</text>
+<rect x="12.65" y="144.65" width="132" height="50" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="78.65" y="167.19" font-size="12" font-weight="700" fill="#0A3F39" text-anchor="middle">Home 3</text>
+<text x="78.65" y="181" font-size="10.5" fill="#0A3F39" text-anchor="middle">1</text>
+<rect x="342.65" y="18.65" width="190" height="62" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="437.65" y="40.47" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Party A: the provider</text>
+<text x="437.65" y="54.28" font-size="10.5" fill="#0B2A4A" text-anchor="middle">17 - 5 + 22 = 34</text>
+<text x="437.65" y="67.72" font-size="10.5" fill="#0B2A4A" text-anchor="middle">alone: just noise</text>
+<rect x="342.65" y="126.65" width="190" height="62" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="437.65" y="148.47" font-size="12" font-weight="700" fill="#2E2260" text-anchor="middle">Party B: somebody else</text>
+<text x="437.65" y="162.28" font-size="10.5" fill="#2E2260" text-anchor="middle">-14 + 5 - 21 = -30</text>
+<text x="437.65" y="175.72" font-size="10.5" fill="#2E2260" text-anchor="middle">alone: just noise</text>
+<path d="M144.65 30.15L160.65 30.15C161.75 30.15 163.55 30.21 164.65 30.27L225.65 34.03C226.75 34.09 228.55 34.15 229.65 34.15L337.34 34.15" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M342.65 34.15L335.07 37.58L335.07 30.72Z" fill="#5B6675"/>
+<path d="M144.65 45.15L160.65 45.15C161.75 45.15 163.15 45.9 163.76 46.81L226.54 140.49C227.15 141.4 228.55 142.15 229.65 142.15L337.34 142.15" fill="none" stroke="#6B4BB8" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M342.65 142.15L335.07 145.58L335.07 138.72Z" fill="#6B4BB8"/>
+<path d="M144.65 96.15L168.65 96.15C169.75 96.15 171.38 95.63 172.28 94.99L234.02 50.81C234.92 50.17 236.55 49.65 237.65 49.65L337.34 49.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M342.65 49.65L335.07 53.08L335.07 46.22Z" fill="#5B6675"/>
+<path d="M144.65 111.15L168.65 111.15C169.75 111.15 171.38 111.67 172.28 112.31L234.02 156.49C234.92 157.13 236.55 157.65 237.65 157.65L337.34 157.65" fill="none" stroke="#6B4BB8" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M342.65 157.65L335.07 161.08L335.07 154.22Z" fill="#6B4BB8"/>
+<path d="M144.65 162.15L176.65 162.15C177.75 162.15 179.15 161.4 179.76 160.49L242.54 66.81C243.15 65.9 244.55 65.15 245.65 65.15L337.34 65.15" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M342.65 65.15L335.07 68.58L335.07 61.72Z" fill="#5B6675"/>
+<path d="M144.65 177.15L176.65 177.15C177.75 177.15 179.55 177.09 180.65 177.03L241.65 173.27C242.75 173.21 244.55 173.15 245.65 173.15L337.34 173.15" fill="none" stroke="#6B4BB8" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M342.65 173.15L335.07 176.58L335.07 169.72Z" fill="#6B4BB8"/>
+<rect x="602.65" y="70.65" width="170" height="66" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="687.65" y="94.47" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">Together: 4</text>
+<text x="687.65" y="108.28" font-size="10.5" fill="#173F19" text-anchor="middle">poor calls on this</text>
+<text x="687.65" y="121.72" font-size="10.5" fill="#173F19" text-anchor="middle">equipment tonight</text>
+<path d="M532.65 49.65L560.65 49.65C564.5 49.65 567.65 52.8 567.65 56.65L567.65 83.45C567.65 87.3 570.8 90.45 574.65 90.45L597.34 90.45" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M602.65 90.45L595.07 93.88L595.07 87.02Z" fill="#5B6675"/>
+<path d="M532.65 157.65L560.65 157.65C564.5 157.65 567.65 154.5 567.65 150.65L567.65 123.85C567.65 120 570.8 116.85 574.65 116.85L597.34 116.85" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M602.65 116.85L595.07 120.28L595.07 113.42Z" fill="#5B6675"/>
+<rect x="822.65" y="12.65" width="230" height="80" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="833.65" y="36.38" font-size="11.5" font-weight="700" fill="#5A3600">Rules</text>
+<text x="833.65" y="50.15" font-size="10.6" fill="#5A3600">never for fewer than 5 homes</text>
+<text x="833.65" y="63.72" font-size="10.6" fill="#5A3600">totals must be plausible</text>
+<text x="833.65" y="77.28" font-size="10.6" fill="#5A3600">a histogram: 6 kinds of app, 5 grades</text>
+<rect x="822.65" y="106.65" width="230" height="82" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="833.65" y="131.76" font-size="11.5" font-weight="700" fill="#5E1A12">Honest limits</text>
+<text x="833.65" y="145.33" font-size="10.4" fill="#5E1A12">In the demonstration one computer plays</text>
+<text x="833.65" y="158.64" font-size="10.4" fill="#5E1A12">both parties. Proofs against a lying home</text>
+<text x="833.65" y="171.96" font-size="10.4" fill="#5E1A12">(Prio3) are not built.</text>
+<rect x="303.79" y="26.65" width="17.72" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="312.65" y="37.56" font-size="9.6" font-weight="700" fill="#1F6FB2" text-anchor="middle">17</text>
+<rect x="301.09" y="134.65" width="23.12" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="312.65" y="145.56" font-size="9.6" font-weight="700" fill="#6B4BB8" text-anchor="middle">-14</text>
+<rect x="303.34" y="42.15" width="18.63" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="312.65" y="53.06" font-size="9.6" font-weight="700" fill="#1F6FB2" text-anchor="middle">-5</text>
+<rect x="305.58" y="150.15" width="14.14" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="312.65" y="161.06" font-size="9.6" font-weight="700" fill="#6B4BB8" text-anchor="middle">5</text>
+<rect x="302.6" y="57.65" width="20.09" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="312.65" y="68.56" font-size="9.6" font-weight="700" fill="#1F6FB2" text-anchor="middle">22</text>
+<rect x="301.41" y="165.65" width="22.47" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="312.65" y="176.56" font-size="9.6" font-weight="700" fill="#6B4BB8" text-anchor="middle">-21</text>
+</svg>

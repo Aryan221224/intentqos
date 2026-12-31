@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 917.19 153.64" width="917.19" height="153.64" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Fibre to 4G: how long each kind of failure takes">
+<rect width="917.19" height="153.64" fill="#FFFFFF"/>
+<text x="12" y="23.51" font-size="11.8" font-weight="700" fill="#1E293B">To the phone, s</text>
+<path d="M162 36.32L162 112.32" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="153" y="52.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Cable pulled out</text>
+<rect x="162" y="39.32" width="60.67" height="18" rx="4" fill="#1B64BE"><title>Cable pulled out: 1.3</title></rect>
+<rect x="162" y="39.32" width="4" height="18" fill="#1B64BE"><title>Cable pulled out: 1.3</title></rect>
+<text x="229.67" y="52.22" font-size="11" font-weight="700" fill="#1E293B">1.3</text>
+<text x="153" y="78.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Drill of the Test Kit</text>
+<rect x="162" y="65.32" width="37.33" height="18" rx="4" fill="#1B64BE"><title>Drill of the Test Kit: 0.8</title></rect>
+<rect x="162" y="65.32" width="4" height="18" fill="#1B64BE"><title>Drill of the Test Kit: 0.8</title></rect>
+<text x="206.33" y="78.22" font-size="11" font-weight="700" fill="#1E293B">0.8</text>
+<text x="153" y="104.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Network behind it dead</text>
+<rect x="162" y="91.32" width="219.33" height="18" rx="4" fill="#1B64BE"><title>Network behind it dead: 4.7</title></rect>
+<rect x="162" y="91.32" width="4" height="18" fill="#1B64BE"><title>Network behind it dead: 4.7</title></rect>
+<text x="388.33" y="104.22" font-size="11" font-weight="700" fill="#1E293B">4.7</text>
+<text x="502" y="23.51" font-size="11.8" font-weight="700" fill="#1E293B">Back to the fibre, s (10 of them on purpose)</text>
+<path d="M652 36.32L652 112.32" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="643" y="52.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Cable plugged in</text>
+<rect x="652" y="39.32" width="224" height="18" rx="4" fill="#00B894"><title>Cable plugged in: 12.8</title></rect>
+<rect x="652" y="39.32" width="4" height="18" fill="#00B894"><title>Cable plugged in: 12.8</title></rect>
+<text x="883" y="52.22" font-size="11" font-weight="700" fill="#1E293B">12.8</text>
+<text x="643" y="78.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Drill over</text>
+<rect x="652" y="65.32" width="199.5" height="18" rx="4" fill="#00B894"><title>Drill over: 11.4</title></rect>
+<rect x="652" y="65.32" width="4" height="18" fill="#00B894"><title>Drill over: 11.4</title></rect>
+<text x="858.5" y="78.22" font-size="11" font-weight="700" fill="#1E293B">11.4</text>
+<text x="643" y="104.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">Network answers</text>
+<rect x="652" y="91.32" width="210" height="18" rx="4" fill="#00B894"><title>Network answers: 12</title></rect>
+<rect x="652" y="91.32" width="4" height="18" fill="#00B894"><title>Network answers: 12</title></rect>
+<text x="869" y="104.22" font-size="11" font-weight="700" fill="#1E293B">12</text>
+<text x="12" y="138.94" font-size="10.2" fill="#556579">Forty more switches: the upload queues followed to the other line within 0.23 to 0.48 s each time. One earlier drill took 4.4 s for that; it did not happen again and its cause is not known.</text>
+</svg>

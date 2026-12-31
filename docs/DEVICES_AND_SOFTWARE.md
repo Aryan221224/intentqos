@@ -116,8 +116,8 @@ Use **one** settings file: if you rehearse on Windows and film on Ubuntu, copy t
 |---|---|---|---|
 | Laptop W · Ubuntu sharing | Router · WAN | cable A, DHCP 10.42.0.x, NAT | the main line |
 | Phone B · USB tethering | Router · `iq4g` interface | cable U, DHCP from the phone | the 4G backup line |
-| Router · failover watcher | the internet, through the main line only | ICMP ping to 1.1.1.1 / 8.8.8.8 / 9.9.9.9 | decides main line or 4G |
-| Router · engine (estimator) | the internet | ICMP ping and timestamp | measures the line's real capacity |
+| Router · failover watcher | the internet, through the main line only | ICMP ping to 1.1.1.1 / 8.8.8.8 / 9.9.9.9 / 208.67.220.220 (DNS or port 443 where no ping gets through) | decides main line or 4G |
+| Router · engine (estimator) | the internet | ICMP timestamp and ping to the same four (DNS or port 443 where no ping gets through) | measures the line's real capacity |
 | Laptop A · IntentQoS Start | Console, Router Setup, Test Kit (same laptop) | starts them, reads their status | one double-click |
 | Laptop A · Router Setup | Router · SSH (port 22) | SSH with the router password | installs and updates IntentQoS |
 | Laptop A · Router Setup, Test Kit | Laptop A · Operator Console | HTTPS 8443 (pairing with the team PIN), UDP 47815 (finding it) | pairing |

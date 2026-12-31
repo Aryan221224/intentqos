@@ -1,6 +1,223 @@
+test_a_device_in_a_call_near_the_router_is_asked_to_use_the_fast_band (test_airwaves.BetterBand.test_a_device_in_a_call_near_the_router_is_asked_to_use_the_fast_band) ... ok
+test_not_when_the_service_cannot_or_the_signal_is_weak (test_airwaves.BetterBand.test_not_when_the_service_cannot_or_the_signal_is_weak) ... ok
+test_a_channel_that_turns_out_worse_is_left_again_and_not_tried_for_a_day (test_airwaves.Channel.test_a_channel_that_turns_out_worse_is_left_again_and_not_tried_for_a_day) ... ok
+test_a_crowded_channel_is_left_when_nobody_needs_the_wifi (test_airwaves.Channel.test_a_crowded_channel_is_left_when_nobody_needs_the_wifi) ... ok
+test_a_good_channel_is_left_alone (test_airwaves.Channel.test_a_good_channel_is_left_alone) ... ok
+test_never_during_a_call (test_airwaves.Channel.test_never_during_a_call) ... ok
+test_off_unless_switched_on (test_airwaves.Channel.test_off_unless_switched_on) ... ok
+test_radar_channels_are_never_chosen (test_airwaves.Channel.test_radar_channels_are_never_chosen) ... ok
+test_a_change_must_be_confirmed_or_it_is_undone (test_airwaves.NameAndPassword.test_a_change_must_be_confirmed_or_it_is_undone) ... ok
+test_a_slow_reload_is_not_cut_off (test_airwaves.NameAndPassword.test_a_slow_reload_is_not_cut_off) ... ok
+test_confirmed_changes_stay (test_airwaves.NameAndPassword.test_confirmed_changes_stay) ... ok
+test_only_sensible_values (test_airwaves.NameAndPassword.test_only_sensible_values) ... ok
+test_the_log_never_holds_the_password (test_airwaves.NameAndPassword.test_the_log_never_holds_the_password) ... ok
+test_the_password_is_never_shown (test_airwaves.NameAndPassword.test_the_password_is_never_shown) ... ok
+test_neighbours (test_airwaves.Reading.test_neighbours) ... ok
+test_radios_and_whose_air_it_is (test_airwaves.Reading.test_radios_and_whose_air_it_is) ... ok
+test_a_radio_that_cannot_give_turns_is_not_asked (test_airwaves.Turns.test_a_radio_that_cannot_give_turns_is_not_asked)
+(seen on an OpenWrt router with simulated radios: the kernel answers "not supported" to every request) ... ok
+test_the_boosted_device_gets_more_airtime_and_gives_it_back (test_airwaves.Turns.test_the_boosted_device_gets_more_airtime_and_gives_it_back) ... ok
+test_health_asks_the_kernel_whether_traffic_is_shaped_but_not_at_every_question (test_api_household.Api.test_health_asks_the_kernel_whether_traffic_is_shaped_but_not_at_every_question) ... ok
+test_modes_for_the_whole_home (test_api_household.Api.test_modes_for_the_whole_home) ... ok
+test_people (test_api_household.Api.test_people) ... ok
+test_the_flow_marks_are_looked_at_twice_a_minute_and_the_queues_every_time (test_api_household.Api.test_the_flow_marks_are_looked_at_twice_a_minute_and_the_queues_every_time) ... ok
+test_the_guard_can_be_switched_on_and_off (test_api_household.Api.test_the_guard_can_be_switched_on_and_off) ... ok
+test_the_page_learns_which_device_it_runs_on_and_what_became_of_the_last_update (test_api_household.Api.test_the_page_learns_which_device_it_runs_on_and_what_became_of_the_last_update) ... ok
+test_a_person_and_a_mode (test_api_household.PlainWords.test_a_person_and_a_mode) ... ok
+test_the_basic_level_names_nobody (test_api_household.WhatLeavesTheHome.test_the_basic_level_names_nobody) ... ok
+test_the_operator_hears_how_the_router_is (test_api_household.WhatLeavesTheHome.test_the_operator_hears_how_the_router_is) ... ok
+test_the_standard_level_names_the_devices (test_api_household.WhatLeavesTheHome.test_the_standard_level_names_the_devices) ... ok
+test_people_modes_and_guard (test_app_live.AppLive.test_people_modes_and_guard) ... ok
+test_questions_and_requests (test_app_live.AppLive.test_questions_and_requests) ... intentqos/treemodel.py:88: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d391120>
+  feat = array("h"); feat.frombytes(data[off:off + 2 * nn]); off += 2 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:88: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d44cc70>
+  feat = array("h"); feat.frombytes(data[off:off + 2 * nn]); off += 2 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:88: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d44ce50>
+  feat = array("h"); feat.frombytes(data[off:off + 2 * nn]); off += 2 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:88: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d44c9a0>
+  feat = array("h"); feat.frombytes(data[off:off + 2 * nn]); off += 2 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:88: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d44cd60>
+  feat = array("h"); feat.frombytes(data[off:off + 2 * nn]); off += 2 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:88: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d44cf40>
+  feat = array("h"); feat.frombytes(data[off:off + 2 * nn]); off += 2 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:88: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d44d300>
+  feat = array("h"); feat.frombytes(data[off:off + 2 * nn]); off += 2 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:88: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d44d5d0>
+  feat = array("h"); feat.frombytes(data[off:off + 2 * nn]); off += 2 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_the_wifi_password_is_changed_at_home_only (test_app_live.AppLive.test_the_wifi_password_is_changed_at_home_only) ... intentqos/treemodel.py:89: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d4c0d60>
+  thr = array("d"); thr.frombytes(data[off:off + 8 * nn]); off += 8 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:89: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d4c0e50>
+  thr = array("d"); thr.frombytes(data[off:off + 8 * nn]); off += 8 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:89: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d4c1030>
+  thr = array("d"); thr.frombytes(data[off:off + 8 * nn]); off += 8 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:89: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d4c1120>
+  thr = array("d"); thr.frombytes(data[off:off + 8 * nn]); off += 8 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:89: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d4c1210>
+  thr = array("d"); thr.frombytes(data[off:off + 8 * nn]); off += 8 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:89: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d4c1300>
+  thr = array("d"); thr.frombytes(data[off:off + 8 * nn]); off += 8 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_what_the_app_shows (test_app_live.AppLive.test_what_the_app_shows) ... intentqos/treemodel.py:91: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d551120>
+  right = array("i"); right.frombytes(data[off:off + 4 * nn]); off += 4 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:91: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d5517b0>
+  right = array("i"); right.frombytes(data[off:off + 4 * nn]); off += 4 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:91: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d551990>
+  right = array("i"); right.frombytes(data[off:off + 4 * nn]); off += 4 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:91: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d551a80>
+  right = array("i"); right.frombytes(data[off:off + 4 * nn]); off += 4 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:91: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d5518a0>
+  right = array("i"); right.frombytes(data[off:off + 4 * nn]); off += 4 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:91: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d551b70>
+  right = array("i"); right.frombytes(data[off:off + 4 * nn]); off += 4 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:91: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d551e40>
+  right = array("i"); right.frombytes(data[off:off + 4 * nn]); off += 4 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_a_camera_counts_as_live_video_only_while_nobody_is_home (test_apps.Cameras.test_a_camera_counts_as_live_video_only_while_nobody_is_home) ... ok
+test_a_small_game_stays_in_the_fast_lane (test_apps.CloudGame.test_a_small_game_stays_in_the_fast_lane) ... ok
+test_a_video_call_and_a_web_film_are_not_games (test_apps.CloudGame.test_a_video_call_and_a_web_film_are_not_games) ... ok
+test_sixty_pictures_a_second_with_a_controller_in_hand (test_apps.CloudGame.test_sixty_pictures_a_second_with_a_controller_in_hand) ... ok
+test_a_film_is_not_a_download_and_a_game_download_is_no_film (test_apps.Evidence.test_a_film_is_not_a_download_and_a_game_download_is_no_film) ... ok
+test_a_game_server (test_apps.Evidence.test_a_game_server) ... ok
+test_a_meeting_is_a_meeting (test_apps.Evidence.test_a_meeting_is_a_meeting) ... ok
+test_what_the_household_said_stays (test_apps.Evidence.test_what_the_household_said_stays) ... ok
+test_loads_fast_and_looks_up_faster (test_apps.Names.test_loads_fast_and_looks_up_faster) ... ok
+test_the_apps_people_know (test_apps.Names.test_the_apps_people_know) ... ok
+test_unknown_servers_get_no_name (test_apps.Names.test_unknown_servers_get_no_name) ... ok
+test_a_game_stays_a_game (test_apps.TheSoundOfACall.test_a_game_stays_a_game) ... ok
+test_beside_the_pictures_from_the_same_server (test_apps.TheSoundOfACall.test_beside_the_pictures_from_the_same_server) ... ok
+test_a_counter_that_jumps_is_no_meter (test_bursts.AHomeThatOnlyWatchesAndTalks.test_a_counter_that_jumps_is_no_meter)
+Some network drivers bring their byte counter up to date only now and then, say once a second: nothing for a while, then a ... ok
+test_a_line_that_stays_slow_does_not_hurt_the_call_again_and_again (test_bursts.AHomeThatOnlyWatchesAndTalks.test_a_line_that_stays_slow_does_not_hurt_the_call_again_and_again) ... tests/test_bursts.py:116: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02c782e30>
+  while t < seconds:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_bursts.py:116: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02c782d40>
+  while t < seconds:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_bursts.py:116: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02c783100>
+  while t < seconds:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_bursts.py:116: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02c7831f0>
+  while t < seconds:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_bursts.py:116: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02c7832e0>
+  while t < seconds:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_bursts.py:116: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02c7833d0>
+  while t < seconds:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_bursts.py:116: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02c7834c0>
+  while t < seconds:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_bursts.py:116: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02c7835b0>
+  while t < seconds:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_bursts.py:116: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d4c06d0>
+  while t < seconds:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_bursts.py:116: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02c7826b0>
+  while t < seconds:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_a_line_that_the_film_nearly_fills (test_bursts.AHomeThatOnlyWatchesAndTalks.test_a_line_that_the_film_nearly_fills)
+At 10 Mbit/s a piece takes more than half of the time, so what arrives is not "much more than usual" any more. ... ok
+test_a_pushy_sender_is_not_a_slow_line (test_bursts.AHomeThatOnlyWatchesAndTalks.test_a_pushy_sender_is_not_a_slow_line)
+Every piece piles up at the provider for a moment, but it also piles up in our queue: the line brings more than we ... ok
+test_a_quiet_home_on_a_steady_line_is_left_alone (test_bursts.AHomeThatOnlyWatchesAndTalks.test_a_quiet_home_on_a_steady_line_is_left_alone) ... ok
+test_a_slower_line_is_noticed_from_the_pieces_of_a_film (test_bursts.AHomeThatOnlyWatchesAndTalks.test_a_slower_line_is_noticed_from_the_pieces_of_a_film) ... ok
+test_and_reads_the_slow_one (test_bursts.AHomeThatOnlyWatchesAndTalks.test_and_reads_the_slow_one)
+The mean of the look says 24, and would have been believed; the line carries 40. ... ok
+test_delays_that_others_cause_are_not_our_line (test_bursts.AHomeThatOnlyWatchesAndTalks.test_delays_that_others_cause_are_not_our_line)
+Every six seconds the provider's network holds everybody up for a third of a second. (This used to end at 2 Mbit/s.) ... ok
+test_our_own_limit_is_not_the_line (test_bursts.AHomeThatOnlyWatchesAndTalks.test_our_own_limit_is_not_the_line)
+Right after the first cut the film gets its share of the new speed, less than the line carries. That it gets no more ... ok
+test_the_end_of_a_piece_is_no_standstill (test_bursts.AHomeThatOnlyWatchesAndTalks.test_the_end_of_a_piece_is_no_standstill)
+After it next to nothing comes, and the meter says so. Taken for a line that stood still, that left the rate at half of the plan, ... ok
+test_the_log_says_what_was_seen (test_bursts.AHomeThatOnlyWatchesAndTalks.test_the_log_says_what_was_seen) ... ok
+test_the_meter_tells_a_fast_line_from_a_slow_one (test_bursts.AHomeThatOnlyWatchesAndTalks.test_the_meter_tells_a_fast_line_from_a_slow_one) ... ok
+test_the_speed_comes_back_with_the_line (test_bursts.AHomeThatOnlyWatchesAndTalks.test_the_speed_comes_back_with_the_line)
+Nobody needs it here, so nobody looks for it (a download would, within seconds); it is tried after five minutes. ... ok
+test_without_a_meter_small_queues_prove_nothing (test_bursts.AHomeThatOnlyWatchesAndTalks.test_without_a_meter_small_queues_prove_nothing) ... ok
+test_a_boosted_call_counts_as_well (test_bursts.RoomForAWord.test_a_boosted_call_counts_as_well) ... ok
+test_beside_a_call_or_a_game_films_and_pages_leave_a_part_of_the_line (test_bursts.RoomForAWord.test_beside_a_call_or_a_game_films_and_pages_leave_a_part_of_the_line) ... ok
+test_it_goes_with_the_rate (test_bursts.RoomForAWord.test_it_goes_with_the_rate)
+A failover or the shield's step limit changes the rate between two decisions: the limit is a share of it. ... ok
+test_never_less_than_the_films_need (test_bursts.RoomForAWord.test_never_less_than_the_films_need) ... ok
+test_people_can_read_it (test_bursts.RoomForAWord.test_people_can_read_it) ... ok
+test_the_change_is_made_when_the_call_starts_not_later (test_bursts.RoomForAWord.test_the_change_is_made_when_the_call_starts_not_later) ... ok
+test_the_kernel_is_told (test_bursts.RoomForAWord.test_the_kernel_is_told) ... ok
+test_upstream_the_queue_is_ours_anyway (test_bursts.RoomForAWord.test_upstream_the_queue_is_ours_anyway) ... ok
+test_without_one_nobody_waits_for_nothing (test_bursts.RoomForAWord.test_without_one_nobody_waits_for_nothing) ... ok
+test_it_is_started_again (test_capture_helper.HelperThatStopsAnswering.test_it_is_started_again) ... ok
+test_one_that_dies (test_capture_helper.HelperThatStopsAnswering.test_one_that_dies)
+The table must notice by itself: a dead helper used to leave the engine blind, with no word about it. ... ok
+test_one_that_does_not_even_listen (test_capture_helper.HelperThatStopsAnswering.test_one_that_does_not_even_listen) ... ok
+test_one_that_never_works_is_given_up (test_capture_helper.HelperThatStopsAnswering.test_one_that_never_works_is_given_up) ... ok
+test_one_that_stops_in_the_middle_of_an_answer (test_capture_helper.HelperThatStopsAnswering.test_one_that_stops_in_the_middle_of_an_answer) ... /usr/local/lib/python3.13/threading.py:999: ResourceWarning: unclosed <socket.socket fd=13, family=17, type=3, proto=768, laddr=('lo', 3, 0, 772, b'\x00\x00\x00\x00\x00\x00')>
+  del self._target, self._args, self._kwargs
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_requests_that_arrive_together_are_all_answered (test_capture_helper.TestHelperMatchesPython.test_requests_that_arrive_together_are_all_answered)
+On a slow router several lines wait in the pipe when the helper looks: none may be left behind. ... /usr/local/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed file <_io.BufferedWriter name=14>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed file <_io.BufferedReader name=15>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
 test_same_aggregates (test_capture_helper.TestHelperMatchesPython.test_same_aggregates) ... ok
+test_same_aggregates_ipv6 (test_capture_helper.TestHelperMatchesPython.test_same_aggregates_ipv6)
+IPv6 with extension headers: hop-by-hop, AH, and fragments (first and non-first) must agree too. ... ok
 test_same_experience_fields (test_capture_helper.TestHelperMatchesPython.test_same_experience_fields)
 TCP-timestamp RTT, ECN, DSCP, retransmissions and QUIC spin: counts must agree exactly. ... ok
+test_a_busy_router_asks_the_two_at_different_moments (test_capture_helper.TheEngineInTheKernel.test_a_busy_router_asks_the_two_at_different_moments)
+Between the two answers the engine can be put aside for a moment: that is no difference in what they count. ... ok
+test_a_kernel_that_refuses (test_capture_helper.TheEngineInTheKernel.test_a_kernel_that_refuses) ... ok
+test_it_must_count_the_same (test_capture_helper.TheEngineInTheKernel.test_it_must_count_the_same) ... ok
+test_it_only_counts_unless_flows_bypass_the_packet_rules (test_capture_helper.TheEngineInTheKernel.test_it_only_counts_unless_flows_bypass_the_packet_rules)
+The packet rules choose the lanes. Doing it a second time inside the kernel is for offloaded flows only. ... ok
+test_it_takes_over_without_a_pause (test_capture_helper.TheEngineInTheKernel.test_it_takes_over_without_a_pause) ... ok
+test_only_where_the_lan_is_a_bridge (test_capture_helper.TheEngineInTheKernel.test_only_where_the_lan_is_a_bridge)
+On a single interface its download times would include the router's own queue. ... ok
+test_when_it_fails_the_ring_goes_on_at_once (test_capture_helper.TheEngineInTheKernel.test_when_it_fails_the_ring_goes_on_at_once) ... ok
+test_a_bigger_connection_table_has_a_limit (test_care.HandsOnTheRouter.test_a_bigger_connection_table_has_a_limit) ... ok
+test_an_unknown_action_is_refused (test_care.HandsOnTheRouter.test_an_unknown_action_is_refused) ... ok
+test_other_dns_servers_are_added_only_until_the_line_reconnects (test_care.HandsOnTheRouter.test_other_dns_servers_are_added_only_until_the_line_reconnects) ... ok
+test_the_backup_phone_is_restarted_and_not_the_fibre (test_care.HandsOnTheRouter.test_the_backup_phone_is_restarted_and_not_the_fibre) ... ok
+test_the_port_is_the_cable_under_pppoe (test_care.HandsOnTheRouter.test_the_port_is_the_cable_under_pppoe) ... ok
+test_the_provider_line_is_renewed_by_its_own_name (test_care.HandsOnTheRouter.test_the_provider_line_is_renewed_by_its_own_name) ... ok
+test_a_service_that_somebody_switched_off_stays_off (test_care.NameLookupsAndTheirService.test_a_service_that_somebody_switched_off_stays_off)
+Some people let another program answer names (AdGuard Home, Pi-hole). ... ok
+test_a_service_that_starts_gets_its_time (test_care.NameLookupsAndTheirService.test_a_service_that_starts_gets_its_time) ... ok
+test_while_the_service_is_down_that_is_the_fault (test_care.NameLookupsAndTheirService.test_while_the_service_is_down_that_is_the_fault) ... ok
+test_a_program_is_started_only_to_find_the_process_once (test_care.RunningServices.test_a_program_is_started_only_to_find_the_process_once) ... ok
+test_a_script_that_fails_or_is_missing_is_not_a_success (test_care.ServiceScripts.test_a_script_that_fails_or_is_missing_is_not_a_success) ... ok
+test_a_script_that_hangs_does_not_count_for_ever (test_care.ServiceScripts.test_a_script_that_hangs_does_not_count_for_ever) ... ok
+test_a_slow_restart_is_never_cut_off (test_care.ServiceScripts.test_a_slow_restart_is_never_cut_off) ... ok
+test_every_repair_that_uses_one_leaves_it_alone (test_care.ServiceScripts.test_every_repair_that_uses_one_leaves_it_alone) ... ok
+test_the_port_comes_back_whatever_happens_to_the_engine (test_care.ServiceScripts.test_the_port_comes_back_whatever_happens_to_the_engine) ... ok
+test_a_service_is_wanted_when_the_router_starts_it_by_itself (test_care.SwitchedOn.test_a_service_is_wanted_when_the_router_starts_it_by_itself) ... ok
 test_activity_prefers_the_most_sensitive_use (test_console.TestDevices.test_activity_prefers_the_most_sensitive_use) ... ok
 test_registry_merges_config_and_persists (test_console.TestDevices.test_registry_merges_config_and_persists) ... ok
 test_p95_ignores_one_spike_and_window_expires (test_console.TestGrade.test_p95_ignores_one_spike_and_window_expires) ... ok
@@ -9,20 +226,190 @@ test_modes_are_valid_lease_requests (test_console.TestModesAndSchedules.test_mod
 test_schedule_outside_window_does_nothing (test_console.TestModesAndSchedules.test_schedule_outside_window_does_nothing) ... ok
 test_schedule_starts_one_lease_per_day_inside_its_window (test_console.TestModesAndSchedules.test_schedule_starts_one_lease_per_day_inside_its_window) ... ok
 test_sample_shape (test_console.TestProc.test_sample_shape) ... ok
-test_adaptive_conformal_widens_after_misses_and_narrows_after_hits (test_innovations.DriftProofClassifier.test_adaptive_conformal_widens_after_misses_and_narrows_after_hits) ... ok
-test_ms365_optimize_endpoints_become_call_labels (test_innovations.DriftProofClassifier.test_ms365_optimize_endpoints_become_call_labels) ... ok
-test_router_model_routes_by_flow_age (test_innovations.DriftProofClassifier.test_router_model_routes_by_flow_age) ... /home/claude/aryan221224/intentqos/intentqos/treemodel.py:52: ResourceWarning: unclosed file <_io.FileIO name=6 mode='wb' closefd=True>
-  def __init__(self, x, y):
+test_a_browser_with_many_short_connections_is_not (test_context.Sense.test_a_browser_with_many_short_connections_is_not) ... ok
+test_a_download_does_not_pause (test_context.Sense.test_a_download_does_not_pause)
+Pages come in small bursts with reading time between them, film pieces in large ones. ... ok
+test_a_torrent_with_many_connections_is_one_download (test_context.Sense.test_a_torrent_with_many_connections_is_one_download) ... ok
+test_a_tv_fills_its_buffer_it_does_not_download (test_context.Sense.test_a_tv_fills_its_buffer_it_does_not_download) ... ok
+test_a_tv_that_receives_a_lot_shows_a_film (test_context.Sense.test_a_tv_that_receives_a_lot_shows_a_film) ... ok
+test_calls_games_and_what_the_household_said_are_left_alone (test_context.Sense.test_calls_games_and_what_the_household_said_are_left_alone) ... ok
+test_connections_to_the_same_server_are_one_app (test_context.Sense.test_connections_to_the_same_server_are_one_app) ... ok
+test_more_than_any_page (test_context.Sense.test_more_than_any_page)
+A download that began like a page travelled with the pages for ten seconds, and pages get four fifths of the line at most while ... ok
+test_the_next_page_does_not_wait_with_the_downloads (test_context.Sense.test_the_next_page_does_not_wait_with_the_downloads)
+One connection carries page after page. Its first fast burst looks like a download; if that label stayed, the ... ok
+test_the_torrent_stays_a_torrent_while_it_has_fewer_connections_for_a_moment (test_context.Sense.test_the_torrent_stays_a_torrent_while_it_has_fewer_connections_for_a_moment) ... ok
+test_every_link_inside_the_project_leads_somewhere (test_docs.Documents.test_every_link_inside_the_project_leads_somewhere) ... ok
+test_no_forgotten_placeholder (test_docs.Documents.test_no_forgotten_placeholder) ... ok
+test_the_results_tables_are_the_measured_medians (test_docs.Documents.test_the_results_tables_are_the_measured_medians) ... /usr/local/lib/python3.13/subprocess.py:1141: ResourceWarning: subprocess 31273 is still running
+  _warn("subprocess %s is still running" % self.pid,
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/claude/aryan221224/intentqos/intentqos/treemodel.py:52: ResourceWarning: unclosed file <_io.FileIO name=8 mode='rb' closefd=True>
-  def __init__(self, x, y):
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed file <_io.FileIO name=14 mode='wb' closefd=True>
+  obj, end = self.scan_once(s, idx)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/claude/aryan221224/intentqos/intentqos/treemodel.py:52: ResourceWarning: unclosed file <_io.FileIO name=10 mode='rb' closefd=True>
-  def __init__(self, x, y):
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed file <_io.FileIO name=15 mode='rb' closefd=True>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed file <_io.FileIO name=19 mode='rb' closefd=True>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed file <_io.FileIO name=16 mode='wb' closefd=True>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed file <_io.FileIO name=20 mode='rb' closefd=True>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed file <_io.FileIO name=22 mode='rb' closefd=True>
+  obj, end = self.scan_once(s, idx)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
+test_a_few_odd_ones_as_always_are_no_change_either (test_drift_alarm.DriftAlarm.test_a_few_odd_ones_as_always_are_no_change_either) ... ok
+test_a_new_kind_of_traffic_is_noticed (test_drift_alarm.DriftAlarm.test_a_new_kind_of_traffic_is_noticed) ... ok
+test_one_odd_connection_is_no_change_of_traffic (test_drift_alarm.DriftAlarm.test_one_odd_connection_is_no_change_of_traffic) ... ok
+test_lan_prefixes_from_the_interface (test_dualstack.DelegatedPrefix.test_lan_prefixes_from_the_interface) ... ok
+test_new_prefix_after_isp_reconnect_reaches_the_flow_table_and_capture (test_dualstack.DelegatedPrefix.test_new_prefix_after_isp_reconnect_reaches_the_flow_table_and_capture) ... ok
+test_ipv6_addresses_join_the_devices_ipv4_key (test_dualstack.DeviceGrouping.test_ipv6_addresses_join_the_devices_ipv4_key) ... ok
+test_ipv6_only_device_is_not_merged (test_dualstack.DeviceGrouping.test_ipv6_only_device_is_not_merged) ... ok
+test_one_mac_many_ipv4_addresses_is_never_merged (test_dualstack.DeviceGrouping.test_one_mac_many_ipv4_addresses_is_never_merged) ... ok
+test_quiet_device_found_through_dhcp_records (test_dualstack.DeviceGrouping.test_quiet_device_found_through_dhcp_records) ... ok
+test_unknown_address_is_its_own_device (test_dualstack.DeviceGrouping.test_unknown_address_is_its_own_device) ... ok
+test_one_row_per_dual_stack_device (test_dualstack.DeviceListIsPerDevice.test_one_row_per_dual_stack_device) ... ok
+test_echo_reply_without_ip_header_gives_a_round_trip (test_dualstack.IPv6Reflectors.test_echo_reply_without_ip_header_gives_a_round_trip) ... ok
+test_work_call_over_ipv6_is_boosted_by_a_lease_on_the_laptop (test_dualstack.LeaseCoversIPv6.test_work_call_over_ipv6_is_boosted_by_a_lease_on_the_laptop) ... ok
+test_kernel_messages_both_families (test_dualstack.NeighbourParsing.test_kernel_messages_both_families) ... ok
+test_paused_device_is_paused_on_its_ipv6_addresses_and_resumed_on_all (test_dualstack.PauseCoversIPv6.test_paused_device_is_paused_on_its_ipv6_addresses_and_resumed_on_all) ... ok
+test_a_fast_line_is_left_alone_and_a_slow_one_keeps_two_packets (test_enforce_rules.MergedPackets.test_a_fast_line_is_left_alone_and_a_slow_one_keeps_two_packets) ... ok
+test_can_be_switched_off (test_enforce_rules.MergedPackets.test_can_be_switched_off) ... ok
+test_no_merged_packet_lasts_longer_than_two_milliseconds (test_enforce_rules.MergedPackets.test_no_merged_packet_lasts_longer_than_two_milliseconds) ... ok
+test_a_low_latency_flow_goes_to_its_lane_at_its_first_packet (test_enforce_rules.Rules.test_a_low_latency_flow_goes_to_its_lane_at_its_first_packet) ... ok
+test_not_where_the_kernel_cannot_mark_for_it (test_enforce_rules.Rules.test_not_where_the_kernel_cannot_mark_for_it) ... ok
+test_ports_and_the_card_underneath (test_enforce_rules.Sysfs.test_ports_and_the_card_underneath) ... ok
+test_a_burst_on_a_full_line_is_not_a_slower_line (test_estimator_line.FindsTheLine.test_a_burst_on_a_full_line_is_not_a_slower_line)
+Seen in the test network: the next piece of a film arrives, the delay jumps by 10 ms for a moment, the download ... ok
+test_a_download_that_begins_is_not_a_slower_line (test_estimator_line.FindsTheLine.test_a_download_that_begins_is_not_a_slower_line) ... ok
+test_a_line_that_was_always_this_slow_is_left_alone (test_estimator_line.FindsTheLine.test_a_line_that_was_always_this_slow_is_left_alone)
+A plan of 100 Mbit/s on a line that never carries more than 40: no reason to look for the rest all day. ... ok
+test_a_longer_way_and_a_slower_line_at_once (test_estimator_line.FindsTheLine.test_a_longer_way_and_a_slower_line_at_once)
+What a failover to 4G looks like: both are found. ... ok
+test_a_longer_way_is_not_a_queue (test_estimator_line.FindsTheLine.test_a_longer_way_is_not_a_queue)
+A route change (or a satellite, or a far exit of the provider) adds the same delay to every packet, whatever ... ok
+test_a_longer_way_seen_with_round_trips_only (test_estimator_line.FindsTheLine.test_a_longer_way_seen_with_round_trips_only) ... ok
+test_a_look_for_more_does_not_read_like_trouble (test_estimator_line.FindsTheLine.test_a_look_for_more_does_not_read_like_trouble)
+A line that fell is asked for more every few seconds. What it then says goes on the page and to the operator: that it ... ok
+test_a_look_for_more_speed_costs_a_call_only_a_few_milliseconds (test_estimator_line.FindsTheLine.test_a_look_for_more_speed_costs_a_call_only_a_few_milliseconds) ... ok
+test_a_wandering_cellular_line_is_followed_with_a_short_queue (test_estimator_line.FindsTheLine.test_a_wandering_cellular_line_is_followed_with_a_short_queue) ... ok
+test_after_a_drop_to_a_fifth_the_queue_is_gone_within_a_second_and_a_half (test_estimator_line.FindsTheLine.test_after_a_drop_to_a_fifth_the_queue_is_gone_within_a_second_and_a_half) ... ok
+test_and_a_shorter_way_again (test_estimator_line.FindsTheLine.test_and_a_shorter_way_again) ... ok
+test_and_is_left_alone_when_only_one_came_back (test_estimator_line.FindsTheLine.test_and_is_left_alone_when_only_one_came_back) ... ok
+test_and_the_line_is_used_well_soon_after (test_estimator_line.FindsTheLine.test_and_the_line_is_used_well_soon_after) ... ok
+test_it_follows_the_line_back_up (test_estimator_line.FindsTheLine.test_it_follows_the_line_back_up)
+However long the line was slow, and in a calm hour too. ... ok
+test_light_use_never_cuts_the_line (test_estimator_line.FindsTheLine.test_light_use_never_cuts_the_line) ... ok
+test_on_a_steady_line_it_sits_still_just_below_the_line (test_estimator_line.FindsTheLine.test_on_a_steady_line_it_sits_still_just_below_the_line) ... ok
+test_once_it_is_clearly_coming_back_it_does_not_take_ten_seconds_more (test_estimator_line.FindsTheLine.test_once_it_is_clearly_coming_back_it_does_not_take_ten_seconds_more)
+Past the slow speed without a queue the steps get longer. A line that comes back only in part is found with the same short ... ok
+test_when_one_direction_is_back_the_other_is_tried_at_once (test_estimator_line.FindsTheLine.test_when_one_direction_is_back_the_other_is_tried_at_once)
+A line usually falls and returns as a whole. Each direction looks for more every eight seconds or so, at its own times; the ... ok
+test_a_busy_router_is_not_a_slow_provider (test_estimator_line.ProcessorLimit.test_a_busy_router_is_not_a_slow_provider) ... ok
+test_a_full_processor_alone_slows_nothing (test_estimator_line.ProcessorLimit.test_a_full_processor_alone_slows_nothing)
+A copy inside the home, or work whose cost does not fall with the rate: without a queue nothing is gained by it. ... ok
+test_it_stays_below_what_the_router_can_do_instead_of_running_into_it_again_and_again (test_estimator_line.ProcessorLimit.test_it_stays_below_what_the_router_can_do_instead_of_running_into_it_again_and_again) ... ok
+test_when_the_router_can_do_more_the_speed_follows (test_estimator_line.ProcessorLimit.test_when_the_router_can_do_more_the_speed_follows) ... ok
+test_drill_and_no_backup_line (test_failover.Decisions.test_drill_and_no_backup_line) ... ok
+test_outage_fails_over_after_3_s_and_comes_back_after_10_s_of_answers (test_failover.Decisions.test_outage_fails_over_after_3_s_and_comes_back_after_10_s_of_answers) ... ok
+test_ipv6_goes_through_the_phone_when_it_has_ipv6 (test_failover.IPv6.test_ipv6_goes_through_the_phone_when_it_has_ipv6) ... ok
+test_ipv6_is_made_unreachable_on_a_phone_without_ipv6_and_restored (test_failover.IPv6.test_ipv6_is_made_unreachable_on_a_phone_without_ipv6_and_restored) ... ok
+test_no_ipv6_internet_means_no_ipv6_route_is_touched (test_failover.IPv6.test_no_ipv6_internet_means_no_ipv6_route_is_touched) ... ok
+test_route_tables (test_failover.Parsing.test_route_tables) ... ok
+test_a_restarted_engine_removes_the_route_a_killed_one_left (test_failover.StaleRoutes.test_a_restarted_engine_removes_the_route_a_killed_one_left) ... ok
+test_a_cut_on_the_old_line_is_not_taken_back_on_the_new_one (test_failover_estimator.BackupStart.test_a_cut_on_the_old_line_is_not_taken_back_on_the_new_one)
+A line slows down; a moment after the cut everything goes over another one, while answers from the old one still arrive. ... ok
+test_back_on_the_fibre_the_home_has_its_speed_at_once (test_failover_estimator.BackupStart.test_back_on_the_fibre_the_home_has_its_speed_at_once)
+What the fibre carried before the failover is known: no climbing from a third of the plan again. ... ok
+test_blind_backoff_on_the_backup_goes_below_the_plan_share (test_failover_estimator.BackupStart.test_blind_backoff_on_the_backup_goes_below_the_plan_share) ... ok
+test_engine_switch_starts_the_phone_line_safe_and_remembers_it (test_failover_estimator.BackupStart.test_engine_switch_starts_the_phone_line_safe_and_remembers_it) ... ok
+test_on_the_backup_line_the_plan_of_the_fibre_says_nothing (test_failover_estimator.BackupStart.test_on_the_backup_line_the_plan_of_the_fibre_says_nothing)
+After half a minute without a queue an idle line went back to the speed of the plan. On the phone's 4G that was the fibre's ... ok
+test_start_kbit_lowers_the_restart_and_never_raises_it (test_failover_estimator.BackupStart.test_start_kbit_lowers_the_restart_and_never_raises_it) ... ok
+test_idle_and_blind_holds (test_failover_estimator.BlindUnderLoad.test_idle_and_blind_holds) ... ok
+test_loaded_and_blind_backs_off_to_floor (test_failover_estimator.BlindUnderLoad.test_loaded_and_blind_backs_off_to_floor) ... ok
+test_new_devices_seen_after_the_hook_rotates_its_file (test_failover_estimator.IdentityAcrossReboot.test_new_devices_seen_after_the_hook_rotates_its_file) ... ok
+test_records_survive_a_restart (test_failover_estimator.IdentityAcrossReboot.test_records_survive_a_restart) ... ok
+test_a_dead_line_is_dead (test_failover_estimator.NobodyAnswersHere.test_a_dead_line_is_dead) ... ok
+test_a_network_that_begins_to_drop_our_questions (test_failover_estimator.NobodyAnswersHere.test_a_network_that_begins_to_drop_our_questions)
+Or the cable was put into another box with the same address. Half a minute of downloads without an answer is no queue and no outage. ... ok
+test_it_is_found_out_for_each_line_anew (test_failover_estimator.NobodyAnswersHere.test_it_is_found_out_for_each_line_anew) ... ok
+test_the_home_gets_its_speed_all_the_same (test_failover_estimator.NobodyAnswersHere.test_the_home_gets_its_speed_all_the_same) ... ok
+test_daemon_watch_calls_estimator_once_per_change (test_failover_estimator.PathChange.test_daemon_watch_calls_estimator_once_per_change) ... ok
+test_gateway_change_resets_baselines_and_rates (test_failover_estimator.PathChange.test_gateway_change_resets_baselines_and_rates) ... ok
+test_the_routers_own_page_is_not_the_internet (test_failover_estimator.TheHomeOnSuchANetwork.test_the_routers_own_page_is_not_the_internet)
+Somebody looks at the app while the line is dead: what the router sends him passes the shaper as well. ... ok
+test_the_watcher_of_the_main_line_hears_of_the_answers (test_failover_estimator.TheHomeOnSuchANetwork.test_the_watcher_of_the_main_line_hears_of_the_answers) ... ok
+test_the_whole_engine (test_failover_estimator.TheHomeOnSuchANetwork.test_the_whole_engine) ... ok
+test_engine_reapplies_after_a_trip (test_failover_estimator.WatchdogTrip.test_engine_reapplies_after_a_trip) ... tests/test_failover_estimator.py:233: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp0blxdye1/watchdog.json' mode='w' encoding='utf-8'>
+  json.dump({"trips": 0}, open(wd, "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_failover_estimator.py:236: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp0blxdye1/watchdog.json' mode='w' encoding='utf-8'>
+  json.dump({"trips": 1}, open(wd, "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_safe_plan_never_raises_the_last_applied_rate (test_failover_estimator.WatchdogTrip.test_safe_plan_never_raises_the_last_applied_rate) ... ok
+test_the_watchdog_is_not_another_program (test_failover_estimator.WatchdogTrip.test_the_watchdog_is_not_another_program)
+While its safe plan is in place of ours, the engine puts ours back at its next look; nobody "removed the shaping". ... ok
+test_cake_upload_moves_to_the_backup_line (test_failover_shaper.FollowsTheLine.test_cake_upload_moves_to_the_backup_line) ... ok
+test_during_a_no_qos_window_only_the_device_changes (test_failover_shaper.FollowsTheLine.test_during_a_no_qos_window_only_the_device_changes) ... ok
+test_htb_forgets_the_old_lines_leaf_sizes (test_failover_shaper.FollowsTheLine.test_htb_forgets_the_old_lines_leaf_sizes) ... ok
+test_a_full_line_is_not_a_dead_one (test_failover_watcher.Watcher.test_a_full_line_is_not_a_dead_one)
+One question a second is lost easily while a test without QoS fills the line or the router: the home was sent to the phone for ten ... ok
+test_an_engine_that_stood_still_says_nothing_about_the_line (test_failover_watcher.Watcher.test_an_engine_that_stood_still_says_nothing_about_the_line)
+While the engine itself stood still for some seconds (a processor with too much to do, a program that took long) nobody asked, so ... ok
+test_default_routes_parses_and_sorts (test_failover_watcher.Watcher.test_default_routes_parses_and_sorts) ... ok
+test_drill_forces_backup_then_ends (test_failover_watcher.Watcher.test_drill_forces_backup_then_ends) ... ok
+test_drill_is_bounded_and_zero_ends_it (test_failover_watcher.Watcher.test_drill_is_bounded_and_zero_ends_it) ... ok
+test_fails_over_after_three_seconds_and_back_after_hold_down (test_failover_watcher.Watcher.test_fails_over_after_three_seconds_and_back_after_hold_down) ... ok
+test_grace_after_start_no_false_failover (test_failover_watcher.Watcher.test_grace_after_start_no_false_failover) ... ok
+test_link_down_counts_at_once_and_a_replug_waits_for_the_hold_down (test_failover_watcher.Watcher.test_link_down_counts_at_once_and_a_replug_waits_for_the_hold_down) ... ok
+test_no_backup_line_does_nothing (test_failover_watcher.Watcher.test_no_backup_line_does_nothing) ... ok
+test_phone_unplugged_while_on_backup_returns_to_fibre (test_failover_watcher.Watcher.test_phone_unplugged_while_on_backup_returns_to_fibre) ... ok
+test_what_answered_on_the_old_line_says_nothing_about_a_new_one (test_failover_watcher.Watcher.test_what_answered_on_the_old_line_says_nothing_about_a_new_one) ... ok
+test_a_queue_every_second_and_a_lost_packet (test_frames.Frames.test_a_queue_every_second_and_a_lost_packet) ... ok
+test_on_time (test_frames.Frames.test_on_time) ... ok
+test_a_list_that_cannot_be_fetched_leaves_the_last_one_in_place (test_guard.TheGuard.test_a_list_that_cannot_be_fetched_leaves_the_last_one_in_place) ... ok
+test_a_list_that_would_block_half_the_internet_is_refused (test_guard.TheGuard.test_a_list_that_would_block_half_the_internet_is_refused) ... ok
+test_credit_is_given (test_guard.TheGuard.test_credit_is_given) ... ok
+test_it_never_blocks_home_or_what_the_router_needs (test_guard.TheGuard.test_it_never_blocks_home_or_what_the_router_needs) ... ok
+test_off_it_fetches_nothing_and_blocks_nothing (test_guard.TheGuard.test_off_it_fetches_nothing_and_blocks_nothing) ... ok
+test_on_it_blocks_the_lists_in_its_own_table (test_guard.TheGuard.test_on_it_blocks_the_lists_in_its_own_table) ... ok
+test_once_a_day_is_enough (test_guard.TheGuard.test_once_a_day_is_enough) ... ok
+test_reads_both_kinds_of_list (test_guard.TheGuard.test_reads_both_kinds_of_list) ... ok
+test_switching_off_takes_the_table_away (test_guard.TheGuard.test_switching_off_takes_the_table_away) ... ok
+test_the_household_hears_which_device_tried (test_guard.TheGuard.test_the_household_hears_which_device_tried) ... ok
+test_the_kernel_accepts_the_rules (test_guard.TheGuard.test_the_kernel_accepts_the_rules) ... ok
+test_a_device_that_connects_and_says_nothing_does_not_block_the_others (test_httpd.Httpd.test_a_device_that_connects_and_says_nothing_does_not_block_the_others) ... ok
+test_a_fault_in_our_own_code_is_an_answer_not_silence (test_httpd.Httpd.test_a_fault_in_our_own_code_is_an_answer_not_silence) ... ok
+test_idle_connections_are_closed (test_httpd.Httpd.test_idle_connections_are_closed) ... ok
+test_one_device_cannot_use_up_every_worker (test_httpd.Httpd.test_one_device_cannot_use_up_every_worker) ... ok
+test_the_machine_itself_is_not_limited (test_httpd.Httpd.test_the_machine_itself_is_not_limited) ... ok
+test_a_harmful_change_is_called_harmful (test_impact.Matched.test_a_harmful_change_is_called_harmful) ... ok
+test_a_real_improvement_is_found_with_its_size (test_impact.Matched.test_a_real_improvement_is_found_with_its_size) ... ok
+test_bad_time_is_counted_in_minutes_a_day (test_impact.Matched.test_bad_time_is_counted_in_minutes_a_day) ... ok
+test_everything_got_worse_that_week_and_it_still_helped (test_impact.Matched.test_everything_got_worse_that_week_and_it_still_helped) ... ok
+test_homes_picked_for_a_bad_week_do_not_fool_it (test_impact.Matched.test_homes_picked_for_a_bad_week_do_not_fool_it) ... ok
+test_homes_without_a_like_are_left_out_and_counted (test_impact.Matched.test_homes_without_a_like_are_left_out_and_counted) ... ok
+test_no_effect_is_called_no_effect (test_impact.Matched.test_no_effect_is_called_no_effect) ... ok
+test_the_check_on_itself (test_impact.Matched.test_the_check_on_itself)
+The same calculation with a pretended start in the week before, when nothing changed, must find nothing. ... ok
+test_too_little_to_say (test_impact.Matched.test_too_little_to_say) ... ok
+test_adaptive_conformal_widens_after_misses_and_narrows_after_hits (test_innovations.DriftProofClassifier.test_adaptive_conformal_widens_after_misses_and_narrows_after_hits) ... ok
+test_ms365_optimize_endpoints_become_call_labels (test_innovations.DriftProofClassifier.test_ms365_optimize_endpoints_become_call_labels) ... ok
+test_router_model_routes_by_flow_age (test_innovations.DriftProofClassifier.test_router_model_routes_by_flow_age) ... ok
+test_a_slow_line_gets_small_bursts_and_a_longer_queue_target (test_innovations.EnforcementCommands.test_a_slow_line_gets_small_bursts_and_a_longer_queue_target)
+On a 2 Mbit/s backup line a 15 kB burst is 60 ms of queue in the modem; a 5 ms target is less than a packet. ... ok
 test_bulk_offload_ruleset (test_innovations.EnforcementCommands.test_bulk_offload_ruleset) ... ok
 test_l4s_leaf_and_cake_mq (test_innovations.EnforcementCommands.test_l4s_leaf_and_cake_mq) ... ok
+test_a_stamp_counts_from_its_first_packet_or_not_at_all (test_innovations.Experience.test_a_stamp_counts_from_its_first_packet_or_not_at_all)
+Several packets carry the same stamp and only one stamp per gap is remembered. If the first packet of a stamp ... ok
 test_rtt_split_ecn_retx_and_spin (test_innovations.Experience.test_rtt_split_ecn_retx_and_spin) ... ok
 test_app_session_gets_measured_latency_and_qoo (test_innovations.ExperienceSessions.test_app_session_gets_measured_latency_and_qoo) ... ok
 test_call_frames_per_second (test_innovations.ExperienceSessions.test_call_frames_per_second) ... ok
@@ -37,16 +424,7 @@ test_safe_tuner_returns_to_the_safe_setting (test_innovations.OutcomeControl.tes
 test_composition_and_queue_model (test_innovations.QoOAndDeltaQ.test_composition_and_queue_model) ... ok
 test_config_overrides (test_innovations.QoOAndDeltaQ.test_config_overrides) ... ok
 test_interpolation_and_minimum (test_innovations.QoOAndDeltaQ.test_interpolation_and_minimum) ... ok
-test_agent_refuses_replayed_config (test_innovations.ReleaseEnvelopes.test_agent_refuses_replayed_config) ... /usr/local/lib/python3.13/json/encoder.py:265: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>
-  def _make_iterencode(markers, _default, _encoder, _indent, _floatstr,
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/local/lib/python3.13/json/encoder.py:265: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
-  def _make_iterencode(markers, _default, _encoder, _indent, _floatstr,
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/local/lib/python3.13/json/encoder.py:265: ResourceWarning: unclosed file <_io.TextIOWrapper name=7 encoding='utf-8'>
-  def _make_iterencode(markers, _default, _encoder, _indent, _floatstr,
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-ok
+test_agent_refuses_replayed_config (test_innovations.ReleaseEnvelopes.test_agent_refuses_replayed_config) ... ok
 test_expired_instruction_is_refused (test_innovations.ReleaseEnvelopes.test_expired_instruction_is_refused) ... ok
 test_other_gateway_and_tampering_are_refused (test_innovations.ReleaseEnvelopes.test_other_gateway_and_tampering_are_refused) ... ok
 test_replay_of_an_older_instruction_is_refused (test_innovations.ReleaseEnvelopes.test_replay_of_an_older_instruction_is_refused) ... ok
@@ -59,19 +437,7 @@ test_one_slow_home_points_at_its_access_line (test_innovations_fleet.Localisatio
 test_raised_floor_points_upstream (test_innovations_fleet.Localisation.test_raised_floor_points_upstream) ... ok
 test_shared_congestion_points_at_the_olt (test_innovations_fleet.Localisation.test_shared_congestion_points_at_the_olt) ... ok
 test_slow_lan_round_trip_points_at_wifi (test_innovations_fleet.Localisation.test_slow_lan_round_trip_points_at_wifi) ... ok
-test_access_network_refuses_when_full_and_releases_on_home_refusal (test_innovations_fleet.OperatorCamara.test_access_network_refuses_when_full_and_releases_on_home_refusal) ... /home/claude/aryan221224/intentqos/controller/db.py:109: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d34fc220>
-  cur = c.execute(sql, args)
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/claude/aryan221224/intentqos/controller/db.py:109: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d34fd120>
-  cur = c.execute(sql, args)
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/claude/aryan221224/intentqos/controller/db.py:109: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d34fd300>
-  cur = c.execute(sql, args)
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/claude/aryan221224/intentqos/controller/db.py:109: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d34fd4e0>
-  cur = c.execute(sql, args)
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-ok
+test_access_network_refuses_when_full_and_releases_on_home_refusal (test_innovations_fleet.OperatorCamara.test_access_network_refuses_when_full_and_releases_on_home_refusal) ... ok
 test_session_spans_home_and_access (test_innovations_fleet.OperatorCamara.test_session_spans_home_and_access) ... ok
 test_drafter_output_must_pass_the_schema (test_innovations_fleet.PlainLanguage.test_drafter_output_must_pass_the_schema) ... ok
 test_english_requests (test_innovations_fleet.PlainLanguage.test_english_requests) ... ok
@@ -79,12 +445,34 @@ test_hindi_words_and_requester_device (test_innovations_fleet.PlainLanguage.test
 test_unclear_requests_ask_back (test_innovations_fleet.PlainLanguage.test_unclear_requests_ask_back) ... ok
 test_agent_summary_reads_the_engine_snapshot (test_innovations_fleet.PrivateAggregation.test_agent_summary_reads_the_engine_snapshot) ... ok
 test_controller_releases_only_batches_of_five_homes_and_keeps_shares_out_of_telemetry (test_innovations_fleet.PrivateAggregation.test_controller_releases_only_batches_of_five_homes_and_keeps_shares_out_of_telemetry) ... ok
-test_implausible_total_is_withheld (test_innovations_fleet.PrivateAggregation.test_implausible_total_is_withheld) ... ok
-test_separate_helper_service (test_innovations_fleet.PrivateAggregation.test_separate_helper_service) ... /usr/local/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed <socket.socket fd=13, family=2, type=1, proto=0, laddr=('127.0.0.1', 45921)>
+test_implausible_total_is_withheld (test_innovations_fleet.PrivateAggregation.test_implausible_total_is_withheld) ... /usr/local/lib/python3.13/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd03335a3e0>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd0325def20>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d44cb80>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d44d030>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d44c310>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d44fd30>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d44f6a0>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_separate_helper_service (test_innovations_fleet.PrivateAggregation.test_separate_helper_service) ... /usr/local/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed <socket.socket fd=22, family=2, type=1, proto=0, laddr=('127.0.0.1', 34827)>
   if method() is not None:
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
 test_shares_add_up_and_one_share_alone_says_nothing (test_innovations_fleet.PrivateAggregation.test_shares_add_up_and_one_share_alone_says_nothing) ... ok
+test_no_offer_for_measurement_probes (test_innovations_fleet.ProactiveOffers.test_no_offer_for_measurement_probes) ... ok
 test_no_offer_on_a_quiet_line (test_innovations_fleet.ProactiveOffers.test_no_offer_on_a_quiet_line) ... ok
 test_offer_for_a_call_on_a_busy_line_then_accept (test_innovations_fleet.ProactiveOffers.test_offer_for_a_call_on_a_busy_line_then_accept) ... ok
 test_errors_use_camara_codes (test_innovations_fleet.RouterCamara.test_errors_use_camara_codes) ... ok
@@ -92,57 +480,129 @@ test_session_lifecycle (test_innovations_fleet.RouterCamara.test_session_lifecyc
 test_harmful_update_is_caught_early (test_innovations_fleet.SequentialRollouts.test_harmful_update_is_caught_early) ... ok
 test_harmless_update_rarely_fails_however_often_it_is_checked (test_innovations_fleet.SequentialRollouts.test_harmless_update_rarely_fails_however_often_it_is_checked) ... ok
 test_p_value_never_rises (test_innovations_fleet.SequentialRollouts.test_p_value_never_rises) ... ok
-test_tr181_paths (test_innovations_fleet.UspModel.test_tr181_paths) ... ok
-test_same_counts_and_round_trips_and_verdicts_apply (test_kernel_engine.KernelEngine.test_same_counts_and_round_trips_and_verdicts_apply) ... /usr/local/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed file <_io.TextIOWrapper name=20 encoding='utf-8'>
-  if method() is not None:
+test_a_busy_line_that_queues_nothing_is_not_to_blame_for_a_far_server (test_insights.Causes.test_a_busy_line_that_queues_nothing_is_not_to_blame_for_a_far_server) ... ok
+test_a_quarter_of_a_minute_without_qos_explains_a_bad_minute (test_insights.Causes.test_a_quarter_of_a_minute_without_qos_explains_a_bad_minute)
+The Test Kit switches IntentQoS off for half a minute. That falls into two minutes of the diary, and what it did to the call lasts ... ok
+test_a_test_window_is_named_with_the_person_who_opened_it (test_insights.Causes.test_a_test_window_is_named_with_the_person_who_opened_it) ... ok
+test_each_kind_of_trouble_is_told_apart (test_insights.Causes.test_each_kind_of_trouble_is_told_apart) ... ok
+test_nothing_wrong_means_no_cause (test_insights.Causes.test_nothing_wrong_means_no_cause) ... ok
+test_of_two_troubles_that_were_as_long_the_latest_comes_first (test_insights.Causes.test_of_two_troubles_that_were_as_long_the_latest_comes_first)
+Somebody asks because of what has just happened. ... ok
+test_the_day_as_a_strip (test_insights.Causes.test_the_day_as_a_strip)
+What the pages draw: one cell for ten minutes, with the worst experience in it and its cause. ... ok
+test_the_diary_keeps_a_day_and_stays_small (test_insights.Causes.test_the_diary_keeps_a_day_and_stays_small) ... ok
+test_the_wifi_of_one_device_is_not_blamed_for_another (test_insights.Causes.test_the_wifi_of_one_device_is_not_blamed_for_another) ... ok
+test_a_request_becomes_a_draft_the_person_confirms (test_insights.Questions.test_a_request_becomes_a_draft_the_person_confirms) ... intentqos/insights.py:53: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd03335a3e0>
+  return {"t": self.minute * 60, "apps": {k: round(mid(v)) for k, v in apps.items()}, "load": tuple(round(mid([s["load"][i] for s in c]), 2) for i in (0, 1)),
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/local/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed file <_io.TextIOWrapper name=21 encoding='utf-8'>
-  if method() is not None:
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/local/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed file <_io.TextIOWrapper name=23 encoding='utf-8'>
-  if method() is not None:
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/local/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed file <_io.TextIOWrapper name=22 encoding='utf-8'>
-  if method() is not None:
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/local/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed file <_io.TextIOWrapper name=24 encoding='utf-8'>
-  if method() is not None:
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/local/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed file <_io.TextIOWrapper name=26 encoding='utf-8'>
-  if method() is not None:
+intentqos/insights.py:53: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd0333a36a0>
+  return {"t": self.minute * 60, "apps": {k: round(mid(v)) for k, v in apps.items()}, "load": tuple(round(mid([s["load"][i] for s in c]), 2) for i in (0, 1)),
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
+test_a_request_in_hindi (test_insights.Questions.test_a_request_in_hindi) ... ok
+test_a_slow_line_that_nobody_felt_is_told_all_the_same (test_insights.Questions.test_a_slow_line_that_nobody_felt_is_told_all_the_same)
+The router kept calls and films good, but "the line was fine" would be wrong, and useless in a talk with the provider. ... ok
+test_a_slow_line_upstream (test_insights.Questions.test_a_slow_line_upstream) ... ok
+test_an_earlier_slow_line (test_insights.Questions.test_an_earlier_slow_line) ... ok
+test_half_a_minute_later_it_is_already_known (test_insights.Questions.test_half_a_minute_later_it_is_already_known)
+On a stage nobody waits for the minute to end. ... intentqos/insights.py:50: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d44fe20>
+  mid = lambda v: sorted(v)[len(v) // 2] if v else None                                                       # noqa: E731
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_now_everything_is_fine (test_insights.Questions.test_now_everything_is_fine) ... ok
+test_other_questions (test_insights.Questions.test_other_questions) ... ok
+test_the_backup_line_is_no_broken_promise (test_insights.Questions.test_the_backup_line_is_no_broken_promise) ... ok
+test_the_same_in_hindi_and_in_hinglish (test_insights.Questions.test_the_same_in_hindi_and_in_hinglish) ... ok
+test_what_it_does_not_understand_it_says (test_insights.Questions.test_what_it_does_not_understand_it_says) ... ok
+test_why_was_my_call_bad_at_eight (test_insights.Questions.test_why_was_my_call_bad_at_eight) ... ok
+test_without_a_time_it_finds_the_last_bad_hour_of_the_day (test_insights.Questions.test_without_a_time_it_finds_the_last_bad_hour_of_the_day) ... ok
+test_a_slow_line_is_on_the_page_even_when_nobody_felt_it (test_insights.TheDayPage.test_a_slow_line_is_on_the_page_even_when_nobody_felt_it) ... ok
+test_a_port_that_joins_the_bridge_later (test_kernel_engine.KernelEngine.test_a_port_that_joins_the_bridge_later)
+A radio that restarts comes back as a new interface; its devices must be counted again. ... skipped 'this machine refuses to load any BPF program'
+test_every_kind_of_packet_is_counted_as_the_packet_ring_counts_it (test_kernel_engine.KernelEngine.test_every_kind_of_packet_is_counted_as_the_packet_ring_counts_it)
+The same frames past both counters on one interface: every field of every flow must agree. ... skipped 'this machine refuses to load any BPF program'
+test_nothing_stays_behind_when_it_is_killed (test_kernel_engine.KernelEngine.test_nothing_stays_behind_when_it_is_killed) ... skipped 'this machine refuses to load any BPF program'
+test_other_peoples_filters_stay (test_kernel_engine.KernelEngine.test_other_peoples_filters_stay) ... skipped 'this machine refuses to load any BPF program'
+test_same_counts_and_round_trips_and_verdicts_apply (test_kernel_engine.KernelEngine.test_same_counts_and_round_trips_and_verdicts_apply) ... skipped 'this machine refuses to load any BPF program'
+test_the_older_way_to_attach (test_kernel_engine.KernelEngine.test_the_older_way_to_attach)
+Kernels before 6.6 have no direct attachment: the same programs as filters of the clsact queue. ... skipped 'this machine refuses to load any BPF program'
 test_bad_serial_rejected (test_kit.KitMode.test_bad_serial_rejected) ... ok
-test_router_pairing_creates_gateway_plan_and_household (test_kit.KitMode.test_router_pairing_creates_gateway_plan_and_household) ... <frozen posixpath>:82: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d34fd5d0>
+test_bad_team_pin_falls_back_to_random (test_kit.KitMode.test_bad_team_pin_falls_back_to_random) ... ok
+test_phone_link_expires (test_kit.KitMode.test_phone_link_expires) ... ok
+test_phone_link_only_in_local_status (test_kit.KitMode.test_phone_link_only_in_local_status) ... ok
+test_phone_link_signs_in_household (test_kit.KitMode.test_phone_link_signs_in_household) ... ok
+test_router_pairing_creates_gateway_plan_and_household (test_kit.KitMode.test_router_pairing_creates_gateway_plan_and_household) ... ok
+test_team_pin_from_settings (test_kit.KitMode.test_team_pin_from_settings) ... ok
+test_testkit_token_and_reports (test_kit.KitMode.test_testkit_token_and_reports) ... ok
+test_matches_tomllib_on_router_config (test_kit.MiniToml.test_matches_tomllib_on_router_config) ... ok
+test_matches_tomllib_on_shipped_configs (test_kit.MiniToml.test_matches_tomllib_on_shipped_configs) ... tests/test_kit.py:31: ResourceWarning: unclosed file <_io.TextIOWrapper name='config/testbed.toml' mode='r' encoding='utf-8'>
+  self.assertEqual(C._mini_toml(open(p).read()), tomllib.load(fh), f)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-<frozen posixpath>:82: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d34fc220>
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-<frozen posixpath>:82: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d34fd990>
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-<frozen posixpath>:82: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d34fda80>
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-<frozen posixpath>:82: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d34fde40>
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-<frozen posixpath>:82: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d34fe890>
+tests/test_kit.py:31: ResourceWarning: unclosed file <_io.TextIOWrapper name='config/example-router.toml' mode='r' encoding='utf-8'>
+  self.assertEqual(C._mini_toml(open(p).read()), tomllib.load(fh), f)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
-test_testkit_token_and_reports (test_kit.KitMode.test_testkit_token_and_reports) ... ok
-test_wrong_pins_lock_pairing (test_kit.KitMode.test_wrong_pins_lock_pairing) ... ok
-test_matches_tomllib_on_router_config (test_kit.MiniToml.test_matches_tomllib_on_router_config) ... ok
-test_matches_tomllib_on_shipped_configs (test_kit.MiniToml.test_matches_tomllib_on_shipped_configs) ... /home/claude/aryan221224/intentqos/tests/test_kit.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/claude/aryan221224/intentqos/config/testbed.toml' mode='r' encoding='utf-8'>
-  self.assertEqual(C._mini_toml(open(p).read()), tomllib.load(fh), f)
+test_settings_on_the_command_line (test_kit.MiniToml.test_settings_on_the_command_line) ... ok
+test_a_dns_service_that_has_stopped_is_started_again (test_kit.PackageDownloads.test_a_dns_service_that_has_stopped_is_started_again)
+OpenWrt restarts dnsmasq when a setting changes and at once sends it a signal, of which it dies while it is still starting. After ... tests/test_kit.py:185: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmppb01b0qq/restarts' mode='r' encoding='utf-8'>
+  restarts = len(open(n).read().split()) if os.path.exists(n) else 0
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/claude/aryan221224/intentqos/tests/test_kit.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/claude/aryan221224/intentqos/config/example-router.toml' mode='r' encoding='utf-8'>
-  self.assertEqual(C._mini_toml(open(p).read()), tomllib.load(fh), f)
+tests/test_kit.py:185: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmppb01b0qq/restarts' mode='r' encoding='utf-8'>
+  restarts = len(open(n).read().split()) if os.path.exists(n) else 0
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_a_download_that_breaks_off_is_tried_again (test_kit.PackageDownloads.test_a_download_that_breaks_off_is_tried_again) ... ok
+test_a_package_that_the_feed_does_not_have_is_not_asked_for_again (test_kit.PackageDownloads.test_a_package_that_the_feed_does_not_have_is_not_asked_for_again) ... ok
+test_a_router_that_uses_another_dns_service_is_left_alone (test_kit.PackageDownloads.test_a_router_that_uses_another_dns_service_is_left_alone) ... ok
+test_it_gives_up_in_the_end (test_kit.PackageDownloads.test_it_gives_up_in_the_end) ... ok
+test_our_own_steps_do_not_kill_it (test_kit.PackageDownloads.test_our_own_steps_do_not_kill_it) ... ok
+test_another_build_of_the_same_version_has_another_stamp (test_kit.RouterPayload.test_another_build_of_the_same_version_has_another_stamp)
+A kit that was built again, with a mistake corrected, still says 2.1.0. Router Setup went by the number alone: "nothing to install". ... ok
+test_every_part_names_the_same_version (test_kit.RouterPayload.test_every_part_names_the_same_version) ... ok
+test_every_way_to_install_brings_every_file_the_engine_needs (test_kit.RouterPayload.test_every_way_to_install_brings_every_file_the_engine_needs) ... tests/test_kit.py:330: ResourceWarning: unclosed file <_io.TextIOWrapper name='router/openwrt/Makefile' mode='r' encoding='utf-8'>
+  self.assertIn("apps.json", open(os.path.join(ROOT, "router", "openwrt", "Makefile")).read())
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
 test_installer_scripts_parse (test_kit.RouterPayload.test_installer_scripts_parse) ... ok
 test_payload_contents (test_kit.RouterPayload.test_payload_contents) ... ok
-test_emodel_and_jitter (test_modules.TestAnalysis.test_emodel_and_jitter) ... <frozen importlib._bootstrap>:1358: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d34fe980>
+test_a_pairing_that_fails_is_tried_once_more (test_kit.SetupPageByItself.test_a_pairing_that_fails_is_tried_once_more) ... ok
+test_an_installation_that_stops_is_tried_once_more (test_kit.SetupPageByItself.test_an_installation_that_stops_is_tried_once_more) ... ok
+test_and_not_for_ever (test_kit.SetupPageByItself.test_and_not_for_ever) ... ok
+test_a_new_sample_counts (test_light.Composition.test_a_new_sample_counts) ... ok
+test_the_same_answer_every_time_and_losses_add_up (test_light.Composition.test_the_same_answer_every_time_and_losses_add_up) ... ok
+test_the_sum_of_the_parts_is_right_in_the_middle_and_in_the_tail (test_light.Composition.test_the_sum_of_the_parts_is_right_in_the_middle_and_in_the_tail) ... ok
+test_a_steady_connection_is_seldom_judged_again_and_a_changed_one_at_once (test_light.Kept.test_a_steady_connection_is_seldom_judged_again_and_a_changed_one_at_once) ... intentqos/treemodel.py:90: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd0333a3880>
+  left = array("i"); left.frombytes(data[off:off + 4 * nn]); off += 4 * nn
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-<frozen importlib._bootstrap>:1358: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d34fd5d0>
+intentqos/treemodel.py:90: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd03335a3e0>
+  left = array("i"); left.frombytes(data[off:off + 4 * nn]); off += 4 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:90: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d4c2020>
+  left = array("i"); left.frombytes(data[off:off + 4 * nn]); off += 4 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:90: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d4c1b70>
+  left = array("i"); left.frombytes(data[off:off + 4 * nn]); off += 4 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:90: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d4c05e0>
+  left = array("i"); left.frombytes(data[off:off + 4 * nn]); off += 4 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:90: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d4c1990>
+  left = array("i"); left.frombytes(data[off:off + 4 * nn]); off += 4 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:90: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d4c15d0>
+  left = array("i"); left.frombytes(data[off:off + 4 * nn]); off += 4 * nn
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+intentqos/treemodel.py:90: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d4c08b0>
+  left = array("i"); left.frombytes(data[off:off + 4 * nn]); off += 4 * nn
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
+test_the_engine_goes_on_with_what_the_capture_hands_it (test_light.Kept.test_the_engine_goes_on_with_what_the_capture_hands_it)
+Counting moves into the kernel while the home is in use: the classes and what was decided go along. ... ok
+test_the_rate_of_a_connection_is_added_up_once_per_window (test_light.Kept.test_the_rate_of_a_connection_is_added_up_once_per_window) ... ok
+test_an_ordinary_evening_logs_no_errors (test_light.NoComplaints.test_an_ordinary_evening_logs_no_errors) ... ok
+test_nothing_grows_without_a_limit (test_long_run.LongRun.test_nothing_grows_without_a_limit) ... ok
+test_the_event_log_on_disk_stays_small (test_long_run.LongRun.test_the_event_log_on_disk_stays_small) ... ok
+test_emodel_and_jitter (test_modules.TestAnalysis.test_emodel_and_jitter) ... ok
 test_features_shape (test_modules.TestCapture.test_features_shape) ... ok
 test_flow_direction_and_canonical_key (test_modules.TestCapture.test_flow_direction_and_canonical_key) ... ok
 test_ipv4_tcp_udp_vlan (test_modules.TestCapture.test_ipv4_tcp_udp_vlan) ... ok
@@ -156,6 +616,8 @@ A flow decided before a restart keeps its class when the restarted engine sees i
 test_page_hinkley_detects_shift (test_modules.TestClassifier.test_page_hinkley_detects_shift) ... ok
 test_rules_bulk_needs_sustained_rate (test_modules.TestClassifier.test_rules_bulk_needs_sustained_rate) ... ok
 test_rules_udp (test_modules.TestClassifier.test_rules_udp) ... ok
+test_a_queue_that_stands_still_and_is_gone_a_moment_later (test_modules.TestEstimator.test_a_queue_that_stands_still_and_is_gone_a_moment_later)
+Shaping has just come back onto a full queue at the provider, which then empties by itself. ... ok
 test_bloat_cuts_below_achieved (test_modules.TestEstimator.test_bloat_cuts_below_achieved) ... ok
 test_increase_is_bounded_and_blind_mode_caps (test_modules.TestEstimator.test_increase_is_bounded_and_blind_mode_caps) ... ok
 test_path_shift_at_the_floor_is_relearned (test_modules.TestEstimator.test_path_shift_at_the_floor_is_relearned)
@@ -174,14 +636,479 @@ test_hysteresis (test_modules.TestPolicy.test_hysteresis) ... ok
 test_shield_limits_steps_and_holds (test_modules.TestPolicy.test_shield_limits_steps_and_holds) ... ok
 test_json_is_cut_out_of_surrounding_text (test_modules.TestTcParsing.test_json_is_cut_out_of_surrounding_text) ... ok
 test_text_matches_the_json_shape (test_modules.TestTcParsing.test_text_matches_the_json_shape) ... ok
-test_lab_engine_stays_open_without_require_auth (test_router_and_controller.TestAccessControl.test_lab_engine_stays_open_without_require_auth) ... /usr/local/lib/python3.13/unittest/case.py:655: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 41391)>
+test_equal_order_splits_the_spare_rate_evenly (test_needs.KernelSplit.test_equal_order_splits_the_spare_rate_evenly) ... ok
+test_everyone_gets_their_guarantee_and_the_rest_goes_by_order (test_needs.KernelSplit.test_everyone_gets_their_guarantee_and_the_rest_goes_by_order) ... ok
+test_nothing_is_wasted_and_nobody_gets_more_than_it_wants (test_needs.KernelSplit.test_nothing_is_wasted_and_nobody_gets_more_than_it_wants) ... ok
+test_a_boost_keeps_its_grant (test_needs.Needs.test_a_boost_keeps_its_grant) ... ok
+test_a_call_squeezed_to_low_quality_still_gets_room_to_recover (test_needs.Needs.test_a_call_squeezed_to_low_quality_still_gets_room_to_recover)
+The app sends less when the line is full: its measured rate says less than it needs. ... ok
+test_a_device_whose_download_speaks_l4s_keeps_its_share_beside_an_ordinary_one (test_needs.Needs.test_a_device_whose_download_speaks_l4s_keeps_its_share_beside_an_ordinary_one) ... ok
+test_a_tv_gets_the_next_quality_step_not_only_what_it_uses (test_needs.Needs.test_a_tv_gets_the_next_quality_step_not_only_what_it_uses) ... ok
+test_a_tv_that_looks_like_a_download_still_gets_a_fair_share (test_needs.Needs.test_a_tv_that_looks_like_a_download_still_gets_a_fair_share)
+The classifier will be wrong sometimes. While a TV fills its buffer it looks like a download; if that cost it ... ok
+test_an_audio_only_call_does_not_reserve_video (test_needs.Needs.test_an_audio_only_call_does_not_reserve_video) ... ok
+test_an_l4s_download_shares_like_any_other_download (test_needs.Needs.test_an_l4s_download_shares_like_any_other_download) ... ok
+test_beyond_its_need_a_stream_is_like_any_other_download (test_needs.Needs.test_beyond_its_need_a_stream_is_like_any_other_download)
+Three torrent connections taken for a film must not take the whole line. ... ok
+test_downloads_get_what_is_left_and_never_nothing (test_needs.Needs.test_downloads_get_what_is_left_and_never_nothing) ... ok
+test_shares_always_add_up_and_keep_every_floor (test_needs.Needs.test_shares_always_add_up_and_keep_every_floor) ... ok
+test_the_reason_can_be_shown (test_needs.Needs.test_the_reason_can_be_shown) ... ok
+test_two_tvs_need_twice_as_much (test_needs.Needs.test_two_tvs_need_twice_as_much) ... ok
+test_when_not_everything_fits_calls_come_before_tv_and_tv_before_downloads (test_needs.Needs.test_when_not_everything_fits_calls_come_before_tv_and_tv_before_downloads) ... ok
+test_a_device_that_was_made_again_is_found_again (test_netlink.Counters.test_a_device_that_was_made_again_is_found_again) ... ok
+test_everything_the_engine_needs_with_one_question (test_netlink.Counters.test_everything_the_engine_needs_with_one_question) ... ok
+test_the_socket_stays_open (test_netlink.Counters.test_the_socket_stays_open) ... ok
+test_when_the_question_fails_the_old_way_answers (test_netlink.Counters.test_when_the_question_fails_the_old_way_answers) ... ok
+test_over_netlink_it_is_read_at_once (test_netlink.StationReadings.test_over_netlink_it_is_read_at_once) ... ok
+test_the_engine_never_waits_for_a_program (test_netlink.StationReadings.test_the_engine_never_waits_for_a_program) ... ok
+test_no_wifi_at_all (test_netlink.Wifi.test_no_wifi_at_all) ... ok
+test_the_stations_of_every_access_point (test_netlink.Wifi.test_the_stations_of_every_access_point) ... ok
+test_a_rollout_to_everybody_leaves_nobody_to_compare_with (test_operator_tools.Fleet.test_a_rollout_to_everybody_leaves_nobody_to_compare_with) ... ok
+test_a_router_that_needs_a_person_is_an_alert_until_it_does_not (test_operator_tools.Fleet.test_a_router_that_needs_a_person_is_an_alert_until_it_does_not) ... ok
+test_measured_line_speeds_for_libreqos (test_operator_tools.Fleet.test_measured_line_speeds_for_libreqos) ... ok
+test_the_first_answer_to_support_uses_what_the_router_found_out (test_operator_tools.Fleet.test_the_first_answer_to_support_uses_what_the_router_found_out) ... ok
+test_the_history_never_fills_the_disk (test_operator_tools.Fleet.test_the_history_never_fills_the_disk)
+240 homes report four times a minute, 1.7 kB each: two days of that would be 5 GB, on a laptop that runs the demo. The oldest ... tests/test_operator_tools.py:59: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd030df2d40>
+  self.db.many("INSERT INTO telemetry VALUES (?,?,?)", [(1, t - 1500 + i, "{}") for i in range(1500)])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_operator_tools.py:59: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd00a6ef2e0>
+  self.db.many("INSERT INTO telemetry VALUES (?,?,?)", [(1, t - 1500 + i, "{}") for i in range(1500)])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_operator_tools.py:59: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd00a6ef4c0>
+  self.db.many("INSERT INTO telemetry VALUES (?,?,?)", [(1, t - 1500 + i, "{}") for i in range(1500)])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_operator_tools.py:59: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd00a6ef6a0>
+  self.db.many("INSERT INTO telemetry VALUES (?,?,?)", [(1, t - 1500 + i, "{}") for i in range(1500)])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_the_report_on_a_rollout (test_operator_tools.Fleet.test_the_report_on_a_rollout) ... tests/test_operator_tools.py:47: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd00a6ef880>
+  rows += [(g, t + k * 1200, "B", max(0, v), 1, 1, 1, 0, 9e4, 2e4, 1e5, 10) for k in range(3)]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_they_send_what_a_router_sends_and_take_software_updates (test_operator_tools.SimulatedHomes.test_they_send_what_a_router_sends_and_take_software_updates) ... ok
+test_a_download_goes_on (test_others_delay.Others.test_a_download_goes_on) ... tests/test_others_delay.py:35: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd030df2d40>
+  while t < seconds:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_a_film_in_4k_goes_on (test_others_delay.Others.test_a_film_in_4k_goes_on) ... ok
+test_a_longer_one_costs_little (test_others_delay.Others.test_a_longer_one_costs_little)
+Two seconds of it could be a queue of ours that does not go away: hold back a little and see. ... ok
+test_a_longer_way_on_a_busy_line (test_others_delay.Others.test_a_longer_way_on_a_busy_line)
+Another route, 40 ms longer, for good: learned within two seconds, and nobody pays for it. ... ok
+test_an_upload_goes_on (test_others_delay.Others.test_an_upload_goes_on)
+Upstream the queue is in the modem, behind us, so ours says nothing. But no queue empties faster than time passes: ... ok
+test_delay_that_comes_back_with_our_speed_is_ours (test_others_delay.Others.test_delay_that_comes_back_with_our_speed_is_ours)
+Not every line has a plain queue. Where the delay is there above some speed and gone below it, at once, taking the cut ... ok
+test_a_call_on_a_line_that_jitters_gets_a_little_more_air (test_others_delay.Ours.test_a_call_on_a_line_that_jitters_gets_a_little_more_air)
+Senders like BBR test every few round trips whether a quarter more goes through. A twentieth below the line that makes a queue of ... ok
+test_a_call_on_a_line_that_jitters_is_not_disturbed_every_eight_seconds (test_others_delay.Ours.test_a_call_on_a_line_that_jitters_is_not_disturbed_every_eight_seconds)
+After a fall we look for more every eight seconds, because the speed will probably come back. On a line that jitters each time ... ok
+test_a_deep_drop (test_others_delay.Ours.test_a_deep_drop) ... ok
+test_a_download_that_ends_is_none (test_others_delay.Ours.test_a_download_that_ends_is_none) ... ok
+test_a_failover_changes_the_speed_and_the_way (test_others_delay.Ours.test_a_failover_changes_the_speed_and_the_way)
+The provider switched to 4G: a fifth of the speed and 15 ms more. The first cut emptied the queue so well that only the longer ... ok
+test_a_failover_whose_queue_was_hardly_seen (test_others_delay.Ours.test_a_failover_whose_queue_was_hardly_seen)
+The answers were stuck in the upload, so the downloads stopped before a queue of theirs could be seen: only the 15 ms of the longer ... ok
+test_a_first_reading_that_was_too_high_is_put_right_within_a_second (test_others_delay.Ours.test_a_first_reading_that_was_too_high_is_put_right_within_a_second)
+The queue at the provider stands and 20 arrive, less than we let through: that is the line, although packets of the films ... ok
+test_a_first_reading_that_was_too_low_is_put_right_at_once (test_others_delay.Ours.test_a_first_reading_that_was_too_low_is_put_right_at_once)
+When a line falls, the answers get stuck for a moment and so do the senders: the last look before the cut can end in a gap, and ... ok
+test_a_jump_shortly_after_the_line_was_full (test_others_delay.Ours.test_a_jump_shortly_after_the_line_was_full)
+Looks come quicker when something happens. The memory of a full line is kept by the clock, not by looks. ... ok
+test_a_limit_goes_up_as_long_as_somebody_uses_it (test_others_delay.Ours.test_a_limit_goes_up_as_long_as_somebody_uses_it)
+A fibre line was replaced by a phone's 4G, and the first reading was too low: 16 for 20. When the rate had passed that, the line ... ok
+test_a_look_that_ends_before_the_meter_has_seen_anything (test_others_delay.Ours.test_a_look_that_ends_before_the_meter_has_seen_anything)
+The meter speaks ten times a second and its windows are 80 ms long. When none lies wholly after the cut yet, it has said ... ok
+test_a_queue_empties_as_fast_as_the_line_is (test_others_delay.Ours.test_a_queue_empties_as_fast_as_the_line_is)
+So when clearly less comes than the line has just shown it can bring, there is no queue, and the delay of that moment is the way. ... ok
+test_a_queue_that_does_not_shrink_at_once_is_no_longer_way (test_others_delay.Ours.test_a_queue_that_does_not_shrink_at_once_is_no_longer_way)
+While the senders go on, the provider's queue stays as long as it is although we let a tenth less through. More comes than we let ... ok
+test_a_queue_that_stands_while_films_are_held_back (test_others_delay.Ours.test_a_queue_that_stands_while_films_are_held_back)
+Seen in the live lab: the line falls to a fifth while three TVs and a download run. After the cut the TVs run into their own ... ok
+test_a_reading_a_little_too_low_is_no_faster_line (test_others_delay.Ours.test_a_reading_a_little_too_low_is_no_faster_line)
+18.4 were read where the line carries 20.4. Going up from there we passed the reading by a seventh, took the line for a faster one ... ok
+test_a_small_drop (test_others_delay.Ours.test_a_small_drop)
+Our queue takes longer to run dry then, and the provider's grows as slowly. ... ok
+test_an_upload_after_a_failover_does_not_wait_for_its_speed (test_others_delay.Ours.test_an_upload_after_a_failover_does_not_wait_for_its_speed)
+A symmetric fibre line became a phone's 4G with 8 Mbit/s up. What the modem's queue shows in that moment is a poor reading (it is ... ok
+test_an_upload_that_gets_much_slower (test_others_delay.Ours.test_an_upload_that_gets_much_slower)
+The modem then holds more than a second. That is a queue, however long, and not a longer way. ... ok
+test_both_directions_fall_and_the_answers_are_stuck (test_others_delay.Ours.test_both_directions_fall_and_the_answers_are_stuck)
+The upload's queue holds the probes and the answers to the download back: for a second nothing is heard of the download's ... ok
+test_more_comes_than_we_let_through (test_others_delay.Ours.test_more_comes_than_we_let_through)
+Delay on a line that brings as much as we let through may be somebody else's, and we wait a moment to see. But when more comes ... ok
+test_on_a_line_that_jitters_looking_for_more_is_done_with_care (test_others_delay.Ours.test_on_a_line_that_jitters_looking_for_more_is_done_with_care)
+A queue shows late there. Going up by a twentieth at each look, we were an eighth over the line when it did. ... ok
+test_one_look_is_enough (test_others_delay.Ours.test_one_look_is_enough)
+The line was full, now a fifth arrives, nothing waits in our queue any more and the delay rises: that is a slower line, ... ok
+test_the_deeper_the_queue_still_is_the_less_we_let_through (test_others_delay.Ours.test_the_deeper_the_queue_still_is_the_less_we_let_through)
+Senders like BBR go on for ten round trips as if nothing had happened. A cut reckoned from the first 20 ms then left 45 ms of ... ok
+test_the_first_reading_after_a_fall_is_tried_soon (test_others_delay.Ours.test_the_first_reading_after_a_fall_is_tried_soon)
+The senders can stall for so long that nobody sees the line busy again: 10.6 were read where it carries 20, and with the usual ... ok
+test_the_line_fell_in_the_middle_of_a_look (test_others_delay.Ours.test_the_line_fell_in_the_middle_of_a_look)
+What came in the whole look is then half old speed, half new. The meter's last 80 ms are the new one alone. (Measured in the ... ok
+test_the_modem_is_emptied_in_one_go (test_others_delay.Ours.test_the_modem_is_emptied_in_one_go)
+An upload that falls to a half, a quarter or a tenth: the queue in the modem is emptied until it is gone. (It used to stop when ... ok
+test_the_queue_of_a_fall_is_gone_soon (test_others_delay.Ours.test_the_queue_of_a_fall_is_gone_soon)
+What was under way when the line fell still arrives, so the queue goes on growing after the first look. It has to be emptied ... ok
+test_two_looks_shortly_after_each_other (test_others_delay.Ours.test_two_looks_shortly_after_each_other)
+When the line changes we look again at once, and then the meter has nothing new to say. That is not: nothing came. ... ok
+test_two_probes_that_were_held_up_differently_on_their_way (test_others_delay.Ours.test_two_probes_that_were_held_up_differently_on_their_way)
+Both directions fell. Two probes leave 20 ms apart, but the second waits 60 ms longer in the upload's queue, so 80 ms pass ... ok
+test_what_came_the_line_can_carry (test_others_delay.Ours.test_what_came_the_line_can_carry)
+In the first second after a failover little came, and 9 were read where the line carries 20. A television stood still for four ... ok
+test_a_phone_nobody_has_seen_yet_says_nothing (test_people.Away.test_a_phone_nobody_has_seen_yet_says_nothing) ... ok
+test_a_phone_that_left_a_quarter_of_an_hour_ago (test_people.Away.test_a_phone_that_left_a_quarter_of_an_hour_ago) ... ok
+test_cameras_come_first_and_new_devices_are_reported (test_people.Away.test_cameras_come_first_and_new_devices_are_reported) ... ok
+test_whether_anybody_is_home_never_leaves_the_router (test_people.Away.test_whether_anybody_is_home_never_leaves_the_router) ... ok
+test_a_game_night_runs_calm (test_people.Scopes.test_a_game_night_runs_calm)
+No looking for more speed (which makes small queues) while games come first, and a little more air. ... ok
+test_a_person_has_several_devices (test_people.Scopes.test_a_person_has_several_devices) ... ok
+test_ending_a_boost_early_gives_the_minutes_back (test_people.Scopes.test_ending_a_boost_early_gives_the_minutes_back) ... ok
+test_films_first_covers_every_tv_and_reserves_what_they_need (test_people.Scopes.test_films_first_covers_every_tv_and_reserves_what_they_need) ... ok
+test_longer_please (test_people.Scopes.test_longer_please) ... ok
+test_one_mode_at_a_time_and_it_costs_nobody_their_boost_minutes (test_people.Scopes.test_one_mode_at_a_time_and_it_costs_nobody_their_boost_minutes) ... ok
+test_until_tonight (test_people.Scopes.test_until_tonight) ... ok
+test_a_jump_of_the_delay_wakes_the_engine_and_so_does_a_request (test_prober.Native.test_a_jump_of_the_delay_wakes_the_engine_and_so_does_a_request) ... ok
+test_a_line_that_stands_still_is_told_at_once (test_prober.Native.test_a_line_that_stands_still_is_told_at_once)
+On a busy line something comes in every hundredth of a second. When nothing does for 40 ms or more, the line stood still (Wi-Fi ... /usr/local/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed <socket.socket fd=43, family=2, type=1, proto=0, laddr=('10.94.7.1', 44941), raddr=('10.94.7.2', 38090)>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_a_reflector_that_ignores_timestamps_is_asked_for_echoes (test_prober.Native.test_a_reflector_that_ignores_timestamps_is_asked_for_echoes) ... ok
+test_a_reflector_that_tells_the_directions_apart_is_asked_more_often (test_prober.Native.test_a_reflector_that_tells_the_directions_apart_is_asked_more_often) ... /usr/local/lib/python3.13/unittest/case.py:686: ResourceWarning: unclosed <socket.socket fd=44, family=2, type=3, proto=1, laddr=('0.0.0.0', 1)>
+  function, args, kwargs = self._cleanups.pop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_and_where_nobody_answers_that_either_connections (test_prober.Native.test_and_where_nobody_answers_that_either_connections)
+Refused is an answer as well. Whoever takes one is left alone at once. ... /usr/local/lib/python3.13/unittest/case.py:686: ResourceWarning: unclosed file <_io.BufferedReader name=44>
+  function, args, kwargs = self._cleanups.pop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_ipv6 (test_prober.Native.test_ipv6) ... skipped 'no IPv6 here'
+test_no_threads_and_little_work (test_prober.Native.test_no_threads_and_little_work) ... ok
+test_packets_that_come_back_to_back_show_the_lines_speed (test_prober.Native.test_packets_that_come_back_to_back_show_the_lines_speed)
+1.5 MB come over a line of 40 Mbit/s: three tenths of a second. A look every 200 ms sees half of it; the meter sees 40. ... /usr/local/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed <socket.socket fd=53, family=2, type=1, proto=0, laddr=('10.94.7.1', 37249), raddr=('10.94.7.2', 56946)>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_pings_come_first_again_as_soon_as_they_get_through (test_prober.Native.test_pings_come_first_again_as_soon_as_they_get_through) ... ok
+test_the_main_line_is_not_dead_because_it_lets_no_ping_through (test_prober.Native.test_the_main_line_is_not_dead_because_it_lets_no_ping_through)
+The home went over to the phone, and used up its data, on every network that drops pings. ... ok
+test_the_next_line_may_let_no_timestamps_through (test_prober.Native.test_the_next_line_may_let_no_timestamps_through)
+The router goes over to another line, and back. (It had asked for nothing but timestamps ever after the first one had come, and was ... /usr/local/lib/python3.13/unittest/case.py:686: ResourceWarning: unclosed <socket.socket fd=54, family=2, type=3, proto=1, laddr=('0.0.0.0', 1)>
+  function, args, kwargs = self._cleanups.pop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_the_pace_changes_at_once (test_prober.Native.test_the_pace_changes_at_once) ... ok
+test_the_same_readings_as_in_python (test_prober.Native.test_the_same_readings_as_in_python) ... ok
+test_when_the_helper_dies_python_takes_over (test_prober.Native.test_when_the_helper_dies_python_takes_over) ... /usr/local/lib/python3.13/threading.py:999: ResourceWarning: unclosed <socket.socket fd=58, family=2, type=3, proto=1, laddr=('0.0.0.0', 1)>
+  del self._target, self._args, self._kwargs
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_where_no_ping_gets_through_names_are_asked_for (test_prober.Native.test_where_no_ping_gets_through_names_are_asked_for) ... /usr/local/lib/python3.13/threading.py:999: ResourceWarning: unclosed <socket.socket fd=58, family=2, type=3, proto=1, laddr=('0.0.0.0', 1)>
+  del self._target, self._args, self._kwargs
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_where_pings_were_answered_silence_is_silence (test_prober.Native.test_where_pings_were_answered_silence_is_silence)
+An outage, or a queue. (The box of some providers goes on answering names by itself when its line is cut.) Another line is ... ok
+test_no_helper_no_harm (test_prober.Without.test_no_helper_no_harm) ... ok
+test_every_example_we_offer_is_understood (test_questions.WhatPeopleType.test_every_example_we_offer_is_understood) ... /usr/local/lib/python3.13/threading.py:999: ResourceWarning: unclosed <socket.socket fd=58, family=2, type=3, proto=1, laddr=('0.0.0.0', 1)>
+  del self._target, self._args, self._kwargs
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_questions.py:131: ResourceWarning: unclosed file <_io.TextIOWrapper name='intentqos/web/console.html' mode='r' encoding='utf-8'>
+  page = open(os.path.join(ROOT, "intentqos", "web", "console.html"), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_questions.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='controller/web/app.html' mode='r' encoding='utf-8'>
+  app = open(os.path.join(ROOT, "controller", "web", "app.html"), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_in_english (test_questions.WhatPeopleType.test_in_english) ... ok
+test_in_hindi_and_in_hinglish (test_questions.WhatPeopleType.test_in_hindi_and_in_hinglish) ... ok
+test_trouble_of_yesterday_is_called_that (test_questions.WhatPeopleType.test_trouble_of_yesterday_is_called_that) ... ok
+test_what_it_drafts_can_be_carried_out (test_questions.WhatPeopleType.test_what_it_drafts_can_be_carried_out) ... ok
+test_parts_of_the_day (test_questions.WhenItWas.test_parts_of_the_day) ... ok
+test_so_long_ago_and_at_a_time (test_questions.WhenItWas.test_so_long_ago_and_at_a_time) ... ok
+test_a_signed_order_is_carried_out_once (test_remote_care.AgainstTheConsole.test_a_signed_order_is_carried_out_once) ... agent: enrolled as gw-6dcf9937173f
+/usr/local/lib/python3.13/unittest/case.py:686: ResourceWarning: unclosed <socket.socket fd=72, family=2, type=1, proto=0, laddr=('127.0.0.1', 40411)>
+  function, args, kwargs = self._cleanups.pop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_a_version_that_does_not_load_is_never_started (test_remote_care.AgainstTheConsole.test_a_version_that_does_not_load_is_never_started) ... controller/db.py:108: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd012254310>
+  r = self.conn().execute(sql, args).fetchone()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+agent: enrolled as gw-816ad4a0fba5
+/usr/local/lib/python3.13/unittest/case.py:686: ResourceWarning: unclosed <socket.socket fd=77, family=2, type=1, proto=0, laddr=('127.0.0.1', 41195)>
+  function, args, kwargs = self._cleanups.pop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_an_update_is_loaded_and_then_tried (test_remote_care.AgainstTheConsole.test_an_update_is_loaded_and_then_tried) ... agent: enrolled as gw-aba26daeb49e
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/watchdog.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/neighbours.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/deltaq.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/usp.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/questions.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/vitals.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/offers.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/cellular.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/release.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/config.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/__init__.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/metrics.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/intents.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/experience.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/console.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/manage.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/nlintent.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/netlink.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/uspsvc.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/guard.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/daemon.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/needs.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/remote.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/api.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/care.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/outcome.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/estimator.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/policy.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/treemodel.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/apiauth.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/identity.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/features.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/uciconf.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/insights.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/people.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/agent.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/capture.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/srp.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/httpd.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/privagg.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/wifi.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/context.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/apps.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/twin.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/failover.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/ready.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/enforce.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/ed25519.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/weaklabels.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/airwaves.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/healer.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/classifier.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/qoo.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/trial.sh'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/camara.py'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/web/console.html'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/web/dashboard.html'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/web/fonts/barlow-sc-600.woff'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/web/fonts/barlow-400.woff'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/web/fonts/barlow-500.woff'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/web/fonts/barlow-sc-500.woff'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='intentqos/web/fonts/barlow-600.woff'>
+  files[os.path.relpath(p, ROOT)] = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:208: ResourceWarning: unclosed file <_io.BufferedReader name='models/flowclf.iqm'>
+  files["models/flowclf.iqm"] = open(os.path.join(ROOT, "models", "flowclf.iqm"), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/unittest/case.py:686: ResourceWarning: unclosed <socket.socket fd=83, family=2, type=1, proto=0, laddr=('127.0.0.1', 39407)>
+  function, args, kwargs = self._cleanups.pop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_logs_need_the_households_consent (test_remote_care.AgainstTheConsole.test_logs_need_the_households_consent) ... agent: enrolled as gw-a5b5d837405a
+/usr/local/lib/python3.13/unittest/case.py:686: ResourceWarning: unclosed <socket.socket fd=90, family=2, type=1, proto=0, laddr=('127.0.0.1', 44109)>
+  function, args, kwargs = self._cleanups.pop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_a_restart_is_never_cut_off_between_stop_and_start (test_remote_care.Restarts.test_a_restart_is_never_cut_off_between_stop_and_start) ... ok
+test_logs_leave_the_house_without_names_and_addresses (test_remote_care.Restarts.test_logs_leave_the_house_without_names_and_addresses) ... ok
+test_nobody_is_cut_off_in_the_middle_of_a_call (test_remote_care.Restarts.test_nobody_is_cut_off_in_the_middle_of_a_call) ... ok
+test_only_known_services_can_be_restarted (test_remote_care.Restarts.test_only_known_services_can_be_restarted) ... ok
+test_a_broken_version_takes_itself_back_out (test_remote_care.Update.test_a_broken_version_takes_itself_back_out) ... tests/test_remote_care.py:110: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpzkqwooq7/starts' mode='r' encoding='utf-8'>
+  return self.up.status(), open(f"{self.d}/starts").read().split()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_a_good_version_stays (test_remote_care.Update.test_a_good_version_stays) ... tests/test_remote_care.py:110: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpvovob8sh/starts' mode='r' encoding='utf-8'>
+  return self.up.status(), open(f"{self.d}/starts").read().split()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+tests/test_remote_care.py:122: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpvovob8sh/etc/slot' mode='r' encoding='utf-8'>
+  self.assertTrue(open(f"{self.d}/etc/slot").read().strip().endswith("2.1.0"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_a_package_is_unpacked_only_inside_its_own_folder (test_remote_care.Update.test_a_package_is_unpacked_only_inside_its_own_folder) ... ok
+test_a_version_that_never_answers_is_given_up_early (test_remote_care.Update.test_a_version_that_never_answers_is_given_up_early) ... tests/test_remote_care.py:110: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp0f6mtyvs/starts' mode='r' encoding='utf-8'>
+  return self.up.status(), open(f"{self.d}/starts").read().split()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_the_download_must_be_the_signed_one (test_remote_care.Update.test_the_download_must_be_the_signed_one) ... ok
+test_it_does_not_claim_a_processor_budget_that_was_not_there (test_report.Report.test_it_does_not_claim_a_processor_budget_that_was_not_there)
+The city evening gives the engine a router's share of a processor, where the lab can. In virtual time it cannot, and the report said so all the same. ... <frozen importlib._bootstrap_external>:781: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d4c3100>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:781: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d4c3e20>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:781: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d4c3f10>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:781: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d4c17b0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/site-packages/scipy/_lib/_docscrape.py:86: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d4c0c70>
+  def is_unindented(line):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_the_committed_summaries_are_json (test_report.Report.test_the_committed_summaries_are_json) ... ok
+test_the_summary_is_json_that_a_browser_reads (test_report.Report.test_the_summary_is_json_that_a_browser_reads)
+Where every run of both sides gave the same number there is nothing to test: no p-value, not NaN (JSON has none, and the console could not read the page). ... ok
+test_what_makes_no_difference_is_not_called_better (test_report.Report.test_what_makes_no_difference_is_not_called_better) ... ok
+test_the_engine_can_change_to_queues_that_need_less_work (test_restart_shaper.ProcessorFull.test_the_engine_can_change_to_queues_that_need_less_work) ... ok
+test_cake_takes_over_from_a_class_tree (test_restart_shaper.Restart.test_cake_takes_over_from_a_class_tree) ... ok
+test_the_same_shaper_comes_up_whatever_was_there (test_restart_shaper.Restart.test_the_same_shaper_comes_up_whatever_was_there) ... ok
+test_trying_what_the_kernel_can_do_leaves_the_running_queues_alone (test_restart_shaper.Restart.test_trying_what_the_kernel_can_do_leaves_the_running_queues_alone) ... ok
+test_a_shorter_interval_counts_at_once (test_resting.Probing.test_a_shorter_interval_counts_at_once) ... ok
+test_normal_delay_is_learned_as_fast_by_the_clock_however_rare_the_probes (test_resting.Probing.test_normal_delay_is_learned_as_fast_by_the_clock_however_rare_the_probes) ... ok
+test_packets_are_right (test_resting.Probing.test_packets_are_right) ... ok
+test_probes_come_often_only_when_there_is_something_to_find_out (test_resting.Probing.test_probes_come_often_only_when_there_is_something_to_find_out) ... ok
+test_a_no_qos_test_keeps_it_awake (test_resting.Resting.test_a_no_qos_test_keeps_it_awake) ... ok
+test_it_rests_only_when_nothing_is_going_on (test_resting.Resting.test_it_rests_only_when_nothing_is_going_on) ... ok
+test_the_first_packets_wake_it (test_resting.Resting.test_the_first_packets_wake_it)
+The loop itself: a look at two counters five times a second, everything else once a second. ... ok
+test_the_route_table_is_read_when_the_kernel_says_it_changed (test_resting.Routes.test_the_route_table_is_read_when_the_kernel_says_it_changed) ... ok
+test_a_line_that_falls_is_followed (test_round_trips.OnlyRoundTrips.test_a_line_that_falls_is_followed) ... ok
+test_and_where_the_upload_ends_it_is_found_all_the_same (test_round_trips.TheLineIsBack.test_and_where_the_upload_ends_it_is_found_all_the_same) ... ok
+test_one_after_the_other (test_round_trips.TheLineIsBack.test_one_after_the_other) ... ok
+test_the_downloads_own_moments_are_not_the_uploads (test_round_trips.TheLineIsBack.test_the_downloads_own_moments_are_not_the_uploads)
+With the downloads at full speed every piece of a film waits at the provider for a moment, and each time that ended the upload's ... ok
+test_they_do_not_wait_for_each_other (test_round_trips.TheLineIsBack.test_they_do_not_wait_for_each_other)
+A film pauses, and so the other direction begins as well. From then on each waited for the other to finish: 48 seconds at half ... ok
+test_every_reflector_has_a_clock_of_its_own (test_round_trips.WhatTheHomeIsTold.test_every_reflector_has_a_clock_of_its_own) ... ok
+test_one_delay_is_not_counted_twice (test_round_trips.WhatTheHomeIsTold.test_one_delay_is_not_counted_twice) ... ok
+test_lab_engine_stays_open_without_require_auth (test_router_and_controller.TestAccessControl.test_lab_engine_stays_open_without_require_auth) ... /usr/local/lib/python3.13/unittest/case.py:655: ResourceWarning: unclosed <socket.socket fd=87, family=2, type=1, proto=0, laddr=('127.0.0.1', 39769)>
   self.doCleanups()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
-test_router_key_guards_the_engine_api (test_router_and_controller.TestAccessControl.test_router_key_guards_the_engine_api) ... /home/claude/aryan221224/intentqos/tests/test_router_and_controller.py:241: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpmmlwo46i/data/admin.key' mode='r' encoding='utf-8'>
+test_router_key_guards_the_engine_api (test_router_and_controller.TestAccessControl.test_router_key_guards_the_engine_api) ... tests/test_router_and_controller.py:244: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpgat2vg7a/data/admin.key' mode='r' encoding='utf-8'>
   key = open(os.path.join(c["_root"], "data/admin.key")).read().strip()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/local/lib/python3.13/unittest/case.py:655: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 44397)>
+/usr/local/lib/python3.13/unittest/case.py:655: ResourceWarning: unclosed <socket.socket fd=87, family=2, type=1, proto=0, laddr=('127.0.0.1', 38643)>
   self.doCleanups()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
@@ -193,40 +1120,459 @@ test_no_offline_storm_right_after_a_restart (test_router_and_controller.TestCont
 test_offline_alert_clears_after_a_long_poll_reconnect (test_router_and_controller.TestController.test_offline_alert_clears_after_a_long_poll_reconnect)
 Regression: /wait marked the gateway online first, so sync never closed the offline alert. ... ok
 test_request_signatures_and_replay (test_router_and_controller.TestController.test_request_signatures_and_replay) ... ok
-test_rollout_guard_halts_a_regression (test_router_and_controller.TestController.test_rollout_guard_halts_a_regression) ... /home/claude/aryan221224/intentqos/controller/db.py:109: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d34fd6c0>
-  cur = c.execute(sql, args)
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/claude/aryan221224/intentqos/controller/db.py:109: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d34ff1f0>
-  cur = c.execute(sql, args)
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/claude/aryan221224/intentqos/controller/db.py:109: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d139b010>
-  cur = c.execute(sql, args)
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/claude/aryan221224/intentqos/controller/db.py:109: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d0d716c0>
-  cur = c.execute(sql, args)
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/claude/aryan221224/intentqos/controller/db.py:109: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d0d72a70>
-  cur = c.execute(sql, args)
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/claude/aryan221224/intentqos/controller/db.py:109: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d0d72b60>
-  cur = c.execute(sql, args)
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/claude/aryan221224/intentqos/controller/db.py:109: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d0d72d40>
-  cur = c.execute(sql, args)
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/claude/aryan221224/intentqos/controller/db.py:109: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d0d72f20>
-  cur = c.execute(sql, args)
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-ok
+test_rollout_guard_halts_a_regression (test_router_and_controller.TestController.test_rollout_guard_halts_a_regression) ... ok
 test_ed25519_rfc8032_vector (test_router_and_controller.TestRouterPieces.test_ed25519_rfc8032_vector) ... ok
 test_managed_config_allow_list (test_router_and_controller.TestRouterPieces.test_managed_config_allow_list) ... ok
-test_pure_python_model_matches_sklearn (test_router_and_controller.TestRouterPieces.test_pure_python_model_matches_sklearn) ... /usr/local/lib/python3.13/site-packages/joblib/numpy_pickle.py:204: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85d0d73100>
-  array[i : i + read_count] = unpickler.np.frombuffer(
+test_pure_python_model_matches_sklearn (test_router_and_controller.TestRouterPieces.test_pure_python_model_matches_sklearn) ... <frozen zipimport>:68: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735e5c0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen zipimport>:68: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735e7a0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen zipimport>:68: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735e2f0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen zipimport>:68: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735e110>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen zipimport>:68: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735df30>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen zipimport>:68: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735dd50>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen zipimport>:68: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735db70>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+skipped 'dataset not generated'
+test_uci_to_toml (test_router_and_controller.TestRouterPieces.test_uci_to_toml) ... ok
+test_nested_attributes_and_ints (test_router_stdlib.NetlinkAttrs.test_nested_attributes_and_ints) ... ok
+test_engine_imports_are_on_the_router (test_router_stdlib.RouterStdlib.test_engine_imports_are_on_the_router) ... /usr/local/lib/python3.13/ast.py:50: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd0309ddb70>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/ast.py:50: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d003790>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/ast.py:50: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd012254b80>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/ast.py:50: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02d4c16c0>
+  return compile(source, filename, mode, flags,
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
-test_uci_to_toml (test_router_and_controller.TestRouterPieces.test_uci_to_toml) ... ok
+test_a_paused_device (test_rules_live.Live.test_a_paused_device) ... skipped 'needs HTB and IPv6 in the kernel'
+test_during_a_test_without_qos (test_rules_live.Live.test_during_a_test_without_qos) ... skipped 'needs HTB and IPv6 in the kernel'
+test_every_class_in_both_directions (test_rules_live.Live.test_every_class_in_both_directions) ... skipped 'needs HTB and IPv6 in the kernel'
+test_nobody_paused_costs_nothing (test_rules_live.Live.test_nobody_paused_costs_nothing)
+The drop rules, looked at for every packet, are there only while somebody is paused. ... skipped 'needs HTB and IPv6 in the kernel'
+test_the_routers_own_probes_do_not_wait_in_the_homes_queues (test_rules_live.Live.test_the_routers_own_probes_do_not_wait_in_the_homes_queues)
+Pings, and the names and connections that are asked for where the network lets no ping through: from the watcher of the main line, ... skipped 'needs HTB and IPv6 in the kernel'
+test_what_nobody_has_decided_yet (test_rules_live.Live.test_what_nobody_has_decided_yet) ... skipped 'needs HTB and IPv6 in the kernel'
+test_a_signed_request_is_accepted_once (test_security.ApiAuth.test_a_signed_request_is_accepted_once) ... ok
+test_a_test_key_does_the_tests_and_nothing_else (test_security.ApiAuth.test_a_test_key_does_the_tests_and_nothing_else) ... ok
+test_a_test_key_expires_and_cannot_be_extended (test_security.ApiAuth.test_a_test_key_expires_and_cannot_be_extended) ... ok
+test_a_wrong_clock_is_told_apart_from_a_wrong_key (test_security.ApiAuth.test_a_wrong_clock_is_told_apart_from_a_wrong_key) ... ok
+test_browser_sign_in_proves_the_key_without_sending_it (test_security.ApiAuth.test_browser_sign_in_proves_the_key_without_sending_it) ... ok
+test_changing_anything_breaks_the_signature (test_security.ApiAuth.test_changing_anything_breaks_the_signature) ... ok
+test_old_sessions_and_challenges_are_thrown_away (test_security.ApiAuth.test_old_sessions_and_challenges_are_thrown_away) ... ok
+test_wrong_keys_are_locked_out_per_address (test_security.ApiAuth.test_wrong_keys_are_locked_out_per_address) ... ok
+test_a_link_to_the_kit_page_still_opens_it (test_security.ForeignPages.test_a_link_to_the_kit_page_still_opens_it) ... ok
+/usr/local/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed <socket.socket fd=72, family=2, type=1, proto=0, laddr=('127.0.0.1', 35347)>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_a_page_that_points_its_own_name_at_this_computer_sees_nothing (test_security.ForeignPages.test_a_page_that_points_its_own_name_at_this_computer_sees_nothing) ... ok
+/usr/local/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed <socket.socket fd=75, family=2, type=1, proto=0, laddr=('127.0.0.1', 41057)>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_a_plain_form_post_is_refused (test_security.ForeignPages.test_a_plain_form_post_is_refused) ... ok
+/usr/local/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed <socket.socket fd=78, family=2, type=1, proto=0, laddr=('127.0.0.1', 46039)>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_cross_site_requests_are_refused (test_security.ForeignPages.test_cross_site_requests_are_refused) ... ok
+/usr/local/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed <socket.socket fd=83, family=2, type=1, proto=0, laddr=('127.0.0.1', 41357)>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_the_console_computer_itself_sees_the_pin (test_security.ForeignPages.test_the_console_computer_itself_sees_the_pin) ... ok
+/usr/local/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed <socket.socket fd=88, family=2, type=1, proto=0, laddr=('127.0.0.1', 37411)>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_many_addresses_guessing_locks_pairing_until_the_person_allows_it (test_security.Pairing.test_many_addresses_guessing_locks_pairing_until_the_person_allows_it) ... ok
+/usr/local/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed <socket.socket fd=93, family=2, type=1, proto=0, laddr=('127.0.0.1', 44939)>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_one_attacker_does_not_lock_everyone_out (test_security.Pairing.test_one_attacker_does_not_lock_everyone_out) ... ok
+/usr/local/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed <socket.socket fd=96, family=2, type=1, proto=0, laddr=('127.0.0.1', 43529)>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_payload_without_the_session_key_is_refused (test_security.Pairing.test_payload_without_the_session_key_is_refused) ... ok
+/usr/local/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed <socket.socket fd=99, family=2, type=1, proto=0, laddr=('127.0.0.1', 32857)>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_router_then_testkit (test_security.Pairing.test_router_then_testkit) ... ok
+/usr/local/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed <socket.socket fd=102, family=2, type=1, proto=0, laddr=('127.0.0.1', 34969)>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_test_key_can_be_renewed_with_the_token (test_security.Pairing.test_test_key_can_be_renewed_with_the_token) ... /usr/local/lib/python3.13/enum.py:1591: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735d210>
+  def _get_value(self, flag):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/enum.py:1591: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735d300>
+  def _get_value(self, flag):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/enum.py:1591: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735cf40>
+  def _get_value(self, flag):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/enum.py:1591: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735cb80>
+  def _get_value(self, flag):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/enum.py:1591: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735c7c0>
+  def _get_value(self, flag):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/enum.py:1591: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735cc70>
+  def _get_value(self, flag):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/enum.py:1591: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735c4f0>
+  def _get_value(self, flag):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/enum.py:1591: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735c8b0>
+  def _get_value(self, flag):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/enum.py:1591: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735c6d0>
+  def _get_value(self, flag):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/enum.py:1591: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735c400>
+  def _get_value(self, flag):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/enum.py:1591: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735c130>
+  def _get_value(self, flag):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/enum.py:1591: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd0129e1d50>
+  def _get_value(self, flag):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/enum.py:1591: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd0129e26b0>
+  def _get_value(self, flag):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+/usr/local/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed <socket.socket fd=109, family=2, type=1, proto=0, laddr=('127.0.0.1', 38133)>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_the_old_way_with_a_bare_pin_is_gone (test_security.Pairing.test_the_old_way_with_a_bare_pin_is_gone) ... ok
+/usr/local/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed <socket.socket fd=78, family=2, type=1, proto=0, laddr=('127.0.0.1', 33813)>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_wrong_pin_and_relay_are_refused (test_security.Pairing.test_wrong_pin_and_relay_are_refused) ... ok
+/usr/local/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed <socket.socket fd=83, family=2, type=1, proto=0, laddr=('127.0.0.1', 34065)>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_asking_for_a_new_code_does_not_give_new_guesses (test_security.SignInCode.test_asking_for_a_new_code_does_not_give_new_guesses) ... ok
+/usr/local/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed <socket.socket fd=86, family=2, type=1, proto=0, laddr=('127.0.0.1', 42755)>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_at_most_five_codes_an_hour (test_security.SignInCode.test_at_most_five_codes_an_hour) ... ok
+/usr/local/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed <socket.socket fd=101, family=2, type=1, proto=0, laddr=('127.0.0.1', 41811)>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_the_right_code_still_signs_in (test_security.SignInCode.test_the_right_code_still_signs_in) ... ok
+/usr/local/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed <socket.socket fd=121, family=2, type=1, proto=0, laddr=('127.0.0.1', 33187)>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_unknown_numbers_look_the_same_as_known_ones (test_security.SignInCode.test_unknown_numbers_look_the_same_as_known_ones) ... controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735c6d0>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735c130>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735c310>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735c220>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735c400>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735c4f0>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735ce50>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735cf40>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735c7c0>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735cc70>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735d300>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735d120>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735cd60>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd0129e1c60>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd0129e22f0>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd0129e26b0>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd0129e1d50>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd0129e24d0>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd0129e1f30>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd0129e2020>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735cb80>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd0129e1e40>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd0129e2980>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+controller/server.py:78: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd0129e25c0>
+  class H(BaseHTTPRequestHandler):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+/usr/local/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed <socket.socket fd=58, family=2, type=1, proto=0, laddr=('127.0.0.1', 35641)>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_a_relay_with_its_own_certificate_is_refused (test_security.Srp.test_a_relay_with_its_own_certificate_is_refused)
+A fake console between the two relays every message, but the client saw the fake's certificate. ... ok
+test_degenerate_public_values_are_refused (test_security.Srp.test_degenerate_public_values_are_refused) ... ok
+test_group_is_the_rfc3526_safe_prime (test_security.Srp.test_group_is_the_rfc3526_safe_prime) ... ok
+test_rfc5054_vector (test_security.Srp.test_rfc5054_vector) ... ok
+test_right_pin_agrees_and_wrong_pin_does_not (test_security.Srp.test_right_pin_agrees_and_wrong_pin_does_not) ... ok
+test_a_weak_router_fails (test_security_check.SecurityCheck.test_a_weak_router_fails) ... ----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 44778)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 37898)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "tests/test_security_check.py", line 29, in do_POST
+    self.rfile.read(int(self.headers.get("Content-Length") or 0))
+                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'abc'
+----------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "tests/test_security_check.py", line 30, in do_POST
+    self.do_GET()
+    ~~~~~~~~~~~^^
+  File "tests/test_security_check.py", line 26, in do_GET
+    self.wfile.write(b'{"ok": true, "signed_in": true}')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+/usr/local/lib/python3.13/unittest/case.py:655: ResourceWarning: unclosed <socket.socket fd=58, family=2, type=1, proto=0, laddr=('127.0.0.1', 41935)>
+  self.doCleanups()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_nobody_there_is_not_a_result (test_security_check.SecurityCheck.test_nobody_there_is_not_a_result)
+A console that is switched off neither held nor failed. ... ok
+test_the_console_passes_and_the_report_says_so (test_security_check.SecurityCheck.test_the_console_passes_and_the_report_says_so) ... ok
+test_the_router_passes (test_security_check.SecurityCheck.test_the_router_passes) ... /usr/local/lib/python3.13/unittest/case.py:686: ResourceWarning: unclosed <socket.socket fd=58, family=2, type=1, proto=0, laddr=('127.0.0.1', 41297)>
+  function, args, kwargs = self._cleanups.pop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735ca90>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735d120>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_boosts_for_a_device_a_person_and_the_whole_home (test_showcase.Demo.test_boosts_for_a_device_a_person_and_the_whole_home) ... ok
+test_every_page_answer_is_there (test_showcase.Demo.test_every_page_answer_is_there) ... ok
+test_it_understands_what_the_router_understands (test_showcase.Demo.test_it_understands_what_the_router_understands) ... ok
+test_what_it_drafts_can_be_carried_out (test_showcase.Demo.test_what_it_drafts_can_be_carried_out) ... ok
+test_wifi_and_guard (test_showcase.Demo.test_wifi_and_guard) ... ok
+test_a_recording_names_no_folder_of_the_computer_it_was_made_on (test_showcase.Recording.test_a_recording_names_no_folder_of_the_computer_it_was_made_on) ... ok
+test_the_recordings_experiments_are_the_committed_ones (test_showcase.Recording.test_the_recordings_experiments_are_the_committed_ones)
+Results that are measured again belong into the recording too (scripts/record_replay.py --experiments). ... ok
+test_the_tours_comparison_is_made_from_the_measured_medians (test_showcase.Recording.test_the_tours_comparison_is_made_from_the_measured_medians) ... ok
+test_every_day_is_another_one_with_the_same_household (test_soak.Day.test_every_day_is_another_one_with_the_same_household) ... ok
+test_a_bad_call_is_a_fault (test_soak.Verdict.test_a_bad_call_is_a_fault) ... ok
+test_a_good_run (test_soak.Verdict.test_a_good_run) ... ok
+test_a_second_helper_later_is_a_fault (test_soak.Verdict.test_a_second_helper_later_is_a_fault) ... ok
+test_falling_back_later_is_a_fault (test_soak.Verdict.test_falling_back_later_is_a_fault) ... ok
+test_growth_is_a_fault (test_soak.Verdict.test_growth_is_a_fault) ... ok
+test_never_taking_over_is_a_fault_when_it_was_asked_for (test_soak.Verdict.test_never_taking_over_is_a_fault_when_it_was_asked_for) ... ok
+test_the_kernel_takes_over_once_there_is_traffic_to_compare (test_soak.Verdict.test_the_kernel_takes_over_once_there_is_traffic_to_compare)
+Both ways of counting run side by side until they have seen the same packets; in a home where nobody is up that takes a while. ... ok
+test_no_test_is_left_out (test_suite.Suite.test_no_test_is_left_out)
+`make test` and the checks on GitHub collect with unittest, which passes over every test function outside a class and says nothing. ... /usr/local/lib/python3.13/ast.py:50: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735c040>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/ast.py:50: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd02735d030>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_a_paused_device_stays_paused (test_test_window.TestWindow.test_a_paused_device_stays_paused) ... ok
+test_however_long_the_queue_of_the_window_takes_to_empty (test_test_window.TestWindow.test_however_long_the_queue_of_the_window_takes_to_empty) ... ok
+test_shaping_returns_and_learns_again (test_test_window.TestWindow.test_shaping_returns_and_learns_again) ... ok
+test_the_call_is_scored_while_the_qos_is_off (test_test_window.TestWindow.test_the_call_is_scored_while_the_qos_is_off) ... ok
+test_a_home_with_both (test_testbed_flows.Flows.test_a_home_with_both) ... ok
+test_a_whole_evening_over_ipv6 (test_testbed_flows.Flows.test_a_whole_evening_over_ipv6) ... ok
+test_ipv4_unless_asked (test_testbed_flows.Flows.test_ipv4_unless_asked) ... ok
+test_the_other_side_stops_when_somebody_hangs_up (test_testbed_flows.Goodbye.test_the_other_side_stops_when_somebody_hangs_up)
+The lab's buttons stop an app by ending its program. Its server went on sending for the rest of an hour: after "reset" the next call shared ... ok
+test_a_boost_that_costs_only_a_download_is_fine (test_twin_ready.TrialCopy.test_a_boost_that_costs_only_a_download_is_fine) ... ok
+test_a_boost_that_would_break_someone_elses_call_is_harm (test_twin_ready.TrialCopy.test_a_boost_that_would_break_someone_elses_call_is_harm) ... ok
+test_a_boosted_download_never_pushes_a_call_out (test_twin_ready.TrialCopy.test_a_boosted_download_never_pushes_a_call_out) ... ok
+test_a_config_change_is_tried_before_it_is_used (test_twin_ready.TrialCopy.test_a_config_change_is_tried_before_it_is_used) ... ok
+test_it_keeps_score_of_its_own_forecasts (test_twin_ready.TrialCopy.test_it_keeps_score_of_its_own_forecasts) ... ok
+test_on_a_good_line_everything_is_fine (test_twin_ready.TrialCopy.test_on_a_good_line_everything_is_fine) ... ok
+test_the_line_drops_to_4g_and_the_tv_pays_not_the_call (test_twin_ready.TrialCopy.test_the_line_drops_to_4g_and_the_tv_pays_not_the_call) ... ok
+test_what_if_the_fibre_fails_now (test_twin_ready.TrialCopy.test_what_if_the_fibre_fails_now) ... ok
+test_a_4k_film_on_the_backup_line_works_in_a_lower_quality (test_twin_ready.WillItWork.test_a_4k_film_on_the_backup_line_works_in_a_lower_quality) ... ok
+test_a_cloud_game_far_from_its_server_does_not_work_and_says_why (test_twin_ready.WillItWork.test_a_cloud_game_far_from_its_server_does_not_work_and_says_why) ... ok
+test_how_long_an_upload_takes (test_twin_ready.WillItWork.test_how_long_an_upload_takes) ... ok
+test_it_says_when_a_boost_or_a_pause_makes_it_work (test_twin_ready.WillItWork.test_it_says_when_a_boost_or_a_pause_makes_it_work) ... ok
+test_weak_wifi_is_named (test_twin_ready.WillItWork.test_weak_wifi_is_named) ... ok
+test_yes_on_a_quiet_fibre_line (test_twin_ready.WillItWork.test_yes_on_a_quiet_fibre_line) ... ok
+test_a_line_that_stands_still_now_and_then_is_as_fast_as_it_was (test_unsteady_line.AWholeMinute.test_a_line_that_stands_still_now_and_then_is_as_fast_as_it_was) ... ok
+test_a_steady_line_is_left_alone (test_unsteady_line.AWholeMinute.test_a_steady_line_is_left_alone) ... ok
+test_a_wifi_that_others_share_is_used_well (test_unsteady_line.AWholeMinute.test_a_wifi_that_others_share_is_used_well) ... ok
+test_with_more_care_while_somebody_talks (test_unsteady_line.AWholeMinute.test_with_more_care_while_somebody_talks) ... ok
+test_the_engine_hears_the_native_helper (test_unsteady_line.Heard.test_the_engine_hears_the_native_helper)
+The whole way: what the prober hands over is looked at by everybody who reads the meter, with four numbers (an older helper) or five. ... ok
+test_a_cut_that_was_right_is_not_wondered_about_for_long (test_unsteady_line.Looks.test_a_cut_that_was_right_is_not_wondered_about_for_long)
+On a steady line every look for more ends with a cut. The queue is gone, nothing speaks against it: that was that. ... ok
+test_a_line_that_fell_is_known_after_two_moments (test_unsteady_line.Looks.test_a_line_that_fell_is_known_after_two_moments) ... ok
+test_a_line_whose_speed_keeps_changing_is_not_given_seconds_of_patience (test_unsteady_line.Looks.test_a_line_whose_speed_keeps_changing_is_not_given_seconds_of_patience) ... ok
+test_a_little_less_than_we_let_through_is_the_line (test_unsteady_line.Looks.test_a_little_less_than_we_let_through_is_the_line) ... ok
+test_a_speed_that_is_known_counts_at_once (test_unsteady_line.Looks.test_a_speed_that_is_known_counts_at_once)
+It moved again, the rate was on its way back, and the line turned out to be slower all the same. ... ok
+test_a_standstill_is_no_speed (test_unsteady_line.Looks.test_a_standstill_is_no_speed) ... ok
+test_after_looking_for_more_back_means_where_the_look_began (test_unsteady_line.Looks.test_after_looking_for_more_back_means_where_the_look_began) ... ok
+test_and_stop_where_a_queue_begins (test_unsteady_line.Looks.test_and_stop_where_a_queue_begins)
+It had fallen, but its queue was gone before anybody could read the speed. ... ok
+test_as_much_came_again_as_before (test_unsteady_line.Looks.test_as_much_came_again_as_before) ... ok
+test_twice_means_two_moments_and_not_one_seen_twice (test_unsteady_line.Looks.test_twice_means_two_moments_and_not_one_seen_twice)
+When the line moves again the meter speaks at once, so two of its windows may overlap. ... ok
+test_when_nothing_tells_the_two_apart_go_back_in_quick_steps (test_unsteady_line.Looks.test_when_nothing_tells_the_two_apart_go_back_in_quick_steps) ... ok
+test_it_looks_again_soon_while_a_cut_is_in_doubt (test_unsteady_line.TheEngine.test_it_looks_again_soon_while_a_cut_is_in_doubt) ... ok
+test_with_all_changes_used_up_the_speed_still_comes_back (test_unsteady_line.TheEngine.test_with_all_changes_used_up_the_speed_still_comes_back) ... ok
+test_a_line_that_changes_every_second_has_enough_of_them (test_unsteady_line.TheGuard.test_a_line_that_changes_every_second_has_enough_of_them) ... ok
+test_the_home_is_not_left_at_the_lowest_speed (test_unsteady_line.TheGuard.test_the_home_is_not_left_at_the_lowest_speed) ... ok
+test_a_queue_is_never_taken_for_the_way (test_unsteady_line.TheWayOrAQueue.test_a_queue_is_never_taken_for_the_way) ... ok
+test_a_way_that_is_longer_for_good_is_learned_all_the_same (test_unsteady_line.TheWayOrAQueue.test_a_way_that_is_longer_for_good_is_learned_all_the_same) ... ok
+test_a_line_is_unsteady_as_a_whole (test_unsteady_line.Upload.test_a_line_is_unsteady_as_a_whole)
+The downloads showed it; the upload need not find out for itself. ... ok
+test_an_upload_goes_on_after_a_standstill (test_unsteady_line.Upload.test_an_upload_goes_on_after_a_standstill) ... ok
+test_moments_of_standstill_do_not_keep_it_from_looking_for_more (test_unsteady_line.Upload.test_moments_of_standstill_do_not_keep_it_from_looking_for_more)
+The line stands still every three seconds. Each time the cut is taken back, so it says nothing about the speed, and the wait for ... ok
+test_one_that_really_fell_is_not_tried_again_and_again (test_unsteady_line.Upload.test_one_that_really_fell_is_not_tried_again_and_again)
+It carries 6 of its 20 now, and it stood still for a moment as well when that began. ... ok
+test_quick_looks_do_not_blur_the_reading (test_unsteady_line.Upload.test_quick_looks_do_not_blur_the_reading)
+While a cut of the other direction is in doubt we look every tenth of a second. What left in one tenth is six packets more or ... ok
+test_and_does_not_ask_all_the_time_where_it_does_not (test_unsteady_line.WhatACallNeeds.test_and_does_not_ask_all_the_time_where_it_does_not)
+Each look for more makes a small queue, and that costs the call as well. ... ok
+test_it_gets_that_quickly_where_the_line_carries_it (test_unsteady_line.WhatACallNeeds.test_it_gets_that_quickly_where_the_line_carries_it) ... ok
+test_without_a_call_there_is_no_hurry (test_unsteady_line.WhatACallNeeds.test_without_a_call_there_is_no_hurry) ... ok
+test_reading (test_usp.Model.test_reading) ... ok
+test_the_read_out_for_people (test_usp.Model.test_the_read_out_for_people) ... ok
+test_the_schema_covers_every_value (test_usp.Model.test_the_schema_covers_every_value) ... ok
+test_what_people_do_stays_at_home_unless_shared (test_usp.Model.test_what_people_do_stays_at_home_unless_shared) ... ok
+test_writing_and_commands (test_usp.Model.test_writing_and_commands) ... ok
+test_a_whole_conversation (test_usp.Service.test_a_whole_conversation) ... /usr/local/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed <socket.socket fd=88, family=1, type=1, proto=0, laddr=/tmp/tmpoqsrlzvg/broker>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed <socket.socket fd=89, family=1, type=1, proto=0, laddr=/tmp/tmpoqsrlzvg/broker>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_bytes_as_the_reference_tools_write_them (test_usp.Wire.test_bytes_as_the_reference_tools_write_them)
+`protoc --encode` of Msg{header{msg_id:"1" msg_type:GET} body{request{get{param_paths:"Device." max_depth:2}}}} ... ok
+test_unknown_fields_and_cut_messages (test_usp.Wire.test_unknown_fields_and_cut_messages) ... ok
+test_what_goes_in_comes_out (test_usp.Wire.test_what_goes_in_comes_out) ... ok
+test_a_broken_cable_is_not_something_software_can_fix (test_vitals.Healing.test_a_broken_cable_is_not_something_software_can_fix) ... ok
+test_a_disruptive_repair_waits_for_the_call_to_end (test_vitals.Healing.test_a_disruptive_repair_waits_for_the_call_to_end) ... ok
+test_a_processor_full_of_packets_gets_queues_that_need_less_work (test_vitals.Healing.test_a_processor_full_of_packets_gets_queues_that_need_less_work) ... ok
+test_but_not_when_the_internet_is_gone_anyway (test_vitals.Healing.test_but_not_when_the_internet_is_gone_anyway) ... ok
+test_dns_that_stops_answering_is_restarted_once_and_checked (test_vitals.Healing.test_dns_that_stops_answering_is_restarted_once_and_checked) ... ok
+test_it_never_loops (test_vitals.Healing.test_it_never_loops) ... ok
+test_shaping_that_somebody_removed_comes_back_at_once (test_vitals.Healing.test_shaping_that_somebody_removed_comes_back_at_once) ... ok
+test_when_the_first_step_does_not_help_it_tries_the_next_and_then_asks_for_a_person (test_vitals.Healing.test_when_the_first_step_does_not_help_it_tries_the_next_and_then_asks_for_a_person) ... ok
+test_a_bad_cable_is_seen_by_its_errors_and_its_speed (test_vitals.Readings.test_a_bad_cable_is_seen_by_its_errors_and_its_speed) ... ok
+test_a_flapping_link_a_full_table_heat_and_a_wrong_clock (test_vitals.Readings.test_a_flapping_link_a_full_table_heat_and_a_wrong_clock) ... ok
+test_a_healthy_router_has_nothing_to_report (test_vitals.Readings.test_a_healthy_router_has_nothing_to_report) ... ok
+test_a_healthy_router_starts_few_programs (test_vitals.Readings.test_a_healthy_router_starts_few_programs) ... ok
+test_missing_files_are_left_out_not_guessed (test_vitals.Readings.test_missing_files_are_left_out_not_guessed) ... ok
+test_one_core_full_of_packets_shows_although_the_other_one_rests (test_vitals.Readings.test_one_core_full_of_packets_shows_although_the_other_one_rests) ... ok
+test_space_is_short_only_when_it_is_short (test_vitals.Readings.test_space_is_short_only_when_it_is_short)
+Seven per cent of a computer's disk are gigabytes; seven per cent of a router's flash are not. ... ok
+test_the_gauge_looks_at_the_core_that_moves_the_packets (test_vitals.Readings.test_the_gauge_looks_at_the_core_that_moves_the_packets) ... ok
+test_it_follows_the_line_but_no_single_cut (test_waste.ACallsQueue.test_it_follows_the_line_but_no_single_cut) ... ok
+test_it_holds_a_fifth_of_a_second (test_waste.ACallsQueue.test_it_holds_a_fifth_of_a_second) ... ok
+test_cake_counts_it_by_itself (test_waste.Counted.test_cake_counts_it_by_itself) ... ok
+test_never_more_than_a_fifth (test_waste.Counted.test_never_more_than_a_fifth) ... ok
+test_people_can_read_it (test_waste.Counted.test_people_can_read_it) ... ok
+test_the_estimator_hears_of_a_call_that_waits_here (test_waste.Counted.test_the_estimator_hears_of_a_call_that_waits_here) ... ok
+test_the_shaper_leaves_room_for_it (test_waste.Counted.test_the_shaper_leaves_room_for_it) ... ok
+test_what_is_thrown_away_counts_as_carried (test_waste.Counted.test_what_is_thrown_away_counts_as_carried) ... ok
+test_a_pause_of_the_download_is_no_reason (test_waste.Target.test_a_pause_of_the_download_is_no_reason)
+A class that gets nothing for a moment (a film has the line) is not a slow class: the average counts. ... ok
+test_a_slow_line_as_before (test_waste.Target.test_a_slow_line_as_before) ... ok
+test_answers_are_no_crowd (test_waste.Target.test_answers_are_no_crowd)
+The answers to eight downloads go upstream in the same class as the backup. They are small and need no room; counted as ... ok
+test_few_connections_keep_the_short_queue (test_waste.Target.test_few_connections_keep_the_short_queue) ... ok
+test_it_goes_back_when_the_crowd_has_gone (test_waste.Target.test_it_goes_back_when_the_crowd_has_gone) ... ok
+test_it_has_an_end (test_waste.Target.test_it_has_an_end) ... ok
+test_many_connections_need_their_turn (test_waste.Target.test_many_connections_need_their_turn) ... ok
+test_only_the_crowded_class_changes (test_waste.Target.test_only_the_crowded_class_changes) ... ok
+test_unknown_traffic_and_films_too (test_waste.Target.test_unknown_traffic_and_films_too) ... ok
+test_a_phone_with_a_wrong_clock_still_works (test_web_auth.WebAuth.test_a_phone_with_a_wrong_clock_still_works) ... /usr/local/lib/python3.13/unittest/case.py:686: ResourceWarning: unclosed <socket.socket fd=95, family=2, type=1, proto=0, laddr=('127.0.0.1', 34853)>
+  function, args, kwargs = self._cleanups.pop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_both_pages_carry_the_same_code (test_web_auth.WebAuth.test_both_pages_carry_the_same_code) ... ok
+test_hashes_match_python (test_web_auth.WebAuth.test_hashes_match_python) ... ok
+test_sign_in_and_use_the_router (test_web_auth.WebAuth.test_sign_in_and_use_the_router) ... /usr/local/lib/python3.13/unittest/case.py:686: ResourceWarning: unclosed <socket.socket fd=95, family=2, type=1, proto=0, laddr=('127.0.0.1', 41333)>
+  function, args, kwargs = self._cleanups.pop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_signatures_are_what_the_router_expects (test_web_auth.WebAuth.test_signatures_are_what_the_router_expects) ... ok
 
 ----------------------------------------------------------------------
-Ran 110 tests in 14.896s
+Ran 686 tests in 225.010s
 
-OK
+OK (skipped=14)

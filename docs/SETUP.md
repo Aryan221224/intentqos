@@ -99,8 +99,9 @@ sudo systemctl daemon-reload && sudo systemctl enable --now intentqos intentqos-
 
 - Set `[link] down_mbit / up_mbit` to your plan. The estimator never shapes above 95 %
   of these and never below 10 %.
-- Reflectors: use 3+ hosts that answer ICMP (the defaults are public anycast resolvers).
-  Hosts that ignore ICMP timestamp requests are switched to echo (RTT) automatically.
+- Reflectors: use 3+ hosts that answer ICMP (the defaults are public anycast resolvers), at least one of them with
+  timestamps. Hosts that ignore ICMP timestamp requests are asked for an echo. Where the network lets no ping through,
+  the same hosts are asked for a name (DNS) or a connection (port 443), so take hosts that offer one of the two.
 - If the box does NAT, set `[enforce] nat = true` so CAKE's per-host fairness sees
   internal addresses.
 - Optional API token: `sudo systemctl edit intentqos` and add

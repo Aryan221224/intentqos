@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1012.11 257.9" width="1012.11" height="257.9" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="A week without growing">
+<rect width="1012.11" height="257.9" fill="#FFFFFF"/>
+<path d="M99.46 36.7L99.46 226.7" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="99.46" y="243.25" font-size="10" fill="#556579" text-anchor="middle">0</text>
+<path d="M203.46 36.7L203.46 226.7" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="203.46" y="243.25" font-size="10" fill="#556579" text-anchor="middle">10</text>
+<path d="M307.46 36.7L307.46 226.7" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="307.46" y="243.25" font-size="10" fill="#556579" text-anchor="middle">20</text>
+<path d="M411.46 36.7L411.46 226.7" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="411.46" y="243.25" font-size="10" fill="#556579" text-anchor="middle">30</text>
+<path d="M515.46 36.7L515.46 226.7" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="515.46" y="243.25" font-size="10" fill="#556579" text-anchor="middle">40</text>
+<path d="M619.46 36.7L619.46 226.7" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="619.46" y="243.25" font-size="10" fill="#556579" text-anchor="middle">50 MB</text>
+<text x="89.46" y="59.71" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">Engine</text>
+<path d="M515.46 55.7L550.82 55.7" fill="none" stroke="#C3CAD3" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="515.46" cy="55.7" rx="6.8" ry="6.8" fill="#FFFFFF"/>
+<ellipse cx="515.46" cy="55.7" rx="5.4" ry="5.4" fill="#84B9F3"/>
+<ellipse cx="550.82" cy="55.7" rx="6" ry="6" fill="#FFFFFF"/>
+<ellipse cx="550.82" cy="55.7" rx="4.6" ry="4.6" fill="#1B64BE"/>
+<text x="639.46" y="59.78" font-size="11.5" font-weight="700" fill="#1E293B">43.4 MB</text>
+<text x="89.46" y="97.71" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">Watchdog</text>
+<path d="M299.14 93.7L299.14 93.7" fill="none" stroke="#C3CAD3" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="299.14" cy="93.7" rx="6.8" ry="6.8" fill="#FFFFFF"/>
+<ellipse cx="299.14" cy="93.7" rx="5.4" ry="5.4" fill="#84B9F3"/>
+<ellipse cx="299.14" cy="93.7" rx="6" ry="6" fill="#FFFFFF"/>
+<ellipse cx="299.14" cy="93.7" rx="4.6" ry="4.6" fill="#1B64BE"/>
+<text x="639.46" y="97.78" font-size="11.5" font-weight="700" fill="#1E293B">19.2 MB</text>
+<text x="89.46" y="135.71" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">Counter</text>
+<path d="M282.5 131.7L180.58 131.7" fill="none" stroke="#C3CAD3" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="282.5" cy="131.7" rx="6.8" ry="6.8" fill="#FFFFFF"/>
+<ellipse cx="282.5" cy="131.7" rx="5.4" ry="5.4" fill="#84B9F3"/>
+<ellipse cx="180.58" cy="131.7" rx="6" ry="6" fill="#FFFFFF"/>
+<ellipse cx="180.58" cy="131.7" rx="4.6" ry="4.6" fill="#1B64BE"/>
+<text x="639.46" y="135.78" font-size="11.5" font-weight="700" fill="#1E293B">7.8 MB</text>
+<text x="89.46" y="173.71" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">Kernel's share</text>
+<path d="M241.94 169.7L246.1 169.7" fill="none" stroke="#C3CAD3" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="241.94" cy="169.7" rx="6.8" ry="6.8" fill="#FFFFFF"/>
+<ellipse cx="241.94" cy="169.7" rx="5.4" ry="5.4" fill="#84B9F3"/>
+<ellipse cx="246.1" cy="169.7" rx="6" ry="6" fill="#FFFFFF"/>
+<ellipse cx="246.1" cy="169.7" rx="4.6" ry="4.6" fill="#1B64BE"/>
+<text x="639.46" y="173.78" font-size="11.5" font-weight="700" fill="#1E293B">14.1 MB</text>
+<text x="89.46" y="211.71" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">Delay probes</text>
+<path d="M101.54 207.7L101.54 207.7" fill="none" stroke="#C3CAD3" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="101.54" cy="207.7" rx="6.8" ry="6.8" fill="#FFFFFF"/>
+<ellipse cx="101.54" cy="207.7" rx="5.4" ry="5.4" fill="#84B9F3"/>
+<ellipse cx="101.54" cy="207.7" rx="6" ry="6" fill="#FFFFFF"/>
+<ellipse cx="101.54" cy="207.7" rx="4.6" ry="4.6" fill="#1B64BE"/>
+<text x="639.46" y="211.78" font-size="11.5" font-weight="700" fill="#1E293B">0.2 MB</text>
+<rect x="99.46" y="13.2" width="11" height="11" rx="3" fill="#84B9F3"/>
+<text x="116.46" y="22.53" font-size="10.8" font-weight="500" fill="#1E293B">first quarter</text>
+<rect x="195.62" y="13.2" width="11" height="11" rx="3" fill="#1B64BE"/>
+<text x="212.62" y="22.53" font-size="10.8" font-weight="500" fill="#1E293B">last quarter</text>
+<rect x="739.46" y="36.7" width="260" height="85.9" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="750.46" y="56.08" font-size="11.5" font-weight="700" fill="#1E293B">Also unchanged after a week</text>
+<text x="750.46" y="70.05" font-size="10.8" fill="#1E293B">17 open files, 3 threads, 18 queues</text>
+<text x="750.46" y="83.87" font-size="10.8" fill="#1E293B">nothing left in the packet rules at night</text>
+<text x="750.46" y="97.7" font-size="10.8" fill="#1E293B">call at 10 ms in all 48 measurements</text>
+<text x="750.46" y="111.52" font-size="10.8" fill="#1E293B">no error in the log</text>
+</svg>

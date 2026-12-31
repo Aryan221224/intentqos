@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1023.3 333.3" width="1023.3" height="333.3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Life of a boost">
+<rect width="1023.3" height="333.3" fill="#FFFFFF"/>
+<rect x="12.65" y="88.65" width="158" height="58" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="91.65" y="108.47" font-size="12" font-weight="700" fill="#0A3F39" text-anchor="middle">Asked for</text>
+<text x="91.65" y="122.28" font-size="10.5" fill="#0A3F39" text-anchor="middle">a tap, a sentence, an offer,</text>
+<text x="91.65" y="135.72" font-size="10.5" fill="#0A3F39" text-anchor="middle">a mode, a weekly plan</text>
+<rect x="216.65" y="88.65" width="158" height="58" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="295.65" y="108.47" font-size="12" font-weight="700" fill="#2E2260" text-anchor="middle">Tried on the copy</text>
+<text x="295.65" y="122.28" font-size="10.5" fill="#2E2260" text-anchor="middle">would it break somebody</text>
+<text x="295.65" y="135.72" font-size="10.5" fill="#2E2260" text-anchor="middle">else's call?</text>
+<rect x="420.65" y="88.65" width="158" height="58" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="499.65" y="108.47" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Checked</text>
+<text x="499.65" y="122.28" font-size="10.5" fill="#0B2A4A" text-anchor="middle">time, minutes left today,</text>
+<text x="499.65" y="135.72" font-size="10.5" fill="#0B2A4A" text-anchor="middle">room on the line</text>
+<rect x="420.65" y="188.65" width="158" height="58" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="499.65" y="208.47" font-size="12" font-weight="700" fill="#5E1A12" text-anchor="middle">Refused</text>
+<text x="499.65" y="222.28" font-size="10.5" fill="#5E1A12" text-anchor="middle">with the reason and when</text>
+<text x="499.65" y="235.72" font-size="10.5" fill="#5E1A12" text-anchor="middle">it would work</text>
+<rect x="624.65" y="12.65" width="158" height="58" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="703.65" y="39.19" font-size="12" font-weight="700" fill="#4D3B00" text-anchor="middle">Planned</text>
+<text x="703.65" y="53" font-size="10.5" fill="#4D3B00" text-anchor="middle">starts at its time</text>
+<rect x="624.65" y="88.65" width="158" height="58" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="703.65" y="108.47" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">Running</text>
+<text x="703.65" y="122.28" font-size="10.5" fill="#173F19" text-anchor="middle">the share is worked out</text>
+<text x="703.65" y="135.72" font-size="10.5" fill="#173F19" text-anchor="middle">anew every half second</text>
+<rect x="852.65" y="88.65" width="158" height="58" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="931.65" y="108.47" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">Ended</text>
+<text x="931.65" y="122.28" font-size="10.5" fill="#1E293B" text-anchor="middle">everything as before,</text>
+<text x="931.65" y="135.72" font-size="10.5" fill="#1E293B" text-anchor="middle">nothing to clean up</text>
+<path d="M170.65 117.65L211.34 117.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M216.65 117.65L209.07 121.08L209.07 114.22Z" fill="#5B6675"/>
+<path d="M374.65 117.65L415.34 117.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M420.65 117.65L413.07 121.08L413.07 114.22Z" fill="#5B6675"/>
+<path d="M578.65 117.65L619.34 117.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M624.65 117.65L617.07 121.08L617.07 114.22Z" fill="#5B6675"/>
+<path d="M578.65 106.05L594.65 106.05C598.5 106.05 601.65 102.9 601.65 99.05L601.65 48.65C601.65 44.8 604.8 41.65 608.65 41.65L619.34 41.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M624.65 41.65L617.07 45.08L617.07 38.22Z" fill="#5B6675"/>
+<path d="M703.65 70.65L703.65 83.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M703.65 88.65L700.22 81.07L707.08 81.07Z" fill="#5B6675"/>
+<path d="M499.65 146.65L499.65 183.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M499.65 188.65L496.22 181.07L503.08 181.07Z" fill="#5B6675"/>
+<path d="M782.65 117.65L847.34 117.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M852.65 117.65L845.07 121.08L845.07 114.22Z" fill="#5B6675"/>
+<path d="M295.65 146.65L295.65 210.65C295.65 214.5 298.8 217.65 302.65 217.65L415.34 217.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M420.65 217.65L413.07 221.08L413.07 214.22Z" fill="#5B6675"/>
+<path d="M664.15 146.65L664.15 210.65C664.15 214.5 667.3 217.65 671.15 217.65L924.65 217.65C928.5 217.65 931.65 214.5 931.65 210.65L931.65 151.96" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M931.65 146.65L935.08 154.23L928.22 154.23Z" fill="#5B6675"/>
+<rect x="12.65" y="266.65" width="239" height="54" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="132.15" y="291.19" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">Good</text>
+<text x="132.15" y="305" font-size="10.5" fill="#173F19" text-anchor="middle">the goal is met</text>
+<rect x="265.65" y="266.65" width="239" height="54" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="385.15" y="291.19" font-size="12" font-weight="700" fill="#5A3600" text-anchor="middle">Too slow</text>
+<text x="385.15" y="305" font-size="10.5" fill="#5A3600" text-anchor="middle">delay above the goal</text>
+<rect x="518.65" y="266.65" width="239" height="54" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="638.15" y="291.19" font-size="12" font-weight="700" fill="#5E1A12" text-anchor="middle">Not enough line</text>
+<text x="638.15" y="305" font-size="10.5" fill="#5E1A12" text-anchor="middle">less than half the wish</text>
+<rect x="771.65" y="266.65" width="239" height="54" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="891.15" y="291.19" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">Waiting</text>
+<text x="891.15" y="305" font-size="10.5" fill="#1E293B" text-anchor="middle">the device sends nothing yet</text>
+<text x="12.65" y="258.56" font-size="11" font-weight="600" fill="#1E293B">Checked every half second while it runs, shown in the app</text>
+<rect x="489.7" y="159.9" width="19.9" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="499.65" y="171.2" font-size="10" fill="#334155" text-anchor="middle">no</text>
+<rect x="802.38" y="103.65" width="30.55" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="817.65" y="114.95" font-size="10" fill="#334155" text-anchor="middle">time</text>
+<text x="817.65" y="127.45" font-size="10" fill="#334155" text-anchor="middle">is up</text>
+<rect x="242.85" y="209.9" width="129.6" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="307.65" y="221.2" font-size="10" fill="#334155" text-anchor="middle">yes: ask "boost anyway?"</text>
+<rect x="696.6" y="209.9" width="200.1" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="796.65" y="221.2" font-size="10" fill="#334155" text-anchor="middle">ended by hand: unused minutes go back</text>
+</svg>

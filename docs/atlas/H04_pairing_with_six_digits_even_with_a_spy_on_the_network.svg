@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 782.89 415.43" width="782.89" height="415.43" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Pairing with six digits, even with a spy on the network">
+<rect width="782.89" height="415.43" fill="#FFFFFF"/>
+<path d="M59.27 54.33L59.27 402.93" fill="none" stroke="#A3ADB9" stroke-width="1.1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M279.27 54.33L279.27 402.93" fill="none" stroke="#A3ADB9" stroke-width="1.1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M499.27 54.33L499.27 402.93" fill="none" stroke="#A3ADB9" stroke-width="1.1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M719.27 54.33L719.27 402.93" fill="none" stroke="#A3ADB9" stroke-width="1.1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M276.27 89.83L66.52 89.83" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M61.27 89.83L68.77 86.45L68.77 93.21Z" fill="#334155"/>
+<path d="M716.27 116.33L506.52 116.33" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M501.27 116.33L508.77 112.95L508.77 119.71Z" fill="#334155"/>
+<path d="M496.27 142.83L286.52 142.83" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M281.27 142.83L288.77 139.45L288.77 146.21Z" fill="#334155"/>
+<path d="M282.27 169.33L492.02 169.33" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M497.27 169.33L489.78 172.71L489.78 165.95Z" fill="#334155"/>
+<path d="M496.27 208.33L286.52 208.33" fill="none" stroke="#2E7D32" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M281.27 208.33L288.77 204.95L288.77 211.71Z" fill="#2E7D32"/>
+<path d="M281.27 224.33L299.27 224.33L299.27 244.83L287.46 244.83" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M282.27 244.83L289.68 241.5L289.68 248.17Z" fill="#334155"/>
+<path d="M282.27 271.83L492.02 271.83" fill="none" stroke="#2E7D32" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M497.27 271.83L489.78 275.21L489.78 268.45Z" fill="#2E7D32"/>
+<path d="M496.27 298.33L286.52 298.33" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M281.27 298.33L288.77 294.95L288.77 301.71Z" fill="#334155"/>
+<path d="M282.27 337.33L492.02 337.33" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M497.27 337.33L489.78 340.71L489.78 333.95Z" fill="#334155"/>
+<rect x="206.69" y="348.33" width="365.17" height="39.6" rx="5" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="389.27" y="364.28" font-size="10" fill="#5A3600" text-anchor="middle">A listener gets nothing to try PINs against. A fake console has one guess.</text>
+<text x="389.27" y="377.08" font-size="10" fill="#5A3600" text-anchor="middle">Five wrong PINs lock the device out, twenty in an hour lock pairing for all.</text>
+<rect x="12.65" y="12.65" width="93.24" height="41.68" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="59.27" y="31.03" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">Screen</text>
+<text x="59.27" y="44.84" font-size="10.5" fill="#1E293B" text-anchor="middle">shows 6 digits</text>
+<rect x="216.67" y="12.65" width="125.2" height="41.68" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="279.27" y="31.03" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Operator Console</text>
+<text x="279.27" y="44.84" font-size="10.5" fill="#0B2A4A" text-anchor="middle">certificate C</text>
+<rect x="444.55" y="12.65" width="109.45" height="41.68" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="499.27" y="31.03" font-size="12" font-weight="700" fill="#0A3F39" text-anchor="middle">Kit program</text>
+<text x="499.27" y="44.84" font-size="10.5" fill="#0A3F39" text-anchor="middle">on another laptop</text>
+<rect x="668.3" y="12.65" width="101.94" height="41.68" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="719.27" y="31.03" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">Person</text>
+<text x="719.27" y="44.84" font-size="10.5" fill="#1E293B" text-anchor="middle">reads and types</text>
+<rect x="156.97" y="72.83" width="24.61" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="169.27" y="84.13" font-size="10" fill="#1E293B" text-anchor="middle">PIN</text>
+<rect x="573.49" y="99.33" width="71.57" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="609.27" y="110.63" font-size="10" fill="#1E293B" text-anchor="middle">types the PIN</text>
+<rect x="298.23" y="125.83" width="182.07" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="389.27" y="137.13" font-size="10" fill="#1E293B" text-anchor="middle">hello (TLS, certificate not known yet)</text>
+<rect x="340.94" y="152.33" width="96.67" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="389.27" y="163.63" font-size="10" fill="#1E293B" text-anchor="middle">salt, public value B</text>
+<rect x="293.36" y="178.83" width="191.81" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="389.27" y="190.13" font-size="10" fill="#2E7D32" text-anchor="middle">public value A and proof:</text>
+<text x="389.27" y="202.63" font-size="10" fill="#2E7D32" text-anchor="middle">"I know the PIN and I see certificate C"</text>
+<rect x="301.27" y="220.58" width="145.32" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="305.27" y="231.88" font-size="10" fill="#1E293B">other certificate = somebody</text>
+<text x="305.27" y="244.38" font-size="10" fill="#1E293B">sits in between: stop</text>
+<rect x="325.08" y="254.83" width="128.38" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="389.27" y="266.13" font-size="10" fill="#2E7D32" text-anchor="middle">own proof: "I know it too"</text>
+<rect x="297.97" y="281.33" width="182.61" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="389.27" y="292.63" font-size="10" fill="#1E293B" text-anchor="middle">who I am, sealed with the shared key</text>
+<rect x="307.3" y="307.83" width="163.93" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="389.27" y="319.13" font-size="10" fill="#1E293B" text-anchor="middle">address, operator's certificate,</text>
+<text x="389.27" y="331.63" font-size="10" fill="#1E293B" text-anchor="middle">release key, one-time claim code</text>
+</svg>

@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 965 379.02" width="965" height="379.02" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="The whole comparison on one page">
+<rect width="965" height="379.02" fill="#FFFFFF"/>
+<ellipse cx="354.5" cy="18.7" rx="4.5" ry="4.5" fill="#6B7480"/>
+<text x="363.5" y="22.53" font-size="10.8" font-weight="700" fill="#1E293B">No QoS</text>
+<ellipse cx="476.5" cy="18.7" rx="4.5" ry="4.5" fill="#00B894"/>
+<text x="485.5" y="22.53" font-size="10.8" font-weight="700" fill="#1E293B">SQM (CAKE)</text>
+<ellipse cx="598.5" cy="18.7" rx="4.5" ry="4.5" fill="#F47230"/>
+<text x="607.5" y="22.53" font-size="10.8" font-weight="700" fill="#1E293B">cake-autorate</text>
+<ellipse cx="720.5" cy="18.7" rx="4.5" ry="4.5" fill="#84B9F3"/>
+<text x="729.5" y="22.53" font-size="10.8" font-weight="700" fill="#1E293B">IntentQoS 2.0</text>
+<ellipse cx="842.5" cy="18.7" rx="4.5" ry="4.5" fill="#1B64BE"/>
+<text x="851.5" y="22.53" font-size="10.8" font-weight="700" fill="#1E293B">IntentQoS 2.1</text>
+<text x="12.5" y="50.6" font-size="11" font-weight="700" fill="#1E293B">Big download in a call</text>
+<text x="170.5" y="50.53" font-size="10.8" fill="#1E293B">call, worst delay</text>
+<text x="330.5" y="50.25" font-size="10" fill="#556579" text-anchor="end">ms</text>
+<rect x="344.5" y="35.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="403.5" y="50.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">259</text>
+<rect x="466.5" y="35.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="525.5" y="50.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">10</text>
+<rect x="588.5" y="35.7" width="118" height="22" rx="4" fill="#FBE9BE"/>
+<text x="647.5" y="50.71" font-size="11.3" font-weight="500" fill="#4A3800" text-anchor="middle">72</text>
+<rect x="710.5" y="35.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="769.5" y="50.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">12</text>
+<rect x="832.5" y="35.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="891.5" y="50.71" font-size="11.3" font-weight="700" fill="#173F19" text-anchor="middle">10</text>
+<path d="M12.5 57.2L952.5 57.2" fill="none" stroke="#D5DBE3" stroke-width="1" stroke-linejoin="round"/>
+<text x="12.5" y="74.6" font-size="11" font-weight="700" fill="#1E293B">Line falls to a fifth</text>
+<text x="170.5" y="74.53" font-size="10.8" fill="#1E293B">until the call is good</text>
+<text x="330.5" y="74.25" font-size="10" fill="#556579" text-anchor="end">s</text>
+<rect x="344.5" y="59.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="403.5" y="74.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">never</text>
+<rect x="466.5" y="59.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="525.5" y="74.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">never</text>
+<rect x="588.5" y="59.7" width="118" height="22" rx="4" fill="#FBE9BE"/>
+<text x="647.5" y="74.71" font-size="11.3" font-weight="500" fill="#4A3800" text-anchor="middle">2.9</text>
+<rect x="710.5" y="59.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="769.5" y="74.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">never</text>
+<rect x="832.5" y="59.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="891.5" y="74.71" font-size="11.3" font-weight="700" fill="#173F19" text-anchor="middle">0.3</text>
+<text x="12.5" y="98.6" font-size="11" font-weight="700" fill="#1E293B"></text>
+<text x="170.5" y="98.53" font-size="10.8" fill="#1E293B">what others hear</text>
+<text x="330.5" y="98.25" font-size="10" fill="#556579" text-anchor="end">ms</text>
+<rect x="344.5" y="83.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="403.5" y="98.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">1,004</text>
+<rect x="466.5" y="83.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="525.5" y="98.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">1,007</text>
+<rect x="588.5" y="83.7" width="118" height="22" rx="4" fill="#FBE9BE"/>
+<text x="647.5" y="98.71" font-size="11.3" font-weight="500" fill="#4A3800" text-anchor="middle">106</text>
+<rect x="710.5" y="83.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="769.5" y="98.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">13</text>
+<rect x="832.5" y="83.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="891.5" y="98.71" font-size="11.3" font-weight="700" fill="#173F19" text-anchor="middle">19</text>
+<text x="12.5" y="122.6" font-size="11" font-weight="700" fill="#1E293B"></text>
+<text x="170.5" y="122.53" font-size="10.8" fill="#1E293B">TV stands still</text>
+<text x="330.5" y="122.25" font-size="10" fill="#556579" text-anchor="end">s</text>
+<rect x="344.5" y="107.7" width="118" height="22" rx="4" fill="#FBE9BE"/>
+<text x="403.5" y="122.71" font-size="11.3" font-weight="500" fill="#4A3800" text-anchor="middle">3.3</text>
+<rect x="466.5" y="107.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="525.5" y="122.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">18</text>
+<rect x="588.5" y="107.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="647.5" y="122.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">8.6</text>
+<rect x="710.5" y="107.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="769.5" y="122.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">15</text>
+<rect x="832.5" y="107.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="891.5" y="122.71" font-size="11.3" font-weight="700" fill="#173F19" text-anchor="middle">0</text>
+<path d="M12.5 129.2L952.5 129.2" fill="none" stroke="#D5DBE3" stroke-width="1" stroke-linejoin="round"/>
+<text x="12.5" y="146.6" font-size="11" font-weight="700" fill="#1E293B">Line comes back</text>
+<text x="170.5" y="146.53" font-size="10.8" fill="#1E293B">until downloads have it</text>
+<text x="330.5" y="146.25" font-size="10" fill="#556579" text-anchor="end">s</text>
+<rect x="344.5" y="131.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="403.5" y="146.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">0.2</text>
+<rect x="466.5" y="131.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="525.5" y="146.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">0.2</text>
+<rect x="588.5" y="131.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="647.5" y="146.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">8</text>
+<rect x="710.5" y="131.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="769.5" y="146.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">9.5</text>
+<rect x="832.5" y="131.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="891.5" y="146.71" font-size="11.3" font-weight="700" fill="#173F19" text-anchor="middle">6.9</text>
+<path d="M12.5 153.2L952.5 153.2" fill="none" stroke="#D5DBE3" stroke-width="1" stroke-linejoin="round"/>
+<text x="12.5" y="170.6" font-size="11" font-weight="700" fill="#1E293B">Everybody at once</text>
+<text x="170.5" y="170.53" font-size="10.8" fill="#1E293B">call, worst delay</text>
+<text x="330.5" y="170.25" font-size="10" fill="#556579" text-anchor="end">ms</text>
+<rect x="344.5" y="155.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="403.5" y="170.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">258</text>
+<rect x="466.5" y="155.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="525.5" y="170.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">10</text>
+<rect x="588.5" y="155.7" width="118" height="22" rx="4" fill="#FBE9BE"/>
+<text x="647.5" y="170.71" font-size="11.3" font-weight="500" fill="#4A3800" text-anchor="middle">78</text>
+<rect x="710.5" y="155.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="769.5" y="170.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">13</text>
+<rect x="832.5" y="155.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="891.5" y="170.71" font-size="11.3" font-weight="700" fill="#173F19" text-anchor="middle">12</text>
+<text x="12.5" y="194.6" font-size="11" font-weight="700" fill="#1E293B"></text>
+<text x="170.5" y="194.53" font-size="10.8" fill="#1E293B">a slow page</text>
+<text x="330.5" y="194.25" font-size="10" fill="#556579" text-anchor="end">ms</text>
+<rect x="344.5" y="179.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="403.5" y="194.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">2,333</text>
+<rect x="466.5" y="179.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="525.5" y="194.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">130</text>
+<rect x="588.5" y="179.7" width="118" height="22" rx="4" fill="#FBE9BE"/>
+<text x="647.5" y="194.71" font-size="11.3" font-weight="500" fill="#4A3800" text-anchor="middle">364</text>
+<rect x="710.5" y="179.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="769.5" y="194.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">144</text>
+<rect x="832.5" y="179.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="891.5" y="194.71" font-size="11.3" font-weight="700" fill="#173F19" text-anchor="middle">122</text>
+<text x="12.5" y="218.6" font-size="11" font-weight="700" fill="#1E293B"></text>
+<text x="170.5" y="218.53" font-size="10.8" fill="#1E293B">picture on the TVs</text>
+<text x="330.5" y="218.25" font-size="10" fill="#556579" text-anchor="end">Mbit/s</text>
+<rect x="344.5" y="203.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="403.5" y="218.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">14</text>
+<rect x="466.5" y="203.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="525.5" y="218.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">20</text>
+<rect x="588.5" y="203.7" width="118" height="22" rx="4" fill="#FBE9BE"/>
+<text x="647.5" y="218.71" font-size="11.3" font-weight="500" fill="#4A3800" text-anchor="middle">18</text>
+<rect x="710.5" y="203.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="769.5" y="218.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">21</text>
+<rect x="832.5" y="203.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="891.5" y="218.71" font-size="11.3" font-weight="700" fill="#173F19" text-anchor="middle">22</text>
+<path d="M12.5 225.2L952.5 225.2" fill="none" stroke="#D5DBE3" stroke-width="1" stroke-linejoin="round"/>
+<text x="12.5" y="242.6" font-size="11" font-weight="700" fill="#1E293B">Game in the cloud</text>
+<text x="170.5" y="242.53" font-size="10.8" fill="#1E293B">pictures too late</text>
+<text x="330.5" y="242.25" font-size="10" fill="#556579" text-anchor="end">%</text>
+<rect x="344.5" y="227.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="403.5" y="242.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">97</text>
+<rect x="466.5" y="227.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="525.5" y="242.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">30</text>
+<rect x="588.5" y="227.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="647.5" y="242.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">69</text>
+<rect x="710.5" y="227.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="769.5" y="242.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">0.4</text>
+<rect x="832.5" y="227.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="891.5" y="242.71" font-size="11.3" font-weight="700" fill="#173F19" text-anchor="middle">0</text>
+<path d="M12.5 249.2L952.5 249.2" fill="none" stroke="#D5DBE3" stroke-width="1" stroke-linejoin="round"/>
+<text x="12.5" y="266.6" font-size="11" font-weight="700" fill="#1E293B">Quiet, but slow line</text>
+<text x="170.5" y="266.53" font-size="10.8" fill="#1E293B">call, worst delay</text>
+<text x="330.5" y="266.25" font-size="10" fill="#556579" text-anchor="end">ms</text>
+<rect x="344.5" y="251.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="403.5" y="266.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">141</text>
+<rect x="466.5" y="251.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="525.5" y="266.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">127</text>
+<rect x="588.5" y="251.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="647.5" y="266.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">128</text>
+<rect x="710.5" y="251.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="769.5" y="266.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">23</text>
+<rect x="832.5" y="251.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="891.5" y="266.71" font-size="11.3" font-weight="700" fill="#173F19" text-anchor="middle">10</text>
+<path d="M12.5 273.2L952.5 273.2" fill="none" stroke="#D5DBE3" stroke-width="1" stroke-linejoin="round"/>
+<text x="12.5" y="290.6" font-size="11" font-weight="700" fill="#1E293B">Restless line</text>
+<text x="170.5" y="290.53" font-size="10.8" fill="#1E293B">call, worst delay</text>
+<text x="330.5" y="290.25" font-size="10" fill="#556579" text-anchor="end">ms</text>
+<rect x="344.5" y="275.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="403.5" y="290.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">1,414</text>
+<rect x="466.5" y="275.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="525.5" y="290.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">1,487</text>
+<rect x="588.5" y="275.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="647.5" y="290.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">83</text>
+<rect x="710.5" y="275.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="769.5" y="290.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">94</text>
+<rect x="832.5" y="275.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="891.5" y="290.71" font-size="11.3" font-weight="700" fill="#173F19" text-anchor="middle">94</text>
+<text x="12.5" y="314.6" font-size="11" font-weight="700" fill="#1E293B"></text>
+<text x="170.5" y="314.53" font-size="10.8" fill="#1E293B">what others hear</text>
+<text x="330.5" y="314.25" font-size="10" fill="#556579" text-anchor="end">ms</text>
+<rect x="344.5" y="299.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="403.5" y="314.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">758</text>
+<rect x="466.5" y="299.7" width="118" height="22" rx="4" fill="#F8CFCB"/>
+<text x="525.5" y="314.71" font-size="11.3" font-weight="500" fill="#5E1710" text-anchor="middle">921</text>
+<rect x="588.5" y="299.7" width="118" height="22" rx="4" fill="#FBE9BE"/>
+<text x="647.5" y="314.71" font-size="11.3" font-weight="500" fill="#4A3800" text-anchor="middle">255</text>
+<rect x="710.5" y="299.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="769.5" y="314.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">79</text>
+<rect x="832.5" y="299.7" width="118" height="22" rx="4" fill="#FBE9BE"/>
+<text x="891.5" y="314.71" font-size="11.3" font-weight="700" fill="#4A3800" text-anchor="middle">124</text>
+<text x="12.5" y="338.6" font-size="11" font-weight="700" fill="#1E293B"></text>
+<text x="170.5" y="338.53" font-size="10.8" fill="#1E293B">used of the line</text>
+<text x="330.5" y="338.25" font-size="10" fill="#556579" text-anchor="end">%</text>
+<rect x="344.5" y="323.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="403.5" y="338.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">93</text>
+<rect x="466.5" y="323.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="525.5" y="338.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">94</text>
+<rect x="588.5" y="323.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="647.5" y="338.71" font-size="11.3" font-weight="500" fill="#173F19" text-anchor="middle">72</text>
+<rect x="710.5" y="323.7" width="118" height="22" rx="4" fill="#FBE9BE"/>
+<text x="769.5" y="338.71" font-size="11.3" font-weight="500" fill="#4A3800" text-anchor="middle">39</text>
+<rect x="832.5" y="323.7" width="118" height="22" rx="4" fill="#D8EFDA"/>
+<text x="891.5" y="338.71" font-size="11.3" font-weight="700" fill="#173F19" text-anchor="middle">66</text>
+<text x="12.5" y="364.32" font-size="10.2" fill="#556579">Worst delay: 99 of 100 packets were faster, one way. A line that never changes: SQM is just as good for calls. What gives way in our case is the torrent (34 Mbit/s instead of 76).</text>
+</svg>

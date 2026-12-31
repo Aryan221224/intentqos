@@ -3,7 +3,7 @@
 Based on the bench shot list of 5 Dec 2026 (real hardware: Banana Pi OpenWrt One, Android phone as the 4G backup,
 Laptop A on Ubuntu 24.04), with four additions so that every item the Case Study 3 brief asks judges to check is on
 screen. The cut itself is data in [`edl.json`](edl.json); [`assemble.py`](assemble.py) builds the MP4 from your clips.
-This file replaces `docs/ROUND2_VIDEO_PLAN.md`, which was written before the router arrived.
+This plan was rewritten when the router arrived.
 
 ## What changed from the 5 Dec shot list, and why
 
@@ -64,7 +64,7 @@ Script (fill the four numbers from the results table first; the same numbers go 
 | Time | Say |
 |---|---|
 | 0:00 | Every home knows this moment. Someone starts a backup, and your video call freezes. On our line, a call's worst delays reach **OFF** milliseconds. |
-| 0:10 | I'm **[name]**, from Team Mistral Knights at Bennett University. This is IntentQoS: a home router that keeps what matters smooth, by itself. |
+| 0:10 | I'm **[name]**, from Team Mistral Knights at [institute]. This is IntentQoS: a home router that keeps what matters smooth, by itself. |
 | 0:20 | This is our real bench. An OpenWrt One router, running Linux, sits between the college network and the home. An Android phone on its USB port is the backup internet. The laptop runs Ubuntu. |
 | 0:35 | Setting it up takes one double-click. IntentQoS Start installs the engine on the router, pairs it, finds the phone's 4G and starts the tests. Nothing to type. |
 | 0:52 | Now the proof, on our own line. Every test runs twice: IntentQoS off, then on. With a backup uploading flat out, a call's delay climbs to **OFF** milliseconds. Switched on, IntentQoS measures the line's real capacity, shapes just below it, and sorts every flow into a class without reading any payload, so the call never queues behind the upload: **ON** milliseconds, **DROP** percent lower. The game test, and the whole household at once, tell the same story. Every flow shows its class and the model's confidence, and one click corrects it. |
@@ -93,7 +93,7 @@ under load (otherwise "off" and "on" will look alike). If ping is blocked, stop 
 
 ## Before filming: the router-side fixes of 8 Dec
 
-Install the kit **built from the current `main`** (it carries the four fixes in `docs/HANDOFF.md` §9), or at least:
+Install the kit **built from the current `main`** (it carries the four failover fixes of 8 December), or at least:
 after every take run `ip route` on the router and check that no route has `metric 3` (the stuck-on-4G bug), and check
 `ip -6 addr` on Laptop A: if it has a global IPv6 address, use the new build (IPv6 now fails over too). Use **one**
 settings file for every laptop and kit (the Windows and Linux kits of 5 Dec have different passwords).

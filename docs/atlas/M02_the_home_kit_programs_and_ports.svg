@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 875.15 325.41" width="875.15" height="325.41" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="The home kit: programs and ports">
+<rect width="875.15" height="325.41" fill="#FFFFFF"/>
+<rect x="12.5" y="18.65" width="560" height="292" rx="12" fill="#F5F7FA" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="24.5" y="36.91" font-size="12" font-weight="700" fill="#1E293B">Laptop on the router's network</text>
+<rect x="28.5" y="50.65" width="528" height="44" rx="9" fill="#0B2A4A" stroke="#0B2A4A" stroke-width="1.3"/>
+<text x="292.5" y="70.13" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">IntentQoS Start</text>
+<text x="292.5" y="84.03" font-size="10.6" fill="#FFFFFF" text-anchor="middle">one double-click: starts the others in order, shows a checklist</text>
+<rect x="28.5" y="118.65" width="168" height="62" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="112.5" y="141.11" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Operator Console</text>
+<text x="112.5" y="154.42" font-size="10" fill="#0B2A4A" text-anchor="middle">controller, app server,</text>
+<text x="112.5" y="167.22" font-size="10" fill="#0B2A4A" text-anchor="middle">pairing; brings its own Python</text>
+<path d="M112.5 94.65L112.5 113.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M112.5 118.65L109.07 111.07L115.93 111.07Z" fill="#5B6675"/>
+<rect x="208.5" y="118.65" width="168" height="62" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="292.5" y="141.11" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">Router Setup</text>
+<text x="292.5" y="154.42" font-size="10" fill="#173F19" text-anchor="middle">installs over SSH, pairs,</text>
+<text x="292.5" y="167.22" font-size="10" fill="#173F19" text-anchor="middle">updates old firmware</text>
+<path d="M292.5 94.65L292.5 113.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M292.5 118.65L289.07 111.07L295.93 111.07Z" fill="#5B6675"/>
+<rect x="388.5" y="118.65" width="168" height="62" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="472.5" y="141.11" font-size="12" font-weight="700" fill="#0A3F39" text-anchor="middle">Test Kit</text>
+<text x="472.5" y="154.42" font-size="10" fill="#0A3F39" text-anchor="middle">each test off, then on;</text>
+<text x="472.5" y="167.22" font-size="10" fill="#0A3F39" text-anchor="middle">failover; report</text>
+<path d="M472.5 94.65L472.5 113.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M472.5 118.65L469.07 111.07L475.93 111.07Z" fill="#5B6675"/>
+<rect x="28.5" y="204.65" width="168" height="54" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="112.5" y="223.04" font-size="11.8" font-weight="700" fill="#1E293B" text-anchor="middle">Browser</text>
+<text x="112.5" y="236.29" font-size="10" fill="#1E293B" text-anchor="middle">console, report,</text>
+<text x="112.5" y="249.09" font-size="10" fill="#1E293B" text-anchor="middle">operator's page</text>
+<rect x="208.5" y="204.65" width="168" height="54" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="292.5" y="223.04" font-size="11.8" font-weight="700" fill="#4D3B00" text-anchor="middle">Settings file</text>
+<text x="292.5" y="236.29" font-size="10" fill="#4D3B00" text-anchor="middle">same folder: names, PIN,</text>
+<text x="292.5" y="249.09" font-size="10" fill="#4D3B00" text-anchor="middle">plan, what to test</text>
+<rect x="388.5" y="204.65" width="168" height="54" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="472.5" y="223.04" font-size="11.8" font-weight="700" fill="#1E293B" text-anchor="middle">Report</text>
+<text x="472.5" y="236.29" font-size="10" fill="#1E293B" text-anchor="middle">one page, English, with</text>
+<text x="472.5" y="249.09" font-size="10" fill="#1E293B" text-anchor="middle">every number</text>
+<text x="28.5" y="282.34" font-size="10.4" font-weight="500" fill="#556579">Ports: 8443 routers (HTTPS), 8088 app and console, 8446 and 8447 tests,</text>
+<text x="28.5" y="298.34" font-size="10.4" font-weight="500" fill="#556579">UDP 47815 "where is the console?"</text>
+<rect x="662.5" y="78.65" width="200" height="92" rx="9" fill="#0B2A4A" stroke="#0B2A4A" stroke-width="1.3"/>
+<g transform="translate(683.43 113.65) scale(0.917)" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h18v6h-18z"/><path d="M7 13v-8"/><path d="M17 13v-8"/><path d="M7 16h.1"/><path d="M10 16h.1"/><path d="M13.5 16h4.5"/></g>
+<text x="775.5" y="108.56" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Router</text>
+<text x="775.5" y="122.47" font-size="10.6" fill="#FFFFFF" text-anchor="middle">engine, watchdog, agent</text>
+<text x="775.5" y="136.03" font-size="10.6" fill="#FFFFFF" text-anchor="middle">page on port 8080</text>
+<text x="775.5" y="149.6" font-size="10.6" fill="#FFFFFF" text-anchor="middle">SSH on 22, only for setup</text>
+<path d="M561.81 149.65L612.5 149.65L612.5 149.49L657.19 149.49" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M662.5 149.49L654.92 152.92L654.92 146.06Z" fill="#5B6675"/>
+<path d="M556.5 149.65L564.08 146.22L564.08 153.08Z" fill="#5B6675"/>
+<rect x="662.5" y="204.65" width="200" height="54" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<g transform="translate(671.82 220.65) scale(0.917)" fill="none" stroke="#8C96A3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2.5h10a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1 -1.5 1.5h-10a1.5 1.5 0 0 1 -1.5 -1.5v-16a1.5 1.5 0 0 1 1.5 -1.5z"/><path d="M10.5 18.5h3"/></g>
+<text x="775.5" y="229.25" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">Phone</text>
+<text x="775.5" y="242.96" font-size="10.4" fill="#1E293B" text-anchor="middle">scans the code, opens the app</text>
+<rect x="662.5" y="12.65" width="200" height="44" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="762.5" y="32.38" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">Fibre, and phone on USB</text>
+<text x="762.5" y="45.89" font-size="10.2" fill="#1E293B" text-anchor="middle">internet and backup line</text>
+<path d="M762.5 199.34L762.5 175.96" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M762.5 170.65L765.93 178.23L759.07 178.23Z" fill="#5B6675"/>
+<path d="M762.5 204.65L759.07 197.07L765.93 197.07Z" fill="#5B6675"/>
+<path d="M762.5 61.96L762.5 73.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M762.5 78.65L759.07 71.07L765.93 71.07Z" fill="#5B6675"/>
+<path d="M762.5 56.65L765.93 64.23L759.07 64.23Z" fill="#5B6675"/>
+<rect x="662.5" y="270.65" width="200" height="42.11" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="673.5" y="288.8" font-size="10.2" fill="#5A3600">Bridge program: only when the</text>
+<text x="673.5" y="301.85" font-size="10.2" fill="#5A3600">backup phone is an iPhone</text>
+<rect x="589.31" y="150.65" width="46.38" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="612.5" y="161.95" font-size="10" fill="#334155" text-anchor="middle">Wi-Fi</text>
+<text x="612.5" y="174.45" font-size="10" fill="#334155" text-anchor="middle">or cable</text>
+</svg>

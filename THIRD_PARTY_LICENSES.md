@@ -26,6 +26,19 @@ separate program, a build-time tool, or prior work whose *documented ideas* we r
 | golang.org/x/crypto, golang.org/x/sys | BSD-3-Clause | **compiled into** the home-kit programs (SSH client for Router Setup; Windows APIs) |
 | qrcode-generator (Kazuhiko Arase) | MIT | **bundled**: the phone QR code on the kit page (`controller/web/vendor/qrcode.js`, licence header kept) |
 | fontTools | MIT | build time only: subsetting the fonts |
+| ipverse/as-ip-blocks | CC0-1.0 | **data, bundled**: address blocks of 31 network owners in `models/apps.json` (`scripts/build_apps.py`), made from the public routing tables |
+| Address lists for administrators (Microsoft 365 endpoint set 11, Google Meet) | published by Microsoft and Google for firewall rules | **data, bundled** as plain address ranges in `models/apps.json` |
+| Spamhaus DROP, abuse.ch Feodo Tracker | each provider's own terms; credit shown in the app | **not bundled**: fetched by the router once a day, only while the household has the guard switched on (`intentqos/guard.py`) |
+| Zig (`ziglang` from PyPI) | MIT | build time only: cross-compiles `iq-capture`, which contains musl (MIT) |
+
+## Used for tests only (never shipped)
+
+| Program | Licence | What for |
+|---|---|---|
+| Linux 6.18, built as a program (user-mode Linux) | GPL-2.0-only | the test network in virtual time (`systemsim/uml/`) |
+| QEMU, OpenWrt release images | GPL-2.0-only and others | the emulated router (`systemsim/openwrt-one/`); `iprof.c` follows QEMU's plugin interface |
+| obuspa (Broadband Forum) | BSD-3-Clause | the reference USP agent the engine registers with (`systemsim/usp/`) |
+| cake-autorate (lynxthecat) | GPL-2.0-only | run unchanged as a separate program, to compare with (`testbed/rivals.py`) |
 
 ## Prior work credited (ideas re-implemented, no code copied)
 

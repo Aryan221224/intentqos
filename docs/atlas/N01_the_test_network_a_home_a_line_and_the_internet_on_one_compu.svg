@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1013.3 241.3" width="1013.3" height="241.3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="The test network: a home, a line and the internet on one computer">
+<rect width="1013.3" height="241.3" fill="#FFFFFF"/>
+<rect x="12.65" y="12.65" width="214" height="104" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="119.65" y="42.36" font-size="12.2" font-weight="700" fill="#1E293B" text-anchor="middle">Home</text>
+<text x="119.65" y="56.12" font-size="10.4" fill="#1E293B" text-anchor="middle">work laptop, desktop</text>
+<text x="119.65" y="69.43" font-size="10.4" fill="#1E293B" text-anchor="middle">three TVs, console, phone</text>
+<text x="119.65" y="82.74" font-size="10.4" fill="#1E293B" text-anchor="middle">network disk: eight devices</text>
+<text x="119.65" y="96.06" font-size="10.4" fill="#1E293B" text-anchor="middle">IPv4 and IPv6 each</text>
+<text x="119.65" y="132.2" font-size="10" font-weight="500" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#556579" text-anchor="middle">iq-cl</text>
+<rect x="270.65" y="12.65" width="214" height="104" rx="9" fill="#0B2A4A" stroke="#0B2A4A" stroke-width="1.3"/>
+<text x="377.65" y="49.01" font-size="12.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">Router</text>
+<text x="377.65" y="62.78" font-size="10.4" fill="#FFFFFF" text-anchor="middle">real tc, nftables, eBPF</text>
+<text x="377.65" y="76.09" font-size="10.4" fill="#FFFFFF" text-anchor="middle">IntentQoS, or a rival,</text>
+<text x="377.65" y="89.4" font-size="10.4" fill="#FFFFFF" text-anchor="middle">or nothing at all</text>
+<text x="377.65" y="132.2" font-size="10" font-weight="500" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#556579" text-anchor="middle">iq-gw</text>
+<rect x="528.65" y="12.65" width="214" height="104" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="635.65" y="42.36" font-size="12.2" font-weight="700" fill="#5E1A12" text-anchor="middle">Provider's box and line</text>
+<text x="635.65" y="56.12" font-size="10.4" fill="#5E1A12" text-anchor="middle">the bottleneck: speed, buffer</text>
+<text x="635.65" y="69.43" font-size="10.4" fill="#5E1A12" text-anchor="middle">of 250 ms, delay, loss;</text>
+<text x="635.65" y="82.74" font-size="10.4" fill="#5E1A12" text-anchor="middle">falls, stands still, comes back</text>
+<text x="635.65" y="96.06" font-size="10.4" fill="#5E1A12" text-anchor="middle">on a timetable</text>
+<text x="635.65" y="132.2" font-size="10" font-weight="500" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#556579" text-anchor="middle">iq-isp</text>
+<rect x="786.65" y="12.65" width="214" height="104" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="893.65" y="42.36" font-size="12.2" font-weight="700" fill="#1E293B" text-anchor="middle">Internet</text>
+<text x="893.65" y="56.12" font-size="10.4" fill="#1E293B" text-anchor="middle">calls, games, films, pages,</text>
+<text x="893.65" y="69.43" font-size="10.4" fill="#1E293B" text-anchor="middle">downloads; answers to the</text>
+<text x="893.65" y="82.74" font-size="10.4" fill="#1E293B" text-anchor="middle">delay probes: timestamp,</text>
+<text x="893.65" y="96.06" font-size="10.4" fill="#1E293B" text-anchor="middle">echo, DNS, connection</text>
+<text x="893.65" y="132.2" font-size="10" font-weight="500" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#556579" text-anchor="middle">iq-srv</text>
+<path d="M232.91 64.65L264.39 64.65" fill="none" stroke="#8C96A3" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M270.65 64.65L261.71 68.84L261.71 60.46Z" fill="#8C96A3"/>
+<path d="M226.65 64.65L235.59 60.46L235.59 68.84Z" fill="#8C96A3"/>
+<path d="M490.91 64.65L522.39 64.65" fill="none" stroke="#8C96A3" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M528.65 64.65L519.71 68.84L519.71 60.46Z" fill="#8C96A3"/>
+<path d="M484.65 64.65L493.59 60.46L493.59 68.84Z" fill="#8C96A3"/>
+<path d="M748.91 64.65L780.39 64.65" fill="none" stroke="#8C96A3" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M786.65 64.65L777.71 68.84L777.71 60.46Z" fill="#8C96A3"/>
+<path d="M742.65 64.65L751.59 60.46L751.59 68.84Z" fill="#8C96A3"/>
+<rect x="12.65" y="152.65" width="320" height="76" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="23.65" y="181.42" font-size="11.5" font-weight="700" fill="#173F19">Clean line</text>
+<text x="23.65" y="194.99" font-size="10.4" fill="#173F19">100 down, 20 up, 10 ms each way, 250 ms of buffer. Shows</text>
+<text x="23.65" y="208.3" font-size="10.4" fill="#173F19">what the method can do.</text>
+<rect x="346.65" y="152.65" width="320" height="76" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="357.65" y="174.76" font-size="11.5" font-weight="700" fill="#5A3600">City evening</text>
+<text x="357.65" y="188.33" font-size="10.4" fill="#5A3600">Fibre in an Indian city at night, Wi-Fi with neighbours, jitter,</text>
+<text x="357.65" y="201.64" font-size="10.4" fill="#5A3600">loss, changing speed. From published measurements,</text>
+<text x="357.65" y="214.96" font-size="10.4" fill="#5A3600">sources in the file.</text>
+<rect x="680.65" y="152.65" width="320" height="76" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="691.65" y="181.42" font-size="11.5" font-weight="700" fill="#2E2260">Networks that hide the delay</text>
+<text x="691.65" y="194.99" font-size="10.4" fill="#2E2260">only echoes, no pings, not even DNS: as on a campus or a</text>
+<text x="691.65" y="208.3" font-size="10.4" fill="#2E2260">company's guest Wi-Fi.</text>
+</svg>

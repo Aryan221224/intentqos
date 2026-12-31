@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1045.3 172.95" width="1045.3" height="172.95" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="The way ahead">
+<rect width="1045.3" height="172.95" fill="#FFFFFF"/>
+<rect x="12.65" y="12.65" width="160" height="86" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="92.65" y="40.4" font-size="12.2" font-weight="700" fill="#173F19" text-anchor="middle">1  On the board</text>
+<text x="92.65" y="53.96" font-size="10.2" fill="#173F19" text-anchor="middle">2.1 on the real router:</text>
+<text x="92.65" y="67.02" font-size="10.2" fill="#173F19" text-anchor="middle">processor load, days of</text>
+<text x="92.65" y="80.07" font-size="10.2" fill="#173F19" text-anchor="middle">running, 4G, RPM</text>
+<rect x="184.65" y="12.65" width="160" height="86" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="264.65" y="40.4" font-size="12.2" font-weight="700" fill="#0A3F39" text-anchor="middle">2  Real homes</text>
+<text x="264.65" y="53.96" font-size="10.2" fill="#0A3F39" text-anchor="middle">traffic of homes that agree,</text>
+<text x="264.65" y="67.02" font-size="10.2" fill="#0A3F39" text-anchor="middle">model trained anew,</text>
+<text x="264.65" y="80.07" font-size="10.2" fill="#0A3F39" text-anchor="middle">live IPv6 evenings</text>
+<path d="M172.65 55.65L179.34 55.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M184.65 55.65L177.07 59.08L177.07 52.22Z" fill="#5B6675"/>
+<rect x="356.65" y="12.65" width="160" height="86" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="436.65" y="40.4" font-size="12.2" font-weight="700" fill="#0B2A4A" text-anchor="middle">3  More speed</text>
+<text x="436.65" y="53.96" font-size="10.2" fill="#0B2A4A" text-anchor="middle">L4S and hardware offload</text>
+<text x="436.65" y="67.02" font-size="10.2" fill="#0B2A4A" text-anchor="middle">tried on real chips,</text>
+<text x="436.65" y="80.07" font-size="10.2" fill="#0B2A4A" text-anchor="middle">above 1 Gbit/s</text>
+<path d="M344.65 55.65L351.34 55.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M356.65 55.65L349.07 59.08L349.07 52.22Z" fill="#5B6675"/>
+<rect x="528.65" y="12.65" width="160" height="86" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="608.65" y="40.4" font-size="12.2" font-weight="700" fill="#2E2260" text-anchor="middle">4  More routers</text>
+<text x="608.65" y="53.96" font-size="10.2" fill="#2E2260" text-anchor="middle">prplOS, then an RDK-B build,</text>
+<text x="608.65" y="67.02" font-size="10.2" fill="#2E2260" text-anchor="middle">TR-369 with an operator's</text>
+<text x="608.65" y="80.07" font-size="10.2" fill="#2E2260" text-anchor="middle">own controller</text>
+<path d="M516.65 55.65L523.34 55.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M528.65 55.65L521.07 59.08L521.07 52.22Z" fill="#5B6675"/>
+<rect x="700.65" y="12.65" width="160" height="86" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="780.65" y="40.4" font-size="12.2" font-weight="700" fill="#5A3600" text-anchor="middle">5  Ready to ship</text>
+<text x="780.65" y="53.96" font-size="10.2" fill="#5A3600" text-anchor="middle">less run as root, signed</text>
+<text x="780.65" y="67.02" font-size="10.2" fill="#5A3600" text-anchor="middle">Windows programs, audit</text>
+<text x="780.65" y="80.07" font-size="10.2" fill="#5A3600" text-anchor="middle">from outside</text>
+<path d="M688.65 55.65L695.34 55.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M700.65 55.65L693.07 59.08L693.07 52.22Z" fill="#5B6675"/>
+<rect x="872.65" y="12.65" width="160" height="86" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="952.65" y="40.4" font-size="12.2" font-weight="700" fill="#1E293B" text-anchor="middle">6  A pilot</text>
+<text x="952.65" y="53.96" font-size="10.2" fill="#1E293B" text-anchor="middle">some hundred homes, each</text>
+<text x="952.65" y="67.02" font-size="10.2" fill="#1E293B" text-anchor="middle">compared with its like;</text>
+<text x="952.65" y="80.07" font-size="10.2" fill="#1E293B" text-anchor="middle">support calls counted</text>
+<path d="M860.65 55.65L867.34 55.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M872.65 55.65L865.07 59.08L865.07 52.22Z" fill="#5B6675"/>
+<rect x="12.65" y="116.65" width="1020" height="43.65" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="23.65" y="135.4" font-size="10.8" fill="#5E1A12">Open questions we say ourselves: responsiveness on the real router fell from 114 to 53 round trips a minute on 9 December, cause not known; one of 40 switches to 4G took 4.4 s and could not</text>
+<text x="23.65" y="149.22" font-size="10.8" fill="#5E1A12">be repeated.</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1016.01 326.35" width="1016.01" height="326.35" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="The line falls to a fifth. What happens next">
+<rect width="1016.01" height="326.35" fill="#FFFFFF"/>
+<rect x="12.6" y="53.78" width="960" height="6" rx="3" fill="#D5DBE3"/>
+<ellipse cx="92.6" cy="56.78" rx="11" ry="11" fill="#FFFFFF"/>
+<ellipse cx="92.6" cy="56.78" rx="8" ry="8" fill="#C0392B"/>
+<text x="92.6" y="30.52" font-size="19" font-weight="700" fill="#C0392B" text-anchor="middle">0.00 s</text>
+<text x="92.6" y="94.39" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">The line falls</text>
+<text x="92.6" y="112.69" font-size="11" fill="#1E293B" text-anchor="middle">100 to 20 Mbit/s,</text>
+<text x="92.6" y="127.69" font-size="11" fill="#1E293B" text-anchor="middle">nobody tells the router</text>
+<ellipse cx="252.6" cy="56.78" rx="11" ry="11" fill="#FFFFFF"/>
+<ellipse cx="252.6" cy="56.78" rx="8" ry="8" fill="#C77700"/>
+<text x="252.6" y="30.52" font-size="19" font-weight="700" fill="#C77700" text-anchor="middle">0.20 s</text>
+<text x="252.6" y="94.39" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">Seen: downloads</text>
+<text x="252.6" y="112.69" font-size="11" fill="#1E293B" text-anchor="middle">two answers 58 ms late;</text>
+<text x="252.6" y="127.69" font-size="11" fill="#1E293B" text-anchor="middle">90 cut to 15 Mbit/s</text>
+<ellipse cx="412.6" cy="56.78" rx="11" ry="11" fill="#FFFFFF"/>
+<ellipse cx="412.6" cy="56.78" rx="8" ry="8" fill="#C77700"/>
+<text x="412.6" y="30.52" font-size="19" font-weight="700" fill="#C77700" text-anchor="middle">0.29 s</text>
+<text x="412.6" y="94.39" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">Seen: uploads</text>
+<text x="412.6" y="112.69" font-size="11" fill="#1E293B" text-anchor="middle">the same the other way;</text>
+<text x="412.6" y="127.69" font-size="11" fill="#1E293B" text-anchor="middle">19 cut to 6 Mbit/s</text>
+<ellipse cx="572.6" cy="56.78" rx="11" ry="11" fill="#FFFFFF"/>
+<ellipse cx="572.6" cy="56.78" rx="8" ry="8" fill="#2E7D32"/>
+<text x="572.6" y="30.52" font-size="19" font-weight="700" fill="#2E7D32" text-anchor="middle">0.33 s</text>
+<text x="572.6" y="94.39" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">The call is good again</text>
+<text x="572.6" y="112.69" font-size="11" fill="#1E293B" text-anchor="middle">the provider's queue</text>
+<text x="572.6" y="127.69" font-size="11" fill="#1E293B" text-anchor="middle">has run empty</text>
+<ellipse cx="732.6" cy="56.78" rx="11" ry="11" fill="#FFFFFF"/>
+<ellipse cx="732.6" cy="56.78" rx="8" ry="8" fill="#1B64BE"/>
+<text x="732.6" y="30.52" font-size="19" font-weight="700" fill="#1B64BE" text-anchor="middle">3.64 s</text>
+<text x="732.6" y="94.39" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">Is there more?</text>
+<text x="732.6" y="112.69" font-size="11" fill="#1E293B" text-anchor="middle">careful look: no, the line</text>
+<text x="732.6" y="127.69" font-size="11" fill="#1E293B" text-anchor="middle">carries 20.2 Mbit/s</text>
+<ellipse cx="892.6" cy="56.78" rx="11" ry="11" fill="#FFFFFF"/>
+<ellipse cx="892.6" cy="56.78" rx="8" ry="8" fill="#6B4BB8"/>
+<text x="892.6" y="30.52" font-size="19" font-weight="700" fill="#6B4BB8" text-anchor="middle">5.09 s</text>
+<text x="892.6" y="94.39" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">Help offered</text>
+<text x="892.6" y="112.69" font-size="11" fill="#1E293B" text-anchor="middle">"boost the laptop?"</text>
+<text x="892.6" y="127.69" font-size="11" fill="#1E293B" text-anchor="middle">in the app</text>
+<path d="M650.6 37.78L650.6 75.78" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<text x="652.6" y="62.11" font-size="15" font-weight="700" fill="#9AA6B4" text-anchor="middle">//</text>
+<text x="12.6" y="174.4" font-size="13" font-weight="700" fill="#1E293B">Others on the same line</text>
+<text x="134.6" y="201.97" font-size="11.8" font-weight="500" fill="#1E293B" text-anchor="end">SQM, fixed limit</text>
+<rect x="146.6" y="187.78" width="700" height="20" rx="4" fill="#00B894"/>
+<text x="856.6" y="202.04" font-size="12" font-weight="700" fill="#1E293B">not before the test ended</text>
+<text x="134.6" y="230.97" font-size="11.8" font-weight="500" fill="#1E293B" text-anchor="end">cake-autorate</text>
+<rect x="146.6" y="216.78" width="406" height="20" rx="4" fill="#F47230"/>
+<text x="562.6" y="231.04" font-size="12" font-weight="700" fill="#1E293B">2.9 s</text>
+<text x="134.6" y="259.97" font-size="11.8" font-weight="500" fill="#1E293B" text-anchor="end">IntentQoS 2.0</text>
+<rect x="146.6" y="245.78" width="700" height="20" rx="4" fill="#84B9F3"/>
+<text x="856.6" y="260.04" font-size="12" font-weight="700" fill="#1E293B">not before the test ended</text>
+<text x="134.6" y="288.97" font-size="11.8" font-weight="700" fill="#1E293B" text-anchor="end">IntentQoS 2.1</text>
+<rect x="146.6" y="274.78" width="42" height="20" rx="4" fill="#1B64BE"/>
+<text x="198.6" y="289.04" font-size="12" font-weight="700" fill="#1E293B">0.3 s</text>
+<text x="146.6" y="311.54" font-size="10.6" fill="#556579">until the call is good again, medians of five runs; test network</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 839.34 98.82" width="839.34" height="98.82" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="IPv6 is no second-class traffic">
+<rect width="839.34" height="98.82" fill="#FFFFFF"/>
+<text x="12" y="23.51" font-size="11.8" font-weight="700" fill="#1E293B">Line falls: call good again after, s</text>
+<path d="M54 36.32L54 86.32" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="45" y="52.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">IPv4</text>
+<rect x="54" y="39.32" width="83.66" height="18" rx="4" fill="#1B64BE"><title>IPv4: 0.33</title></rect>
+<rect x="54" y="39.32" width="4" height="18" fill="#1B64BE"><title>IPv4: 0.33</title></rect>
+<text x="144.66" y="52.22" font-size="11" font-weight="700" fill="#1E293B">0.33</text>
+<text x="45" y="78.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">IPv6</text>
+<rect x="54" y="65.32" width="83.66" height="18" rx="4" fill="#00B894"><title>IPv6: 0.33</title></rect>
+<rect x="54" y="65.32" width="4" height="18" fill="#00B894"><title>IPv6: 0.33</title></rect>
+<text x="144.66" y="78.22" font-size="11" font-weight="700" fill="#1E293B">0.33</text>
+<text x="337" y="23.51" font-size="11.8" font-weight="700" fill="#1E293B">Everybody at once: call, ms</text>
+<path d="M379 36.32L379 86.32" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="370" y="52.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">IPv4</text>
+<rect x="379" y="39.32" width="122.27" height="18" rx="4" fill="#1B64BE"><title>IPv4: 11.7</title></rect>
+<rect x="379" y="39.32" width="4" height="18" fill="#1B64BE"><title>IPv4: 11.7</title></rect>
+<text x="508.27" y="52.22" font-size="11" font-weight="700" fill="#1E293B">11.7</text>
+<text x="370" y="78.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">IPv6</text>
+<rect x="379" y="65.32" width="122.88" height="18" rx="4" fill="#00B894"><title>IPv6: 11.8</title></rect>
+<rect x="379" y="65.32" width="4" height="18" fill="#00B894"><title>IPv6: 11.8</title></rect>
+<text x="508.88" y="78.22" font-size="11" font-weight="700" fill="#1E293B">11.8</text>
+<text x="662" y="23.51" font-size="11.8" font-weight="700" fill="#1E293B">Large download: call, ms</text>
+<path d="M704 36.32L704 86.32" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="695" y="52.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">IPv4</text>
+<rect x="704" y="39.32" width="104.18" height="18" rx="4" fill="#1B64BE"><title>IPv4: 10</title></rect>
+<rect x="704" y="39.32" width="4" height="18" fill="#1B64BE"><title>IPv4: 10</title></rect>
+<text x="815.18" y="52.22" font-size="11" font-weight="700" fill="#1E293B">10</text>
+<text x="695" y="78.22" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">IPv6</text>
+<rect x="704" y="65.32" width="104.18" height="18" rx="4" fill="#00B894"><title>IPv6: 10</title></rect>
+<rect x="704" y="65.32" width="4" height="18" fill="#00B894"><title>IPv6: 10</title></rect>
+<text x="815.18" y="78.22" font-size="11" font-weight="700" fill="#1E293B">10</text>
+</svg>

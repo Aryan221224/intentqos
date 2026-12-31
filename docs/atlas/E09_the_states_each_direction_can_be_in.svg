@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1055.3 332.4" width="1055.3" height="332.4" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="The states each direction can be in">
+<rect width="1055.3" height="332.4" fill="#FFFFFF"/>
+<rect x="12.65" y="12.65" width="172" height="54" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="98.65" y="30.47" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">path-change</text>
+<text x="98.65" y="44.28" font-size="10.5" fill="#0B2A4A" text-anchor="middle">another line: start low, or</text>
+<text x="98.65" y="57.72" font-size="10.5" fill="#0B2A4A" text-anchor="middle">where that line was before</text>
+<rect x="12.65" y="116.65" width="172" height="54" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="98.65" y="141.19" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">idle, low</text>
+<text x="98.65" y="155" font-size="10.5" fill="#1E293B" text-anchor="middle">less than 75 % used</text>
+<rect x="248.65" y="116.65" width="172" height="54" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="334.65" y="134.47" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">high</text>
+<text x="334.65" y="148.28" font-size="10.5" fill="#173F19" text-anchor="middle">75 % or more:</text>
+<text x="334.65" y="161.72" font-size="10.5" fill="#173F19" text-anchor="middle">looks for more speed</text>
+<rect x="484.65" y="116.65" width="172" height="54" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="570.65" y="134.47" font-size="12" font-weight="700" fill="#5E1A12" text-anchor="middle">bloat</text>
+<text x="570.65" y="148.28" font-size="10.5" fill="#5E1A12" text-anchor="middle">a queue: reads the speed,</text>
+<text x="570.65" y="161.72" font-size="10.5" fill="#5E1A12" text-anchor="middle">empties it</text>
+<rect x="720.65" y="116.65" width="172" height="54" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="806.65" y="134.47" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">settle</text>
+<text x="806.65" y="148.28" font-size="10.5" fill="#173F19" text-anchor="middle">sits just below</text>
+<text x="806.65" y="161.72" font-size="10.5" fill="#173F19" text-anchor="middle">the line's speed</text>
+<rect x="484.65" y="234.65" width="172" height="54" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="570.65" y="252.47" font-size="12" font-weight="700" fill="#5A3600" text-anchor="middle">check</text>
+<text x="570.65" y="266.28" font-size="10.5" fill="#5A3600" text-anchor="middle">queue or longer way?</text>
+<text x="570.65" y="279.72" font-size="10.5" fill="#5A3600" text-anchor="middle">half the rate, look again</text>
+<rect x="870.65" y="234.65" width="172" height="54" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="956.65" y="252.47" font-size="12" font-weight="700" fill="#2E2260" text-anchor="middle">rebaseline</text>
+<text x="956.65" y="266.28" font-size="10.5" fill="#2E2260" text-anchor="middle">the way got longer:</text>
+<text x="956.65" y="279.72" font-size="10.5" fill="#2E2260" text-anchor="middle">new normal delay</text>
+<rect x="248.65" y="234.65" width="172" height="54" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="334.65" y="252.47" font-size="12" font-weight="700" fill="#5A3600" text-anchor="middle">blind</text>
+<text x="334.65" y="266.28" font-size="10.5" fill="#5A3600" text-anchor="middle">no answers for 2 s:</text>
+<text x="334.65" y="279.72" font-size="10.5" fill="#5A3600" text-anchor="middle">hold, never raise</text>
+<rect x="12.65" y="234.65" width="172" height="54" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="98.65" y="252.47" font-size="12" font-weight="700" fill="#5A3600" text-anchor="middle">blind-backoff</text>
+<text x="98.65" y="266.28" font-size="10.5" fill="#5A3600" text-anchor="middle">under load: 30 % less</text>
+<text x="98.65" y="279.72" font-size="10.5" fill="#5A3600" text-anchor="middle">every 2 s</text>
+<rect x="870.65" y="12.65" width="172" height="54" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="956.65" y="30.47" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">off</text>
+<text x="956.65" y="44.28" font-size="10.5" fill="#1E293B" text-anchor="middle">any time: a test</text>
+<text x="956.65" y="57.72" font-size="10.5" fill="#1E293B" text-anchor="middle">without QoS is running</text>
+<path d="M189.96 143.65L243.34 143.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M248.65 143.65L241.07 147.08L241.07 140.22Z" fill="#5B6675"/>
+<path d="M184.65 143.65L192.23 140.22L192.23 147.08Z" fill="#5B6675"/>
+<path d="M184.65 39.65L284.65 39.65C288.5 39.65 291.65 42.8 291.65 46.65L291.65 111.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M291.65 116.65L288.22 109.07L295.08 109.07Z" fill="#5B6675"/>
+<path d="M420.65 143.65L479.34 143.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M484.65 143.65L477.07 147.08L477.07 140.22Z" fill="#5B6675"/>
+<path d="M656.65 143.65L715.34 143.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M720.65 143.65L713.07 147.08L713.07 140.22Z" fill="#5B6675"/>
+<path d="M806.65 116.65L806.65 93.65C806.65 89.8 803.5 86.65 799.65 86.65L362.29 86.65C358.44 86.65 355.29 89.8 355.29 93.65L355.29 111.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M355.29 116.65L351.86 109.07L358.72 109.07Z" fill="#5B6675"/>
+<path d="M141.65 170.65L141.65 191.65C141.65 195.5 144.8 198.65 148.65 198.65L512.05 198.65C515.9 198.65 519.05 195.5 519.05 191.65L519.05 175.96" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M519.05 170.65L522.48 178.23L515.62 178.23Z" fill="#5B6675"/>
+<path d="M587.85 170.65L587.85 229.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M587.85 234.65L584.42 227.07L591.28 227.07Z" fill="#5B6675"/>
+<path d="M656.65 261.65L865.34 261.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M870.65 261.65L863.07 265.08L863.07 258.22Z" fill="#5B6675"/>
+<path d="M806.65 261.65L806.65 175.96" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M806.65 170.65L810.08 178.23L803.22 178.23Z" fill="#5B6675"/>
+<path d="M956.65 288.65L956.65 305.65C956.65 309.5 953.5 312.65 949.65 312.65L459.65 312.65C455.8 312.65 452.65 309.5 452.65 305.65L452.65 191.65C452.65 187.8 449.5 184.65 445.65 184.65L403.57 184.65C399.72 184.65 396.57 181.5 396.57 177.65L396.57 175.96" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M396.57 170.65L400 178.23L393.14 178.23Z" fill="#5B6675"/>
+<path d="M343.25 175.96L343.25 229.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M343.25 234.65L339.82 227.07L346.68 227.07Z" fill="#5B6675"/>
+<path d="M343.25 170.65L346.68 178.23L339.82 178.23Z" fill="#5B6675"/>
+<text x="349.65" y="220.2" font-size="10" fill="#334155">silence, answers</text>
+<path d="M243.34 261.65L189.96 261.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M184.65 261.65L192.23 258.22L192.23 265.08Z" fill="#5B6675"/>
+<path d="M248.65 261.65L241.07 265.08L241.07 258.22Z" fill="#5B6675"/>
+<rect x="201.18" y="135.9" width="30.94" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="216.65" y="147.2" font-size="10" fill="#334155" text-anchor="middle">busy</text>
+<rect x="225.18" y="31.9" width="30.94" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="240.65" y="43.2" font-size="10" fill="#334155" text-anchor="middle">busy</text>
+<rect x="435.92" y="135.9" width="33.47" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="452.65" y="147.2" font-size="10" fill="#334155" text-anchor="middle">delay</text>
+<rect x="669.75" y="135.9" width="37.8" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="688.65" y="147.2" font-size="10" fill="#334155" text-anchor="middle">empty</text>
+<rect x="672.93" y="78.9" width="59.44" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="702.65" y="90.2" font-size="10" fill="#334155" text-anchor="middle">busy again</text>
+<rect x="160.84" y="190.9" width="147.61" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="234.65" y="202.2" font-size="10" fill="#334155" text-anchor="middle">pieces of a film meet a queue</text>
+<rect x="563.24" y="188.65" width="49.22" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="587.85" y="199.95" font-size="10" fill="#334155" text-anchor="middle">does not</text>
+<text x="587.85" y="212.45" font-size="10" fill="#334155" text-anchor="middle">shrink</text>
+<rect x="813.91" y="253.9" width="41.47" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="834.65" y="265.2" font-size="10" fill="#334155" text-anchor="middle">it stays</text>
+<rect x="783.63" y="198.65" width="46.04" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="806.65" y="209.95" font-size="10" fill="#334155" text-anchor="middle">it was</text>
+<text x="806.65" y="222.45" font-size="10" fill="#334155" text-anchor="middle">a queue</text>
+<rect x="668.03" y="304.9" width="69.24" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="702.65" y="316.2" font-size="10" fill="#334155" text-anchor="middle">back to work</text>
+<rect x="202.52" y="253.9" width="28.25" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="216.65" y="265.2" font-size="10" fill="#334155" text-anchor="middle">load</text>
+</svg>

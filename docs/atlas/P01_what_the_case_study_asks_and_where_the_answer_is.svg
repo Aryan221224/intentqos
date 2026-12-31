@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995.3 363.76" width="995.3" height="363.76" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="What the case study asks, and where the answer is">
+<rect width="995.3" height="363.76" fill="#FFFFFF"/>
+<text x="12.65" y="23.51" font-size="11.8" font-weight="700" fill="#1E293B">Asked for</text>
+<text x="350.65" y="23.51" font-size="11.8" font-weight="700" fill="#1E293B">Built</text>
+<text x="712.65" y="23.51" font-size="11.8" font-weight="700" fill="#1E293B">Measured, without us to with 2.1</text>
+<rect x="12.65" y="31.32" width="308" height="28" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="49.22" font-size="11" fill="#1E293B">Tell apps apart without reading contents</text>
+<rect x="350.65" y="31.32" width="332" height="28" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="361.65" y="49.22" font-size="11" fill="#2E2260">27 numbers from size and timing; no payload, no names</text>
+<rect x="712.65" y="31.32" width="270" height="28" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="723.65" y="49.22" font-size="11" fill="#1E293B">99 % in the right class</text>
+<path d="M320.65 45.32L345.58 45.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M350.65 45.32L343.41 48.56L343.41 42.08Z" fill="#5B6675"/>
+<path d="M682.65 45.32L707.58 45.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M712.65 45.32L705.41 48.56L705.41 42.08Z" fill="#5B6675"/>
+<rect x="12.65" y="65.32" width="308" height="28" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="83.22" font-size="11" fill="#1E293B">A large download starts in a video call</text>
+<rect x="350.65" y="65.32" width="332" height="28" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="361.65" y="83.22" font-size="11" fill="#173F19">seven lanes, sharing by need</text>
+<rect x="712.65" y="65.32" width="270" height="28" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="723.65" y="83.22" font-size="11" fill="#1E293B">call 259 to 10 ms</text>
+<path d="M320.65 79.32L345.58 79.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M350.65 79.32L343.41 82.56L343.41 76.08Z" fill="#5B6675"/>
+<path d="M682.65 79.32L707.58 79.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M712.65 79.32L705.41 82.56L705.41 76.08Z" fill="#5B6675"/>
+<rect x="12.65" y="99.32" width="308" height="28" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="117.22" font-size="11" fill="#1E293B">The line falls from 100 to 20 Mbit/s</text>
+<rect x="350.65" y="99.32" width="332" height="28" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="361.65" y="117.22" font-size="11" fill="#5E1A12">speed read from the queue</text>
+<rect x="712.65" y="99.32" width="270" height="28" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="723.65" y="117.22" font-size="11" fill="#1E293B">never good again to 0.3 s</text>
+<path d="M320.65 113.32L345.58 113.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M350.65 113.32L343.41 116.56L343.41 110.08Z" fill="#5B6675"/>
+<path d="M682.65 113.32L707.58 113.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M712.65 113.32L705.41 116.56L705.41 110.08Z" fill="#5B6675"/>
+<rect x="12.65" y="133.32" width="308" height="28" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="151.22" font-size="11" fill="#1E293B">Three TVs and a game at once</text>
+<rect x="350.65" y="133.32" width="332" height="28" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="361.65" y="151.22" font-size="11" fill="#173F19">films have their own lane</text>
+<rect x="712.65" y="133.32" width="270" height="28" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="723.65" y="151.22" font-size="11" fill="#1E293B">game 260 to 10 ms, films in 4K</text>
+<path d="M320.65 147.32L345.58 147.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M350.65 147.32L343.41 150.56L343.41 144.08Z" fill="#5B6675"/>
+<path d="M682.65 147.32L707.58 147.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M712.65 147.32L705.41 150.56L705.41 144.08Z" fill="#5B6675"/>
+<rect x="12.65" y="167.32" width="308" height="28" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="185.22" font-size="11" fill="#1E293B">"Prioritise my work call"</text>
+<rect x="350.65" y="167.32" width="332" height="28" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="361.65" y="185.22" font-size="11" fill="#0B2A4A">a boost: lent, limited, checked</text>
+<rect x="712.65" y="167.32" width="270" height="28" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="723.65" y="185.22" font-size="11" fill="#1E293B">ends by itself</text>
+<path d="M320.65 181.32L345.58 181.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M350.65 181.32L343.41 184.56L343.41 178.08Z" fill="#5B6675"/>
+<path d="M682.65 181.32L707.58 181.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M712.65 181.32L705.41 184.56L705.41 178.08Z" fill="#5B6675"/>
+<rect x="12.65" y="201.32" width="308" height="28" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="219.22" font-size="11" fill="#1E293B">Nobody may starve</text>
+<rect x="350.65" y="201.32" width="332" height="28" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="361.65" y="219.22" font-size="11" fill="#5A3600">a floor for every class</text>
+<rect x="712.65" y="201.32" width="270" height="28" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="723.65" y="219.22" font-size="11" fill="#1E293B">5 %, pages 10 %</text>
+<path d="M320.65 215.32L345.58 215.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M350.65 215.32L343.41 218.56L343.41 212.08Z" fill="#5B6675"/>
+<path d="M682.65 215.32L707.58 215.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M712.65 215.32L705.41 218.56L705.41 212.08Z" fill="#5B6675"/>
+<rect x="12.65" y="235.32" width="308" height="28" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="253.22" font-size="11" fill="#1E293B">Changes bounded and reversible</text>
+<rect x="350.65" y="235.32" width="332" height="28" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="361.65" y="253.22" font-size="11" fill="#5A3600">shield, read-back, watchdog</text>
+<rect x="712.65" y="235.32" width="270" height="28" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="723.65" y="253.22" font-size="11" fill="#1E293B">engine killed: call stays at 10 ms</text>
+<path d="M320.65 249.32L345.58 249.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M350.65 249.32L343.41 252.56L343.41 246.08Z" fill="#5B6675"/>
+<path d="M682.65 249.32L707.58 249.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M712.65 249.32L705.41 252.56L705.41 246.08Z" fill="#5B6675"/>
+<rect x="12.65" y="269.32" width="308" height="28" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="287.22" font-size="11" fill="#1E293B">Explain what was done</text>
+<rect x="350.65" y="269.32" width="332" height="28" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="361.65" y="287.22" font-size="11" fill="#1E293B">reason for every change, diary</text>
+<rect x="712.65" y="269.32" width="270" height="28" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="723.65" y="287.22" font-size="11" fill="#1E293B">English and Hindi</text>
+<path d="M320.65 283.32L345.58 283.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M350.65 283.32L343.41 286.56L343.41 280.08Z" fill="#5B6675"/>
+<path d="M682.65 283.32L707.58 283.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M712.65 283.32L705.41 286.56L705.41 280.08Z" fill="#5B6675"/>
+<rect x="12.65" y="303.32" width="308" height="28" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="321.22" font-size="11" fill="#1E293B">Evidence</text>
+<rect x="350.65" y="303.32" width="332" height="28" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="361.65" y="321.22" font-size="11" fill="#4D3B00">eleven scenarios, five arms, open code</text>
+<rect x="712.65" y="303.32" width="270" height="28" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="723.65" y="321.22" font-size="11" fill="#1E293B">also where we are worse</text>
+<path d="M320.65 317.32L345.58 317.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M350.65 317.32L343.41 320.56L343.41 314.08Z" fill="#5B6675"/>
+<path d="M682.65 317.32L707.58 317.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M712.65 317.32L705.41 320.56L705.41 314.08Z" fill="#5B6675"/>
+<text x="12.65" y="349.01" font-size="10.4" fill="#556579">Test network, medians of five runs. Not yet measured on the physical router with version 2.1.</text>
+</svg>

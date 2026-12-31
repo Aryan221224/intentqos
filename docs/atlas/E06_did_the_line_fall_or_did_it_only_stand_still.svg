@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1059.3 319.98" width="1059.3" height="319.98" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Did the line fall, or did it only stand still?">
+<rect width="1059.3" height="319.98" fill="#FFFFFF"/>
+<rect x="12.65" y="96.65" width="118" height="52" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="71.65" y="120.51" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Working</text>
+<text x="71.65" y="133.82" font-size="10" fill="#0B2A4A" text-anchor="middle">at the known speed</text>
+<rect x="204.65" y="92.65" width="126" height="60" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="267.65" y="113.47" font-size="12" font-weight="700" fill="#5E1A12" text-anchor="middle">Cut at once</text>
+<text x="267.65" y="127.28" font-size="10.5" fill="#5E1A12" text-anchor="middle">a call cannot wait</text>
+<text x="267.65" y="140.72" font-size="10.5" fill="#5E1A12" text-anchor="middle">for certainty</text>
+<rect x="394.65" y="32.65" width="178" height="62" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="483.65" y="54.47" font-size="12" font-weight="700" fill="#5A3600" text-anchor="middle">Half the rate</text>
+<text x="483.65" y="68.28" font-size="10.5" fill="#5A3600" text-anchor="middle">nothing came for 40 ms:</text>
+<text x="483.65" y="81.72" font-size="10.5" fill="#5A3600" text-anchor="middle">that says nothing yet</text>
+<rect x="394.65" y="150.65" width="178" height="62" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="483.65" y="172.47" font-size="12" font-weight="700" fill="#5E1A12" text-anchor="middle">Empty the queue</text>
+<text x="483.65" y="186.28" font-size="10.5" fill="#5E1A12" text-anchor="middle">at the speed that</text>
+<text x="483.65" y="199.72" font-size="10.5" fill="#5E1A12" text-anchor="middle">was read</text>
+<path d="M642.65 86.65L754.65 86.65L776.65 122.65L754.65 158.65L642.65 158.65L620.65 122.65Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="698.65" y="113.47" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">What comes next?</text>
+<text x="698.65" y="127.28" font-size="10.5" fill="#0B2A4A" text-anchor="middle">for up to 3 s, with a</text>
+<text x="698.65" y="140.72" font-size="10.5" fill="#0B2A4A" text-anchor="middle">look every 0.1 s</text>
+<rect x="836.65" y="12.65" width="210" height="60" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="941.65" y="33.47" font-size="12" font-weight="700" fill="#5E1A12" text-anchor="middle">It fell</text>
+<text x="941.65" y="47.28" font-size="10.5" fill="#5E1A12" text-anchor="middle">the same amount twice while</text>
+<text x="941.65" y="60.72" font-size="10.5" fill="#5E1A12" text-anchor="middle">a queue stands: its new speed</text>
+<rect x="836.65" y="92.65" width="210" height="60" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="941.65" y="113.47" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">It is as fast as it was</text>
+<text x="941.65" y="127.28" font-size="10.5" fill="#173F19" text-anchor="middle">more came than we let through:</text>
+<text x="941.65" y="140.72" font-size="10.5" fill="#173F19" text-anchor="middle">rate back at once</text>
+<rect x="836.65" y="172.65" width="210" height="60" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="941.65" y="193.47" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">It only stood still</text>
+<text x="941.65" y="207.28" font-size="10.5" fill="#173F19" text-anchor="middle">the queue is gone, nothing read:</text>
+<text x="941.65" y="220.72" font-size="10.5" fill="#173F19" text-anchor="middle">back in steps of a quarter</text>
+<path d="M130.65 122.65L199.34 122.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M204.65 122.65L197.07 126.08L197.07 119.22Z" fill="#5B6675"/>
+<path d="M330.65 110.65L355.65 110.65C359.5 110.65 362.65 107.5 362.65 103.65L362.65 70.65C362.65 66.8 365.8 63.65 369.65 63.65L389.34 63.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M394.65 63.65L387.07 67.08L387.07 60.22Z" fill="#5B6675"/>
+<path d="M330.65 134.65L355.65 134.65C359.5 134.65 362.65 137.8 362.65 141.65L362.65 174.65C362.65 178.5 365.8 181.65 369.65 181.65L389.34 181.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M394.65 181.65L387.07 185.08L387.07 178.22Z" fill="#5B6675"/>
+<path d="M572.65 63.65L589.65 63.65C593.5 63.65 596.65 66.8 596.65 70.65L596.65 105.57C596.65 109.42 599.8 112.57 603.65 112.57L615.34 112.57" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M620.65 112.57L613.07 116L613.07 109.14Z" fill="#5B6675"/>
+<path d="M572.65 181.65L589.65 181.65C593.5 181.65 596.65 178.5 596.65 174.65L596.65 139.73C596.65 135.88 599.8 132.73 603.65 132.73L615.34 132.73" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M620.65 132.73L613.07 136.16L613.07 129.3Z" fill="#5B6675"/>
+<path d="M776.65 122.65L799.65 122.65C803.5 122.65 806.65 119.5 806.65 115.65L806.65 49.65C806.65 45.8 809.8 42.65 813.65 42.65L831.34 42.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M836.65 42.65L829.07 46.08L829.07 39.22Z" fill="#5B6675"/>
+<path d="M776.65 122.65L799.65 122.65C803.5 122.65 809.8 122.65 813.65 122.65L831.34 122.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M836.65 122.65L829.07 126.08L829.07 119.22Z" fill="#5B6675"/>
+<path d="M776.65 122.65L799.65 122.65C803.5 122.65 806.65 125.8 806.65 129.65L806.65 195.65C806.65 199.5 809.8 202.65 813.65 202.65L831.34 202.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M836.65 202.65L829.07 206.08L829.07 199.22Z" fill="#5B6675"/>
+<rect x="12.65" y="262.65" width="1034" height="44.69" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="23.65" y="282.03" font-size="11.5" font-weight="700" fill="#2E2260">A restless line: three such surprises in half a minute</text>
+<text x="23.65" y="296.2" font-size="11" fill="#2E2260">What is known of its speed is worth little now. It looks for more after 0.8 s instead of 4 to 32 s (not while somebody is in a call), and only a delay that stays for 3 s counts as a longer way.</text>
+<path d="M941.65 232.65L941.65 257.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M941.65 262.65L938.22 255.07L945.08 255.07Z" fill="#5B6675"/>
+<rect x="136.76" y="108.65" width="61.79" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="167.65" y="119.95" font-size="10" fill="#334155" text-anchor="middle">queue, or</text>
+<text x="167.65" y="132.45" font-size="10" fill="#334155" text-anchor="middle">little comes</text>
+<rect x="333.14" y="77.21" width="59.02" height="14.88" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="362.65" y="88.02" font-size="9.5" fill="#334155" text-anchor="middle">it stood still</text>
+<rect x="321.44" y="136.21" width="82.43" height="14.88" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="362.65" y="147.02" font-size="9.5" fill="#334155" text-anchor="middle">something came</text>
+</svg>

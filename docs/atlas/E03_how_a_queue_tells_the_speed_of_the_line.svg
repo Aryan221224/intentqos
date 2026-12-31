@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 993 355" width="993" height="355" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="How a queue tells the speed of the line">
+<rect width="993" height="355" fill="#FFFFFF"/>
+<rect x="12.5" y="12.5" width="312" height="330" rx="12" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="24.5" y="30.76" font-size="12" font-weight="700" fill="#1E293B">1  Upload: how fast the delay grows</text>
+<rect x="340.5" y="12.5" width="312" height="330" rx="12" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="352.5" y="30.76" font-size="12" font-weight="700" fill="#1E293B">2  Download: what still arrives</text>
+<rect x="668.5" y="12.5" width="312" height="330" rx="12" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="680.5" y="30.76" font-size="12" font-weight="700" fill="#1E293B">3  Empty it, then sit just below</text>
+<path d="M52.5 188.5L293.43 188.5" fill="none" stroke="#8C96A3" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M298.5 188.5L291.26 191.74L291.26 185.26Z" fill="#8C96A3"/>
+<path d="M52.5 188.5L52.5 61.57" fill="none" stroke="#8C96A3" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M52.5 56.5L55.74 63.74L49.26 63.74Z" fill="#8C96A3"/>
+<text x="288.5" y="204.05" font-size="10" fill="#556579" text-anchor="middle">time</text>
+<text x="58.5" y="64.05" font-size="10" fill="#556579">delay</text>
+<path d="M52.5 174.5L132.5 174.5L252.5 84.5" fill="none" stroke="#1F6FB2" stroke-width="2.4" stroke-linejoin="round"/>
+<ellipse cx="132.5" cy="174.5" rx="3" ry="3" fill="#1F6FB2"/>
+<ellipse cx="150.5" cy="161" rx="3" ry="3" fill="#1F6FB2"/>
+<ellipse cx="168.5" cy="147.5" rx="3" ry="3" fill="#1F6FB2"/>
+<ellipse cx="186.5" cy="134" rx="3" ry="3" fill="#1F6FB2"/>
+<ellipse cx="204.5" cy="120.5" rx="3" ry="3" fill="#1F6FB2"/>
+<ellipse cx="222.5" cy="107" rx="3" ry="3" fill="#1F6FB2"/>
+<ellipse cx="240.5" cy="93.5" rx="3" ry="3" fill="#1F6FB2"/>
+<path d="M162.5 152L222.5 152L222.5 107" fill="none" stroke="#556579" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<text x="192.5" y="164.87" font-size="9.5" fill="#556579" text-anchor="middle">1 ms of time</text>
+<text x="228.5" y="133.87" font-size="9.5" fill="#556579">s ms of delay</text>
+<text x="92.5" y="165.87" font-size="9.5" fill="#556579" text-anchor="middle">normal</text>
+<text x="28.5" y="215.46" font-size="10.8" fill="#1E293B">We fill the queue (1 + s) times faster than the line</text>
+<text x="28.5" y="229.72" font-size="10.8" fill="#1E293B">empties it. So:</text>
+<rect x="42.5" y="238.5" width="252" height="40" rx="8" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.2"/>
+<text x="168.5" y="263.12" font-size="13" font-weight="700" fill="#0B2A4A" text-anchor="middle">line = what we send / (1 + s)</text>
+<text x="28.5" y="298.95" font-size="10.3" fill="#556579">Example: 20 Mbit/s sent, delay grows by 3 ms every ms:</text>
+<text x="28.5" y="312.55" font-size="10.3" fill="#556579">the line carries 5 Mbit/s.</text>
+<rect x="354.5" y="72.5" width="74" height="48" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="391.5" y="93.69" font-size="11" font-weight="700" fill="#1E293B" text-anchor="middle">Sender</text>
+<text x="391.5" y="107.21" font-size="10.5" fill="#1E293B" text-anchor="middle">100</text>
+<rect x="452.5" y="66.5" width="84" height="60" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="494.5" y="93.69" font-size="11" font-weight="700" fill="#5E1A12" text-anchor="middle">Queue at</text>
+<text x="494.5" y="107.21" font-size="10.5" fill="#5E1A12" text-anchor="middle">the provider</text>
+<rect x="564.5" y="72.5" width="74" height="48" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="601.5" y="93.69" font-size="11" font-weight="700" fill="#0A3F39" text-anchor="middle">Router</text>
+<text x="601.5" y="107.21" font-size="10.5" fill="#0A3F39" text-anchor="middle">counts</text>
+<path d="M428.5 96.5L442.91 96.5" fill="none" stroke="#8C96A3" stroke-width="5" stroke-linejoin="round"/>
+<path d="M452.5 96.5L438.8 103.35L438.8 89.65Z" fill="#8C96A3"/>
+<path d="M536.5 96.5L558.48 96.5" fill="none" stroke="#0F8B7E" stroke-width="2" stroke-linejoin="round"/>
+<path d="M564.5 96.5L555.9 100.5L555.9 92.5Z" fill="#0F8B7E"/>
+<text x="550.5" y="60.23" font-size="10.5" font-weight="700" fill="#0F8B7E" text-anchor="middle">20 Mbit/s</text>
+<text x="440.5" y="142.05" font-size="10" fill="#556579" text-anchor="middle">100 Mbit/s go in</text>
+<text x="356.5" y="165.46" font-size="10.8" fill="#1E293B">We sit behind the queue. While it stands, the line is</text>
+<text x="356.5" y="179.72" font-size="10.8" fill="#1E293B">never idle, so what comes out of it is exactly what the</text>
+<text x="356.5" y="193.97" font-size="10.8" fill="#1E293B">line carries.</text>
+<rect x="370.5" y="238.5" width="252" height="40" rx="8" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.2"/>
+<text x="496.5" y="263.12" font-size="13" font-weight="700" fill="#0A3F39" text-anchor="middle">line = what arrives</text>
+<text x="356.5" y="298.95" font-size="10.3" fill="#556579">The helper reads the byte counter a hundred times a</text>
+<text x="356.5" y="312.55" font-size="10.3" fill="#556579">second and reports the best 80 ms and 160 ms: a piece</text>
+<text x="356.5" y="326.15" font-size="10.3" fill="#556579">of a film is over sooner than two looks.</text>
+<path d="M704.5 188.5L953.43 188.5" fill="none" stroke="#8C96A3" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M958.5 188.5L951.26 191.74L951.26 185.26Z" fill="#8C96A3"/>
+<path d="M704.5 188.5L704.5 61.57" fill="none" stroke="#8C96A3" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M704.5 56.5L707.74 63.74L701.26 63.74Z" fill="#8C96A3"/>
+<text x="944.5" y="204.05" font-size="10" fill="#556579" text-anchor="middle">time</text>
+<text x="710.5" y="64.05" font-size="10" fill="#556579">Mbit/s</text>
+<path d="M704.5 84.5L770.5 84.5L770.5 146.5L950.5 146.5" fill="none" stroke="#8C96A3" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M704.5 94.5L784.5 94.5L784.5 175.5L812.5 172.5L832.5 161.5L844.5 149.5L950.5 149.5" fill="none" stroke="#1F6FB2" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="904.5" y="140.05" font-size="10" font-weight="600" fill="#556579" text-anchor="middle">line</text>
+<text x="904.5" y="164.05" font-size="10" font-weight="600" fill="#1F6FB2" text-anchor="middle">what we let through</text>
+<text x="808.5" y="186.69" font-size="9" fill="#1E293B" text-anchor="middle"></text>
+<text x="684.5" y="215.46" font-size="10.8" fill="#1E293B">Send 30 to 90 % of the line's speed until the queue is</text>
+<text x="684.5" y="229.72" font-size="10.8" fill="#1E293B">gone: the deeper it is, the less.</text>
+<rect x="698.5" y="238.5" width="252" height="40" rx="8" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.2"/>
+<text x="824.5" y="263.12" font-size="13" font-weight="700" fill="#173F19" text-anchor="middle">then 95 % of the line</text>
+<text x="684.5" y="298.95" font-size="10.3" fill="#556579">90 % when a mode puts calls first, when the delay jitters</text>
+<text x="684.5" y="312.55" font-size="10.3" fill="#556579">(4G) or when the router itself was the limit.</text>
+</svg>

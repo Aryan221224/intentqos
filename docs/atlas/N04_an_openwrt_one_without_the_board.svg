@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 875.3 338.95" width="875.3" height="338.95" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="An OpenWrt One without the board">
+<rect width="875.3" height="338.95" fill="#FFFFFF"/>
+<rect x="12.65" y="28.65" width="190" height="74" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="107.65" y="50.71" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">"Internet"</text>
+<text x="107.65" y="64.02" font-size="10" fill="#1E293B" text-anchor="middle">provider's router with the same</text>
+<text x="107.65" y="76.82" font-size="10" fill="#1E293B" text-anchor="middle">addresses, package mirror,</text>
+<text x="107.65" y="89.62" font-size="10" fill="#1E293B" text-anchor="middle">with or without pings</text>
+<rect x="302.65" y="12.65" width="260" height="106" rx="9" fill="#0B2A4A" stroke="#0B2A4A" stroke-width="1.3"/>
+<text x="432.65" y="43.29" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">OpenWrt 25.12.6 for ARM64</text>
+<text x="432.65" y="56.99" font-size="10.4" fill="#FFFFFF" text-anchor="middle">emulated processor (QEMU)</text>
+<text x="432.65" y="70.31" font-size="10.4" fill="#FFFFFF" text-anchor="middle">ports as on the board: eth0, eth1, usb0</text>
+<text x="432.65" y="83.62" font-size="10.4" fill="#FFFFFF" text-anchor="middle">real packages, real firewall,</text>
+<text x="432.65" y="96.93" font-size="10.4" fill="#FFFFFF" text-anchor="middle">real installer</text>
+<rect x="12.65" y="130.65" width="190" height="56" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="107.65" y="150.11" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">"Phone" on USB</text>
+<text x="107.65" y="163.42" font-size="10" fill="#1E293B" text-anchor="middle">20/8 Mbit/s, 30 ms, no</text>
+<text x="107.65" y="176.22" font-size="10" fill="#1E293B" text-anchor="middle">timestamps</text>
+<rect x="662.65" y="28.65" width="200" height="74" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="762.65" y="56.6" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">"Laptop"</text>
+<text x="762.65" y="70.31" font-size="10.4" fill="#0B2A4A" text-anchor="middle">the delivered Linux programs</text>
+<text x="762.65" y="83.62" font-size="10.4" fill="#0B2A4A" text-anchor="middle">and a real browser</text>
+<path d="M207.96 65.65L245.65 65.65C249.5 65.65 255.8 65.65 259.65 65.65L297.34 65.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M302.65 65.65L295.07 69.08L295.07 62.22Z" fill="#5B6675"/>
+<path d="M202.65 65.65L210.23 62.22L210.23 69.08Z" fill="#5B6675"/>
+<path d="M207.96 158.65L245.65 158.65C249.5 158.65 252.65 155.5 252.65 151.65L252.65 115.05C252.65 111.2 255.8 108.05 259.65 108.05L297.34 108.05" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M302.65 108.05L295.07 111.48L295.07 104.62Z" fill="#5B6675"/>
+<path d="M202.65 158.65L210.23 155.22L210.23 162.08Z" fill="#5B6675"/>
+<path d="M567.96 65.65L657.34 65.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M662.65 65.65L655.07 69.08L655.07 62.22Z" fill="#5B6675"/>
+<path d="M562.65 65.65L570.23 62.22L570.23 69.08Z" fill="#5B6675"/>
+<rect x="12.65" y="212.65" width="160.4" height="56" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="92.85" y="238.31" font-size="11.8" font-weight="700" fill="#173F19" text-anchor="middle">Setup</text>
+<text x="92.85" y="251.76" font-size="10.2" fill="#173F19" text-anchor="middle">one double-click, 2:35 min</text>
+<rect x="185.05" y="212.65" width="160.4" height="56" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="265.25" y="238.31" font-size="11.8" font-weight="700" fill="#5A3600" text-anchor="middle">Repairs</text>
+<text x="265.25" y="251.76" font-size="10.2" fill="#5A3600" text-anchor="middle">6 faults, idle and busy</text>
+<rect x="357.45" y="212.65" width="160.4" height="56" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="437.65" y="238.31" font-size="11.8" font-weight="700" fill="#173F19" text-anchor="middle">Updates</text>
+<text x="437.65" y="251.76" font-size="10.2" fill="#173F19" text-anchor="middle">good, broken, power cut</text>
+<rect x="529.85" y="212.65" width="160.4" height="56" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="610.05" y="238.31" font-size="11.8" font-weight="700" fill="#5E1A12" text-anchor="middle">Fibre to 4G</text>
+<text x="610.05" y="251.76" font-size="10.2" fill="#5E1A12" text-anchor="middle">three ways, 40 more</text>
+<rect x="702.25" y="212.65" width="160.4" height="56" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="782.45" y="238.31" font-size="11.8" font-weight="700" fill="#1E293B" text-anchor="middle">Attacks</text>
+<text x="782.45" y="251.76" font-size="10.2" fill="#1E293B" text-anchor="middle">18 checks</text>
+<rect x="12.65" y="282.65" width="850" height="43.65" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="23.65" y="301.4" font-size="10.8" fill="#5E1A12">It cannot tell how fast the real board is: an emulated processor is many times slower. Processor work is therefore counted in instructions per packet, not in per</text>
+<text x="23.65" y="315.22" font-size="10.8" fill="#5E1A12">cent.</text>
+</svg>

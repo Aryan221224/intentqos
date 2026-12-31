@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 895.2 328.2" width="895.2" height="328.2" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="The operator&#x27;s database">
+<rect width="895.2" height="328.2" fill="#FFFFFF"/>
+<rect x="12.6" y="12.6" width="140" height="57" rx="6" fill="#FFFFFF" stroke="#B08900" stroke-width="1.2"/>
+<rect x="12.6" y="12.6" width="140" height="21" rx="6" fill="#FFF8DC" stroke="#B08900" stroke-width="1.2"/>
+<text x="21.6" y="27.3" font-size="11" font-weight="700" fill="#4D3B00">plans</text>
+<text x="21.6" y="47.01" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">down, up Mbit/s</text>
+<text x="21.6" y="60.51" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">boost_minutes</text>
+<rect x="12.6" y="98.6" width="140" height="84" rx="6" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.2"/>
+<rect x="12.6" y="98.6" width="140" height="21" rx="6" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.2"/>
+<text x="21.6" y="113.3" font-size="11" font-weight="700" fill="#0B2A4A">subscribers</text>
+<text x="21.6" y="133.01" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">account, phone</text>
+<text x="21.6" y="146.51" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">plan_id</text>
+<text x="21.6" y="160.01" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">olt, pon, area</text>
+<text x="21.6" y="173.51" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">consent</text>
+<rect x="242.6" y="98.6" width="160" height="84" rx="6" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.2"/>
+<rect x="242.6" y="98.6" width="160" height="21" rx="6" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.2"/>
+<text x="251.6" y="113.3" font-size="11" font-weight="700" fill="#173F19">gateways</text>
+<text x="251.6" y="133.01" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">serial, device_id</text>
+<text x="251.6" y="146.51" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">subscriber_id</text>
+<text x="251.6" y="160.01" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">versions, level</text>
+<text x="251.6" y="173.51" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">last_seen</text>
+<rect x="492.6" y="12.6" width="156" height="43.5" rx="6" fill="#FFFFFF" stroke="#0F8B7E" stroke-width="1.2"/>
+<rect x="492.6" y="12.6" width="156" height="21" rx="6" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.2"/>
+<text x="501.6" y="27.3" font-size="11" font-weight="700" fill="#0A3F39">telemetry</text>
+<text x="501.6" y="47.01" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">gw, t, record</text>
+<rect x="492.6" y="68.6" width="156" height="43.5" rx="6" fill="#FFFFFF" stroke="#0F8B7E" stroke-width="1.2"/>
+<rect x="492.6" y="68.6" width="156" height="21" rx="6" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.2"/>
+<text x="501.6" y="83.3" font-size="11" font-weight="700" fill="#0A3F39">latest, rollup5</text>
+<text x="501.6" y="103.01" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">gw, newest; per 5 min</text>
+<rect x="492.6" y="124.6" width="156" height="43.5" rx="6" fill="#FFFFFF" stroke="#0F8B7E" stroke-width="1.2"/>
+<rect x="492.6" y="124.6" width="156" height="21" rx="6" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.2"/>
+<text x="501.6" y="139.31" font-size="11" font-weight="700" fill="#0A3F39">events</text>
+<text x="501.6" y="159.01" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">gw, t, kind, text</text>
+<rect x="492.6" y="180.6" width="156" height="57" rx="6" fill="#FFFFFF" stroke="#C0392B" stroke-width="1.2"/>
+<rect x="492.6" y="180.6" width="156" height="21" rx="6" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.2"/>
+<text x="501.6" y="195.31" font-size="11" font-weight="700" fill="#5E1A12">alerts</text>
+<text x="501.6" y="215.01" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">gw, rule, status</text>
+<text x="501.6" y="228.51" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">incident_id</text>
+<rect x="732.6" y="180.6" width="150" height="57" rx="6" fill="#FFFFFF" stroke="#C0392B" stroke-width="1.2"/>
+<rect x="732.6" y="180.6" width="150" height="21" rx="6" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.2"/>
+<text x="741.6" y="195.31" font-size="11" font-weight="700" fill="#5E1A12">incidents</text>
+<text x="741.6" y="215.01" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">scope (olt), kind</text>
+<text x="741.6" y="228.51" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">affected, status</text>
+<rect x="242.6" y="222.6" width="160" height="57" rx="6" fill="#FFFFFF" stroke="#C77700" stroke-width="1.2"/>
+<rect x="242.6" y="222.6" width="160" height="21" rx="6" fill="#FDF1E1" stroke="#C77700" stroke-width="1.2"/>
+<text x="251.6" y="237.31" font-size="11" font-weight="700" fill="#5A3600">commands</text>
+<text x="251.6" y="257.01" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">gw, kind, args</text>
+<text x="251.6" y="270.51" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">result, rollout_id</text>
+<rect x="492.6" y="258.6" width="156" height="57" rx="6" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.2"/>
+<rect x="492.6" y="258.6" width="156" height="21" rx="6" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.2"/>
+<text x="501.6" y="273.31" font-size="11" font-weight="700" fill="#173F19">rollouts, _members</text>
+<text x="501.6" y="293.01" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">stages, guardrails</text>
+<text x="501.6" y="306.51" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">gw, status</text>
+<rect x="732.6" y="258.6" width="150" height="57" rx="6" fill="#FFFFFF" stroke="#6B4FBB" stroke-width="1.2"/>
+<rect x="732.6" y="258.6" width="150" height="21" rx="6" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.2"/>
+<text x="741.6" y="273.31" font-size="11" font-weight="700" fill="#2E2260">profiles, models,</text>
+<text x="741.6" y="293.01" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">software</text>
+<text x="741.6" y="306.51" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">version, signature</text>
+<rect x="12.6" y="222.6" width="140" height="57" rx="6" fill="#FFFFFF" stroke="#4A5566" stroke-width="1.2"/>
+<rect x="12.6" y="222.6" width="140" height="21" rx="6" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.2"/>
+<text x="21.6" y="237.31" font-size="11" font-weight="700" fill="#1E293B">tickets, notes,</text>
+<text x="21.6" y="257.01" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">notifications</text>
+<text x="21.6" y="270.51" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">privacy_requests</text>
+<rect x="732.6" y="12.6" width="150" height="43.5" rx="6" fill="#FFFFFF" stroke="#C77700" stroke-width="1.2"/>
+<rect x="732.6" y="12.6" width="150" height="21" rx="6" fill="#FDF1E1" stroke="#C77700" stroke-width="1.2"/>
+<text x="741.6" y="27.3" font-size="11" font-weight="700" fill="#5A3600">users, sessions, otp</text>
+<text x="741.6" y="47.01" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">roles, codes, expiry</text>
+<rect x="732.6" y="68.6" width="150" height="43.5" rx="6" fill="#FFFFFF" stroke="#C77700" stroke-width="1.2"/>
+<rect x="732.6" y="68.6" width="150" height="21" rx="6" fill="#FDF1E1" stroke="#C77700" stroke-width="1.2"/>
+<text x="741.6" y="83.3" font-size="11" font-weight="700" fill="#5A3600">audit</text>
+<text x="741.6" y="103.01" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">who, what, when</text>
+<rect x="732.6" y="124.6" width="150" height="43.5" rx="6" fill="#FFFFFF" stroke="#C77700" stroke-width="1.2"/>
+<rect x="732.6" y="124.6" width="150" height="21" rx="6" fill="#FDF1E1" stroke="#C77700" stroke-width="1.2"/>
+<text x="741.6" y="139.31" font-size="11" font-weight="700" fill="#5A3600">apikeys, webhooks</text>
+<text x="741.6" y="159.01" font-size="9.6" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">other systems</text>
+<path d="M82.6 69.6L82.6 93.53" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M82.6 98.6L79.36 91.36L85.84 91.36Z" fill="#5B6675"/>
+<path d="M82.6 182.6L82.6 217.53" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M82.6 222.6L79.36 215.36L85.84 215.36Z" fill="#5B6675"/>
+<path d="M152.6 140.6L237.53 140.6" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M242.6 140.6L235.36 143.84L235.36 137.36Z" fill="#5B6675"/>
+<path d="M402.6 140.6L441.6 140.6C445.45 140.6 448.6 137.45 448.6 133.6L448.6 41.35C448.6 37.5 451.75 34.35 455.6 34.35L487.53 34.35" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M492.6 34.35L485.36 37.59L485.36 31.11Z" fill="#5B6675"/>
+<path d="M402.6 140.6L441.6 140.6C445.45 140.6 448.6 137.45 448.6 133.6L448.6 97.35C448.6 93.5 451.75 90.35 455.6 90.35L487.53 90.35" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M492.6 90.35L485.36 93.59L485.36 87.11Z" fill="#5B6675"/>
+<path d="M402.6 140.6L445.73 140.6C447.31 140.6 448.6 141.89 448.6 143.47L448.6 143.47C448.6 145.06 449.89 146.35 451.48 146.35L487.53 146.35" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M492.6 146.35L485.36 149.59L485.36 143.11Z" fill="#5B6675"/>
+<path d="M402.6 140.6L441.6 140.6C445.45 140.6 448.6 143.75 448.6 147.6L448.6 202.1C448.6 205.95 451.75 209.1 455.6 209.1L487.53 209.1" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M492.6 209.1L485.36 212.34L485.36 205.86Z" fill="#5B6675"/>
+<path d="M322.6 182.6L322.6 217.53" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M322.6 222.6L319.36 215.36L325.84 215.36Z" fill="#5B6675"/>
+<path d="M648.6 209.1L727.53 209.1" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M732.6 209.1L725.36 212.34L725.36 205.86Z" fill="#5B6675"/>
+<path d="M402.6 251.1L440.6 251.1C444.45 251.1 447.6 254.25 447.6 258.1L447.6 280.1C447.6 283.95 450.75 287.1 454.6 287.1L487.53 287.1" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M492.6 287.1L485.36 290.34L485.36 283.86Z" fill="#5B6675"/>
+<path d="M648.6 287.1L727.53 287.1" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M732.6 287.1L725.36 290.34L725.36 283.86Z" fill="#5B6675"/>
+<text x="424.6" y="136.97" font-size="9.5" fill="#556579" text-anchor="middle">1 : n</text>
+<rect x="185.7" y="133.16" width="23.81" height="14.88" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="197.6" y="143.97" font-size="9.5" fill="#334155" text-anchor="middle">1 : 1</text>
+<rect x="677.82" y="201.66" width="25.56" height="14.88" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="690.6" y="212.47" font-size="9.5" fill="#334155" text-anchor="middle">n : 1</text>
+</svg>

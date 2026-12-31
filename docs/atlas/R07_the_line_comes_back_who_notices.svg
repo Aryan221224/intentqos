@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 881.59 272.52" width="881.59" height="272.52" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="The line comes back: who notices?">
+<rect width="881.59" height="272.52" fill="#FFFFFF"/>
+<path d="M162 24.2L162 214.2" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="162" y="230.75" font-size="10" fill="#556579" text-anchor="middle">0</text>
+<path d="M269.69 24.2L269.69 214.2" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="269.69" y="230.75" font-size="10" fill="#556579" text-anchor="middle">5</text>
+<path d="M377.38 24.2L377.38 214.2" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="377.38" y="230.75" font-size="10" fill="#556579" text-anchor="middle">10</text>
+<path d="M485.08 24.2L485.08 214.2" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="485.08" y="230.75" font-size="10" fill="#556579" text-anchor="middle">15</text>
+<path d="M592.77 24.2L592.77 214.2" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="592.77" y="230.75" font-size="10" fill="#556579" text-anchor="middle">20</text>
+<path d="M700.46 24.2L700.46 214.2" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="700.46" y="230.75" font-size="10" fill="#556579" text-anchor="middle">25 s</text>
+<text x="152" y="47.21" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">No QoS</text>
+<path d="M162.67 43.2L166.29 43.2" fill="none" stroke="#6B7480" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="162.67" cy="43.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="162.67" cy="43.2" rx="4.4" ry="4.4" fill="#6B7480"/>
+<ellipse cx="163.55" cy="43.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="163.55" cy="43.2" rx="4.4" ry="4.4" fill="#6B7480"/>
+<ellipse cx="165.34" cy="43.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="165.34" cy="43.2" rx="4.4" ry="4.4" fill="#6B7480"/>
+<ellipse cx="165.99" cy="43.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="165.99" cy="43.2" rx="4.4" ry="4.4" fill="#6B7480"/>
+<ellipse cx="166.29" cy="43.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="166.29" cy="43.2" rx="4.4" ry="4.4" fill="#6B7480"/>
+<text x="738" y="47.46" font-size="12" font-weight="700" fill="#1E293B">0.2 s</text>
+<text x="152" y="85.21" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">SQM (CAKE)</text>
+<path d="M162.67 81.2L171.38 81.2" fill="none" stroke="#00B894" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="162.67" cy="81.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="162.67" cy="81.2" rx="4.4" ry="4.4" fill="#00B894"/>
+<ellipse cx="163.55" cy="81.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="163.55" cy="81.2" rx="4.4" ry="4.4" fill="#00B894"/>
+<ellipse cx="165.34" cy="81.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="165.34" cy="81.2" rx="4.4" ry="4.4" fill="#00B894"/>
+<ellipse cx="166.29" cy="81.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="166.29" cy="81.2" rx="4.4" ry="4.4" fill="#00B894"/>
+<ellipse cx="171.38" cy="81.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="171.38" cy="81.2" rx="4.4" ry="4.4" fill="#00B894"/>
+<text x="738" y="85.46" font-size="12" font-weight="700" fill="#1E293B">0.2 s</text>
+<text x="152" y="123.21" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">cake-autorate</text>
+<path d="M289.18 119.2L343.68 119.2" fill="none" stroke="#F47230" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="289.18" cy="119.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="289.18" cy="119.2" rx="4.4" ry="4.4" fill="#F47230"/>
+<ellipse cx="333.21" cy="119.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="333.21" cy="119.2" rx="4.4" ry="4.4" fill="#F47230"/>
+<ellipse cx="334.98" cy="119.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="334.98" cy="119.2" rx="4.4" ry="4.4" fill="#F47230"/>
+<ellipse cx="335.86" cy="119.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="335.86" cy="119.2" rx="4.4" ry="4.4" fill="#F47230"/>
+<ellipse cx="343.68" cy="119.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="343.68" cy="119.2" rx="4.4" ry="4.4" fill="#F47230"/>
+<text x="738" y="123.46" font-size="12" font-weight="700" fill="#1E293B">8 s</text>
+<text x="152" y="161.21" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">IntentQoS 2.0</text>
+<path d="M190.47 157.2L656.29 157.2" fill="none" stroke="#84B9F3" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="190.47" cy="157.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="190.47" cy="157.2" rx="4.4" ry="4.4" fill="#84B9F3"/>
+<ellipse cx="256.88" cy="157.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="256.88" cy="157.2" rx="4.4" ry="4.4" fill="#84B9F3"/>
+<ellipse cx="367.29" cy="157.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="367.29" cy="157.2" rx="4.4" ry="4.4" fill="#84B9F3"/>
+<ellipse cx="634.45" cy="157.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="634.45" cy="157.2" rx="4.4" ry="4.4" fill="#84B9F3"/>
+<ellipse cx="656.29" cy="157.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="656.29" cy="157.2" rx="4.4" ry="4.4" fill="#84B9F3"/>
+<text x="738" y="161.46" font-size="12" font-weight="700" fill="#1E293B">9.5 s</text>
+<text x="152" y="199.21" font-size="11.3" font-weight="700" fill="#1E293B" text-anchor="end">IntentQoS 2.1</text>
+<path d="M289.19 195.2L388.83 195.2" fill="none" stroke="#1B64BE" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="289.19" cy="195.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="289.19" cy="195.2" rx="4.4" ry="4.4" fill="#1B64BE"/>
+<ellipse cx="289.84" cy="195.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="289.84" cy="195.2" rx="4.4" ry="4.4" fill="#1B64BE"/>
+<ellipse cx="311.67" cy="195.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="311.67" cy="195.2" rx="4.4" ry="4.4" fill="#1B64BE"/>
+<ellipse cx="335.86" cy="195.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="335.86" cy="195.2" rx="4.4" ry="4.4" fill="#1B64BE"/>
+<ellipse cx="388.83" cy="195.2" rx="5.8" ry="5.8" fill="#FFFFFF"/>
+<ellipse cx="388.83" cy="195.2" rx="4.4" ry="4.4" fill="#1B64BE"/>
+<text x="738" y="199.46" font-size="12" font-weight="700" fill="#1E293B">6.9 s</text>
+<text x="738" y="21.75" font-size="10" font-weight="500" fill="#556579">median</text>
+<text x="12" y="257.82" font-size="10.2" fill="#556579">Seconds until the download runs at nine tenths of its old speed, each run a dot. Without a limit (no QoS, SQM) the speed is there at once, but so is the queue while the line is slow.</text>
+</svg>

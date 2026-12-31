@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 981.3 247.04" width="981.3" height="247.04" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="What is kept on the router, and where">
+<rect width="981.3" height="247.04" fill="#FFFFFF"/>
+<rect x="12.65" y="12.65" width="308" height="204" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="26.65" y="35.12" font-size="12.6" font-weight="700" fill="#0A3F39">Only in RAM</text>
+<rect x="22.65" y="46.65" width="288" height="28" rx="5" fill="#FFFFFF"/>
+<text x="32.65" y="64.48" font-size="10.8" font-weight="700" fill="#1E293B">Connections</text>
+<text x="302.65" y="64.2" font-size="10" fill="#556579" text-anchor="end">30 s after their last packet</text>
+<rect x="22.65" y="79.65" width="288" height="28" rx="5" fill="#FFFFFF"/>
+<text x="32.65" y="97.48" font-size="10.8" font-weight="700" fill="#1E293B">Diary</text>
+<text x="302.65" y="97.2" font-size="10" fill="#556579" text-anchor="end">one row a minute, one day</text>
+<rect x="22.65" y="112.65" width="288" height="28" rx="5" fill="#FFFFFF"/>
+<text x="32.65" y="130.48" font-size="10.8" font-weight="700" fill="#1E293B">Speed of each line</text>
+<text x="302.65" y="130.2" font-size="10" fill="#556579" text-anchor="end">a day at most</text>
+<rect x="22.65" y="145.65" width="288" height="28" rx="5" fill="#FFFFFF"/>
+<text x="32.65" y="163.48" font-size="10.8" font-weight="700" fill="#1E293B">Household's corrections</text>
+<text x="302.65" y="163.2" font-size="10" fill="#556579" text-anchor="end">until trained or restarted</text>
+<rect x="22.65" y="178.65" width="288" height="28" rx="5" fill="#FFFFFF"/>
+<text x="32.65" y="196.48" font-size="10.8" font-weight="700" fill="#1E293B">Heartbeat, curves</text>
+<text x="302.65" y="196.2" font-size="10" fill="#556579" text-anchor="end">the last minutes</text>
+<text x="166.65" y="232.31" font-size="10.3" font-weight="500" fill="#556579" text-anchor="middle">gone after a restart</text>
+<rect x="336.65" y="12.65" width="308" height="204" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="350.65" y="35.12" font-size="12.6" font-weight="700" fill="#4D3B00">On flash, /etc/intentqos</text>
+<rect x="346.65" y="46.65" width="288" height="28" rx="5" fill="#FFFFFF"/>
+<text x="356.65" y="64.48" font-size="10.8" font-weight="700" fill="#1E293B">Router key, device secret</text>
+<text x="626.65" y="64.2" font-size="10" fill="#556579" text-anchor="end">readable by root only</text>
+<rect x="346.65" y="79.65" width="288" height="28" rx="5" fill="#FFFFFF"/>
+<text x="356.65" y="97.48" font-size="10.8" font-weight="700" fill="#1E293B">Boosts, plans, names</text>
+<text x="626.65" y="97.2" font-size="10" fill="#556579" text-anchor="end">until ended or changed</text>
+<rect x="346.65" y="112.65" width="288" height="28" rx="5" fill="#FFFFFF"/>
+<text x="356.65" y="130.48" font-size="10.8" font-weight="700" fill="#1E293B">Labels the household set</text>
+<text x="626.65" y="130.2" font-size="10" fill="#556579" text-anchor="end">for good</text>
+<rect x="346.65" y="145.65" width="288" height="28" rx="5" fill="#FFFFFF"/>
+<text x="356.65" y="163.48" font-size="10.8" font-weight="700" fill="#1E293B">Proven version, model</text>
+<text x="626.65" y="163.2" font-size="10" fill="#556579" text-anchor="end">with their signatures</text>
+<rect x="346.65" y="178.65" width="288" height="28" rx="5" fill="#FFFFFF"/>
+<text x="356.65" y="196.48" font-size="10.8" font-weight="700" fill="#1E293B">Kinds of devices</text>
+<text x="626.65" y="196.2" font-size="10" fill="#556579" text-anchor="end">from their address records</text>
+<text x="490.65" y="232.31" font-size="10.3" font-weight="500" fill="#556579" text-anchor="middle">a few kB, written seldom</text>
+<rect x="660.65" y="12.65" width="308" height="204" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="674.65" y="35.12" font-size="12.6" font-weight="700" fill="#5E1A12">Never kept</text>
+<rect x="670.65" y="46.65" width="288" height="28" rx="5" fill="#FFFFFF"/>
+<text x="680.65" y="64.48" font-size="10.8" font-weight="700" fill="#1E293B">Contents of packets</text>
+<text x="950.65" y="64.2" font-size="10" fill="#556579" text-anchor="end">never even read</text>
+<rect x="670.65" y="79.65" width="288" height="28" rx="5" fill="#FFFFFF"/>
+<text x="680.65" y="97.48" font-size="10.8" font-weight="700" fill="#1E293B">Names of websites</text>
+<text x="950.65" y="97.2" font-size="10" fill="#556579" text-anchor="end">never asked for</text>
+<rect x="670.65" y="112.65" width="288" height="28" rx="5" fill="#FFFFFF"/>
+<text x="680.65" y="130.48" font-size="10.8" font-weight="700" fill="#1E293B">Who is at home, when</text>
+<text x="950.65" y="130.2" font-size="10" fill="#556579" text-anchor="end">only "now", in RAM</text>
+<rect x="670.65" y="145.65" width="288" height="28" rx="5" fill="#FFFFFF"/>
+<text x="680.65" y="163.48" font-size="10.8" font-weight="700" fill="#1E293B">Questions asked</text>
+<text x="950.65" y="163.2" font-size="10" fill="#556579" text-anchor="end">answered and forgotten</text>
+<rect x="670.65" y="178.65" width="288" height="28" rx="5" fill="#FFFFFF"/>
+<text x="680.65" y="196.48" font-size="10.8" font-weight="700" fill="#1E293B">Wi-Fi password</text>
+<text x="950.65" y="196.2" font-size="10" fill="#556579" text-anchor="end">stays in OpenWrt's own file</text>
+<text x="814.65" y="232.31" font-size="10.3" font-weight="500" fill="#556579" text-anchor="middle"></text>
+</svg>

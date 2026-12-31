@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 985.64 352.8" width="985.64" height="352.8" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="One double-click, from a router out of the box to the report">
+<rect width="985.64" height="352.8" fill="#FFFFFF"/>
+<path d="M312.65 12.5L312.65 268.5" fill="none" stroke="#E3E8EE" stroke-width="1" stroke-linejoin="round"/>
+<text x="312.65" y="284.05" font-size="10" fill="#556579" text-anchor="middle">0</text>
+<path d="M392.65 12.5L392.65 268.5" fill="none" stroke="#E3E8EE" stroke-width="1" stroke-linejoin="round"/>
+<text x="392.65" y="284.05" font-size="10" fill="#556579" text-anchor="middle">1</text>
+<path d="M472.65 12.5L472.65 268.5" fill="none" stroke="#E3E8EE" stroke-width="1" stroke-linejoin="round"/>
+<text x="472.65" y="284.05" font-size="10" fill="#556579" text-anchor="middle">2</text>
+<path d="M552.65 12.5L552.65 268.5" fill="none" stroke="#E3E8EE" stroke-width="1" stroke-linejoin="round"/>
+<text x="552.65" y="284.05" font-size="10" fill="#556579" text-anchor="middle">3</text>
+<path d="M632.65 12.5L632.65 268.5" fill="none" stroke="#E3E8EE" stroke-width="1" stroke-linejoin="round"/>
+<text x="632.65" y="284.05" font-size="10" fill="#556579" text-anchor="middle">4</text>
+<path d="M712.65 12.5L712.65 268.5" fill="none" stroke="#E3E8EE" stroke-width="1" stroke-linejoin="round"/>
+<text x="712.65" y="284.05" font-size="10" fill="#556579" text-anchor="middle">5</text>
+<path d="M792.65 12.5L792.65 268.5" fill="none" stroke="#E3E8EE" stroke-width="1" stroke-linejoin="round"/>
+<text x="792.65" y="284.05" font-size="10" fill="#556579" text-anchor="middle">6</text>
+<path d="M872.65 12.5L872.65 268.5" fill="none" stroke="#E3E8EE" stroke-width="1" stroke-linejoin="round"/>
+<text x="872.65" y="284.05" font-size="10" fill="#556579" text-anchor="middle">7</text>
+<path d="M952.65 12.5L952.65 268.5" fill="none" stroke="#E3E8EE" stroke-width="1" stroke-linejoin="round"/>
+<text x="952.65" y="284.05" font-size="10" fill="#556579" text-anchor="middle">8 min</text>
+<text x="300.65" y="29.33" font-size="10.8" font-weight="500" fill="#1E293B" text-anchor="end">Operator Console starts</text>
+<rect x="312.65" y="16.5" width="5" height="18" rx="3" fill="#1F6FB2"/>
+<text x="320.98" y="29.12" font-size="10.2" font-weight="600" fill="#1E293B">0:01</text>
+<text x="300.65" y="54.33" font-size="10.8" font-weight="500" fill="#1E293B" text-anchor="end">Router found, home network moved to a free range</text>
+<rect x="313.98" y="41.5" width="68" height="18" rx="3" fill="#2E7D32"/>
+<text x="375.98" y="54.12" font-size="10.2" font-weight="700" fill="#FFFFFF" text-anchor="end">0:52</text>
+<text x="300.65" y="79.33" font-size="10.8" font-weight="500" fill="#1E293B" text-anchor="end">Program sent, packages installed</text>
+<rect x="381.98" y="66.5" width="32" height="18" rx="3" fill="#2E7D32"/>
+<text x="420.98" y="79.12" font-size="10.2" font-weight="600" fill="#1E293B">1:16</text>
+<text x="300.65" y="104.33" font-size="10.8" font-weight="500" fill="#1E293B" text-anchor="end">Settings found, Wi-Fi on, 4G line prepared</text>
+<rect x="413.98" y="91.5" width="28" height="18" rx="3" fill="#2E7D32"/>
+<text x="448.98" y="104.12" font-size="10.2" font-weight="600" fill="#1E293B">1:37</text>
+<text x="300.65" y="129.33" font-size="10.8" font-weight="500" fill="#1E293B" text-anchor="end">Engine runs</text>
+<rect x="441.98" y="116.5" width="17.33" height="18" rx="3" fill="#2E7D32"/>
+<text x="466.32" y="129.12" font-size="10.2" font-weight="600" fill="#1E293B">1:50</text>
+<text x="300.65" y="154.33" font-size="10.8" font-weight="500" fill="#1E293B" text-anchor="end">Paired with the console, backup phone found</text>
+<rect x="459.32" y="141.5" width="46.67" height="18" rx="3" fill="#C77700"/>
+<text x="512.98" y="154.12" font-size="10.2" font-weight="600" fill="#1E293B">2:25</text>
+<text x="300.65" y="179.33" font-size="10.8" font-weight="500" fill="#1E293B" text-anchor="end">Router reports to the console</text>
+<rect x="505.98" y="166.5" width="13.33" height="18" rx="3" fill="#0F8B7E"/>
+<text x="526.32" y="179.12" font-size="10.2" font-weight="600" fill="#1E293B">2:35</text>
+<text x="300.65" y="204.33" font-size="10.8" font-weight="500" fill="#1E293B" text-anchor="end">Tests: each without and with IntentQoS</text>
+<rect x="519.32" y="191.5" width="304" height="18" rx="3" fill="#6B4FBB"/>
+<text x="817.32" y="204.12" font-size="10.2" font-weight="700" fill="#FFFFFF" text-anchor="end">6:23</text>
+<text x="300.65" y="229.33" font-size="10.8" font-weight="500" fill="#1E293B" text-anchor="end">Failover test: fibre away, 60 s on 4G, back</text>
+<rect x="823.32" y="216.5" width="120" height="18" rx="3" fill="#C0392B"/>
+<text x="937.32" y="229.12" font-size="10.2" font-weight="700" fill="#FFFFFF" text-anchor="end">7:53</text>
+<text x="300.65" y="254.33" font-size="10.8" font-weight="500" fill="#1E293B" text-anchor="end">Final report</text>
+<rect x="943.32" y="241.5" width="5" height="18" rx="3" fill="#4A5566"/>
+<text x="951.65" y="254.12" font-size="10.2" font-weight="600" fill="#1E293B">7:54</text>
+<rect x="12.65" y="296.5" width="940" height="43.65" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="23.65" y="315.25" font-size="10.8" fill="#1E293B">Ordinary network: 4 min 26 s until the tests start, 9 min 45 s to the final report (the computer that emulates all this was busy). Over an earlier installation: 1 min 18 s and 6 min 36 s.</text>
+<text x="23.65" y="329.07" font-size="10.8" fill="#1E293B">Not yet measured on the physical router.</text>
+</svg>

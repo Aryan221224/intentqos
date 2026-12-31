@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 999.65 308.4" width="999.65" height="308.4" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="A line that is never the same for long">
+<rect width="999.65" height="308.4" fill="#FFFFFF"/>
+<path d="M61.47 262.2L481.47 262.2" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="54.47" y="265.75" font-size="10" fill="#556579" text-anchor="end">50</text>
+<path d="M61.47 221.45L481.47 221.45" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="54.47" y="225" font-size="10" fill="#556579" text-anchor="end">100</text>
+<path d="M61.47 156.86L481.47 156.86" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="54.47" y="160.41" font-size="10" fill="#556579" text-anchor="end">300</text>
+<path d="M61.47 86.07L481.47 86.07" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="54.47" y="89.62" font-size="10" fill="#556579" text-anchor="end">1,000 ms</text>
+<text x="61.47" y="21.75" font-size="10" font-weight="500" fill="#556579">worst delay of the call, logarithmic</text>
+<path d="M61.47 262.2L61.47 266.2" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="61.47" y="278.75" font-size="10" fill="#556579" text-anchor="middle">0</text>
+<path d="M166.47 262.2L166.47 266.2" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="166.47" y="278.75" font-size="10" fill="#556579" text-anchor="middle">25</text>
+<path d="M271.47 262.2L271.47 266.2" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="271.47" y="278.75" font-size="10" fill="#556579" text-anchor="middle">50</text>
+<path d="M376.47 262.2L376.47 266.2" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="376.47" y="278.75" font-size="10" fill="#556579" text-anchor="middle">75</text>
+<path d="M481.47 262.2L481.47 266.2" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="481.47" y="278.75" font-size="10" fill="#556579" text-anchor="middle">100 %</text>
+<text x="481.47" y="293.75" font-size="10" fill="#556579" text-anchor="end">how much of the line a download gets</text>
+<path d="M61.47 197.61L481.47 197.61" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<ellipse cx="453.54" cy="65.71" rx="10.4" ry="10.4" fill="#FFFFFF"/>
+<ellipse cx="453.54" cy="65.71" rx="9" ry="9" fill="#6B7480"/>
+<text x="439.54" y="78.69" font-size="11.2" font-weight="500" fill="#1E293B" text-anchor="end">No QoS</text>
+<ellipse cx="454.83" cy="62.76" rx="7.4" ry="7.4" fill="#FFFFFF"/>
+<ellipse cx="454.83" cy="62.76" rx="6" ry="6" fill="#00B894"/>
+<text x="440.83" y="57.74" font-size="11.2" font-weight="500" fill="#1E293B" text-anchor="end">SQM (CAKE)</text>
+<ellipse cx="363.62" cy="232.12" rx="8.4" ry="8.4" fill="#FFFFFF"/>
+<ellipse cx="363.62" cy="232.12" rx="7" ry="7" fill="#F47230"/>
+<text x="376.62" y="236.1" font-size="11.2" font-weight="500" fill="#1E293B">cake-autorate</text>
+<ellipse cx="224.77" cy="225.36" rx="8.4" ry="8.4" fill="#FFFFFF"/>
+<ellipse cx="224.77" cy="225.36" rx="7" ry="7" fill="#84B9F3"/>
+<text x="224.77" y="213.33" font-size="11.2" font-weight="500" fill="#1E293B" text-anchor="middle">IntentQoS 2.0</text>
+<ellipse cx="340.67" cy="225.25" rx="8.4" ry="8.4" fill="#FFFFFF"/>
+<ellipse cx="340.67" cy="225.25" rx="7" ry="7" fill="#1B64BE"/>
+<text x="328.67" y="238.23" font-size="11.2" font-weight="700" fill="#1E293B" text-anchor="end">IntentQoS 2.1</text>
+<text x="547.47" y="24.39" font-size="11.8" font-weight="700" fill="#1E293B">What the others hear, worst delay</text>
+<path d="M659.47 37.2L659.47 165.2" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="650.47" y="53.11" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">No QoS</text>
+<rect x="659.47" y="40.2" width="233.59" height="18" rx="4" fill="#6B7480"><title>No QoS: 758 ms</title></rect>
+<rect x="659.47" y="40.2" width="4" height="18" fill="#6B7480"><title>No QoS: 758 ms</title></rect>
+<text x="900.06" y="53.11" font-size="11" font-weight="700" fill="#1E293B">758 ms</text>
+<text x="650.47" y="79.11" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">SQM (CAKE)</text>
+<rect x="659.47" y="66.2" width="283.56" height="18" rx="4" fill="#00B894"><title>SQM (CAKE): 921 ms</title></rect>
+<rect x="659.47" y="66.2" width="4" height="18" fill="#00B894"><title>SQM (CAKE): 921 ms</title></rect>
+<text x="950.03" y="79.11" font-size="11" font-weight="700" fill="#1E293B">921 ms</text>
+<text x="650.47" y="105.11" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">cake-autorate</text>
+<rect x="659.47" y="92.2" width="78.48" height="18" rx="4" fill="#F47230"><title>cake-autorate: 255 ms</title></rect>
+<rect x="659.47" y="92.2" width="4" height="18" fill="#F47230"><title>cake-autorate: 255 ms</title></rect>
+<text x="744.95" y="105.11" font-size="11" font-weight="700" fill="#1E293B">255 ms</text>
+<text x="650.47" y="131.1" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">IntentQoS 2.0</text>
+<rect x="659.47" y="118.2" width="24.32" height="18" rx="4" fill="#84B9F3"><title>IntentQoS 2.0: 79 ms</title></rect>
+<rect x="659.47" y="118.2" width="4" height="18" fill="#84B9F3"><title>IntentQoS 2.0: 79 ms</title></rect>
+<text x="690.79" y="131.1" font-size="11" font-weight="700" fill="#1E293B">79 ms</text>
+<text x="650.47" y="157.1" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">IntentQoS 2.1</text>
+<rect x="659.47" y="144.2" width="38.08" height="18" rx="4" fill="#1B64BE"><title>IntentQoS 2.1: 124 ms</title></rect>
+<rect x="659.47" y="144.2" width="4" height="18" fill="#1B64BE"><title>IntentQoS 2.1: 124 ms</title></rect>
+<text x="704.55" y="157.1" font-size="11" font-weight="700" fill="#1E293B">124 ms</text>
+<rect x="547.47" y="188.2" width="420" height="43.65" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="558.47" y="206.95" font-size="10.8" fill="#1E293B">Here cake-autorate, made for such lines, gets a little more speed (72 against</text>
+<text x="558.47" y="220.77" font-size="10.8" fill="#1E293B">66 %). Our own version of 9 December used only 39 %.</text>
+<rect x="61.47" y="181.86" width="193.11" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="65.47" y="193.16" font-size="10" font-weight="500" fill="#475569">above this, people talk over each other</text>
+</svg>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 955.3 445.3" width="955.3" height="445.3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="One look at one direction: the first yes wins">
+<rect width="955.3" height="445.3" fill="#FFFFFF"/>
+<path d="M26.51 12.65L354.79 12.65L368.65 29.15L354.79 45.65L26.51 45.65L12.65 29.15Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="190.65" y="33.41" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">No answer to any probe for 2 s?</text>
+<rect x="442.65" y="12.65" width="500" height="33" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="453.65" y="33.23" font-size="11.5" fill="#5A3600">Hold, at most the plan rate. Under load: 30 % less every 2 s.</text>
+<path d="M368.65 29.15L437.11 29.15" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M442.65 29.15L434.73 32.77L434.73 25.53Z" fill="#334155"/>
+<path d="M190.65 45.65L190.65 50.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M190.65 55.65L187.22 48.07L194.08 48.07Z" fill="#5B6675"/>
+<text x="204.65" y="54.2" font-size="10" fill="#556579" text-anchor="middle">no</text>
+<path d="M26.51 55.65L354.79 55.65L368.65 72.15L354.79 88.65L26.51 88.65L12.65 72.15Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="190.65" y="76.41" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Did the delay vanish faster than a queue can empty?</text>
+<rect x="442.65" y="55.65" width="500" height="33" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="453.65" y="76.23" font-size="11.5" fill="#5A3600">It was never our queue: take the last cut back.</text>
+<path d="M368.65 72.15L437.11 72.15" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M442.65 72.15L434.73 75.77L434.73 68.53Z" fill="#334155"/>
+<path d="M190.65 88.65L190.65 93.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M190.65 98.65L187.22 91.07L194.08 91.07Z" fill="#5B6675"/>
+<text x="204.65" y="97.2" font-size="10" fill="#556579" text-anchor="middle">no</text>
+<path d="M26.51 98.65L354.79 98.65L368.65 115.15L354.79 131.65L26.51 131.65L12.65 115.15Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="190.65" y="119.41" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Does more arrive than we believed the line can carry?</text>
+<rect x="442.65" y="98.65" width="500" height="33" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="453.65" y="119.23" font-size="11.5" fill="#0A3F39">Nobody can send more than a line carries: correct the reading at once.</text>
+<path d="M368.65 115.15L437.11 115.15" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M442.65 115.15L434.73 118.77L434.73 111.53Z" fill="#334155"/>
+<path d="M190.65 131.65L190.65 136.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M190.65 141.65L187.22 134.07L194.08 134.07Z" fill="#5B6675"/>
+<text x="204.65" y="140.2" font-size="10" fill="#556579" text-anchor="middle">no</text>
+<path d="M26.51 141.65L354.79 141.65L368.65 158.15L354.79 174.65L26.51 174.65L12.65 158.15Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="190.65" y="162.41" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Was the last cut a mistake?</text>
+<rect x="442.65" y="141.65" width="500" height="33" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="453.65" y="162.23" font-size="11.5" fill="#5A3600">The line only stood still: go back, at once or in quick steps.</text>
+<path d="M368.65 158.15L437.11 158.15" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M442.65 158.15L434.73 161.77L434.73 154.53Z" fill="#334155"/>
+<path d="M190.65 174.65L190.65 179.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M190.65 184.65L187.22 177.07L194.08 177.07Z" fill="#5B6675"/>
+<text x="204.65" y="183.2" font-size="10" fill="#556579" text-anchor="middle">no</text>
+<path d="M26.51 184.65L354.79 184.65L368.65 201.15L354.79 217.65L26.51 217.65L12.65 201.15Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="190.65" y="205.41" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Does the delay stay whatever we send?</text>
+<rect x="442.65" y="184.65" width="500" height="33" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="453.65" y="205.23" font-size="11.5" fill="#2E2260">The way got longer (4G, another route): learn the new normal delay.</text>
+<path d="M368.65 201.15L437.11 201.15" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M442.65 201.15L434.73 204.77L434.73 197.53Z" fill="#334155"/>
+<path d="M190.65 217.65L190.65 222.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M190.65 227.65L187.22 220.07L194.08 220.07Z" fill="#5B6675"/>
+<text x="204.65" y="226.2" font-size="10" fill="#556579" text-anchor="middle">no</text>
+<path d="M26.51 227.65L354.79 227.65L368.65 244.15L354.79 260.65L26.51 260.65L12.65 244.15Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="190.65" y="248.41" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Is a queue still emptying?</text>
+<rect x="442.65" y="227.65" width="500" height="33" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="453.65" y="248.23" font-size="11.5" fill="#173F19">Keep sending clearly less; read the speed again from what arrives.</text>
+<path d="M368.65 244.15L437.11 244.15" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M442.65 244.15L434.73 247.77L434.73 240.53Z" fill="#334155"/>
+<path d="M190.65 260.65L190.65 265.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M190.65 270.65L187.22 263.07L194.08 263.07Z" fill="#5B6675"/>
+<text x="204.65" y="269.2" font-size="10" fill="#556579" text-anchor="middle">no</text>
+<path d="M26.51 270.65L354.79 270.65L368.65 287.15L354.79 303.65L26.51 303.65L12.65 287.15Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="190.65" y="291.41" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Does a queue stand now?</text>
+<rect x="442.65" y="270.65" width="500" height="33" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="453.65" y="291.23" font-size="11.5" fill="#5E1A12">Read the line's speed from it, empty it, settle at 95 % of that speed.</text>
+<path d="M368.65 287.15L437.11 287.15" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M442.65 287.15L434.73 290.77L434.73 283.53Z" fill="#334155"/>
+<path d="M190.65 303.65L190.65 308.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M190.65 313.65L187.22 306.07L194.08 306.07Z" fill="#5B6675"/>
+<text x="204.65" y="312.2" font-size="10" fill="#556579" text-anchor="middle">no</text>
+<path d="M26.51 313.65L354.79 313.65L368.65 330.15L354.79 346.65L26.51 346.65L12.65 330.15Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="190.65" y="334.41" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Is the line busy (75 % or more)?</text>
+<rect x="442.65" y="313.65" width="500" height="33" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="453.65" y="334.23" font-size="11.5" fill="#0B2A4A">Look for more: at once below the known speed, else after a wait.</text>
+<path d="M368.65 330.15L437.11 330.15" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M442.65 330.15L434.73 333.77L434.73 326.53Z" fill="#334155"/>
+<path d="M190.65 346.65L190.65 351.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M190.65 356.65L187.22 349.07L194.08 349.07Z" fill="#5B6675"/>
+<text x="204.65" y="355.2" font-size="10" fill="#556579" text-anchor="middle">no</text>
+<path d="M26.51 356.65L354.79 356.65L368.65 373.15L354.79 389.65L26.51 389.65L12.65 373.15Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="190.65" y="377.41" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Is it hardly used (under 40 %)?</text>
+<rect x="442.65" y="356.65" width="500" height="33" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="453.65" y="377.23" font-size="11.5" fill="#1E293B">After 30 s without a queue drift back towards the plan.</text>
+<path d="M368.65 373.15L437.11 373.15" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M442.65 373.15L434.73 376.77L434.73 369.53Z" fill="#334155"/>
+<path d="M190.65 389.65L190.65 394.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M190.65 399.65L187.22 392.07L194.08 392.07Z" fill="#5B6675"/>
+<text x="204.65" y="398.2" font-size="10" fill="#556579" text-anchor="middle">no</text>
+<rect x="12.65" y="399.65" width="356" height="33" rx="16.5" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="190.65" y="420.41" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">None of these</text>
+<rect x="442.65" y="399.65" width="500" height="33" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="453.65" y="420.23" font-size="11.5" fill="#1E293B">Keep the rate.</text>
+<path d="M368.65 416.15L437.11 416.15" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M442.65 416.15L434.73 419.77L434.73 412.53Z" fill="#334155"/>
+<rect x="393.38" y="21.4" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="405.65" y="32.7" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="393.38" y="64.4" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="405.65" y="75.7" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="393.38" y="107.4" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="405.65" y="118.7" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="393.38" y="150.4" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="405.65" y="161.7" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="393.38" y="193.4" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="405.65" y="204.7" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="393.38" y="236.4" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="405.65" y="247.7" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="393.38" y="279.4" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="405.65" y="290.7" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="393.38" y="322.4" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="405.65" y="333.7" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="393.38" y="365.4" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="405.65" y="376.7" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+</svg>

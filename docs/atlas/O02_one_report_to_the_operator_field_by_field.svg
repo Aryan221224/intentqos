@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1005.3 303.3" width="1005.3" height="303.3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="One report to the operator, field by field">
+<rect width="1005.3" height="303.3" fill="#FFFFFF"/>
+<rect x="12.65" y="12.65" width="540" height="278" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="26.65" y="35.12" font-size="12.6" font-weight="700" fill="#173F19">Always (basic)</text>
+<rect x="22.65" y="46.65" width="520" height="23" rx="4" fill="#FFFFFF"/>
+<text x="32.65" y="62.07" font-size="10.2" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">grade, p95_add_d, p95_add_u</text>
+<text x="534.65" y="62.07" font-size="10.2" fill="#556579" text-anchor="end">grade A to F; delay the queues add, ms</text>
+<rect x="22.65" y="73.15" width="520" height="23" rx="4" fill="#FFFFFF"/>
+<text x="32.65" y="88.57" font-size="10.2" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">add_d, jit_d, loss_d ...</text>
+<text x="534.65" y="88.57" font-size="10.2" fill="#556579" text-anchor="end">usual delay, jitter, loss, each way</text>
+<rect x="22.65" y="99.65" width="520" height="23" rx="4" fill="#FFFFFF"/>
+<text x="32.65" y="115.07" font-size="10.2" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">rate_d, ach_d, plan, line</text>
+<text x="534.65" y="115.07" font-size="10.2" fill="#556579" text-anchor="end">allowed, used, paid for, measured speed</text>
+<rect x="22.65" y="126.15" width="520" height="23" rx="4" fill="#FFFFFF"/>
+<text x="32.65" y="141.57" font-size="10.2" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">tin_d, jain, flows, devices</text>
+<text x="534.65" y="141.57" font-size="10.2" fill="#556579" text-anchor="end">share per class, fairness, counts</text>
+<rect x="22.65" y="152.65" width="520" height="23" rx="4" fill="#FFFFFF"/>
+<text x="32.65" y="168.07" font-size="10.2" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">est, safety, cap</text>
+<text x="534.65" y="168.07" font-size="10.2" fill="#556579" text-anchor="end">state of the estimator, rollbacks, counter</text>
+<rect x="22.65" y="179.15" width="520" height="23" rx="4" fill="#FFFFFF"/>
+<text x="32.65" y="194.57" font-size="10.2" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">health</text>
+<text x="534.65" y="194.57" font-size="10.2" fill="#556579" text-anchor="end">ok, warn, bad; repairs; advice</text>
+<rect x="22.65" y="205.65" width="520" height="23" rx="4" fill="#FFFFFF"/>
+<text x="32.65" y="221.07" font-size="10.2" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">xp</text>
+<text x="534.65" y="221.07" font-size="10.2" fill="#556579" text-anchor="end">quality of the apps, home or line?</text>
+<rect x="22.65" y="232.15" width="520" height="23" rx="4" fill="#FFFFFF"/>
+<text x="32.65" y="247.57" font-size="10.2" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">cpu, rss, versions, software</text>
+<text x="534.65" y="247.57" font-size="10.2" fill="#556579" text-anchor="end">load, memory, versions, last update</text>
+<rect x="22.65" y="258.65" width="520" height="23" rx="4" fill="#FFFFFF"/>
+<text x="32.65" y="274.07" font-size="10.2" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">agg</text>
+<text x="534.65" y="274.07" font-size="10.2" fill="#556579" text-anchor="end">secret shares for fleet sums</text>
+<rect x="572.65" y="12.65" width="420" height="119.5" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="586.65" y="35.12" font-size="12.6" font-weight="700" fill="#0B2A4A">Standard: plus</text>
+<rect x="582.65" y="46.65" width="400" height="23" rx="4" fill="#FFFFFF"/>
+<text x="592.65" y="62.07" font-size="10.2" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">dev</text>
+<text x="974.65" y="62.07" font-size="10.2" fill="#556579" text-anchor="end">name, type, activity, kbit/s, bytes today</text>
+<rect x="582.65" y="73.15" width="400" height="23" rx="4" fill="#FFFFFF"/>
+<text x="592.65" y="88.57" font-size="10.2" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">intents</text>
+<text x="974.65" y="88.57" font-size="10.2" fill="#556579" text-anchor="end">running boosts and whether they hold</text>
+<rect x="582.65" y="99.65" width="400" height="23" rx="4" fill="#FFFFFF"/>
+<text x="592.65" y="115.07" font-size="10.2" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">events</text>
+<text x="974.65" y="115.07" font-size="10.2" fill="#556579" text-anchor="end">also those that name a device</text>
+<rect x="572.65" y="146.15" width="420" height="93" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="586.65" y="168.62" font-size="12.6" font-weight="700" fill="#5A3600">Diagnostic: plus</text>
+<rect x="582.65" y="180.15" width="400" height="23" rx="4" fill="#FFFFFF"/>
+<text x="592.65" y="195.57" font-size="10.2" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">flows_top</text>
+<text x="974.65" y="195.57" font-size="10.2" fill="#556579" text-anchor="end">the 20 busiest connections</text>
+<rect x="582.65" y="206.65" width="400" height="23" rx="4" fill="#FFFFFF"/>
+<text x="592.65" y="222.07" font-size="10.2" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">logs</text>
+<text x="974.65" y="222.07" font-size="10.2" fill="#556579" text-anchor="end">cleaned, on request</text>
+<rect x="572.65" y="253.15" width="420" height="29.82" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="583.65" y="271.9" font-size="10.8" fill="#5E1A12">Cut out in every case: whether anybody is at home.</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1007.65 239.3" width="1007.65" height="239.3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="One device, many addresses">
+<rect width="1007.65" height="239.3" fill="#FFFFFF"/>
+<rect x="12.65" y="12.65" width="200" height="56" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="112.65" y="31.47" font-size="12" font-weight="700" fill="#0A3F39" text-anchor="middle">Kernel's neighbour table</text>
+<text x="112.65" y="45.28" font-size="10.5" fill="#0A3F39" text-anchor="middle">which hardware address answers</text>
+<text x="112.65" y="58.72" font-size="10.5" fill="#0A3F39" text-anchor="middle">for which IP address</text>
+<rect x="12.65" y="88.65" width="200" height="56" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="112.65" y="114.19" font-size="12" font-weight="700" fill="#0A3F39" text-anchor="middle">Address records (DHCP)</text>
+<text x="112.65" y="128" font-size="10.5" fill="#0A3F39" text-anchor="middle">keep devices that are quiet</text>
+<rect x="270.65" y="48.65" width="160" height="60" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="350.65" y="69.93" font-size="11.5" font-weight="700" fill="#0B2A4A" text-anchor="middle">Same hardware address?</text>
+<text x="350.65" y="83.1" font-size="10" fill="#0B2A4A" text-anchor="middle">looked up every 5 s, both</text>
+<text x="350.65" y="95.9" font-size="10" fill="#0B2A4A" text-anchor="middle">families in one question</text>
+<path d="M502.65 41.65L658.65 41.65L680.65 78.65L658.65 115.65L502.65 115.65L480.65 78.65Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="580.65" y="69.47" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Exactly one IPv4 address</text>
+<text x="580.65" y="83.28" font-size="10.5" fill="#0B2A4A" text-anchor="middle">with this hardware</text>
+<text x="580.65" y="96.72" font-size="10.5" fill="#0B2A4A" text-anchor="middle">address?</text>
+<rect x="740.65" y="12.65" width="236" height="56" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="858.65" y="31.47" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">The IPv6 addresses join it</text>
+<text x="858.65" y="45.28" font-size="10.5" fill="#173F19" text-anchor="middle">the IPv4 address is the device's name</text>
+<text x="858.65" y="58.72" font-size="10.5" fill="#173F19" text-anchor="middle">everywhere in the engine</text>
+<rect x="740.65" y="88.65" width="236" height="56" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="858.65" y="107.47" font-size="12" font-weight="700" fill="#5A3600" text-anchor="middle">Each address stays on its own</text>
+<text x="858.65" y="121.28" font-size="10.5" fill="#5A3600" text-anchor="middle">a Wi-Fi repeater answers for many</text>
+<text x="858.65" y="134.72" font-size="10.5" fill="#5A3600" text-anchor="middle">devices: better none than wrong</text>
+<path d="M212.65 40.65L234.65 40.65C238.5 40.65 241.65 43.8 241.65 47.65L241.65 62.65C241.65 66.5 244.8 69.65 248.65 69.65L265.34 69.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M270.65 69.65L263.07 73.08L263.07 66.22Z" fill="#5B6675"/>
+<path d="M212.65 116.65L234.65 116.65C238.5 116.65 241.65 113.5 241.65 109.65L241.65 94.65C241.65 90.8 244.8 87.65 248.65 87.65L265.34 87.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M270.65 87.65L263.07 91.08L263.07 84.22Z" fill="#5B6675"/>
+<path d="M430.65 78.65L475.34 78.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M480.65 78.65L473.07 82.08L473.07 75.22Z" fill="#5B6675"/>
+<path d="M680.65 78.65L696.65 78.65C700.5 78.65 703.65 75.5 703.65 71.65L703.65 47.65C703.65 43.8 706.8 40.65 710.65 40.65L735.34 40.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M740.65 40.65L733.07 44.08L733.07 37.22Z" fill="#5B6675"/>
+<path d="M680.65 78.65L696.65 78.65C700.5 78.65 703.65 81.8 703.65 85.65L703.65 109.65C703.65 113.5 706.8 116.65 710.65 116.65L735.34 116.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M740.65 116.65L733.07 120.08L733.07 113.22Z" fill="#5B6675"/>
+<rect x="12.65" y="176.65" width="152.33" height="50" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="88.82" y="199.33" font-size="11.5" font-weight="700" fill="#0B2A4A" text-anchor="middle">Boosts</text>
+<text x="88.82" y="212.5" font-size="10" fill="#0B2A4A" text-anchor="middle">cover every address</text>
+<rect x="174.98" y="176.65" width="152.33" height="50" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="251.15" y="199.33" font-size="11.5" font-weight="700" fill="#2E2260" text-anchor="middle">Names, types</text>
+<text x="251.15" y="212.5" font-size="10" fill="#2E2260" text-anchor="middle">one entry per device</text>
+<rect x="337.32" y="176.65" width="152.33" height="50" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="413.48" y="199.33" font-size="11.5" font-weight="700" fill="#5A3600" text-anchor="middle">Pause</text>
+<text x="413.48" y="212.5" font-size="10" fill="#5A3600" text-anchor="middle">stops IPv6 as well</text>
+<rect x="499.65" y="176.65" width="152.33" height="50" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="575.82" y="199.33" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">Fairness, usage</text>
+<text x="575.82" y="212.5" font-size="10" fill="#1E293B" text-anchor="middle">per device</text>
+<rect x="661.98" y="176.65" width="152.33" height="50" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="738.15" y="199.33" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">Experience, Wi-Fi</text>
+<text x="738.15" y="212.5" font-size="10" fill="#1E293B" text-anchor="middle">per device</text>
+<rect x="824.32" y="176.65" width="152.33" height="50" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="900.48" y="199.33" font-size="11.5" font-weight="700" fill="#2E2260" text-anchor="middle">Labels</text>
+<text x="900.48" y="212.5" font-size="10" fill="#2E2260" text-anchor="middle">one app, one vote</text>
+<path d="M976.65 40.65L985.65 40.65C989.5 40.65 992.65 43.8 992.65 47.65L992.65 153.65C992.65 157.5 989.5 160.65 985.65 160.65L903.65 160.65C899.8 160.65 896.65 163.8 896.65 167.65L896.65 171.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M896.65 176.65L893.22 169.07L900.08 169.07Z" fill="#5B6675"/>
+<rect x="691.38" y="48.9" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="703.65" y="60.2" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="693.7" y="92.9" width="19.9" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="703.65" y="104.2" font-size="10" fill="#334155" text-anchor="middle">no</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 983.3 215.12" width="983.3" height="215.12" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Measured against others on the same line">
+<rect width="983.3" height="215.12" fill="#FFFFFF"/>
+<rect x="12.65" y="12.65" width="182" height="92" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="23.65" y="49.16" font-size="11.5" font-weight="700" fill="#1E293B">No QoS</text>
+<text x="23.65" y="62.93" font-size="10.6" fill="#1E293B">The provider's router as it</text>
+<text x="23.65" y="76.5" font-size="10.6" fill="#1E293B">comes.</text>
+<text x="18.65" y="125.21" font-size="10.4" fill="#556579">Shows how large the problem is.</text>
+<rect x="206.65" y="12.65" width="182" height="92" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="217.65" y="42.38" font-size="11.5" font-weight="700" fill="#0B2A4A">SQM (CAKE)</text>
+<text x="217.65" y="56.15" font-size="10.6" fill="#0B2A4A">OpenWrt's own: a fixed 90 %</text>
+<text x="217.65" y="69.72" font-size="10.6" fill="#0B2A4A">and 95 % of the plan, fair per</text>
+<text x="217.65" y="83.28" font-size="10.6" fill="#0B2A4A">device.</text>
+<text x="212.65" y="125.21" font-size="10.4" fill="#556579">The best simple setup there is.</text>
+<text x="212.65" y="138.93" font-size="10.4" fill="#556579">Does not follow the line.</text>
+<rect x="400.65" y="12.65" width="182" height="92" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="411.65" y="42.38" font-size="11.5" font-weight="700" fill="#5A3600">cake-autorate</text>
+<text x="411.65" y="56.15" font-size="10.6" fill="#5A3600">Moves CAKE's speed by the</text>
+<text x="411.65" y="69.72" font-size="10.6" fill="#5A3600">measured delay, within limits a</text>
+<text x="411.65" y="83.28" font-size="10.6" fill="#5A3600">person works out.</text>
+<text x="406.65" y="125.21" font-size="10.4" fill="#556579">The best known open program for</text>
+<text x="406.65" y="138.93" font-size="10.4" fill="#556579">changing lines. Run as released,</text>
+<text x="406.65" y="152.66" font-size="10.4" fill="#556579">not copied.</text>
+<rect x="594.65" y="12.65" width="182" height="92" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="605.65" y="55.95" font-size="11.5" font-weight="700" fill="#2E2260">IntentQoS 2.0</text>
+<text x="605.65" y="69.72" font-size="10.6" fill="#2E2260">Our version of 9 December.</text>
+<text x="600.65" y="125.21" font-size="10.4" fill="#556579">Shows what December changed.</text>
+<rect x="788.65" y="12.65" width="182" height="92" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="799.65" y="55.95" font-size="11.5" font-weight="700" fill="#173F19">IntentQoS 2.1</text>
+<text x="799.65" y="69.72" font-size="10.6" fill="#173F19">As delivered.</text>
+<text x="794.65" y="125.21" font-size="10.4" fill="#556579">The same settings for every line.</text>
+<rect x="12.65" y="172.65" width="958" height="29.82" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="23.65" y="191.4" font-size="10.8" fill="#1E293B">Same kernel, same traffic, same seeds, five runs each. Commercial products could not be put on this line, so no numbers are given for them.</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 877.3 306.05" width="877.3" height="306.05" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Every change can be undone">
+<rect width="877.3" height="306.05" fill="#FFFFFF"/>
+<rect x="12.65" y="43.75" width="168" height="56" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="96.65" y="62.57" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">In force</text>
+<text x="96.65" y="76.38" font-size="10.5" fill="#173F19" text-anchor="middle">last good plan</text>
+<text x="96.65" y="89.82" font-size="10.5" fill="#173F19" text-anchor="middle">kept in memory</text>
+<rect x="236.65" y="43.75" width="168" height="56" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="320.65" y="69.29" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">New plan</text>
+<text x="320.65" y="83.1" font-size="10.5" fill="#0B2A4A" text-anchor="middle">speed, shares, order</text>
+<rect x="460.65" y="43.75" width="168" height="56" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="544.65" y="62.57" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">One tc batch</text>
+<text x="544.65" y="76.38" font-size="10.5" fill="#173F19" text-anchor="middle">all lanes, both</text>
+<text x="544.65" y="89.82" font-size="10.5" fill="#173F19" text-anchor="middle">directions</text>
+<path d="M706.65 39.75L842.65 39.75L864.65 71.75L842.65 103.75L706.65 103.75L684.65 71.75Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="774.65" y="62.57" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Read back:</text>
+<text x="774.65" y="76.38" font-size="10.5" fill="#0B2A4A" text-anchor="middle">the kernel has what</text>
+<text x="774.65" y="89.82" font-size="10.5" fill="#0B2A4A" text-anchor="middle">we asked for?</text>
+<rect x="696.65" y="155.75" width="168" height="56" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="780.65" y="174.57" font-size="12" font-weight="700" fill="#5E1A12" text-anchor="middle">Undo</text>
+<text x="780.65" y="188.38" font-size="10.5" fill="#5E1A12" text-anchor="middle">the last good plan is</text>
+<text x="780.65" y="201.82" font-size="10.5" fill="#5E1A12" text-anchor="middle">applied again</text>
+<rect x="460.65" y="155.75" width="168" height="56" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="544.65" y="174.57" font-size="12" font-weight="700" fill="#5E1A12" text-anchor="middle">Rebuild</text>
+<text x="544.65" y="188.38" font-size="10.5" fill="#5E1A12" text-anchor="middle">the whole tree, if it</text>
+<text x="544.65" y="201.82" font-size="10.5" fill="#5E1A12" text-anchor="middle">was damaged</text>
+<rect x="236.65" y="155.75" width="168" height="56" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="320.65" y="174.57" font-size="12" font-weight="700" fill="#5A3600" text-anchor="middle">Watchdog</text>
+<text x="320.65" y="188.38" font-size="10.5" fill="#5A3600" text-anchor="middle">if nothing helps: safe</text>
+<text x="320.65" y="201.82" font-size="10.5" fill="#5A3600" text-anchor="middle">plan at 85 %</text>
+<path d="M180.65 71.75L231.34 71.75" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M236.65 71.75L229.07 75.18L229.07 68.32Z" fill="#5B6675"/>
+<path d="M404.65 71.75L455.34 71.75" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M460.65 71.75L453.07 75.18L453.07 68.32Z" fill="#5B6675"/>
+<path d="M628.65 71.75L679.34 71.75" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M684.65 71.75L677.07 75.18L677.07 68.32Z" fill="#5B6675"/>
+<path d="M774.65 39.75L774.65 26.75C774.65 22.9 771.5 19.75 767.65 19.75L103.65 19.75C99.8 19.75 96.65 22.9 96.65 26.75L96.65 38.44" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M96.65 43.75L93.22 36.17L100.08 36.17Z" fill="#5B6675"/>
+<path d="M774.65 103.75L774.65 150.44" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M774.65 155.75L771.22 148.17L778.08 148.17Z" fill="#5B6675"/>
+<path d="M696.65 183.75L633.96 183.75" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M628.65 183.75L636.23 180.32L636.23 187.18Z" fill="#5B6675"/>
+<path d="M460.65 183.75L409.96 183.75" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M404.65 183.75L412.23 180.32L412.23 187.18Z" fill="#5B6675"/>
+<path d="M780.65 211.75L780.65 224.75C780.65 228.6 777.5 231.75 773.65 231.75L103.65 231.75C99.8 231.75 96.65 228.6 96.65 224.75L96.65 105.06" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M96.65 99.75L100.08 107.33L93.22 107.33Z" fill="#5B6675"/>
+<path d="M236.65 183.75L96.65 183.75" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<rect x="12.65" y="249.75" width="852" height="43.65" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="23.65" y="268.5" font-size="10.8" fill="#1E293B">Also undone: a lane that has packets waiting and sends nothing for 3 s. In the test network the engine was killed: the watchdog took over 2.0 s later (its limit there</text>
+<text x="23.65" y="282.32" font-size="10.8" fill="#1E293B">is 2 s) and a call's delay stayed at 10 ms.</text>
+<rect x="348.89" y="12" width="167.52" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="432.65" y="23.3" font-size="10" fill="#334155" text-anchor="middle">yes: this is now the last good plan</text>
+<rect x="764.7" y="122" width="19.9" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="774.65" y="133.3" font-size="10" fill="#334155" text-anchor="middle">no</text>
+<rect x="649.01" y="176" width="27.28" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="662.65" y="187.3" font-size="10" fill="#334155" text-anchor="middle">fails</text>
+<rect x="419.01" y="176" width="27.28" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="432.65" y="187.3" font-size="10" fill="#334155" text-anchor="middle">fails</text>
+<rect x="411.08" y="224" width="43.14" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="432.65" y="235.3" font-size="10" fill="#334155" text-anchor="middle">worked</text>
+</svg>

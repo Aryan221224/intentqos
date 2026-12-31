@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1045.3 261.12" width="1045.3" height="261.12" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Did it really help?">
+<rect width="1045.3" height="261.12" fill="#FFFFFF"/>
+<path d="M52.65 182.65L472.65 182.65" fill="none" stroke="#8C96A3" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M52.65 182.65L52.65 32.65" fill="none" stroke="#8C96A3" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="58.65" y="38.2" font-size="10" fill="#556579">delay under load</text>
+<path d="M262.65 182.65L262.65 32.65" fill="none" stroke="#64748B" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<text x="262.65" y="28.38" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">the change</text>
+<path d="M52.65 114.15L103.05 124.15L157.65 109.15L208.05 119.15L262.65 114.15L313.05 151.65L367.65 141.65L418.05 155.4L472.65 149.15" fill="none" stroke="#2E7D32" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M52.65 109.15L103.05 119.15L157.65 105.4L208.05 115.4L262.65 109.15L313.05 124.15L367.65 111.65L418.05 126.65L472.65 119.15" fill="none" stroke="#64748B" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="480.65" y="152.98" font-size="10.8" font-weight="700" fill="#2E7D32">homes with it</text>
+<text x="480.65" y="122.98" font-size="10.8" font-weight="700" fill="#64748B">their like without it</text>
+<text x="157.65" y="200.2" font-size="10" fill="#556579" text-anchor="middle">7 days before</text>
+<text x="367.65" y="200.2" font-size="10" fill="#556579" text-anchor="middle">7 days after</text>
+<text x="468.65" y="38.06" font-size="9.6" font-style="italic" fill="#556579" text-anchor="end">a drawing, not measured data</text>
+<rect x="632.65" y="12.65" width="400" height="42" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="643.65" y="31.14" font-size="11.5" font-weight="700" fill="#2E2260">Like homes</text>
+<text x="643.65" y="44.61" font-size="10.3" fill="#2E2260">same usual delay, same hours of the day, similar plan and use</text>
+<rect x="632.65" y="60.65" width="400" height="42" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="643.65" y="79.14" font-size="11.5" font-weight="700" fill="#0B2A4A">Effect</text>
+<text x="643.65" y="92.61" font-size="10.3" fill="#0B2A4A">how much more the changed homes improved than their like</text>
+<rect x="632.65" y="108.65" width="400" height="42" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="643.65" y="127.14" font-size="11.5" font-weight="700" fill="#5A3600">How sure?</text>
+<text x="643.65" y="140.61" font-size="10.3" fill="#5A3600">the labels are shuffled: how often would chance alone look like this?</text>
+<rect x="632.65" y="156.65" width="400" height="42" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="643.65" y="175.14" font-size="11.5" font-weight="700" fill="#1E293B">Cross-check</text>
+<text x="643.65" y="188.61" font-size="10.3" fill="#1E293B">a pretended start in the time before has to find nothing</text>
+<rect x="12.65" y="218.65" width="1020" height="29.82" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="23.65" y="237.4" font-size="10.8" fill="#1E293B">60 simulated trials each: a true improvement of 6.5 ms was found in 60 of 60; when nothing had changed, 3 to 4 of 60 raised a false alarm (5 % are expected).</text>
+</svg>

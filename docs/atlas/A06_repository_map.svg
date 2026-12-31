@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1005.3 247.3" width="1005.3" height="247.3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Repository map">
+<rect width="1005.3" height="247.3" fill="#FFFFFF"/>
+<rect x="12.65" y="12.65" width="236" height="66" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="130.65" y="36.47" font-size="12" font-weight="700" fill="#2E2260" text-anchor="middle">intentqos/</text>
+<text x="130.65" y="50.28" font-size="10.5" fill="#2E2260" text-anchor="middle">the engine: over 50 Python modules,</text>
+<text x="130.65" y="63.72" font-size="10.5" fill="#2E2260" text-anchor="middle">standard library only</text>
+<rect x="260.65" y="12.65" width="236" height="66" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="378.65" y="36.47" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">router/</text>
+<text x="378.65" y="50.28" font-size="10.5" fill="#173F19" text-anchor="middle">C helper, eBPF program, installer,</text>
+<text x="378.65" y="63.72" font-size="10.5" fill="#173F19" text-anchor="middle">packages for OpenWrt</text>
+<rect x="508.65" y="12.65" width="236" height="66" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="626.65" y="36.47" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">controller/</text>
+<text x="626.65" y="50.28" font-size="10.5" fill="#0B2A4A" text-anchor="middle">operator service, staff page,</text>
+<text x="626.65" y="63.72" font-size="10.5" fill="#0B2A4A" text-anchor="middle">household app, matched homes</text>
+<rect x="756.65" y="12.65" width="236" height="66" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="874.65" y="36.47" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">kit/</text>
+<text x="874.65" y="50.28" font-size="10.5" fill="#1E293B" text-anchor="middle">Go programs: Start, Console, Router</text>
+<text x="874.65" y="63.72" font-size="10.5" fill="#1E293B" text-anchor="middle">Setup, Test Kit, 4G Bridge</text>
+<rect x="12.65" y="90.65" width="236" height="66" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="130.65" y="114.47" font-size="12" font-weight="700" fill="#2E2260" text-anchor="middle">ml/</text>
+<text x="130.65" y="128.28" font-size="10.5" fill="#2E2260" text-anchor="middle">data set, training, export,</text>
+<text x="130.65" y="141.72" font-size="10.5" fill="#2E2260" text-anchor="middle">drift evaluation</text>
+<rect x="260.65" y="90.65" width="236" height="66" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="378.65" y="114.47" font-size="12" font-weight="700" fill="#4D3B00" text-anchor="middle">models/</text>
+<text x="378.65" y="128.28" font-size="10.5" fill="#4D3B00" text-anchor="middle">small forest (.iqm), who owns</text>
+<text x="378.65" y="141.72" font-size="10.5" fill="#4D3B00" text-anchor="middle">which address (apps.json)</text>
+<rect x="508.65" y="90.65" width="236" height="66" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="626.65" y="114.47" font-size="12" font-weight="700" fill="#0A3F39" text-anchor="middle">testbed/</text>
+<text x="626.65" y="128.28" font-size="10.5" fill="#0A3F39" text-anchor="middle">emulated home network, 11 scenarios,</text>
+<text x="626.65" y="141.72" font-size="10.5" fill="#0A3F39" text-anchor="middle">rivals, reports</text>
+<rect x="756.65" y="90.65" width="236" height="66" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="874.65" y="114.47" font-size="12" font-weight="700" fill="#0A3F39" text-anchor="middle">systemsim/</text>
+<text x="874.65" y="128.28" font-size="10.5" fill="#0A3F39" text-anchor="middle">emulated OpenWrt One, radios,</text>
+<text x="874.65" y="141.72" font-size="10.5" fill="#0A3F39" text-anchor="middle">TR-369 agent, security checks</text>
+<rect x="12.65" y="168.65" width="236" height="66" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="130.65" y="192.47" font-size="12" font-weight="700" fill="#5A3600" text-anchor="middle">tests/</text>
+<text x="130.65" y="206.28" font-size="10.5" fill="#5A3600" text-anchor="middle">687 automatic tests,</text>
+<text x="130.65" y="219.72" font-size="10.5" fill="#5A3600" text-anchor="middle">run on every change</text>
+<rect x="260.65" y="168.65" width="236" height="66" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="378.65" y="192.47" font-size="12" font-weight="700" fill="#4D3B00" text-anchor="middle">results-2.1*/</text>
+<text x="378.65" y="206.28" font-size="10.5" fill="#4D3B00" text-anchor="middle">measured runs: clean line, city evening,</text>
+<text x="378.65" y="219.72" font-size="10.5" fill="#4D3B00" text-anchor="middle">IPv6, five kinds of network</text>
+<rect x="508.65" y="168.65" width="236" height="66" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="626.65" y="192.47" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">showcase/</text>
+<text x="626.65" y="206.28" font-size="10.5" fill="#1E293B" text-anchor="middle">the public demo: every page,</text>
+<text x="626.65" y="219.72" font-size="10.5" fill="#1E293B" text-anchor="middle">replayed in the browser</text>
+<rect x="756.65" y="168.65" width="236" height="66" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="874.65" y="192.47" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">docs/</text>
+<text x="874.65" y="206.28" font-size="10.5" fill="#1E293B" text-anchor="middle">architecture, security, findings,</text>
+<text x="874.65" y="219.72" font-size="10.5" fill="#1E293B" text-anchor="middle">limits, demo script</text>
+</svg>

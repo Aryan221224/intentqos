@@ -1,8 +1,16 @@
 # Known limitations: prototype vs. production
 
-IntentQoS is a **reference implementation**: open tools, documented interfaces,
-measurable experiments. This page draws the boundary the brief asks for between
-what the prototype demonstrates and what a production product would still need.
+IntentQoS is a **reference implementation**: open tools, documented interfaces, measurable experiments. This page draws
+the line between what has been shown and what a product would still need.
+
+## How far each part has been tested
+
+| Where | What ran there | What it can and cannot show |
+|---|---|---|
+| **A real router**: Banana Pi OpenWrt One, real devices, a real line (9 December 2026, the version of that day) | calls, a full home, the switch to 4G | Work call p99 944.6 → 47.1 ms, everyone online 1157.8 → 63.6 ms. One afternoon, one home. Two things were not good: responsiveness (RPM) fell from 114 to 53, and after the switch to 4G (2.0 s) the call waited up to 2 s. Both are better in emulation with the present version (below). A possible cause of the second, not proven: when the probes get no timestamps, the version of that day blamed the upload for every queue ([FINDINGS.md](FINDINGS.md), "Who answers the delay probes"); **the run on the router has not been repeated yet** |
+| **A real Linux 6.18 kernel in virtual time** (`systemsim/uml/`) | every comparison with no QoS, SQM and cake-autorate; the household features; the packet rules in both directions and for IPv4 and IPv6 | the kernel's own queues and exact timing. Nothing about processor load, radios or real apps |
+| **An emulated OpenWrt One** (`systemsim/openwrt-one/`) with the official OpenWrt 25.12.6 image | first setup, software updates that go wrong, Wi-Fi changes, instructions per packet | real firmware, real hostapd, simulated radios. Processor *time* there means little, the number of instructions does |
+| **The clean lab** (`results/`, `results-india_ftth_evening/`) | the earlier versions | HTB with short FIFOs: that machine's kernel had neither CAKE nor `fq_codel` |
 
 ## What is emulated (labelled, as the brief requires)
 
@@ -10,14 +18,10 @@ what the prototype demonstrates and what a production product would still need.
 |---|---|---|
 | The ISP access link | `tbf` in a network namespace with a deliberately large buffer (250 ms at plan rate; the byte size stays fixed when the rate drops, as on a real modem) | Real DOCSIS/GPON/DSL scheduling, request-grant upstream, ISP-side AQM, cross-traffic from neighbours |
 | Base propagation delay | `netem` when the kernel has it; otherwise `testbed/delayline.py`, a user-space TUN delay line (constant 10 ms each way, no jitter or loss) | Path jitter, reordering, random loss |
-| Household devices | Python generators (`testbed/traffic.py`) that reproduce the *packet-size and timing shape* of VoIP, video calls, gaming, adaptive streaming, browsing and bulk TCP | Real codecs, real WebRTC congestion control (our video sender is constant-bitrate and does not back off), real ABR players, QUIC |
-| Internet reflectors | The emulated server answers ICMP timestamp requests | Public reflectors may rate-limit or de-prioritise ICMP |
-| Wi-Fi | Not modelled; the LAN is a wire | Wi-Fi airtime contention is often the real bottleneck at home (see "Scope") |
-
-The CI sandbox used to produce `results/` lacks `sch_cake`, `sch_fq_codel`
-and `sch_netem`, so **those results come from the HTB backend with short `bfifo`
-leaves and the user-space delay line.** On a stock Ubuntu/Debian/OpenWrt kernel the
-engine selects CAKE automatically; re-run `make eval` there to get CAKE numbers.
+| Household devices | Python generators (`testbed/traffic.py`) that reproduce the *packet-size and timing shape* of VoIP, video calls, gaming, cloud gaming, adaptive streaming, browsing and bulk TCP | Real codecs, real WebRTC congestion control (our video sender is constant-bitrate and does not back off), real ABR players, QUIC |
+| L4S senders | DCTCP with its packets re-marked ECT(1) (Linux has no TCP Prague) | how real L4S apps behave |
+| Internet reflectors | Three addresses: two answer an echo only, one gives timestamps. A home should find it like this or better: of the four default addresses the project [sqm-autorate](https://github.com/sqm-autorate/sqm-autorate) lists two as giving timestamps. A falling line and an unsteady one also with echoes only, because some networks drop timestamps, and a falling line where no ping gets through ([`results-2.1-reflectors/`](../results-2.1-reflectors/REPORT.md)) | Public reflectors may rate-limit or de-prioritise ICMP |
+| Wi-Fi | simulated radios for channel and settings changes; the rest of the lab is a wire | noise, neighbours, distance: whether a *chosen* channel is really better has not been seen on a real radio |
 
 ## Classification
 
@@ -35,31 +39,23 @@ engine selects CAKE automatically; re-run `make eval` there to get CAKE numbers.
 
 ## Performance and hardware
 
-- Capture runs in the C helper `iq-capture` (TPACKET_V3 ring, 96-byte kernel-side truncation,
-  per-flow aggregation), with the Python capture as fallback; every packet crosses into user space once.
-  2.0 adds an opt-in kernel flow engine (`capture.backend = ebpf`: eBPF at tc, per-flow statistics in a BPF
-  map, verdicts applied in the kernel). It was verified only on Linux 6.18 (x86-64) in emulation; it needs
-  tc built with libbpf (OpenWrt `tc-bpf`/`tc-full`), its programs cost about 176 ns per packet there, and on a
-  LAN that is not a bridge its in-home round trips include the router's own download queue.
-- The 2.0 classifier model is 1.55 MB (three forests: one per flow-age phase where it helped, plus the
-  single forest), up from 0.87 MB; on routers with very little flash, export it without phases
-  (`ml/train.py --phases ""`).
-- **No physical router was used.** The router build ran natively on x86-64 and as aarch64 + musl
-  under qemu-user emulation (with the installed `.ipk` and a UCI-generated config). qemu-user lacks
-  `PACKET_RX_RING` and `SO_TIMESTAMPNS`, so the emulated run used the x86-64 helper and user-space
-  receive timestamps. Emulated CPU numbers do not predict real ARM performance. Next step: a
-  Cortex-A53 OpenWrt router.
-- **Router CPU is the open risk.** In the full-system emulation the engine used 61–94 % of one router-class core
-  under load (before the CPU work in `docs/ROUTER_PROFILE.md`, which halved its x86 CPU and removed nearly all
-  process starts); the emulated router also delivered only 43 Mbit/s on a 100 Mbit/s plan with shaping on. Neither has
-  been measured on a physical GL-MT3000. If a real router is CPU-bound, shape a lower plan rate or run the engine on
-  a Linux box with more headroom (`hwtest/README.md`).
+- **Router CPU has not been measured on the real chip.** What is known: the instructions a packet costs, counted on the
+  emulated OpenWrt One with the official kernel. Forwarding alone takes about 10,000. With IntentQoS and a line filled
+  by one download it was 25,600 in version 2.0 and is 22,600 now (28,100 with sixteen connections); a quiet home went from
+  65 to 18 million instructions a second (3 without IntentQoS). A Cortex-A53 at 1.3 GHz executes very roughly a billion a second per core, so a 100 Mbit/s line
+  should take about a third of one of its two cores. That is an estimate, not a measurement.
+- When the router itself is the limit, the engine notices (packets fill a core), settles below it and changes to simpler
+  queues, which then share per connection and no longer per device.
 - The engine still needs Python (`python3-light`, about 6 MB of flash with its modules). Routers with
-  16 MB of flash or 64 MB of RAM would need the control loop in C or Rust.
-- The Linux shaper (HTB or CAKE) takes a global qdisc lock and is effectively
-  single-threaded. Multi-gigabit links need XDP `cpumap` scale-out (as LibreQoS
-  does) or hardware QoS offload in the router SoC.
-- No hardware offload is used, and none is claimed.
+  16 MB of flash or 64 MB of RAM would need the control loop in C or Rust. The classifier model is 1.55 MB (0.87 MB without
+  phases: `ml/train.py --phases ""`).
+- The Linux shaper (HTB or CAKE) takes a global qdisc lock and is effectively single-threaded. Multi-gigabit links need XDP
+  `cpumap` scale-out (as LibreQoS does) or hardware QoS offload in the router SoC. No hardware offload is used, and none is
+  claimed; the kernel's software fast path would save about a quarter of the forwarding work but is not wired in.
+- Counting inside the kernel needs Linux 6.6 (TCX), or 5.3 with `kmod-sched-bpf`; it was run on 6.12 and 6.18. Elsewhere the
+  packet ring does the same work at about three times the cost.
+- Endurance has been tested in virtual time only: a week of an ordinary home and 24 hours on the city evening's line, 17 of 17 checks
+  each ([test-results/soak.txt](test-results/soak.txt)). On a real router the longest run was one afternoon.
 
 ## IPv4 and IPv6
 
@@ -68,21 +64,20 @@ The brief asks for IPv4 and, where available, IPv6. What the engine does for eac
 | | IPv4 | IPv6 | How it was verified |
 |---|---|---|---|
 | Header parsing (Python, C helper, eBPF) | yes | yes, with hop-by-hop, routing, fragment, AH and destination-options headers; non-first fragments are counted without reading payload as ports | C helper vs Python parity on raw frames of every kind (`tests/test_capture_helper.py`); eBPF program loaded by the kernel verifier |
-| Classification and class marking | yes (`cls4` map) | yes (`cls6` map) | unit tests; the lab runs below had no IPv6 |
+| Classification and class marking | yes (`cls4` map) | yes (`cls6` map) | real packets of every class through the rules on Linux 6.18 (`tests/test_rules_live.py`) |
 | LAN prefix | configured subnet | **found on the LAN interface at run time** and followed when the ISP changes the delegated prefix (the capture is restarted with it) | unit tests (`tests/test_dualstack.py`) |
 | One device, several addresses | one address | its IPv6 addresses (privacy addresses included) are grouped with its IPv4 address by MAC from the kernel neighbour table, so leases, pause, the device list, fairness accounting and experience are per device | netlink parser on kernel-format messages; IPv4 netlink path checked against `ip neigh` live |
-| Capacity estimator probes | ICMP timestamp, echo fallback | ICMPv6 echo to two public reflectors (round trip only: ICMPv6 has no timestamp message); unused, and reported as such, when the router has no IPv6 | ICMPv6 receive path unit-tested; IPv4 probes live |
+| Capacity estimator probes | ICMP timestamp, and an echo where none comes; a DNS query or a connection where the network drops pings | ICMPv6 echo to two public reflectors (round trip only: ICMPv6 has no timestamp message); unused, and reported as such, when the router has no IPv6 | ICMPv6 receive path unit-tested; IPv4 probes live |
 
 Limits:
 
-- **No IPv6 traffic was ever shaped live.** The kernels of every lab run, including all committed results
-  (`results*/environment.json`: `"ipv6": false`), had IPv6 disabled, and the full-system emulation passed only the IPv4
-  subnet to the capture. A real dual-stack line (most Indian fibre ISPs hand out IPv6 by default) is the test to do.
-- **CAKE shares per address, not per device.** Its `dual-dsthost`/`dual-srchost` fairness hashes on the IP address, so
-  a dual-stack laptop using its IPv4 and two IPv6 addresses can receive up to three host shares against an IPv4-only
-  TV. The HTB backend shares per flow and is not affected. The fix is CAKE's host-hash override from a tc filter
-  (classid major = device), keyed by the same device map; it was not built because this lab's kernel has no CAKE to
-  test it on.
+- **Whole evenings over IPv6 have run in emulation only** (three scenarios, five runs each: calls, pages and a falling line as
+  over IPv4, the TVs a little less sharp, [`results-2.1-ipv6/`](../results-2.1-ipv6/REPORT.md)). A real dual-stack line (most Indian fibre ISPs hand out
+  IPv6 by default) is the test to do.
+- **CAKE shares per address, not per device.** Inside TV, pages and downloads its `dual-dsthost`/`dual-srchost` fairness
+  hashes on the IP address, so a dual-stack laptop using its IPv4 and two IPv6 addresses can receive up to three shares
+  against an IPv4-only TV. The fix is CAKE's host-hash override from a tc filter (classid major = device), keyed by the
+  same device map; it is not built.
 - **Devices behind a MAC-translating range extender** (repeater mode) share one MAC, so their IPv6 addresses cannot
   be told apart and stay separate devices. IPv6-only devices are not grouped across their rotating temporary
   addresses either.
@@ -94,37 +89,26 @@ Limits:
   ISP scheduling. Cable (Low Latency DOCSIS) and 5G (QoS flows, network slicing)
   can prioritise inside the access network; that requires ISP integration and
   standardised interfaces that a home gateway does not have.
-- Download shaping works by queueing *after* the bottleneck, which costs ~5 % of
-  capacity (we shape at ≤ 95 % of the plan) and is less precise than upload shaping.
-- Wi-Fi: the DSCP marks are set so WMM access points can honour them, but the
-  engine does not manage airtime. Many home "lag" problems are Wi-Fi problems; the
-  HoA method (Sundaresan et al., PAM 2016) would be the next step to tell them apart.
-- L4S (RFC 9332, DualPI2 in Linux ≥ 6.17) is not used: it needs L4S-capable
-  senders that most homes do not have yet. It is a natural experimental arm.
+- Download shaping works by queueing *after* the bottleneck, which costs 5 to 10 % of
+  capacity and is less precise than upload shaping.
+- Wi-Fi: the router can choose a better channel at quiet times and give calls more turns in the air
+  (`intentqos/airwaves.py`). It cannot cure distance or thick walls; it says so instead.
+- L4S: packets whose sender speaks it get their own class and are marked after 1 ms of queue. Few apps speak it yet.
+- **It does not run on RDK-B.** It can be reached by an operator's USP controller through the gateway's agent (tested with
+  the reference agent), but nobody has built it for an RDK-B gateway or tried it with a commercial management platform.
 
 ## Security and operations
 
-- Root privileges are needed (tc, nftables, raw sockets). A production package would
-  split privileges: a small privileged enforcement helper and an unprivileged engine,
-  with systemd sandboxing (`deploy/*.service` already sets `ProtectSystem`, `NoNewPrivileges`, …).
-- On a router (`api.require_auth`, on in the OpenWrt package) every console and API call needs the
-  router key, created 0600 on first start like the password on a router's label; browser sessions are
-  HttpOnly cookies and cookie-authenticated writes must be JSON. The lab leaves the API open. There is
-  no TLS on the LAN side and one key per router rather than per-person accounts, so intent budgets are
-  bound to the name a person types, not to an identity.
-- No secrets are in the repository. The example token in the docs is fictitious.
-- Packaging for OpenWrt (`.ipk`, procd, UCI) and signed model/config updates exist; firmware-image
+See [SECURITY.md](SECURITY.md), including what is still open. In short: the router's page is plain HTTP at home (nothing
+that travels there can be reused or changed, but it can be read), the engine runs as root, nobody from outside has audited
+the code, and there is one key per router rather than one account per person, so boost budgets belong to the name a person
+types. Beyond that:
+
+- Packaging for OpenWrt (`.ipk`, procd, UCI) and signed model, settings and software updates exist; firmware-image
   integration and certification (regulatory, carrier acceptance testing) were not attempted.
 - Scale testing beyond one household (tens of devices, a few hundred flows) was not done on the engine.
-- The Windows launchers run everything inside WSL 2, so the gateway lab uses WSL's Linux kernel. Its
-  stock build has HTB, TBF and netem but not CAKE, so the engine selects the HTB backend there, as in
-  `results/`, with fq_codel leaves (WSL's kernel has fq_codel; the CI kernel does not). The launchers
-  are unsigned programs; Windows SmartScreen may ask before the first start.
-- Found while testing the launchers on Windows: Ubuntu 24.04's `tc` (iproute2 6.1) returned output for
-  `tc -j class show` that is not JSON, so every policy change failed its read-back and the engine kept
-  its last policy. The enforcer now cuts the JSON out of mixed output and otherwise parses tc's text
-  output (`tests/test_modules.py`), and a failing control loop is shown in the console instead of a
-  frozen view.
+- The Windows launchers run everything inside WSL 2, so that lab uses WSL's Linux kernel. Its stock build has HTB, TBF,
+  netem and `fq_codel` but not CAKE. The launchers are unsigned programs; Windows SmartScreen may ask before the first start.
 
 ## Fleet controller and consumer app
 
@@ -136,8 +120,10 @@ Limits:
 - One Python process and SQLite (WAL): about 16 telemetry records/s in the lab, which covers a few
   thousand homes at a 15 s interval. An operator fleet needs a time-series store, a stream processor
   for alerts and several agent front-ends (see "Scaling path" in CONTROLLER.md).
-- The router–controller channel is a custom HTTPS protocol modelled on USP, not a certified TR-369
-  agent. Its mapping to USP/TR-181 is documented, not implemented.
+- The router–controller channel is a custom HTTPS protocol modelled on USP. Next to it the engine offers itself to the
+  gateway's own USP agent (TR-369) as a service, tested against the Broadband Forum's reference agent; it is not certified.
+- "Did it help?" compares homes that got a change with like homes that did not. The method was tested on simulated homes
+  with a known effect; with fewer than a few dozen real homes it will usually answer "cannot tell".
 - Lab PKI and keys are generated locally (`controller/pki.py`); the release signing key is a file.
   Production keeps it in an HSM/KMS and uses the operator's CA. Staff sign-in has no SSO or 2FA; five
   failed passwords lock the account (and the address) for 15 minutes.
@@ -146,7 +132,8 @@ Limits:
   accepted only from the same computer even when switched on.
 - Subscriber sign-in uses a one-time code that, in the lab, is **shown on screen** (`demo_otp = true`):
   there is no SMS gateway. This must be off outside the lab.
-- The app has no Wi-Fi name/password, guest network, parental controls or bill payment. Plan changes
+- The app has no guest network and no bill payment, and pausing a person's devices is all the parental control there is.
+  Wi-Fi name and password can be changed only at home, on the router's own page. Plan changes
   are requests that open a ticket; the subscriber is called to confirm.
 - DPDP handling (consent, access log, export, erasure and grievance requests with due dates) is
   implemented as product features; it has not been reviewed by a lawyer.
@@ -169,18 +156,21 @@ Limits:
 - A starved video stream downloads continuously and briefly looks like a bulk transfer (seen during a
   speed test). Demoting it would starve it further. The classifier therefore needs `demote_ticks`
   (default 20 ticks, about 10 s) of consistent evidence before it moves a flow to a lower-priority
-  class, while promotions still take 2 ticks (`tests/test_modules.py`).
+  class, while promotions still take 2 ticks (`tests/test_modules.py`). One exception: a "page" that has brought 25 MB
+  without a pause is a download at once (`context.py`).
 
-## Measured trade-offs (from `results/`)
+## Measured trade-offs
 
-- Serving adaptive streaming above bulk cuts bulk goodput sharply when TVs are busy (S3: 25 vs 54–60 Mbit/s
-  by default; 37.6 Mbit/s with the bulk-friendly profile, which gives the TVs less: 10.4 instead of 12.4 Mbit/s).
-- With the ML classifier, game delay in S3 was higher than with rules (45 vs 27 ms p99), although still
-  better than static QoS and no QoS. Download shaping after the bottleneck cannot stop every overshoot of
-  bursty streams; CAKE's `ingress` mode (not in our test kernel) is the expected remedy.
-- On a 3 Mbit/s uplink, an active lease leaves the backup only its 5 % floor, and TCP shows short stalls.
-- The first seconds after a sudden capacity drop are dominated by the modem's already-full buffer.
-- See `docs/FINDINGS.md` for the full list with numbers.
+- **On a steady line that is not overloaded, SQM is as good for calls.** IntentQoS earns its keep when the line changes, when
+  TVs, pages and downloads compete, and when somebody wants to know why it was slow.
+- A lease has a price: on a 3 Mbit/s uplink the boosted call leaves the backup only its 5 % floor, and TCP then stalls for
+  short moments.
+- Where the network tells only round trips, uploads get less on a restless line (34 instead of 62 % of what it could carry in S11): a small delay is asked of the upload first.
+  After a slow time a backup can need half a minute there until it has its speed back (37 s in one of five runs, 8 s in the middle).
+- The first second after a sudden drop of the line belongs to the modem's already-full buffer; no router can prevent it.
+- App names cover 31 network owners. What comes from a shared cloud, or from a cache inside the provider's network (often
+  Netflix and YouTube), has no name; its traffic pattern still sorts it into the right class.
+- See [FINDINGS.md](FINDINGS.md) for the numbers.
 
 ## Statistics
 

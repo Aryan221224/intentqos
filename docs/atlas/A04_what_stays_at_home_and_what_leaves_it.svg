@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1007 313" width="1007" height="313" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="What stays at home and what leaves it">
+<rect width="1007" height="313" fill="#FFFFFF"/>
+<rect x="12.5" y="12.5" width="232" height="288" rx="12" fill="#F5F7FA" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="24.5" y="30.76" font-size="12" font-weight="700" fill="#1E293B">On the wire</text>
+<text x="24.5" y="48.23" font-size="10.5" font-weight="500" fill="#556579">never read</text>
+<rect x="21.5" y="58.5" width="214" height="69" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="32.5" y="77.88" font-size="11.5" font-weight="700" fill="#5E1A12">What is inside the packets</text>
+<text x="32.5" y="91.06" font-size="10" fill="#5E1A12">Only the first 96 bytes of a packet are</text>
+<text x="32.5" y="103.86" font-size="10" fill="#5E1A12">copied, and of these only the Ethernet,</text>
+<text x="32.5" y="116.66" font-size="10" fill="#5E1A12">IP and TCP/UDP headers are looked at.</text>
+<rect x="21.5" y="136.5" width="214" height="56.2" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="32.5" y="155.89" font-size="11.5" font-weight="700" fill="#5E1A12">Names of sites</text>
+<text x="32.5" y="169.06" font-size="10" fill="#5E1A12">Neither DNS questions nor TLS names</text>
+<text x="32.5" y="181.86" font-size="10" fill="#5E1A12">are read or stored.</text>
+<rect x="262.5" y="12.5" width="232" height="288" rx="12" fill="#F5F7FA" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="274.5" y="30.76" font-size="12" font-weight="700" fill="#1E293B">In the router</text>
+<text x="274.5" y="48.23" font-size="10.5" font-weight="500" fill="#556579">stays there</text>
+<rect x="271.5" y="58.5" width="214" height="56.2" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="282.5" y="77.88" font-size="11.5" font-weight="700" fill="#0A3F39">Connections</text>
+<text x="282.5" y="91.06" font-size="10" fill="#0A3F39">Addresses, sizes and times, in RAM.</text>
+<text x="282.5" y="103.86" font-size="10" fill="#0A3F39">Forgotten 30 s after the last packet.</text>
+<rect x="271.5" y="123.7" width="214" height="56.2" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="282.5" y="143.09" font-size="11.5" font-weight="700" fill="#0A3F39">Diary and usage</text>
+<text x="282.5" y="156.26" font-size="10" fill="#0A3F39">One line a minute for a day; bytes per</text>
+<text x="282.5" y="169.06" font-size="10" fill="#0A3F39">device and day.</text>
+<rect x="271.5" y="188.91" width="214" height="56.2" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="282.5" y="208.3" font-size="11.5" font-weight="700" fill="#0A3F39">Who is at home</text>
+<text x="282.5" y="221.47" font-size="10" fill="#0A3F39">Cut out of everything that leaves the</text>
+<text x="282.5" y="234.27" font-size="10" fill="#0A3F39">router.</text>
+<path d="M244.5 162.5L256.24 162.5" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M262.5 162.5L253.56 166.69L253.56 158.31Z" fill="#334155"/>
+<rect x="512.5" y="12.5" width="232" height="288" rx="12" fill="#F5F7FA" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="524.5" y="30.76" font-size="12" font-weight="700" fill="#1E293B">To the operator</text>
+<text x="524.5" y="48.23" font-size="10.5" font-weight="500" fill="#556579">every 15 s, by consent</text>
+<rect x="521.5" y="58.5" width="214" height="56.2" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="532.5" y="77.88" font-size="11.5" font-weight="700" fill="#0B2A4A">Basic</text>
+<text x="532.5" y="91.06" font-size="10" fill="#0B2A4A">Line speed, delay, traffic per class,</text>
+<text x="532.5" y="103.86" font-size="10" fill="#0B2A4A">health, versions.</text>
+<rect x="521.5" y="123.7" width="214" height="56.2" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="532.5" y="143.09" font-size="11.5" font-weight="700" fill="#0B2A4A">Standard</text>
+<text x="532.5" y="156.26" font-size="10" fill="#0B2A4A">Also devices by name with their activity,</text>
+<text x="532.5" y="169.06" font-size="10" fill="#0B2A4A">and boosts.</text>
+<rect x="521.5" y="188.91" width="214" height="81.81" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="532.5" y="208.3" font-size="11.5" font-weight="700" fill="#0B2A4A">Diagnostic, 60 minutes at most</text>
+<text x="532.5" y="221.47" font-size="10" fill="#0B2A4A">Also the 20 busiest connections and the</text>
+<text x="532.5" y="234.27" font-size="10" fill="#0B2A4A">router's log, without passwords, names</text>
+<text x="532.5" y="247.07" font-size="10" fill="#0B2A4A">or full addresses. Only when the</text>
+<text x="532.5" y="259.87" font-size="10" fill="#0B2A4A">household says yes.</text>
+<path d="M494.5 162.5L506.24 162.5" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M512.5 162.5L503.56 166.69L503.56 158.31Z" fill="#334155"/>
+<rect x="762.5" y="12.5" width="232" height="288" rx="12" fill="#F5F7FA" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="774.5" y="30.76" font-size="12" font-weight="700" fill="#1E293B">To nobody</text>
+<text x="774.5" y="48.23" font-size="10.5" font-weight="500" fill="#556579">only as a sum of many homes</text>
+<rect x="771.5" y="58.5" width="214" height="94.61" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="782.5" y="77.88" font-size="11.5" font-weight="700" fill="#5A3600">Private statistics</text>
+<text x="782.5" y="91.06" font-size="10" fill="#5A3600">How many calls were poor this evening.</text>
+<text x="782.5" y="103.86" font-size="10" fill="#5A3600">Each home splits its answer into two</text>
+<text x="782.5" y="116.66" font-size="10" fill="#5A3600">secret shares, one for the operator and</text>
+<text x="782.5" y="129.46" font-size="10" fill="#5A3600">one for a second party. Together they</text>
+<text x="782.5" y="142.26" font-size="10" fill="#5A3600">learn the total, never the one home.</text>
+</svg>

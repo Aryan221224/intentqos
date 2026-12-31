@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 949.5 306.4" width="949.5" height="306.4" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="A trial copy of the home">
+<rect width="949.5" height="306.4" fill="#FFFFFF"/>
+<rect x="12.5" y="12.65" width="250" height="250" rx="12" fill="#F5F7FA" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="24.5" y="30.91" font-size="12" font-weight="700" fill="#1E293B">The home now</text>
+<rect x="26.5" y="46.65" width="222" height="44" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="137.5" y="66.33" font-size="11.5" font-weight="700" fill="#0A3F39" text-anchor="middle">Who uses what</text>
+<text x="137.5" y="79.5" font-size="10" fill="#0A3F39" text-anchor="middle">device, app, kbit/s</text>
+<rect x="26.5" y="98.65" width="222" height="44" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="137.5" y="118.33" font-size="11.5" font-weight="700" fill="#0A3F39" text-anchor="middle">What the line carries</text>
+<text x="137.5" y="131.5" font-size="10" fill="#0A3F39" text-anchor="middle">both directions</text>
+<rect x="26.5" y="150.65" width="222" height="44" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="137.5" y="170.33" font-size="11.5" font-weight="700" fill="#0A3F39" text-anchor="middle">How far it is</text>
+<text x="137.5" y="183.5" font-size="10" fill="#0A3F39" text-anchor="middle">path to the internet, each Wi-Fi</text>
+<rect x="26.5" y="202.65" width="222" height="44" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="137.5" y="222.33" font-size="11.5" font-weight="700" fill="#0A3F39" text-anchor="middle">Boosts and settings</text>
+<text x="137.5" y="235.5" font-size="10" fill="#0A3F39" text-anchor="middle">as they are in force</text>
+<rect x="312.5" y="12.65" width="180" height="56" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="402.5" y="31.47" font-size="12" font-weight="700" fill="#5A3600" text-anchor="middle">A change</text>
+<text x="402.5" y="45.28" font-size="10.5" fill="#5A3600" text-anchor="middle">"boost the laptop", "4G",</text>
+<text x="402.5" y="58.72" font-size="10.5" fill="#5A3600" text-anchor="middle">"a 4K film starts"</text>
+<rect x="312.5" y="94.65" width="330" height="168" rx="12" fill="#F4F0FC" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="324.5" y="112.91" font-size="12" font-weight="700" fill="#1E293B">The copy</text>
+<text x="386.96" y="112.2" font-size="10" fill="#556579">the router's own code, not a second version</text>
+<rect x="326.5" y="134.65" width="146" height="50" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="399.5" y="157.16" font-size="11" font-weight="700" fill="#2E2260" text-anchor="middle">Shares the line</text>
+<text x="399.5" y="170.19" font-size="10" fill="#2E2260" text-anchor="middle">policy, class tree</text>
+<rect x="482.5" y="134.65" width="146" height="50" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="555.5" y="157.16" font-size="11" font-weight="700" fill="#2E2260" text-anchor="middle">Adds the waiting</text>
+<text x="555.5" y="170.19" font-size="10" fill="#2E2260" text-anchor="middle">queue model</text>
+<rect x="326.5" y="196.65" width="302" height="50" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="477.5" y="219.33" font-size="11.5" font-weight="700" fill="#2E2260" text-anchor="middle">Scores every app before and after</text>
+<text x="477.5" y="232.5" font-size="10" fill="#2E2260" text-anchor="middle">quality of outcome, 0 to 100</text>
+<path d="M262.5 172.65L307.19 172.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M312.5 172.65L304.92 176.08L304.92 169.22Z" fill="#5B6675"/>
+<path d="M402.5 68.65L402.5 89.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M402.5 94.65L399.07 87.07L405.93 87.07Z" fill="#5B6675"/>
+<rect x="702.5" y="94.65" width="214" height="48" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="809.5" y="116.33" font-size="11.5" font-weight="700" fill="#173F19" text-anchor="middle">Nobody notices</text>
+<text x="809.5" y="129.5" font-size="10" fill="#173F19" text-anchor="middle">done</text>
+<path d="M642.5 178.65L665.5 178.65C669.35 178.65 672.5 175.5 672.5 171.65L672.5 125.65C672.5 121.8 675.65 118.65 679.5 118.65L697.19 118.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M702.5 118.65L694.92 122.08L694.92 115.22Z" fill="#5B6675"/>
+<rect x="702.5" y="154.65" width="214" height="48" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="809.5" y="176.33" font-size="11.5" font-weight="700" fill="#5A3600" text-anchor="middle">Somebody loses a little</text>
+<text x="809.5" y="189.5" font-size="10" fill="#5A3600" text-anchor="middle">done, and said</text>
+<path d="M642.5 178.65L665.5 178.65C669.35 178.65 675.65 178.65 679.5 178.65L697.19 178.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M702.5 178.65L694.92 182.08L694.92 175.22Z" fill="#5B6675"/>
+<rect x="702.5" y="214.65" width="214" height="48" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="809.5" y="236.33" font-size="11.5" font-weight="700" fill="#5E1A12" text-anchor="middle">A call or game would break</text>
+<text x="809.5" y="249.5" font-size="10" fill="#5E1A12" text-anchor="middle">held back, with the reason</text>
+<path d="M642.5 178.65L665.5 178.65C669.35 178.65 672.5 181.8 672.5 185.65L672.5 231.65C672.5 235.5 675.65 238.65 679.5 238.65L697.19 238.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M702.5 238.65L694.92 242.08L694.92 235.22Z" fill="#5B6675"/>
+<path d="M916.5 178.65L934.5 178.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M916.5 118.65L927.5 118.65C931.35 118.65 934.5 121.8 934.5 125.65L934.5 279.65C934.5 283.5 931.35 286.65 927.5 286.65L144.5 286.65C140.65 286.65 137.5 283.5 137.5 279.65L137.5 267.96" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M137.5 262.65L140.93 270.23L134.07 270.23Z" fill="#5B6675"/>
+<rect x="331.01" y="278.9" width="282.98" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="472.5" y="290.2" font-size="10" fill="#334155" text-anchor="middle">15 s later: was the forecast right? The usual error is shown</text>
+</svg>

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1001.2 435.01" width="1001.2" height="435.01" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="How often everything runs">
+<rect width="1001.2" height="435.01" fill="#FFFFFF"/>
+<path d="M162.6 28.51L162.6 422.51" fill="none" stroke="#D3DBE5" stroke-width="1" stroke-linejoin="round"/>
+<text x="162.6" y="22.24" font-size="10.5" font-weight="600" fill="#556579" text-anchor="middle">10 ms</text>
+<path d="M275.05 28.51L275.05 422.51" fill="none" stroke="#D3DBE5" stroke-width="1" stroke-linejoin="round"/>
+<text x="275.05" y="22.24" font-size="10.5" font-weight="600" fill="#556579" text-anchor="middle">0.1 s</text>
+<path d="M387.5 28.51L387.5 422.51" fill="none" stroke="#D3DBE5" stroke-width="1" stroke-linejoin="round"/>
+<text x="387.5" y="22.24" font-size="10.5" font-weight="600" fill="#556579" text-anchor="middle">1 s</text>
+<path d="M499.95 28.51L499.95 422.51" fill="none" stroke="#D3DBE5" stroke-width="1" stroke-linejoin="round"/>
+<text x="499.95" y="22.24" font-size="10.5" font-weight="600" fill="#556579" text-anchor="middle">10 s</text>
+<path d="M587.45 28.51L587.45 422.51" fill="none" stroke="#D3DBE5" stroke-width="1" stroke-linejoin="round"/>
+<text x="587.45" y="22.24" font-size="10.5" font-weight="600" fill="#556579" text-anchor="middle">1 min</text>
+<path d="M699.9 28.51L699.9 422.51" fill="none" stroke="#D3DBE5" stroke-width="1" stroke-linejoin="round"/>
+<text x="699.9" y="22.24" font-size="10.5" font-weight="600" fill="#556579" text-anchor="middle">10 min</text>
+<path d="M787.4 28.51L787.4 422.51" fill="none" stroke="#D3DBE5" stroke-width="1" stroke-linejoin="round"/>
+<text x="787.4" y="22.24" font-size="10.5" font-weight="600" fill="#556579" text-anchor="middle">1 h</text>
+<path d="M942.6 28.51L942.6 422.51" fill="none" stroke="#D3DBE5" stroke-width="1" stroke-linejoin="round"/>
+<text x="942.6" y="22.24" font-size="10.5" font-weight="600" fill="#556579" text-anchor="middle">1 day</text>
+<rect x="12.6" y="36.51" width="976" height="70" rx="8" fill="#E3F4F1"/>
+<text x="26.6" y="76.12" font-size="13" font-weight="700" fill="#0A3F39">Line</text>
+<path d="M138.6 71.51L972.6 71.51" fill="none" stroke="#0F8B7E" stroke-width="1.1" stroke-linejoin="round"/>
+<ellipse cx="162.6" cy="71.51" rx="5" ry="5" fill="#0F8B7E" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="128.72" y="50.69" width="67.76" height="14.65" rx="3" fill="#E3F4F1"/>
+<text x="162.6" y="61.63" font-size="10.2" font-weight="600" fill="#0A3F39" text-anchor="middle">speed meter</text>
+<text x="162.6" y="48.85" font-size="9.4" fill="#0A3F39" text-anchor="middle">while it matters</text>
+<ellipse cx="241.2" cy="71.51" rx="5" ry="5" fill="#0F8B7E" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="209.14" y="77.69" width="64.12" height="14.65" rx="3" fill="#E3F4F1"/>
+<text x="241.2" y="88.63" font-size="10.2" font-weight="600" fill="#0A3F39" text-anchor="middle">delay probe</text>
+<text x="241.2" y="100.85" font-size="9.4" fill="#0A3F39" text-anchor="middle">0.05 to 1 s</text>
+<ellipse cx="308.9" cy="71.51" rx="5" ry="5" fill="#0F8B7E" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="284.92" y="50.69" width="47.95" height="14.65" rx="3" fill="#E3F4F1"/>
+<text x="308.9" y="61.63" font-size="10.2" font-weight="600" fill="#0A3F39" text-anchor="middle">one look</text>
+<text x="308.9" y="48.85" font-size="9.4" fill="#0A3F39" text-anchor="middle">0.2 s</text>
+<ellipse cx="387.5" cy="71.51" rx="5" ry="5" fill="#0F8B7E" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="368.95" y="77.69" width="37.09" height="14.65" rx="3" fill="#E3F4F1"/>
+<text x="387.5" y="88.63" font-size="10.2" font-weight="600" fill="#0A3F39" text-anchor="middle">at rest</text>
+<text x="387.5" y="100.85" font-size="9.4" fill="#0A3F39" text-anchor="middle">1 s</text>
+<ellipse cx="455.2" cy="71.51" rx="5" ry="5" fill="#0F8B7E" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="419.56" y="50.69" width="71.27" height="14.65" rx="3" fill="#E3F4F1"/>
+<text x="455.2" y="61.63" font-size="10.2" font-weight="600" fill="#0A3F39" text-anchor="middle">look for more</text>
+<text x="455.2" y="48.85" font-size="9.4" fill="#0A3F39" text-anchor="middle">4 to 32 s</text>
+<ellipse cx="553.6" cy="71.51" rx="5" ry="5" fill="#0F8B7E" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="527.09" y="77.69" width="53.01" height="14.65" rx="3" fill="#E3F4F1"/>
+<text x="553.6" y="88.63" font-size="10.2" font-weight="600" fill="#0A3F39" text-anchor="middle">drift back</text>
+<text x="553.6" y="100.85" font-size="9.4" fill="#0A3F39" text-anchor="middle">after 30 s calm</text>
+<rect x="12.6" y="114.51" width="976" height="70" rx="8" fill="#EEEAFB"/>
+<text x="26.6" y="154.12" font-size="13" font-weight="700" fill="#2E2260">Traffic</text>
+<path d="M138.6 149.51L972.6 149.51" fill="none" stroke="#6B4FBB" stroke-width="1.1" stroke-linejoin="round"/>
+<ellipse cx="353.65" cy="149.51" rx="5" ry="5" fill="#6B4FBB" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="324.14" y="128.69" width="59.02" height="14.65" rx="3" fill="#EEEAFB"/>
+<text x="353.65" y="139.63" font-size="10.2" font-weight="600" fill="#2E2260" text-anchor="middle">label flows</text>
+<text x="353.65" y="126.85" font-size="9.4" fill="#2E2260" text-anchor="middle">0.5 s</text>
+<ellipse cx="421.35" cy="149.51" rx="5" ry="5" fill="#6B4FBB" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="388.33" y="155.69" width="66.03" height="14.65" rx="3" fill="#EEEAFB"/>
+<text x="421.35" y="166.63" font-size="10.2" font-weight="600" fill="#2E2260" text-anchor="middle">model again</text>
+<text x="421.35" y="178.85" font-size="9.4" fill="#2E2260" text-anchor="middle">old flows 2 s</text>
+<ellipse cx="533.8" cy="149.51" rx="5" ry="5" fill="#6B4FBB" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="496.42" y="128.69" width="74.76" height="14.65" rx="3" fill="#EEEAFB"/>
+<text x="533.8" y="139.63" font-size="10.2" font-weight="600" fill="#2E2260" text-anchor="middle">refresh marks</text>
+<text x="533.8" y="126.85" font-size="9.4" fill="#2E2260" text-anchor="middle">20 s</text>
+<ellipse cx="587.45" cy="149.51" rx="5" ry="5" fill="#6B4FBB" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="552.58" y="155.69" width="69.74" height="14.65" rx="3" fill="#EEEAFB"/>
+<text x="587.45" y="166.63" font-size="10.2" font-weight="600" fill="#2E2260" text-anchor="middle">marks expire</text>
+<text x="587.45" y="178.85" font-size="9.4" fill="#2E2260" text-anchor="middle">60 s, if the engine died</text>
+<rect x="12.6" y="192.51" width="976" height="70" rx="8" fill="#FDF1E1"/>
+<text x="26.6" y="232.12" font-size="13" font-weight="700" fill="#5A3600">Safety</text>
+<path d="M138.6 227.51L972.6 227.51" fill="none" stroke="#C77700" stroke-width="1.1" stroke-linejoin="round"/>
+<ellipse cx="387.5" cy="227.51" rx="5" ry="5" fill="#C77700" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="360.48" y="206.69" width="54.04" height="14.65" rx="3" fill="#FDF1E1"/>
+<text x="387.5" y="217.63" font-size="10.2" font-weight="600" fill="#5A3600" text-anchor="middle">heartbeat</text>
+<text x="387.5" y="204.85" font-size="9.4" fill="#5A3600" text-anchor="middle">1 s</text>
+<ellipse cx="441.15" cy="227.51" rx="5" ry="5" fill="#C77700" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="401.87" y="233.69" width="78.56" height="14.65" rx="3" fill="#FDF1E1"/>
+<text x="441.15" y="244.63" font-size="10.2" font-weight="600" fill="#5A3600" text-anchor="middle">fibre silent: 4G</text>
+<text x="441.15" y="256.85" font-size="9.4" fill="#5A3600" text-anchor="middle">3 s</text>
+<ellipse cx="489.05" cy="227.51" rx="5" ry="5" fill="#C77700" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="449.78" y="206.69" width="78.53" height="14.65" rx="3" fill="#FDF1E1"/>
+<text x="489.05" y="217.63" font-size="10.2" font-weight="600" fill="#5A3600" text-anchor="middle">watchdog acts</text>
+<text x="489.05" y="204.85" font-size="9.4" fill="#5A3600" text-anchor="middle">8 s</text>
+<ellipse cx="553.6" cy="227.51" rx="5" ry="5" fill="#C77700" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="516.46" y="233.69" width="74.28" height="14.65" rx="3" fill="#FDF1E1"/>
+<text x="553.6" y="244.63" font-size="10.2" font-weight="600" fill="#5A3600" text-anchor="middle">Wi-Fi channel</text>
+<text x="553.6" y="256.85" font-size="9.4" fill="#5A3600" text-anchor="middle">30 s</text>
+<ellipse cx="641.1" cy="227.51" rx="5" ry="5" fill="#C77700" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="611.04" y="206.69" width="60.12" height="14.65" rx="3" fill="#FDF1E1"/>
+<text x="641.1" y="217.63" font-size="10.2" font-weight="600" fill="#5A3600" text-anchor="middle">Wi-Fi undo</text>
+<text x="641.1" y="204.85" font-size="9.4" fill="#5A3600" text-anchor="middle">3 min</text>
+<ellipse cx="787.4" cy="227.51" rx="5" ry="5" fill="#C77700" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="759.42" y="233.69" width="55.95" height="14.65" rx="3" fill="#FDF1E1"/>
+<text x="787.4" y="244.63" font-size="10.2" font-weight="600" fill="#5A3600" text-anchor="middle">one repair</text>
+<text x="787.4" y="256.85" font-size="9.4" fill="#5A3600" text-anchor="middle">per fault, 1 h</text>
+<rect x="12.6" y="270.51" width="976" height="70" rx="8" fill="#E6F0FA"/>
+<text x="26.6" y="310.12" font-size="13" font-weight="700" fill="#0B2A4A">Home</text>
+<path d="M138.6 305.51L972.6 305.51" fill="none" stroke="#1F6FB2" stroke-width="1.1" stroke-linejoin="round"/>
+<ellipse cx="466.09" cy="305.51" rx="5" ry="5" fill="#1F6FB2" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="437.73" y="284.69" width="56.74" height="14.65" rx="3" fill="#E6F0FA"/>
+<text x="466.09" y="295.63" font-size="10.2" font-weight="600" fill="#0B2A4A" text-anchor="middle">schedules</text>
+<text x="466.09" y="282.85" font-size="9.4" fill="#0B2A4A" text-anchor="middle">5 s</text>
+<ellipse cx="499.95" cy="305.51" rx="5" ry="5" fill="#1F6FB2" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="465.22" y="311.69" width="69.46" height="14.65" rx="3" fill="#E6F0FA"/>
+<text x="499.95" y="322.63" font-size="10.2" font-weight="600" fill="#0B2A4A" text-anchor="middle">health check</text>
+<text x="499.95" y="334.85" font-size="9.4" fill="#0B2A4A" text-anchor="middle">10 s</text>
+<ellipse cx="553.6" cy="305.51" rx="5" ry="5" fill="#1F6FB2" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="519.55" y="284.69" width="68.1" height="14.65" rx="3" fill="#E6F0FA"/>
+<text x="553.6" y="295.63" font-size="10.2" font-weight="600" fill="#0B2A4A" text-anchor="middle">who is home</text>
+<text x="553.6" y="282.85" font-size="9.4" fill="#0B2A4A" text-anchor="middle">30 s</text>
+<rect x="12.6" y="348.51" width="976" height="70" rx="8" fill="#F1F3F6"/>
+<text x="26.6" y="388.12" font-size="13" font-weight="700" fill="#1E293B">Records</text>
+<path d="M138.6 383.51L972.6 383.51" fill="none" stroke="#4A5566" stroke-width="1.1" stroke-linejoin="round"/>
+<ellipse cx="387.5" cy="383.51" rx="5" ry="5" fill="#4A5566" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="367.28" y="362.69" width="40.44" height="14.65" rx="3" fill="#F1F3F6"/>
+<text x="387.5" y="373.63" font-size="10.2" font-weight="600" fill="#1E293B" text-anchor="middle">history</text>
+<text x="387.5" y="360.85" font-size="9.4" fill="#1E293B" text-anchor="middle">1 s</text>
+<ellipse cx="519.75" cy="383.51" rx="5" ry="5" fill="#4A5566" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="489.52" y="389.69" width="60.46" height="14.65" rx="3" fill="#F1F3F6"/>
+<text x="519.75" y="400.63" font-size="10.2" font-weight="600" fill="#1E293B" text-anchor="middle">to operator</text>
+<text x="519.75" y="412.85" font-size="9.4" fill="#1E293B" text-anchor="middle">15 s</text>
+<ellipse cx="587.45" cy="383.51" rx="5" ry="5" fill="#4A5566" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="561.81" y="362.69" width="51.28" height="14.65" rx="3" fill="#F1F3F6"/>
+<text x="587.45" y="373.63" font-size="10.2" font-weight="600" fill="#1E293B" text-anchor="middle">diary line</text>
+<text x="587.45" y="360.85" font-size="9.4" fill="#1E293B" text-anchor="middle">1 min</text>
+<ellipse cx="719.7" cy="383.51" rx="5" ry="5" fill="#4A5566" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="684.11" y="389.69" width="71.17" height="14.65" rx="3" fill="#F1F3F6"/>
+<text x="719.7" y="400.63" font-size="10.2" font-weight="600" fill="#1E293B" text-anchor="middle">orders expire</text>
+<text x="719.7" y="412.85" font-size="9.4" fill="#1E293B" text-anchor="middle">15 min</text>
+<ellipse cx="942.6" cy="383.51" rx="5" ry="5" fill="#4A5566" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="906.95" y="362.69" width="71.29" height="14.65" rx="3" fill="#F1F3F6"/>
+<text x="942.6" y="373.63" font-size="10.2" font-weight="600" fill="#1E293B" text-anchor="middle">diary, budget</text>
+<text x="942.6" y="360.85" font-size="9.4" fill="#1E293B" text-anchor="middle">1 day</text>
+</svg>

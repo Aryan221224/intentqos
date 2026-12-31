@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 937.22 275.74" width="937.22" height="275.74" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="A queue is a measuring instrument">
+<rect width="937.22" height="275.74" fill="#FFFFFF"/>
+<path d="M15 238.3L15 23.84" fill="none" stroke="#9AA6B4" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M15 18.3L18.62 26.22L11.38 26.22Z" fill="#9AA6B4"/>
+<path d="M15 238.3L439.46 238.3" fill="none" stroke="#9AA6B4" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M445 238.3L437.08 241.92L437.08 234.68Z" fill="#9AA6B4"/>
+<text x="25" y="26.56" font-size="12" font-weight="600" fill="#556579">delay</text>
+<text x="445" y="260.56" font-size="12" font-weight="600" fill="#556579" text-anchor="end">time</text>
+<path d="M165 214.3L305 58.3L305 214.3Z" fill="#E6F0FA" stroke-linejoin="round"/>
+<path d="M15 214.3L165 214.3L305 58.3" fill="none" stroke="#1B64BE" stroke-width="5" stroke-linejoin="round"/>
+<path d="M305 58.3L347 214.3L435 214.3" fill="none" stroke="#2E7D32" stroke-width="5" stroke-linejoin="round"/>
+<ellipse cx="165" cy="214.3" rx="8" ry="8" fill="#FFFFFF"/>
+<ellipse cx="165" cy="214.3" rx="5.5" ry="5.5" fill="#1B64BE"/>
+<ellipse cx="205" cy="169.7" rx="8" ry="8" fill="#FFFFFF"/>
+<ellipse cx="205" cy="169.7" rx="5.5" ry="5.5" fill="#1B64BE"/>
+<ellipse cx="245" cy="125.2" rx="8" ry="8" fill="#FFFFFF"/>
+<ellipse cx="245" cy="125.2" rx="5.5" ry="5.5" fill="#1B64BE"/>
+<text x="89" y="202.56" font-size="12" font-weight="500" fill="#556579" text-anchor="middle">normal</text>
+<text x="197" y="115.27" font-size="14" font-weight="700" fill="#1B64BE" text-anchor="end">how steep?</text>
+<text x="197" y="132.38" font-size="11.5" font-weight="500" fill="#1E293B" text-anchor="end">that is how much</text>
+<text x="197" y="147.38" font-size="11.5" font-weight="500" fill="#1E293B" text-anchor="end">too much we send</text>
+<text x="359" y="122.38" font-size="11.5" font-weight="500" fill="#1E293B">emptied, then</text>
+<text x="359" y="137.38" font-size="11.5" font-weight="500" fill="#1E293B">just below</text>
+<ellipse cx="521" cy="30.3" rx="17" ry="17" fill="#C77700"/>
+<text x="521" y="36.12" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="555" y="26.62" font-size="15" font-weight="700" fill="#1E293B">Two late answers</text>
+<text x="555" y="44.28" font-size="11.8" fill="#1E293B">A twentieth of a second apart. The line has changed.</text>
+<ellipse cx="521" cy="96.3" rx="17" ry="17" fill="#1B64BE"/>
+<text x="521" y="102.12" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="555" y="92.62" font-size="15" font-weight="700" fill="#1E293B">Read the speed</text>
+<text x="555" y="110.28" font-size="11.8" fill="#1E293B">Upload: from the slope. Download: from what still arrives while the</text>
+<text x="555" y="125.85" font-size="11.8" fill="#1E293B">queue stands.</text>
+<ellipse cx="521" cy="162.3" rx="17" ry="17" fill="#2E7D32"/>
+<text x="521" y="168.12" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="555" y="158.62" font-size="15" font-weight="700" fill="#1E293B">Empty it</text>
+<text x="555" y="176.28" font-size="11.8" fill="#1E293B">Send clearly less for some tenths of a second.</text>
+<ellipse cx="521" cy="228.3" rx="17" ry="17" fill="#2E7D32"/>
+<text x="521" y="234.12" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="555" y="224.62" font-size="15" font-weight="700" fill="#1E293B">Sit just below</text>
+<text x="555" y="242.28" font-size="11.8" fill="#1E293B">95 % of the line: no queue at the provider any more.</text>
+</svg>

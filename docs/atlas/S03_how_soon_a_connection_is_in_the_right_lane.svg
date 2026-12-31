@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 988.8 267.9" width="988.8" height="267.9" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="How soon a connection is in the right lane">
+<rect width="988.8" height="267.9" fill="#FFFFFF"/>
+<path d="M76.15 36.7L76.15 236.7" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="76.15" y="253.25" font-size="10" fill="#556579" text-anchor="middle">0</text>
+<path d="M216.15 36.7L216.15 236.7" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="216.15" y="253.25" font-size="10" fill="#556579" text-anchor="middle">25</text>
+<path d="M356.15 36.7L356.15 236.7" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="356.15" y="253.25" font-size="10" fill="#556579" text-anchor="middle">50</text>
+<path d="M496.15 36.7L496.15 236.7" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="496.15" y="253.25" font-size="10" fill="#556579" text-anchor="middle">75</text>
+<path d="M636.15 36.7L636.15 236.7" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="636.15" y="253.25" font-size="10" fill="#556579" text-anchor="middle">100 %</text>
+<text x="66.15" y="57.37" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">Voice call</text>
+<path d="M636.15 53.36L636.15 53.36" fill="none" stroke="#C3CAD3" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="636.15" cy="53.36" rx="6.6" ry="6.6" fill="#FFFFFF"/>
+<ellipse cx="636.15" cy="53.36" rx="5.2" ry="5.2" fill="#6B7480"/>
+<ellipse cx="636.15" cy="53.36" rx="7" ry="7" fill="#FFFFFF"/>
+<ellipse cx="636.15" cy="53.36" rx="5.6" ry="5.6" fill="#1B64BE"/>
+<text x="656.15" y="57.45" font-size="11.5" font-weight="700" fill="#1E293B">100 %</text>
+<text x="706.15" y="57.45" font-size="11.5" font-weight="500" fill="#556579">100 %</text>
+<text x="66.15" y="90.71" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">Game</text>
+<path d="M604.39 86.7L636.15 86.7" fill="none" stroke="#C3CAD3" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="604.39" cy="86.7" rx="6.6" ry="6.6" fill="#FFFFFF"/>
+<ellipse cx="604.39" cy="86.7" rx="5.2" ry="5.2" fill="#6B7480"/>
+<ellipse cx="636.15" cy="86.7" rx="7" ry="7" fill="#FFFFFF"/>
+<ellipse cx="636.15" cy="86.7" rx="5.6" ry="5.6" fill="#1B64BE"/>
+<text x="656.15" y="90.78" font-size="11.5" font-weight="700" fill="#1E293B">100 %</text>
+<text x="706.15" y="90.78" font-size="11.5" font-weight="500" fill="#556579">94 %</text>
+<text x="66.15" y="124.04" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">Video call</text>
+<path d="M636.15 120.03L636.15 120.03" fill="none" stroke="#C3CAD3" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="636.15" cy="120.03" rx="6.6" ry="6.6" fill="#FFFFFF"/>
+<ellipse cx="636.15" cy="120.03" rx="5.2" ry="5.2" fill="#6B7480"/>
+<ellipse cx="636.15" cy="120.03" rx="7" ry="7" fill="#FFFFFF"/>
+<ellipse cx="636.15" cy="120.03" rx="5.6" ry="5.6" fill="#1B64BE"/>
+<text x="656.15" y="124.11" font-size="11.5" font-weight="700" fill="#1E293B">100 %</text>
+<text x="706.15" y="124.11" font-size="11.5" font-weight="500" fill="#556579">100 %</text>
+<text x="66.15" y="157.37" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">Film</text>
+<path d="M247.28 153.36L628.03 153.36" fill="none" stroke="#C3CAD3" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="247.28" cy="153.36" rx="6.6" ry="6.6" fill="#FFFFFF"/>
+<ellipse cx="247.28" cy="153.36" rx="5.2" ry="5.2" fill="#6B7480"/>
+<ellipse cx="628.03" cy="153.36" rx="7" ry="7" fill="#FFFFFF"/>
+<ellipse cx="628.03" cy="153.36" rx="5.6" ry="5.6" fill="#1B64BE"/>
+<text x="656.15" y="157.45" font-size="11.5" font-weight="700" fill="#1E293B">99 %</text>
+<text x="706.15" y="157.45" font-size="11.5" font-weight="500" fill="#556579">31 %</text>
+<text x="66.15" y="190.71" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">Pages</text>
+<path d="M602.1 186.7L629.09 186.7" fill="none" stroke="#C3CAD3" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="602.1" cy="186.7" rx="6.6" ry="6.6" fill="#FFFFFF"/>
+<ellipse cx="602.1" cy="186.7" rx="5.2" ry="5.2" fill="#6B7480"/>
+<ellipse cx="629.09" cy="186.7" rx="7" ry="7" fill="#FFFFFF"/>
+<ellipse cx="629.09" cy="186.7" rx="5.6" ry="5.6" fill="#1B64BE"/>
+<text x="656.15" y="190.78" font-size="11.5" font-weight="700" fill="#1E293B">99 %</text>
+<text x="706.15" y="190.78" font-size="11.5" font-weight="500" fill="#556579">94 %</text>
+<text x="66.15" y="224.04" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">Download</text>
+<path d="M321.99 220.03L625.06 220.03" fill="none" stroke="#C3CAD3" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="321.99" cy="220.03" rx="6.6" ry="6.6" fill="#FFFFFF"/>
+<ellipse cx="321.99" cy="220.03" rx="5.2" ry="5.2" fill="#6B7480"/>
+<ellipse cx="625.06" cy="220.03" rx="7" ry="7" fill="#FFFFFF"/>
+<ellipse cx="625.06" cy="220.03" rx="5.6" ry="5.6" fill="#1B64BE"/>
+<text x="656.15" y="224.11" font-size="11.5" font-weight="700" fill="#1E293B">98 %</text>
+<text x="706.15" y="224.11" font-size="11.5" font-weight="500" fill="#556579">44 %</text>
+<text x="656.15" y="24.42" font-size="10.5" font-weight="700" fill="#1E293B">2.1</text>
+<text x="706.15" y="24.42" font-size="10.5" font-weight="500" fill="#556579">rules</text>
+<rect x="76.15" y="13.2" width="11" height="11" rx="3" fill="#1B64BE"/>
+<text x="93.15" y="22.53" font-size="10.8" font-weight="500" fill="#1E293B">model, rules where it is unsure</text>
+<rect x="268.79" y="13.2" width="11" height="11" rx="3" fill="#6B7480"/>
+<text x="285.79" y="22.53" font-size="10.8" font-weight="500" fill="#1E293B">simple rules alone</text>
+<rect x="766.15" y="36.7" width="210" height="72.08" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="777.15" y="56.08" font-size="11.5" font-weight="700" fill="#1E293B">Median time</text>
+<text x="777.15" y="70.05" font-size="10.8" fill="#1E293B">until the right lane: 0.34 s.</text>
+<text x="777.15" y="83.87" font-size="10.8" fill="#1E293B">Downloads: 0.43 s instead of 6.3 s</text>
+<text x="777.15" y="97.7" font-size="10.8" fill="#1E293B">with rules.</text>
+</svg>

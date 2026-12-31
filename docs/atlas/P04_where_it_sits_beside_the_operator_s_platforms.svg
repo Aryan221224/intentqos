@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 291.27" width="990" height="291.27" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Where it sits beside the operator&#x27;s platforms">
+<rect width="990" height="291.27" fill="#FFFFFF"/>
+<path d="M15 240.82L969.69 240.82" fill="none" stroke="#8C96A3" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M975 240.82L967.42 244.25L967.42 237.39Z" fill="#8C96A3"/>
+<path d="M55 236.82L55 244.82" fill="none" stroke="#8C96A3" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="55" y="260.51" font-size="10.4" font-weight="500" fill="#556579" text-anchor="middle">0.05 s</text>
+<path d="M245 236.82L245 244.82" fill="none" stroke="#8C96A3" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="245" y="260.51" font-size="10.4" font-weight="500" fill="#556579" text-anchor="middle">1 s</text>
+<path d="M435 236.82L435 244.82" fill="none" stroke="#8C96A3" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="435" y="260.51" font-size="10.4" font-weight="500" fill="#556579" text-anchor="middle">1 min</text>
+<path d="M635 236.82L635 244.82" fill="none" stroke="#8C96A3" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="635" y="260.51" font-size="10.4" font-weight="500" fill="#556579" text-anchor="middle">1 hour</text>
+<path d="M855 236.82L855 244.82" fill="none" stroke="#8C96A3" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="855" y="260.51" font-size="10.4" font-weight="500" fill="#556579" text-anchor="middle">days</text>
+<text x="975" y="276.51" font-size="10.4" fill="#556579" text-anchor="end">how fast it reacts</text>
+<rect x="25" y="122.82" width="320" height="92" rx="10" fill="#0B2A4A"/>
+<text x="185" y="149.44" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">IntentQoS on the router</text>
+<text x="185" y="168.58" font-size="10.6" fill="#D6E3F1" text-anchor="middle">a falling line, a queue, a call that starts,</text>
+<text x="185" y="183.08" font-size="10.6" fill="#D6E3F1" text-anchor="middle">a fault that can be repaired at home;</text>
+<text x="185" y="197.58" font-size="10.6" fill="#D6E3F1" text-anchor="middle">works without any platform</text>
+<rect x="395" y="122.82" width="200" height="92" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="495" y="159.65" font-size="12.4" font-weight="700" fill="#0B2A4A" text-anchor="middle">Our controller</text>
+<text x="495" y="173.67" font-size="10.6" fill="#0B2A4A" text-anchor="middle">one home beside its like,</text>
+<text x="495" y="187.24" font-size="10.6" fill="#0B2A4A" text-anchor="middle">incidents, staged updates</text>
+<rect x="645" y="122.82" width="310" height="92" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="800" y="152.87" font-size="12.4" font-weight="700" fill="#1E293B" text-anchor="middle">Operator's platforms</text>
+<text x="800" y="166.89" font-size="10.6" fill="#1E293B" text-anchor="middle">care, network planning, customer systems;</text>
+<text x="800" y="180.46" font-size="10.6" fill="#1E293B" text-anchor="middle">for example iCX, NEURON, Plume,</text>
+<text x="800" y="194.03" font-size="10.6" fill="#1E293B" text-anchor="middle">Friendly, whichever is in place</text>
+<path d="M351.02 168.82L388.98 168.82" fill="none" stroke="#5B6675" stroke-width="2" stroke-linejoin="round"/>
+<path d="M395 168.82L386.4 172.82L386.4 164.82Z" fill="#5B6675"/>
+<path d="M345 168.82L353.6 164.82L353.6 172.82Z" fill="#5B6675"/>
+<path d="M601.02 168.82L638.98 168.82" fill="none" stroke="#5B6675" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M645 168.82L636.4 172.82L636.4 164.82Z" fill="#5B6675"/>
+<path d="M595 168.82L603.6 164.82L603.6 172.82Z" fill="#5B6675"/>
+<path d="M185 117.51L185 71.82C185 67.97 188.15 64.82 192 64.82L793 64.82C796.85 64.82 800 67.97 800 71.82L800 117.51" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M800 122.82L796.57 115.24L803.43 115.24Z" fill="#5B6675"/>
+<path d="M185 122.82L181.57 115.24L188.43 115.24Z" fill="#5B6675"/>
+<text x="495" y="22.73" font-size="11" font-weight="500" fill="#1E293B" text-anchor="middle">Doors that exist today: TR-369 service, TR-181 names, CAMARA, API for billing and tickets, webhooks, Prometheus, LibreQoS</text>
+<text x="495" y="40.58" font-size="10.6" fill="#C0392B" text-anchor="middle">Nobody has connected one of the named platforms yet.</text>
+<rect x="357.7" y="57.07" width="274.61" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="495" y="68.37" font-size="10" fill="#334155" text-anchor="middle">TR-369: through the agent that is already in the gateway</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 941.12 210.77" width="941.12" height="210.77" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="The engine is killed in the middle of a call">
+<rect width="941.12" height="210.77" fill="#FFFFFF"/>
+<path d="M48.62 156.45L928.62 156.45" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="41.62" y="160" font-size="10" fill="#556579" text-anchor="end">0</text>
+<path d="M48.62 123.95L928.62 123.95" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="41.62" y="127.5" font-size="10" fill="#556579" text-anchor="end">10</text>
+<path d="M48.62 91.45L928.62 91.45" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="41.62" y="95" font-size="10" fill="#556579" text-anchor="end">20</text>
+<path d="M48.62 58.95L928.62 58.95" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="41.62" y="62.5" font-size="10" fill="#556579" text-anchor="end">30</text>
+<path d="M48.62 26.45L928.62 26.45" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="41.62" y="30" font-size="10" fill="#556579" text-anchor="end">40 ms</text>
+<path d="M48.62 156.45L48.62 160.45" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="48.62" y="173" font-size="10" fill="#556579" text-anchor="middle">0</text>
+<path d="M221.17 156.45L221.17 160.45" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="221.17" y="173" font-size="10" fill="#556579" text-anchor="middle">10</text>
+<path d="M393.72 156.45L393.72 160.45" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="393.72" y="173" font-size="10" fill="#556579" text-anchor="middle">20</text>
+<path d="M566.27 156.45L566.27 160.45" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="566.27" y="173" font-size="10" fill="#556579" text-anchor="middle">30</text>
+<path d="M738.82 156.45L738.82 160.45" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="738.82" y="173" font-size="10" fill="#556579" text-anchor="middle">40</text>
+<path d="M911.36 156.45L911.36 160.45" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="911.36" y="173" font-size="10" fill="#556579" text-anchor="middle">50 s</text>
+<rect x="255.68" y="26.45" width="207.06" height="130" fill="#FDEBEA"/>
+<text x="376.46" y="44.07" font-size="10.2" font-weight="500" fill="#1E293B" text-anchor="middle">watchdog holds the safe plan</text>
+<rect x="669.8" y="26.45" width="138.04" height="130" fill="#FDF1E0"/>
+<text x="738.82" y="44.07" font-size="10.2" font-weight="500" fill="#1E293B" text-anchor="middle">no answer to any probe</text>
+<path d="M255.68 26.45L255.68 156.45" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M290.19 26.45L290.19 156.45" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<text x="250.68" y="22.14" font-size="10.4" font-weight="600" fill="#1E293B" text-anchor="middle">killed</text>
+<text x="324.19" y="22.14" font-size="10.4" font-weight="600" fill="#1E293B" text-anchor="middle">watchdog, 2.0 s</text>
+<text x="462.74" y="22.14" font-size="10.4" font-weight="600" fill="#1E293B" text-anchor="middle">started again</text>
+<path d="M48.62 123.95L57.25 123.95L65.87 123.95L74.5 123.95L83.13 123.95L91.76 123.95L100.38 123.95L109.01 123.95L117.64 123.95L126.27 123.95L134.89 123.95L143.52 123.95L152.15 123.95L160.78 123.95L169.4 123.95L178.03 123.95L186.66 123.95L195.29 123.95L203.91 123.95L212.54 123.95L221.17 123.95L229.8 123.95L238.42 123.95L247.05 123.95L255.68 123.95L264.31 123.95L272.93 123.95L281.56 123.95L290.19 123.85L298.82 123.75L307.44 123.75L316.07 123.72L324.7 123.75L333.33 123.69L341.95 123.69L350.58 123.69L359.21 123.75L367.84 123.72L376.46 123.75L385.09 123.75L393.72 123.69L402.35 123.69L410.97 123.75L419.6 123.69L428.23 123.66L436.85 123.66L445.48 123.75L454.11 123.69L462.74 123.95L471.36 123.95L479.99 123.95L488.62 123.95L497.25 123.95L505.87 123.95L514.5 123.95L523.13 123.95L531.76 123.95L540.38 123.95L549.01 123.95L557.64 123.95L566.27 123.95L574.89 123.95L583.52 123.95L592.15 123.95L600.78 123.95L609.4 123.95L618.03 123.95L626.66 123.95L635.29 123.95L643.91 123.95L652.54 123.95L661.17 123.95L669.8 123.95L678.42 123.95L687.05 123.95L695.68 123.95L704.31 123.95L712.93 123.95L721.56 123.95L730.19 123.95L738.82 123.95L747.44 123.95L756.07 123.95L764.7 123.95L773.33 123.95L781.95 123.95L790.58 123.95L799.21 123.95L807.84 123.95L816.46 123.95L825.09 123.95L833.72 123.95L842.35 123.95L850.97 123.95L859.6 123.95L868.23 123.95L876.85 123.95L885.48 123.95L894.11 123.95L902.74 123.95L911.36 123.95L919.99 123.95" fill="none" stroke="#1B64BE" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="48.62" y="196.07" font-size="10.2" fill="#556579">The watchdog's limit is 2 s in this test and 8 s on a router, where a busy processor may delay the heartbeat.</text>
+</svg>

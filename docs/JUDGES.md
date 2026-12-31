@@ -1,7 +1,9 @@
 # IntentQoS in five minutes (for reviewers)
 
 **See it running first, nothing to install: [IntentQoS Live](https://aryan221224.github.io/intentqos/).** Every
-UI of the system in your browser, on recordings of the real software, with a tour of the five contributions.
+UI of the system in your browser, on recordings of the real software, with a tour of what is new and a comparison with the
+tools anybody can install. Or look at it as [drawings](atlas/README.md): architecture, flows, states and graphs, each with
+the files it was read from.
 
 **The problem.** In a busy home, one download or backup fills the modem's oversized buffer and every
 call, game and video stalls. Home routers either do nothing or apply fixed rules that cannot tell a
@@ -20,12 +22,10 @@ teams, and a branded app for its subscribers.
 | **Fleet controller** | the ISP's network operations and support desk | `IntentQoS Operator Console.exe` or http://localhost:8088/ops/ |
 | **Subscriber app** | the household, in English or Hindi | `SampleNet Home App.exe` or http://localhost:8088/app/ |
 
-**New in 2.0.** The loop now steers by each app's predicted Quality of Outcome (IETF method) instead of delay
-alone, senses round trips passively from TCP timestamps and QUIC spin bits, tells Wi-Fi from line
-bottlenecks per device, offers boosts before anyone asks, accepts requests in plain words, speaks CAMARA
-Quality-on-Demand at the router and at the operator, keeps fleet statistics private by secret sharing, and
-the Test Kit reports QoO, RPM and home-network capacity. Gateway console → **Experience** shows it live.
-What was measured, and what is emulation or simulated: [`INNOVATIONS.md`](INNOVATIONS.md).
+**New in 2.1.** It gives every app what it needs, reads the line's speed from the queue it causes, tries every change on a copy
+of the home first, answers questions in English and Hindi ("मेरी कॉल ख़राब क्यों थी?") from its own measurements, repairs
+itself, and takes back a software update that does not work. For the operator there is remote care with consent and an honest
+"did it help?". Every item, with the source of the idea and what is still unproven: [`INNOVATIONS.md`](INNOVATIONS.md).
 
 ## See it running
 
@@ -38,11 +38,12 @@ What was measured, and what is emulation or simulated: [`INNOVATIONS.md`](INNOVA
 
 ## A two-minute path through it
 
-1. **Gateway, Monitor.** Five channel strips per direction, one per traffic class. A video call, three
+1. **Gateway, Monitor.** Channel strips per direction, one per traffic class. A video call, three
    TVs, an ISO download, a backup and a game are running; delay stays low and the grade stays A.
    *Link → drop to 20/5 Mbit/s*: the delay spikes, the estimator cuts the rate within a second, the
-   delay returns to flat, and **Policy** says why.
-2. **Subscriber app, Boost.** Pick *Asha's laptop*, *Calls and games*, *1 hour*. The preview says how
+   delay returns to flat, and **Policy** says why. **Why** keeps the day: what was slow, when, and the reason.
+2. **Subscriber app.** Ask "why was my call bad?" on Home, or say what you need ("boost my laptop for 45 minutes"): it
+   drafts, you say yes. Or by hand, **Boost**: Pick *Asha's laptop*, *Calls and games*, *1 hour*. The preview says how
    much is reserved and who will share what is left. The boost appears on Home with a countdown and a
    live "working" check, and on the gateway as an intent lease.
 3. **Operator console, Fleet overview.** *Simulate a network problem* on one OLT. Within about two
@@ -56,38 +57,52 @@ What was measured, and what is emulation or simulated: [`INNOVATIONS.md`](INNOVA
 
 ## Evidence
 
-160 seeded runs on an emulated access link (10 seeds per arm, medians, Mann-Whitney p-values; method
-and every number in `results/REPORT.md`).
+The same household and the same traffic on the same emulated 100/20 Mbit/s line, on a real Linux 6.18 kernel: without anything,
+with the two free tools people who know about slow lines install, with our version 2.0 (as published until 9 December) and with this one. Medians of five
+runs; a "worst delay" is the 99th percentile, one way. Ranges, tests and figures: `results-2.1/REPORT.md`.
 
-| Scenario (brief) | No QoS | Static QoS | IntentQoS |
-|---|---|---|---|
-| S1 download + backup during a call: call delay p99, upload | 113 ms | 19 ms | **17 ms** |
-| S1: web page load p95 | 135 ms | 139 ms | **76 ms** |
-| S2 link drops 100 → 20 Mbit/s: call delay p99 once settled | 219 ms | 93 ms | **47 ms** |
-| S2: recovery time | 16 s | 15 s | **4.9 s** |
-| S2: TV rebuffering | 11 s | 13 s | **3.1 s** |
-| S3 three TVs + game + update: game delay p99 | 147 ms | 60 ms | **45 ms** |
-| S5 engine killed: safe state restored by the watchdog | | | **1.8 s** |
+<!-- results -->
+| | No QoS | SQM (CAKE) | cake-autorate | IntentQoS 2.0 | IntentQoS 2.1 |
+|---|---|---|---|---|---|
+| **Everybody at once** (call, game, two 4K TVs, browsing, torrent, backup): worst delay of the call (ms) | 258 | 10 | 78 | 13 | **12** |
+| picture on the TVs (Mbit/s) | 14 | 20 | 18 | 21 | **22** |
+| a slow web page opens in (ms) | 2,333 | 130 | 364 | 144 | **122** |
+| what gives way: the torrent (Mbit/s) | 76 | 38 | 56 | 40 | **34** |
+| **The line falls to a fifth** in the middle of a call: until the call is good again (s) | never | never | 2.9 | never | **0.3** |
+| worst delay from then on, what you hear (ms) | 1,258 | 1,258 | 21 | 1,259 | **21** |
+| worst delay from then on, what the others hear (ms) | 1,004 | 1,007 | 106 | 13 | **19** |
+| the TV stands still for (s) | 3.3 | 18 | 8.6 | 15 | **0** |
+| **The line gets its speed back**: until the download has it too (s) | 0.2 | 0.2 | 8.0 | 9.5 | **6.9** |
+| **The line is slow and nobody loads it** (one film, one call, one game): worst delay of the call (ms) | 141 | 127 | 128 | 23 | **10** |
+| **The line is never the same for long** (a Wi-Fi that others share, a mobile network): worst delay of the call, what you hear (ms) | 1,414 | 1,487 | 83 | 94 | **94** |
+| what the others hear (ms) | 758 | 921 | 255 | 79 | **124** |
+| how much of the line a download gets (%) | 93 | 94 | 72 | 39 | **66** |
+| **A cloud game** beside a call, a 4K TV and a torrent: pictures that come too late (%) | 97 | 30 | 69 | 0.4 | **0** |
+| **A big download** during a call: worst delay of the call (ms) | 259 | 10 | 72 | 12 | **10** |
+| speed of the download (Mbit/s) | 89 | 83 | 92 | 83 | **83** |
+<!-- /results -->
 
-**Does the machine learning help?** Only where the class matters, and that is measured, not assumed.
-The model recognises adaptive video, which rules lump in with downloads: TV rebuffering falls from
-18 s (rules) to 3 s after a link drop, and TV bitrate rises 67 % in S3. The price is bulk throughput:
-by default, best effort (streaming, browsing) gets twice bulk's share of what is left, so the game
-update drops from 54 to 25 Mbit/s in S3. That ratio is an operator setting
-(`policy.remainder_bulk_share`, pushed per home as a signed profile). With the *bulk-friendly*
-profile the same scenario gives an update at 37.6 Mbit/s (+51 %), TVs at 10.4 Mbit/s (still 41 % above
-rules, no rebuffering) and a slightly lower game delay, at the cost of more upload delay for the game. The rule arm's game delay is lower in S3 (27 vs 45 ms);
-`docs/FINDINGS.md` lists this and the other results that do not favour IntentQoS, with causes.
+**Where it does not help.** On a line that never changes, SQM serves calls just as well. What gives way is the torrent, and a
+single big download gets about 10 % less than with cake-autorate. The first moment after a sudden drop belongs to the modem's
+full buffer; no router can prevent it. On a line that is never the same for long a download gets 66 % of what the
+line could carry, with cake-autorate 72 %. `docs/FINDINGS.md` lists these and the others, with causes.
+
+**On a physical router** (OpenWrt One, 9 December 2026, the version of that day, one afternoon): a work call's worst delay fell
+from 945 to 47 ms, with everybody online from 1158 to 64 ms. Not so good that day: responsiveness (RPM) and the first seconds
+after a switch to 4G. The present version has been measured in emulation only.
+
+**Does the machine learning help?** Only where the class matters, and that was measured in October with the rules alone as the
+other arm (`results/REPORT.md`): TV rebuffering fell from 18 s to 3 s after a link drop, and TV bitrate rose by 67 % in S3,
+because rules take adaptive video for downloads.
 
 ## Can it run on a real router?
 
-Yes, as an OpenWrt package (`router/dist/*.ipk`, `make ipk`): a 324 KiB package, a static C capture
-helper per CPU (54-82 KB), a pure-Python model runtime (no NumPy), procd services, UCI config, and a
-router key for the console. Measured in the lab under a full household load (about 25 flows at 100 Mbit/s): about
-2 % of one x86 core for the engine (half of what 2.0.0 used, after profiling) plus 0.2 % for the capture helper, and
-under 30 MB. On the emulated router-class CPU the engine was the limit; a physical router is the next step
-(`docs/ROUTER_PROFILE.md`). IPv4 and IPv6 are handled as one home (a device's addresses are grouped); live IPv6
-shaping is still to be tested on a real dual-stack line (`docs/KNOWN_LIMITATIONS.md`).
+Yes, as an OpenWrt package (`router/dist/*.ipk`, `make ipk`): Python modules and the model in about 0.7 MB, a small static C
+helper per CPU that also loads the counter into the kernel, no NumPy, procd services, UCI settings. It ran on an OpenWrt One in
+December. What it costs is known in instructions, counted on an emulated OpenWrt One with the official firmware: 18 million a
+second in a quiet home, and 22,600 per packet on a full line, 10,000 of which are the router's own forwarding. A full 100 Mbit/s
+line should therefore take about a third of one of its two cores; measuring that on the chip is the next step
+(`docs/ROUTER_PROFILE.md`).
 
 ## Where to look next
 
@@ -97,5 +112,6 @@ shaping is still to be tested on a real dual-stack line (`docs/KNOWN_LIMITATIONS
 | Architecture (three tiers, the control loop) | `docs/ARCHITECTURE.md` |
 | Every module's inputs, outputs, states and failure handling | `docs/MODULES.md` |
 | What is emulated and what a production version still needs | `docs/KNOWN_LIMITATIONS.md` |
+| How it is protected, and a script that tries to break in | `docs/SECURITY.md` |
 | The router ↔ controller protocol and its TR-369/USP mapping | `docs/AGENT_PROTOCOL.md` |
 | Installation of each part | `docs/DEPLOYMENT.md`, `launcher/README.md` |

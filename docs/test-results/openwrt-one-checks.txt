@@ -1,0 +1,196 @@
+IntentQoS 2.1.0 on an emulated OpenWrt One with the official OpenWrt 25.12.6 image (systemsim/openwrt-one), 31 December 2026
+The delivered kit (build stamp dbfcf4f1abd4) unless a heading says otherwise. No physical router was used.
+
+== the kit on a factory-new router whose internet lets no ping through: one double-click on IntentQoS Start, nothing typed or pressed (emulated router, phone and laptop; Linux programs)
+2026/12/31 06:39:07 IntentQoS Start 2.1.0 starting (linux/amd64)
+2026/12/31 06:39:08 step router: working: Router Setup is finding the router (a new router: a few minutes; a firmware update: about 10)
+2026/12/31 06:39:29 The router's home network (192.168.1.1/24) is the same as the internet router's on its WAN side (192.168.1.109), so it cannot reach the internet. Moving the home network to 192.168.50.1/24: this laptop's connection drops for a few seconds
+2026/12/31 06:39:59 ✓ The router's home network is 192.168.50.1/24 now (router at 192.168.50.1), and its internet works: yes
+2026/12/31 06:39:59 Uploading IntentQoS to the router (1096 KiB)
+2026/12/31 06:40:00 router: Banana Pi OpenWrt One (openwrt,one), OpenWrt 25.12.6, CPU aarch64, packages: apk
+2026/12/31 06:40:01 installing: python3-light python3-codecs python3-email python3-urllib python3-openssl python3-logging kmod-sched-core tc-full (a few minutes on a router)
+2026/12/31 06:40:23 dependencies ready: Python 3.13, tc utility, iproute2-6.18.0, libbpf 1.6.2, nftables v1.1.6 (Commodore Bullmoose #7)
+2026/12/31 06:40:29 files installed to /usr/lib/intentqos
+2026/12/31 06:40:30 configured: LAN br-lan (192.168.50.0/24, console on 192.168.50.1:8080), WAN eth0, plan 100/100 Mbit/s
+2026/12/31 06:40:32 Wi-Fi on: "IntentQoS" (2.4 and 5 GHz, WPA2, country IN); it comes up a few seconds after setup finishes
+2026/12/31 06:40:34 Wi-Fi QoS map set (DSCP to access category, RFC 8325); Wi-Fi reloads a few seconds after setup finishes
+2026/12/31 06:40:44 4G backup line set up: plug an Android phone into the router's USB port and turn on USB tethering (Settings > Hotspot & tethering); failover is automatic
+2026/12/31 06:40:57 engine running
+2026/12/31 06:41:02 Pairing with the Operator Console at 192.168.50.181
+2026/12/31 06:41:03 Uploading IntentQoS to the router (1096 KiB)
+2026/12/31 06:41:03 router: Banana Pi OpenWrt One (openwrt,one), OpenWrt 25.12.6, CPU aarch64, packages: apk
+2026/12/31 06:41:06 dependencies ready: Python 3.13, tc utility, iproute2-6.18.0, libbpf 1.6.2, nftables v1.1.6 (Commodore Bullmoose #7)
+2026/12/31 06:41:13 files installed to /usr/lib/intentqos
+2026/12/31 06:41:15 configured: LAN br-lan (192.168.50.0/24, console on 192.168.50.1:8080), WAN eth0, plan 100/100 Mbit/s
+2026/12/31 06:41:16 Wi-Fi is already set up ("IntentQoS"): left as it is
+2026/12/31 06:41:21 4G backup line ready: a phone is connected by USB tethering; failover is automatic
+2026/12/31 06:41:32 engine running
+2026/12/31 06:41:32 Paired: the router now connects to the Operator Console by itself
+2026/12/31 06:41:32 Waiting for the router to enrol with the console
+2026/12/31 06:41:42 step router: done: ready at 192.168.50.1
+2026/12/31 06:41:42 step backup: done: the phone's 4G is the router's backup line (usb0); failover is automatic
+2026/12/31 06:41:42 step tests: done: running in the Test Kit window: each test with IntentQoS off, then on, then the failover test; the report opens at the end
+2026/12/31 06:41:42 Router enrolled and reporting to the Operator Console
+2026/12/31 06:45:30 report: ~/Documents/IntentQoS Reports/IntentQoS-test-2026-12-31_0641.html (console: 20261231-064530-c1fd <nil>)
+2026/12/31 06:45:39 failover: the router has a 4G backup line (usb0); method: drill
+2026/12/31 06:46:00 failover: the router's WAN gateway changed 192.168.1.1 -> 192.168.42.129 (drill)
+2026/12/31 06:47:00 report: ~/Documents/IntentQoS Reports/IntentQoS-test-2026-12-31_0641.html (console: 20261231-064700-fe8c <nil>)
+
+== the same on a factory-new router with an ordinary network (the computer that emulates all this was busy with something else)
+2026/12/31 06:08:34 IntentQoS Start 2.1.0 starting (linux/amd64)
+2026/12/31 06:08:36 step router: working: Router Setup is finding the router (a new router: a few minutes; a firmware update: about 10)
+2026/12/31 06:08:48 The router's home network (192.168.1.1/24) is the same as the internet router's on its WAN side (192.168.1.108), so it cannot reach the internet. Moving the home network to 192.168.50.1/24: this laptop's connection drops for a few seconds
+2026/12/31 06:09:36 ✓ The router's home network is 192.168.50.1/24 now (router at 192.168.50.1), and its internet works: yes
+2026/12/31 06:09:36 Uploading IntentQoS to the router (1096 KiB)
+2026/12/31 06:09:39 router: Banana Pi OpenWrt One (openwrt,one), OpenWrt 25.12.6, CPU aarch64, packages: apk
+2026/12/31 06:09:44 installing: python3-light python3-codecs python3-email python3-urllib python3-openssl python3-logging kmod-sched-core tc-full (a few minutes on a router)
+2026/12/31 06:10:35 dependencies ready: Python 3.13, tc utility, iproute2-6.18.0, libbpf 1.6.2, nftables v1.1.6 (Commodore Bullmoose #7)
+2026/12/31 06:10:46 files installed to /usr/lib/intentqos
+2026/12/31 06:10:49 configured: LAN br-lan (192.168.50.0/24, console on 192.168.50.1:8080), WAN eth0, plan 100/100 Mbit/s
+2026/12/31 06:10:52 Wi-Fi on: "IntentQoS" (2.4 and 5 GHz, WPA2, country IN); it comes up a few seconds after setup finishes
+2026/12/31 06:10:56 Wi-Fi QoS map set (DSCP to access category, RFC 8325); Wi-Fi reloads a few seconds after setup finishes
+2026/12/31 06:11:11 4G backup line set up: plug an Android phone into the router's USB port and turn on USB tethering (Settings > Hotspot & tethering); failover is automatic
+2026/12/31 06:11:44 engine running
+2026/12/31 06:11:50 Pairing with the Operator Console at 192.168.50.196
+2026/12/31 06:11:51 Uploading IntentQoS to the router (1096 KiB)
+2026/12/31 06:11:53 router: Banana Pi OpenWrt One (openwrt,one), OpenWrt 25.12.6, CPU aarch64, packages: apk
+2026/12/31 06:11:58 dependencies ready: Python 3.13, tc utility, iproute2-6.18.0, libbpf 1.6.2, nftables v1.1.6 (Commodore Bullmoose #7)
+2026/12/31 06:12:12 files installed to /usr/lib/intentqos
+2026/12/31 06:12:17 configured: LAN br-lan (192.168.50.0/24, console on 192.168.50.1:8080), WAN eth0, plan 100/100 Mbit/s
+2026/12/31 06:12:18 Wi-Fi is already set up ("IntentQoS"): left as it is
+2026/12/31 06:12:24 4G backup line ready: a phone is connected by USB tethering; failover is automatic
+2026/12/31 06:12:51 engine running
+2026/12/31 06:12:53 Paired: the router now connects to the Operator Console by itself
+2026/12/31 06:12:53 Waiting for the router to enrol with the console
+2026/12/31 06:12:59 Router enrolled and reporting to the Operator Console
+2026/12/31 06:13:00 step router: done: ready at 192.168.50.1
+2026/12/31 06:13:00 step backup: done: the phone's 4G is the router's backup line (usb0); failover is automatic
+2026/12/31 06:13:00 step tests: done: running in the Test Kit window: each test with IntentQoS off, then on, then the failover test; the report opens at the end
+2026/12/31 06:16:49 report: ~/Documents/IntentQoS Reports/IntentQoS-test-2026-12-31_0613.html (console: 20261231-061649-485b <nil>)
+2026/12/31 06:16:58 failover: the router has a 4G backup line (usb0); method: drill
+2026/12/31 06:17:19 failover: the router's WAN gateway changed 192.168.1.1 -> 192.168.42.129 (drill)
+2026/12/31 06:18:19 report: ~/Documents/IntentQoS Reports/IntentQoS-test-2026-12-31_0613.html (console: 20261231-061819-9fa0 <nil>)
+
+== the kit on a laptop and a router that an earlier kit had set up (build of 04:36)
+2026/12/31 04:37:06 IntentQoS Start 2.1.0 starting (linux/amd64)
+2026/12/31 04:37:07 step router: working: Router Setup is finding the router (a new router: a few minutes; a firmware update: about 10)
+2026/12/31 04:37:16 Uploading IntentQoS to the router (1096 KiB)
+2026/12/31 04:37:17 router: Banana Pi OpenWrt One (openwrt,one), OpenWrt 25.12.6, CPU aarch64, packages: apk
+2026/12/31 04:37:21 dependencies ready: Python 3.13, tc utility, iproute2-6.18.0, libbpf 1.6.2, nftables v1.1.6 (Commodore Bullmoose #7)
+2026/12/31 04:37:25 files installed to /usr/lib/intentqos
+2026/12/31 04:37:26 configured: LAN br-lan (192.168.50.0/24, console on 192.168.50.1:8080), WAN eth0, plan 100/100 Mbit/s
+2026/12/31 04:37:32 4G backup line ready: a phone is connected by USB tethering; failover is automatic
+2026/12/31 04:37:45 engine running
+2026/12/31 04:37:46 Pairing with the Operator Console at 192.168.50.141
+2026/12/31 04:37:47 Uploading IntentQoS to the router (1096 KiB)
+2026/12/31 04:37:47 router: Banana Pi OpenWrt One (openwrt,one), OpenWrt 25.12.6, CPU aarch64, packages: apk
+2026/12/31 04:37:50 dependencies ready: Python 3.13, tc utility, iproute2-6.18.0, libbpf 1.6.2, nftables v1.1.6 (Commodore Bullmoose #7)
+2026/12/31 04:37:55 files installed to /usr/lib/intentqos
+2026/12/31 04:37:56 configured: LAN br-lan (192.168.50.0/24, console on 192.168.50.1:8080), WAN eth0, plan 100/100 Mbit/s
+2026/12/31 04:38:01 4G backup line ready: a phone is connected by USB tethering; failover is automatic
+2026/12/31 04:38:13 engine running
+2026/12/31 04:38:13 Paired: the router now connects to the Operator Console by itself
+2026/12/31 04:38:13 Waiting for the router to enrol with the console
+2026/12/31 04:38:23 Router enrolled and reporting to the Operator Console
+2026/12/31 04:38:24 step router: done: ready at 192.168.50.1
+2026/12/31 04:38:24 step backup: done: the phone's 4G is the router's backup line (usb0); failover is automatic
+2026/12/31 04:38:24 step tests: done: running in the Test Kit window: each test with IntentQoS off, then on, then the failover test; the report opens at the end
+2026/12/31 04:42:12 report: ~/Documents/IntentQoS Reports/IntentQoS-test-2026-12-31_0438.html (console: 20261231-044212-494e <nil>)
+2026/12/31 04:42:21 failover: the router has a 4G backup line (usb0); method: drill
+2026/12/31 04:42:42 failover: the router's WAN gateway changed 192.168.1.1 -> 192.168.42.129 (drill)
+2026/12/31 04:43:42 report: ~/Documents/IntentQoS Reports/IntentQoS-test-2026-12-31_0438.html (console: 20261231-044342-42b4 <nil>)
+
+== update_check.py (four software updates)
+before: 2.1.0 56867 KB free
+  ok      a good version: installed, running 2.9.1; unpacked and tested in 8 s, decided after 24 s, no answer for 9 s at most; 52621 KB free
+  ok      a version that stops at once: taken back (it does not answer), running 2.9.1; unpacked and tested in 8 s, decided after 57 s, no answer for 57 s at most; 48378 KB free
+  ok      a version that runs but does not shape: taken back (it runs but does not shape traffic), running 2.9.1; unpacked and tested in 8 s, decided after 99 s, no answer for 10 s at most; 44134 KB free
+  ok      power cut during a trial: the proven version starts, running 2.9.1
+all worked
+
+== wifi_check.py (real hostapd, simulated radios; 30 December, the Wi-Fi code has not changed since)
+  ok      a device connects to the 2.4 GHz network: after 0.6 s
+  ok      both access points are read: [{"iface": "phy1-ap0", "ssid": "IntentQoS", "band": 5, "channel": 36, "width": 80, "devices": 0, "others_pct": null, "trying": false}, {"iface": "phy0-ap0", "ssid": "IntentQoS", "band": 2, "channel": 6, "width": 20, "devices": 1, "others_pct": null, "trying": false}]
+  ok      and the device on it: {'02:00:00:00:02:00': 'phy0-ap0'}
+  ok      the 2.4 GHz network moves to channel 11: after 0.9 s; (0, '')
+  ok      the 5 GHz network moves to channel 149: after 2.1 s; (0, '')
+  ok      the device follows without a new connection: after 0.1 s, {'up': True, 'freq': 2462}
+  ok      the good channel is written down: 11
+  ok      turns in the air: simulated radios cannot share out airtime, and are not asked to
+  ok      the kernel understands the request (and says that this radio cannot): [('iw dev phy0-ap0 station set 02:00:00:00:02:00 airtime_weight 512', 161, 'command failed: Not supported (-95)')]
+  ok      the device is asked to use the fast band (802.11v): [('ubus call hostapd.phy0-ap0 bss_transition_request {"addr": "02:00:00:00:02:00", "disassociation_imminent": false, "disassociation_timer": 0, "validity_period": ', 0, '')]
+  ok      the networks are listed without their passwords: [{"section": "default_radio0", "band": "2.4 GHz", "ssid": "IntentQoS", "on": true, "password_set": true}, {"section": "default_radio1", "band": "5 GHz", "ssid": "IntentQoS", "on": true, "password_set": true}]
+  ok      a new password locks the old device out
+  ok      not confirmed: the old password is back: the new Wi-Fi settings were not confirmed: the old ones are back
+  ok      and the device connects again by itself: after 2.3 s
+  ok      a confirmed change stays
+          Wi-Fi password changed; waiting for somebody to confirm
+          the new Wi-Fi settings were not confirmed: the old ones are back
+          Wi-Fi name changed; waiting for somebody to confirm
+          the new Wi-Fi settings were confirmed and stay
+          Wi-Fi name changed; waiting for somebody to confirm
+          the new Wi-Fi settings were confirmed and stay
+all worked
+
+== repair_check.py on a quiet router that the kit had set up from its factory state
+  ok      before: name lookups work, traffic is shaped
+  ok      the DNS and address service has stopped: started again: answers after 38.4 s
+  ok      the provider's name lookups fail: restarted, others asked, then a person is told: 3 steps
+  ok      the service was away for a restart only: at most 6 s
+  ok      the provider answers again: so do we: after 0.0 s
+  ok      another program removes the shaping: put back: after 10.3 s
+  ok      another program removes the packet rules: put back: after 40.7 s
+  ok      the helpers for counting and for the delay probes die: started again: after 0.1 s
+  ok      the engine dies: started again: answers after 6.6 s
+  ok      after all that: name lookups work, traffic is shaped
+all worked
+
+== repair_check.py while a download over sixteen connections fills the router's processor
+  ok      before: name lookups work, traffic is shaped
+  ok      the DNS and address service has stopped: started again: answers after 53.9 s
+  ok      the provider's name lookups fail: restarted, others asked, then a person is told: 3 steps
+  ok      the service was away for a restart only: at most 22 s
+  ok      the provider answers again: so do we: after 0.1 s
+  ok      another program removes the shaping: put back: after 1.1 s
+  ok      another program removes the packet rules: put back: after 17.1 s
+  ok      the helpers for counting and for the delay probes die: started again: after 0.2 s
+  ok      the engine dies: started again: answers after 17.8 s
+  ok      after all that: name lookups work, traffic is shaped
+all worked
+
+== failover_check.py: three ways to lose the fibre, with a phone as the backup line
+    0.1s  before: internet on eth0 gateway 192.168.1.1
+    0.5s  1. drill (what the Test Kit does): 40 s
+    1.5s    drill: internet on usb0 (gateway 192.168.42.129) after 0.8 s; watcher: backup (drill)
+   13.4s    drill ended: internet on eth0 (gateway 192.168.1.1) after 11.4 s; watcher: fibre (fibre answering again for 10 s)
+   13.4s  2. outage behind a working fibre link (ISP drops everything past its router)
+   18.0s    outage: internet on usb0 (gateway 192.168.42.129) after 4.7 s; watcher: backup (no answer through the fibre for 3 s)
+   35.0s    fibre back: internet on eth0 (gateway 192.168.1.1) after 12.0 s; watcher: fibre (fibre answering again for 10 s)
+   35.0s  3. WAN cable pulled out of the router
+   36.7s    cable pulled: internet on usb0 (gateway 192.168.42.129) after 1.3 s; watcher: backup (fibre link down)
+   54.8s    cable back: internet on eth0 (gateway 192.168.1.1) after 12.8 s; watcher: fibre (fibre answering again for 10 s)
+
+== the same on a network that lets no ping through, and two more parts
+    0.1s  before: internet on eth0 gateway 192.168.1.1
+    0.4s  1. drill (what the Test Kit does): 40 s
+    5.4s    drill: internet on usb0 (gateway 192.168.42.129) after 4.9 s; watcher: backup (drill)
+   20.4s    drill ended: internet on eth0 (gateway 192.168.1.1) after 14.6 s; watcher: fibre (fibre answering again for 10 s)
+   20.4s  2. outage behind a working fibre link (ISP drops everything past its router)
+   24.0s    outage: internet on usb0 (gateway 192.168.42.129) after 3.5 s; watcher: backup (no answer through the fibre for 3 s)
+   40.9s    fibre back: internet on eth0 (gateway 192.168.1.1) after 11.9 s; watcher: fibre (fibre answering again for 10 s)
+   40.9s  3. WAN cable pulled out of the router
+   42.0s    cable pulled: internet on usb0 (gateway 192.168.42.129) after 0.7 s; watcher: backup (fibre link down)
+   62.8s    cable back: internet on eth0 (gateway 192.168.1.1) after 15.5 s; watcher: fibre (fibre answering again for 10 s)
+   62.8s  4. the engine itself stands still for 4 s, five times: the fibre is fine
+  143.3s    switches to 4G: 0 of 5
+  143.3s  5. two switches with nobody using the line, 70 s each
+  213.7s    switch 1: the phone's line begins with [6.0, 2.0] Mbit/s down and up, and has [6.0, 2.0] after 70 idle seconds
+  306.0s    switch 2: the phone's line begins with [6.0, 2.0] Mbit/s down and up, and has [6.0, 2.0] after 70 idle seconds
+
+== the engine stands still for 4 seconds, eight times, with the fibre fine (its process was stopped and let go on)
+before the repair of this morning: false switches to 4G: 2 of 8
+the delivered kit:                 false switches to 4G: 0 of 8
+
+== twenty more switches to the phone and twenty back, one after another
+the upload shaper followed the internet to the other line after 0.23 to 0.48 s in all forty
+(in part 1 of the check above it needed 4.4 s once; that did not happen again and its cause is not known)

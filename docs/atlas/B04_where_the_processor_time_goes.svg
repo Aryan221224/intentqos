@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 991.3 398.97" width="991.3" height="398.97" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Where the processor time goes">
+<rect width="991.3" height="398.97" fill="#FFFFFF"/>
+<text x="130.65" y="23.7" font-size="12" font-weight="700" fill="#556579">Before</text>
+<text x="422.65" y="23.7" font-size="12" font-weight="700" fill="#1E293B">Now</text>
+<text x="752.65" y="23.7" font-size="12" font-weight="700" fill="#1E293B">What it saves</text>
+<rect x="12.65" y="33.44" width="104" height="42" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="64.65" y="58.52" font-size="11.5" font-weight="700" fill="#173F19" text-anchor="middle">Every packet</text>
+<rect x="130.65" y="33.44" width="262" height="42" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="141.65" y="57.99" font-size="10" fill="#1E293B">Compare its connection with each class in turn</text>
+<rect x="422.65" y="33.44" width="300" height="42" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="433.65" y="51.59" font-size="10" fill="#173F19">One look-up in a kernel map: connection to mark, mark to</text>
+<text x="433.65" y="64.39" font-size="10" fill="#173F19">lane</text>
+<rect x="752.65" y="33.44" width="226" height="42" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="763.65" y="57.99" font-size="10" fill="#1E293B">2,100 to 760 instructions for the marks</text>
+<path d="M392.65 54.44L416.87 54.44" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M422.65 54.44L414.39 58.25L414.39 50.63Z" fill="#334155"/>
+<path d="M722.65 54.44L746.87 54.44" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M752.65 54.44L744.39 58.25L744.39 50.63Z" fill="#334155"/>
+<rect x="12.65" y="84.44" width="104" height="42" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="64.65" y="109.52" font-size="11.5" font-weight="700" fill="#0A3F39" text-anchor="middle">Every packet</text>
+<rect x="130.65" y="84.44" width="262" height="42" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="141.65" y="108.99" font-size="10" fill="#1E293B">Copy each header to a helper program</text>
+<rect x="422.65" y="84.44" width="300" height="42" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="433.65" y="102.59" font-size="10" fill="#0A3F39">Count in the kernel; the engine reads totals twice a</text>
+<text x="433.65" y="115.39" font-size="10" fill="#0A3F39">second</text>
+<rect x="752.65" y="84.44" width="226" height="42" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="763.65" y="108.99" font-size="10" fill="#1E293B">a third of the cost of copying</text>
+<path d="M392.65 105.44L416.87 105.44" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M422.65 105.44L414.39 109.25L414.39 101.63Z" fill="#334155"/>
+<path d="M722.65 105.44L746.87 105.44" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M752.65 105.44L744.39 109.25L744.39 101.63Z" fill="#334155"/>
+<rect x="12.65" y="135.44" width="104" height="42" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="64.65" y="160.52" font-size="11.5" font-weight="700" fill="#0B2A4A" text-anchor="middle">Every look</text>
+<rect x="130.65" y="135.44" width="262" height="42" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="141.65" y="159.99" font-size="10" fill="#1E293B">Start the programs tc and iw and read their text</text>
+<rect x="422.65" y="135.44" width="300" height="42" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="433.65" y="159.99" font-size="10" fill="#0B2A4A">Ask the kernel directly over netlink</text>
+<rect x="752.65" y="135.44" width="226" height="42" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="763.65" y="159.99" font-size="10" fill="#1E293B">no program is started any more</text>
+<path d="M392.65 156.44L416.87 156.44" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M422.65 156.44L414.39 160.25L414.39 152.63Z" fill="#334155"/>
+<path d="M722.65 156.44L746.87 156.44" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M752.65 156.44L744.39 160.25L744.39 152.63Z" fill="#334155"/>
+<rect x="12.65" y="186.44" width="104" height="42" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="64.65" y="211.52" font-size="11.5" font-weight="700" fill="#0A3F39" text-anchor="middle">Every probe</text>
+<rect x="130.65" y="186.44" width="262" height="42" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="141.65" y="210.99" font-size="10" fill="#1E293B">Three Python threads wake for each packet</text>
+<rect x="422.65" y="186.44" width="300" height="42" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="433.65" y="210.99" font-size="10" fill="#0A3F39">The native helper sends and times them</text>
+<rect x="752.65" y="186.44" width="226" height="42" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="763.65" y="210.99" font-size="10" fill="#1E293B">one small process</text>
+<path d="M392.65 207.44L416.87 207.44" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M422.65 207.44L414.39 211.25L414.39 203.63Z" fill="#334155"/>
+<path d="M722.65 207.44L746.87 207.44" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M752.65 207.44L744.39 211.25L744.39 203.63Z" fill="#334155"/>
+<rect x="12.65" y="237.44" width="104" height="42" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="64.65" y="262.52" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">Quiet home</text>
+<rect x="130.65" y="237.44" width="262" height="42" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="141.65" y="261.99" font-size="10" fill="#1E293B">The same loop as in a busy one</text>
+<rect x="422.65" y="237.44" width="300" height="42" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="433.65" y="261.99" font-size="10" fill="#1E293B">Rest: one look a second, wake on the first packets</text>
+<rect x="752.65" y="237.44" width="226" height="42" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="763.65" y="261.99" font-size="10" fill="#1E293B">65 to 18 million instructions a second</text>
+<path d="M392.65 258.44L416.87 258.44" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M422.65 258.44L414.39 262.25L414.39 254.63Z" fill="#334155"/>
+<path d="M722.65 258.44L746.87 258.44" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M752.65 258.44L744.39 262.25L744.39 254.63Z" fill="#334155"/>
+<rect x="12.65" y="288.44" width="104" height="42" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="64.65" y="313.52" font-size="11.5" font-weight="700" fill="#5A3600" text-anchor="middle">A full core</text>
+<rect x="130.65" y="288.44" width="262" height="42" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="141.65" y="312.99" font-size="10" fill="#1E293B">Packets pile up before the queues</text>
+<rect x="422.65" y="288.44" width="300" height="42" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="433.65" y="312.99" font-size="10" fill="#5A3600">Fall back to simpler queues, settle at 90 %, say so</text>
+<rect x="752.65" y="288.44" width="226" height="42" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="763.65" y="312.99" font-size="10" fill="#1E293B">about a fifth more goes through</text>
+<path d="M392.65 309.44L416.87 309.44" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M422.65 309.44L414.39 313.25L414.39 305.63Z" fill="#334155"/>
+<path d="M722.65 309.44L746.87 309.44" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M752.65 309.44L744.39 313.25L744.39 305.63Z" fill="#334155"/>
+<rect x="12.65" y="343.44" width="966" height="42.88" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="23.65" y="361.89" font-size="10.5" fill="#4D3B00">Whole packet path on a full 100 Mbit/s line: 22,600 instructions with 2.1, 25,600 with 2.0, about 10,000 without any shaping. Counted on an emulated ARM processor; on the real chip that</text>
+<text x="23.65" y="375.33" font-size="10.5" fill="#4D3B00">would be about a third of one of its two cores. Not yet measured there.</text>
+</svg>

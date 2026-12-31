@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 971.3 280.44" width="971.3" height="280.44" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="The router&#x27;s own interface">
+<rect width="971.3" height="280.44" fill="#FFFFFF"/>
+<rect x="12.65" y="12.65" width="306" height="92" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="25.65" y="32.98" font-size="12.2" font-weight="700" fill="#0A3F39">Look</text>
+<text x="25.65" y="50.2" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/api/state, /history, /health</text>
+<text x="25.65" y="64.7" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/api/insights, /usage, /wifi</text>
+<text x="25.65" y="79.2" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/metrics (Prometheus)</text>
+<text x="25.65" y="93.7" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/api/inspect: the kernel's own view</text>
+<rect x="332.65" y="12.65" width="306" height="92" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="345.65" y="32.98" font-size="12.2" font-weight="700" fill="#2E2260">Ask first</text>
+<text x="345.65" y="50.2" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/api/ready: will it work now?</text>
+<text x="345.65" y="64.7" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/api/trial: try it on the copy</text>
+<text x="345.65" y="79.2" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/api/ask: a plain question</text>
+<text x="345.65" y="93.7" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">?dry_run=1 on every boost</text>
+<rect x="652.65" y="12.65" width="306" height="92" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="665.65" y="32.98" font-size="12.2" font-weight="700" fill="#173F19">Boost, pause</text>
+<text x="665.65" y="50.2" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/api/intents, /extend</text>
+<text x="665.65" y="64.7" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/api/modes, /schedules</text>
+<text x="665.65" y="79.2" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/api/people, /devices</text>
+<text x="665.65" y="93.7" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/api/offers</text>
+<rect x="12.65" y="118.65" width="306" height="92" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="25.65" y="138.98" font-size="12.2" font-weight="700" fill="#0B2A4A">Correct</text>
+<text x="25.65" y="156.2" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/api/flows/label</text>
+<text x="25.65" y="170.7" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/api/classifier/mode</text>
+<text x="25.65" y="185.2" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/api/wifi, /wifi/settings</text>
+<text x="25.65" y="199.7" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/api/guard</text>
+<rect x="332.65" y="118.65" width="306" height="92" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="345.65" y="138.98" font-size="12.2" font-weight="700" fill="#5A3600">Make safe</text>
+<text x="345.65" y="156.2" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/api/safe: safe plan now</text>
+<text x="345.65" y="170.7" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/api/rollback</text>
+<text x="345.65" y="185.2" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/api/automation: hold</text>
+<text x="345.65" y="199.7" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/api/failover-drill</text>
+<rect x="652.65" y="118.65" width="306" height="92" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="665.65" y="138.98" font-size="12.2" font-weight="700" fill="#1E293B">For other systems</text>
+<text x="665.65" y="156.2" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/camara/quality-on-demand/v1</text>
+<text x="665.65" y="170.7" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/api/usp: TR-181 names</text>
+<text x="665.65" y="185.2" font-size="10" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', monospace" fill="#1E293B">/api/system, /setup-check</text>
+<rect x="12.65" y="224.65" width="946" height="43.14" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="23.65" y="243.2" font-size="10.6" fill="#5A3600">Every call but two (is it alive? may I sign in?) needs a signature. The test key opens the test calls only, the operator's relay a fixed list; Wi-Fi name and password can only be changed at</text>
+<text x="23.65" y="256.76" font-size="10.6" fill="#5A3600">home.</text>
+</svg>

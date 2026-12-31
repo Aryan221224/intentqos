@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 999.3 325.97" width="999.3" height="325.97" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="From claim to evidence">
+<rect width="999.3" height="325.97" fill="#FFFFFF"/>
+<text x="12.65" y="23.51" font-size="11.8" font-weight="700" fill="#1E293B">Claim</text>
+<text x="384.65" y="23.51" font-size="11.8" font-weight="700" fill="#1E293B">Measured by</text>
+<text x="686.65" y="23.51" font-size="11.8" font-weight="700" fill="#1E293B">Numbers in</text>
+<rect x="12.65" y="31.32" width="340" height="26" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="23.65" y="48.22" font-size="11" fill="#173F19">A call is good again 0.3 s after the line falls</text>
+<rect x="384.65" y="31.32" width="270" height="26" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="395.65" y="48.15" font-size="10.8" fill="#0B2A4A">testbed.run_eval, scenario 2</text>
+<rect x="686.65" y="31.32" width="300" height="26" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="697.65" y="48.08" font-size="10.6" fill="#4D3B00">results-2.1/REPORT.md</text>
+<path d="M352.65 44.32L379.58 44.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M384.65 44.32L377.41 47.56L377.41 41.08Z" fill="#5B6675"/>
+<path d="M654.65 44.32L681.58 44.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M686.65 44.32L679.41 47.56L679.41 41.08Z" fill="#5B6675"/>
+<rect x="12.65" y="63.32" width="340" height="26" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="23.65" y="80.22" font-size="11" fill="#173F19">Works on networks without pings</text>
+<rect x="384.65" y="63.32" width="270" height="26" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="395.65" y="80.15" font-size="10.8" fill="#0B2A4A">the same, five kinds of network</text>
+<rect x="686.65" y="63.32" width="300" height="26" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="697.65" y="80.08" font-size="10.6" fill="#4D3B00">results-2.1-reflectors/</text>
+<path d="M352.65 76.32L379.58 76.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M384.65 76.32L377.41 79.56L377.41 73.08Z" fill="#5B6675"/>
+<path d="M654.65 76.32L681.58 76.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M686.65 76.32L679.41 79.56L679.41 73.08Z" fill="#5B6675"/>
+<rect x="12.65" y="95.32" width="340" height="26" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="23.65" y="112.22" font-size="11" fill="#173F19">65 to 18 million instructions a second at rest</text>
+<rect x="384.65" y="95.32" width="270" height="26" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="395.65" y="112.15" font-size="10.8" fill="#0B2A4A">instructions.py, QEMU counter</text>
+<rect x="686.65" y="95.32" width="300" height="26" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="697.65" y="112.08" font-size="10.6" fill="#4D3B00">docs/ROUTER_PROFILE.md</text>
+<path d="M352.65 108.32L379.58 108.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M384.65 108.32L377.41 111.56L377.41 105.08Z" fill="#5B6675"/>
+<path d="M654.65 108.32L681.58 108.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M686.65 108.32L679.41 111.56L679.41 105.08Z" fill="#5B6675"/>
+<rect x="12.65" y="127.32" width="340" height="26" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="23.65" y="144.22" font-size="11" fill="#173F19">One double-click, 2 min 35 s</text>
+<rect x="384.65" y="127.32" width="270" height="26" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="395.65" y="144.15" font-size="10.8" fill="#0B2A4A">e2e_start.py on the emulated router</text>
+<rect x="686.65" y="127.32" width="300" height="26" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="697.65" y="144.08" font-size="10.6" fill="#4D3B00">docs/test-results/openwrt-one-checks.txt</text>
+<path d="M352.65 140.32L379.58 140.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M384.65 140.32L377.41 143.56L377.41 137.08Z" fill="#5B6675"/>
+<path d="M654.65 140.32L681.58 140.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M686.65 140.32L679.41 143.56L679.41 137.08Z" fill="#5B6675"/>
+<rect x="12.65" y="159.32" width="340" height="26" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="23.65" y="176.22" font-size="11" fill="#173F19">A bad update goes back by itself</text>
+<rect x="384.65" y="159.32" width="270" height="26" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="395.65" y="176.15" font-size="10.8" fill="#0B2A4A">update_check.py</text>
+<rect x="686.65" y="159.32" width="300" height="26" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="697.65" y="176.08" font-size="10.6" fill="#4D3B00">docs/test-results/openwrt-one-checks.txt</text>
+<path d="M352.65 172.32L379.58 172.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M384.65 172.32L377.41 175.56L377.41 169.08Z" fill="#5B6675"/>
+<path d="M654.65 172.32L681.58 172.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M686.65 172.32L679.41 175.56L679.41 169.08Z" fill="#5B6675"/>
+<rect x="12.65" y="191.32" width="340" height="26" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="23.65" y="208.22" font-size="11" fill="#173F19">Eighteen checks against attacks held</text>
+<rect x="384.65" y="191.32" width="270" height="26" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="395.65" y="208.15" font-size="10.8" fill="#0B2A4A">scripts/security_check.py</text>
+<rect x="686.65" y="191.32" width="300" height="26" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="697.65" y="208.08" font-size="10.6" fill="#4D3B00">docs/test-results/security-check.txt</text>
+<path d="M352.65 204.32L379.58 204.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M384.65 204.32L377.41 207.56L377.41 201.08Z" fill="#5B6675"/>
+<path d="M654.65 204.32L681.58 204.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M686.65 204.32L679.41 207.56L679.41 201.08Z" fill="#5B6675"/>
+<rect x="12.65" y="223.32" width="340" height="26" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="23.65" y="240.22" font-size="11" fill="#173F19">Finds a true improvement in 60 of 60</text>
+<rect x="384.65" y="223.32" width="270" height="26" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="395.65" y="240.15" font-size="10.8" fill="#0B2A4A">tests/test_impact.py</text>
+<rect x="686.65" y="223.32" width="300" height="26" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="697.65" y="240.08" font-size="10.6" fill="#4D3B00">docs/FINDINGS.md</text>
+<path d="M352.65 236.32L379.58 236.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M384.65 236.32L377.41 239.56L377.41 233.08Z" fill="#5B6675"/>
+<path d="M654.65 236.32L681.58 236.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M686.65 236.32L679.41 239.56L679.41 233.08Z" fill="#5B6675"/>
+<rect x="12.65" y="255.32" width="340" height="26" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="23.65" y="272.22" font-size="11" fill="#173F19">99 % in the right class</text>
+<rect x="384.65" y="255.32" width="270" height="26" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="395.65" y="272.15" font-size="10.8" fill="#0B2A4A">ml/train.py, sessions never seen</text>
+<rect x="686.65" y="255.32" width="300" height="26" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="697.65" y="272.08" font-size="10.6" fill="#4D3B00">docs/CLASSIFIER_REPORT.md</text>
+<path d="M352.65 268.32L379.58 268.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M384.65 268.32L377.41 271.56L377.41 265.08Z" fill="#5B6675"/>
+<path d="M654.65 268.32L681.58 268.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M686.65 268.32L679.41 271.56L679.41 265.08Z" fill="#5B6675"/>
+<rect x="12.65" y="287.32" width="340" height="26" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="23.65" y="304.22" font-size="11" fill="#173F19">On the real router: 945 to 47 ms</text>
+<rect x="384.65" y="287.32" width="270" height="26" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="395.65" y="304.15" font-size="10.8" fill="#0B2A4A">Test Kit, version of 9 December</text>
+<rect x="686.65" y="287.32" width="300" height="26" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="697.65" y="304.08" font-size="10.6" fill="#4D3B00">Test Kit report</text>
+<path d="M352.65 300.32L379.58 300.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M384.65 300.32L377.41 303.56L377.41 297.08Z" fill="#5B6675"/>
+<path d="M654.65 300.32L681.58 300.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M686.65 300.32L679.41 303.56L679.41 297.08Z" fill="#5B6675"/>
+</svg>

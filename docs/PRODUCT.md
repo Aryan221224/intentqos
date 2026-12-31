@@ -5,7 +5,7 @@ each home and is managed from the ISP's own systems. Three pieces of software ar
 
 | Piece | Runs on | Used by | In this repository |
 |---|---|---|---|
-| **Router engine + agent** | The home gateway (OpenWrt / prplOS / RDK-B class Linux router) | Nobody day to day: it shapes traffic on its own. Firmware engineers install and validate it. | `intentqos/`, `router/` (C capture helper, OpenWrt package), `deploy/` (systemd) |
+| **Router engine + agent** | The home gateway (a Linux router with OpenWrt or prplOS; RDK-B would need a port) | Nobody day to day: it shapes traffic on its own. Firmware engineers install and validate it. | `intentqos/`, `router/` (C capture helper, OpenWrt package), `deploy/` (systemd) |
 | **Fleet controller** | The ISP's data centre or cloud | Support agents, NOC engineers, product/ops managers, admins; OSS/BSS systems through its API | `controller/` (server, ops console `web/ops.html`) |
 | **Consumer app** | The subscriber's phone (served by the controller) | Household members | `controller/web/app.html` |
 | Per-home console | The router itself (LAN), or relayed through the controller | Power users, field technicians, support (remote, audited) | `intentqos/web/console.html` |

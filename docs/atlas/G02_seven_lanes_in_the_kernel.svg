@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1021.3 371.3" width="1021.3" height="371.3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Seven lanes in the kernel">
+<rect width="1021.3" height="371.3" fill="#FFFFFF"/>
+<rect x="342.65" y="12.65" width="300" height="46" rx="9" fill="#0B2A4A" stroke="#0B2A4A" stroke-width="1.3"/>
+<text x="492.65" y="33.19" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">HTB class 1:1</text>
+<text x="492.65" y="47" font-size="10.5" fill="#FFFFFF" text-anchor="middle">the speed the estimator found, no more</text>
+<rect x="782.65" y="12.65" width="226" height="46" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="895.65" y="33.64" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">HTB class 1:99</text>
+<text x="895.65" y="46.75" font-size="9.8" fill="#1E293B" text-anchor="middle">our own delay probes: past all queues</text>
+<rect x="12.65" y="116.65" width="132" height="52" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="78.65" y="140.05" font-size="11.6" font-weight="700" fill="#0B2A4A" text-anchor="middle">Boosts</text>
+<text x="78.65" y="153.74" font-size="10.5" fill="#0B2A4A" text-anchor="middle">class 1:5</text>
+<path d="M492.65 58.65L492.65 81.65C492.65 85.5 489.5 88.65 485.65 88.65L85.65 88.65C81.8 88.65 78.65 91.8 78.65 95.65L78.65 111.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M78.65 116.65L75.22 109.07L82.08 109.07Z" fill="#5B6675"/>
+<text x="78.65" y="188.2" font-size="10" font-weight="600" fill="#0B2A4A" text-anchor="middle">spare speed: first</text>
+<rect x="12.65" y="202.65" width="132" height="58" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="78.65" y="222.83" font-size="11.2" font-weight="700" fill="#1E293B" text-anchor="middle">fq_codel</text>
+<text x="78.65" y="235.91" font-size="10" fill="#1E293B" text-anchor="middle">each connection its</text>
+<text x="78.65" y="248.71" font-size="10" fill="#1E293B" text-anchor="middle">own queue</text>
+<path d="M78.65 192.65L78.65 197.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M78.65 202.65L75.22 195.07L82.08 195.07Z" fill="#5B6675"/>
+<text x="78.65" y="278.2" font-size="10" fill="#556579" text-anchor="middle">Wi-Fi mark EF</text>
+<rect x="156.65" y="116.65" width="132" height="52" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="222.65" y="140.05" font-size="11.6" font-weight="700" fill="#173F19" text-anchor="middle">Voice, games</text>
+<text x="222.65" y="153.74" font-size="10.5" fill="#173F19" text-anchor="middle">class 1:10</text>
+<path d="M492.65 58.65L492.65 81.65C492.65 85.5 489.5 88.65 485.65 88.65L229.65 88.65C225.8 88.65 222.65 91.8 222.65 95.65L222.65 111.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M222.65 116.65L219.22 109.07L226.08 109.07Z" fill="#5B6675"/>
+<text x="222.65" y="188.2" font-size="10" font-weight="600" fill="#173F19" text-anchor="middle">spare speed: first</text>
+<rect x="156.65" y="202.65" width="132" height="58" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="222.65" y="222.83" font-size="11.2" font-weight="700" fill="#1E293B" text-anchor="middle">fq_codel</text>
+<text x="222.65" y="235.91" font-size="10" fill="#1E293B" text-anchor="middle">each connection its</text>
+<text x="222.65" y="248.71" font-size="10" fill="#1E293B" text-anchor="middle">own queue</text>
+<path d="M222.65 192.65L222.65 197.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M222.65 202.65L219.22 195.07L226.08 195.07Z" fill="#5B6675"/>
+<text x="222.65" y="278.2" font-size="10" fill="#556579" text-anchor="middle">Wi-Fi mark EF</text>
+<rect x="300.65" y="116.65" width="132" height="52" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="366.65" y="140.05" font-size="11.6" font-weight="700" fill="#0B2A4A" text-anchor="middle">Video calls</text>
+<text x="366.65" y="153.74" font-size="10.5" fill="#0B2A4A" text-anchor="middle">class 1:20</text>
+<path d="M492.65 58.65L492.65 81.65C492.65 85.5 489.5 88.65 485.65 88.65L373.65 88.65C369.8 88.65 366.65 91.8 366.65 95.65L366.65 111.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M366.65 116.65L363.22 109.07L370.08 109.07Z" fill="#5B6675"/>
+<text x="366.65" y="188.2" font-size="10" font-weight="600" fill="#0B2A4A" text-anchor="middle">spare speed: second</text>
+<rect x="300.65" y="202.65" width="132" height="58" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="366.65" y="222.83" font-size="11.2" font-weight="700" fill="#1E293B" text-anchor="middle">fq_codel</text>
+<text x="366.65" y="235.91" font-size="10" fill="#1E293B" text-anchor="middle">each connection its</text>
+<text x="366.65" y="248.71" font-size="10" fill="#1E293B" text-anchor="middle">own queue</text>
+<path d="M366.65 192.65L366.65 197.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M366.65 202.65L363.22 195.07L370.08 195.07Z" fill="#5B6675"/>
+<text x="366.65" y="278.2" font-size="10" fill="#556579" text-anchor="middle">Wi-Fi mark AF41</text>
+<rect x="444.65" y="116.65" width="132" height="52" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="510.65" y="140.05" font-size="11.6" font-weight="700" fill="#0A3F39" text-anchor="middle">Pages</text>
+<text x="510.65" y="153.74" font-size="10.5" fill="#0A3F39" text-anchor="middle">class 1:30</text>
+<path d="M492.65 58.65L492.65 81.65C492.65 85.5 495.8 88.65 499.65 88.65L503.65 88.65C507.5 88.65 510.65 91.8 510.65 95.65L510.65 111.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M510.65 116.65L507.22 109.07L514.08 109.07Z" fill="#5B6675"/>
+<text x="510.65" y="188.2" font-size="10" font-weight="600" fill="#0A3F39" text-anchor="middle">spare speed: third</text>
+<rect x="444.65" y="202.65" width="132" height="58" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="510.65" y="222.83" font-size="11.2" font-weight="700" fill="#1E293B" text-anchor="middle">CAKE</text>
+<text x="510.65" y="235.91" font-size="10" fill="#1E293B" text-anchor="middle">each device, then</text>
+<text x="510.65" y="248.71" font-size="10" fill="#1E293B" text-anchor="middle">each connection</text>
+<path d="M510.65 192.65L510.65 197.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M510.65 202.65L507.22 195.07L514.08 195.07Z" fill="#5B6675"/>
+<text x="510.65" y="278.2" font-size="10" fill="#556579" text-anchor="middle">Wi-Fi mark CS0</text>
+<rect x="588.65" y="116.65" width="132" height="52" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="654.65" y="140.05" font-size="11.6" font-weight="700" fill="#2E2260" text-anchor="middle">Films</text>
+<text x="654.65" y="153.74" font-size="10.5" fill="#2E2260" text-anchor="middle">class 1:25</text>
+<path d="M492.65 58.65L492.65 81.65C492.65 85.5 495.8 88.65 499.65 88.65L647.65 88.65C651.5 88.65 654.65 91.8 654.65 95.65L654.65 111.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M654.65 116.65L651.22 109.07L658.08 109.07Z" fill="#5B6675"/>
+<text x="654.65" y="188.2" font-size="10" font-weight="600" fill="#2E2260" text-anchor="middle">spare speed: last, in turns</text>
+<rect x="588.65" y="202.65" width="132" height="58" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="654.65" y="222.83" font-size="11.2" font-weight="700" fill="#1E293B" text-anchor="middle">CAKE</text>
+<text x="654.65" y="235.91" font-size="10" fill="#1E293B" text-anchor="middle">each device, then</text>
+<text x="654.65" y="248.71" font-size="10" fill="#1E293B" text-anchor="middle">each connection</text>
+<path d="M654.65 192.65L654.65 197.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M654.65 202.65L651.22 195.07L658.08 195.07Z" fill="#5B6675"/>
+<text x="654.65" y="278.2" font-size="10" fill="#556579" text-anchor="middle">Wi-Fi mark AF31</text>
+<rect x="732.65" y="116.65" width="132" height="52" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="798.65" y="140.05" font-size="11.6" font-weight="700" fill="#1E293B" text-anchor="middle">Low delay (L4S)</text>
+<text x="798.65" y="153.74" font-size="10.5" fill="#1E293B" text-anchor="middle">class 1:35</text>
+<path d="M492.65 58.65L492.65 81.65C492.65 85.5 495.8 88.65 499.65 88.65L791.65 88.65C795.5 88.65 798.65 91.8 798.65 95.65L798.65 111.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M798.65 116.65L795.22 109.07L802.08 109.07Z" fill="#5B6675"/>
+<text x="798.65" y="188.2" font-size="10" font-weight="600" fill="#1E293B" text-anchor="middle">spare speed: last, in turns</text>
+<rect x="732.65" y="202.65" width="132" height="58" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="798.65" y="222.83" font-size="11.2" font-weight="700" fill="#1E293B" text-anchor="middle">fq_codel</text>
+<text x="798.65" y="235.91" font-size="10" fill="#1E293B" text-anchor="middle">each connection its</text>
+<text x="798.65" y="248.71" font-size="10" fill="#1E293B" text-anchor="middle">own queue</text>
+<path d="M798.65 192.65L798.65 197.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M798.65 202.65L795.22 195.07L802.08 195.07Z" fill="#5B6675"/>
+<text x="798.65" y="278.2" font-size="10" fill="#556579" text-anchor="middle">Wi-Fi mark CS0</text>
+<rect x="876.65" y="116.65" width="132" height="52" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="942.65" y="140.05" font-size="11.6" font-weight="700" fill="#1E293B" text-anchor="middle">Downloads</text>
+<text x="942.65" y="153.74" font-size="10.5" fill="#1E293B" text-anchor="middle">class 1:40</text>
+<path d="M492.65 58.65L492.65 81.65C492.65 85.5 495.8 88.65 499.65 88.65L935.65 88.65C939.5 88.65 942.65 91.8 942.65 95.65L942.65 111.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M942.65 116.65L939.22 109.07L946.08 109.07Z" fill="#5B6675"/>
+<text x="942.65" y="188.2" font-size="10" font-weight="600" fill="#1E293B" text-anchor="middle">spare speed: last, in turns</text>
+<rect x="876.65" y="202.65" width="132" height="58" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="942.65" y="222.83" font-size="11.2" font-weight="700" fill="#1E293B" text-anchor="middle">CAKE</text>
+<text x="942.65" y="235.91" font-size="10" fill="#1E293B" text-anchor="middle">each device, then</text>
+<text x="942.65" y="248.71" font-size="10" fill="#1E293B" text-anchor="middle">each connection</text>
+<path d="M942.65 192.65L942.65 197.34" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M942.65 202.65L939.22 195.07L946.08 195.07Z" fill="#5B6675"/>
+<text x="942.65" y="278.2" font-size="10" fill="#556579" text-anchor="middle">Wi-Fi mark CS1</text>
+<rect x="12.65" y="296.65" width="320" height="62" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="23.65" y="318.55" font-size="11.5" font-weight="700" fill="#173F19">Voice, games, video</text>
+<text x="23.65" y="332.02" font-size="10.3" fill="#173F19">What waited 200 ms is thrown away: a late picture is of no</text>
+<text x="23.65" y="345.2" font-size="10.3" fill="#173F19">use to anybody. Never fewer than 30 packets.</text>
+<rect x="346.65" y="296.65" width="320" height="62" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="357.65" y="318.55" font-size="11.5" font-weight="700" fill="#0A3F39">Pages</text>
+<text x="357.65" y="332.02" font-size="10.3" fill="#0A3F39">May save up 50 ms of the whole line: a page is a short burst</text>
+<text x="357.65" y="345.2" font-size="10.3" fill="#0A3F39">after a pause and should come at full speed.</text>
+<rect x="680.65" y="296.65" width="328" height="62" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="691.65" y="318.55" font-size="11.5" font-weight="700" fill="#1E293B">Low delay (L4S)</text>
+<text x="691.65" y="332.02" font-size="10.3" fill="#1E293B">Senders that understand it are told after 1 ms of waiting (a</text>
+<text x="691.65" y="345.2" font-size="10.3" fill="#1E293B">mark instead of a loss), others after 5 ms.</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1143.3 243.15" width="1143.3" height="243.15" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="The shield: no plan reaches the kernel unchecked">
+<rect width="1143.3" height="243.15" fill="#FFFFFF"/>
+<rect x="12.65" y="82.5" width="118" height="56" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="71.65" y="101.32" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Plan</text>
+<text x="71.65" y="115.13" font-size="10.5" fill="#0B2A4A" text-anchor="middle">speed and shares,</text>
+<text x="71.65" y="128.57" font-size="10.5" fill="#0B2A4A" text-anchor="middle">each way</text>
+<rect x="182.65" y="48.5" width="208" height="58" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="286.65" y="68.25" font-size="11.8" font-weight="700" fill="#5A3600" text-anchor="middle">Speed in bounds</text>
+<text x="286.65" y="82" font-size="10.5" fill="#5A3600" text-anchor="middle">2 % (1 Mbit/s) to 90 % of the plan,</text>
+<text x="286.65" y="95.44" font-size="10.5" fill="#5A3600" text-anchor="middle">95 % for uploads</text>
+<rect x="406.65" y="48.5" width="208" height="58" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="510.65" y="68.25" font-size="11.8" font-weight="700" fill="#5A3600" text-anchor="middle">Not too fast</text>
+<text x="510.65" y="82" font-size="10.5" fill="#5A3600" text-anchor="middle">up 15 % a step at most,</text>
+<text x="510.65" y="95.44" font-size="10.5" fill="#5A3600" text-anchor="middle">down 85 %: less is the safe side</text>
+<rect x="182.65" y="118.5" width="208" height="58" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="286.65" y="138.25" font-size="11.8" font-weight="700" fill="#5A3600" text-anchor="middle">Floors</text>
+<text x="286.65" y="152" font-size="10.5" fill="#5A3600" text-anchor="middle">every class has its part,</text>
+<text x="286.65" y="165.44" font-size="10.5" fill="#5A3600" text-anchor="middle">the sum fits the line</text>
+<rect x="406.65" y="118.5" width="208" height="58" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="510.65" y="138.25" font-size="11.8" font-weight="700" fill="#5A3600" text-anchor="middle">At most 180 changes a minute</text>
+<text x="510.65" y="152" font-size="10.5" fill="#5A3600" text-anchor="middle">then hold; going down is</text>
+<text x="510.65" y="165.44" font-size="10.5" fill="#5A3600" text-anchor="middle">always allowed</text>
+<rect x="168.65" y="12.5" width="460" height="178" rx="12" fill="#FFF9F0" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="180.65" y="30.76" font-size="12" font-weight="700" fill="#1E293B">Shield</text>
+<rect x="182.65" y="48.5" width="208" height="58" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="286.65" y="68.25" font-size="11.8" font-weight="700" fill="#5A3600" text-anchor="middle">Speed in bounds</text>
+<text x="286.65" y="82" font-size="10.5" fill="#5A3600" text-anchor="middle">2 % (1 Mbit/s) to 90 % of the plan,</text>
+<text x="286.65" y="95.44" font-size="10.5" fill="#5A3600" text-anchor="middle">95 % for uploads</text>
+<rect x="406.65" y="48.5" width="208" height="58" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="510.65" y="68.25" font-size="11.8" font-weight="700" fill="#5A3600" text-anchor="middle">Not too fast</text>
+<text x="510.65" y="82" font-size="10.5" fill="#5A3600" text-anchor="middle">up 15 % a step at most,</text>
+<text x="510.65" y="95.44" font-size="10.5" fill="#5A3600" text-anchor="middle">down 85 %: less is the safe side</text>
+<rect x="182.65" y="118.5" width="208" height="58" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="286.65" y="138.25" font-size="11.8" font-weight="700" fill="#5A3600" text-anchor="middle">Floors</text>
+<text x="286.65" y="152" font-size="10.5" fill="#5A3600" text-anchor="middle">every class has its part,</text>
+<text x="286.65" y="165.44" font-size="10.5" fill="#5A3600" text-anchor="middle">the sum fits the line</text>
+<rect x="406.65" y="118.5" width="208" height="58" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="510.65" y="138.25" font-size="11.8" font-weight="700" fill="#5A3600" text-anchor="middle">At most 180 changes a minute</text>
+<text x="510.65" y="152" font-size="10.5" fill="#5A3600" text-anchor="middle">then hold; going down is</text>
+<text x="510.65" y="165.44" font-size="10.5" fill="#5A3600" text-anchor="middle">always allowed</text>
+<path d="M682.65 76.5L796.65 76.5L818.65 110.5L796.65 144.5L682.65 144.5L660.65 110.5Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="739.65" y="108.18" font-size="11.5" font-weight="700" fill="#0B2A4A" text-anchor="middle">Would it hurt a call?</text>
+<text x="739.65" y="121.35" font-size="10" fill="#0B2A4A" text-anchor="middle">the forecast per app</text>
+<path d="M876.65 78.5L952.65 78.5L974.65 110.5L952.65 142.5L876.65 142.5L854.65 110.5Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="914.65" y="108.18" font-size="11.5" font-weight="700" fill="#0B2A4A" text-anchor="middle">Worth it?</text>
+<text x="914.65" y="121.35" font-size="10" fill="#0B2A4A" text-anchor="middle">5 % or more</text>
+<rect x="1018.65" y="82.5" width="112" height="56" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="1074.65" y="101.78" font-size="11.5" font-weight="700" fill="#173F19" text-anchor="middle">Kernel</text>
+<text x="1074.65" y="114.95" font-size="10" fill="#173F19" text-anchor="middle">apply, read back,</text>
+<text x="1074.65" y="127.75" font-size="10" fill="#173F19" text-anchor="middle">keep or undo</text>
+<path d="M130.65 110.5L163.34 110.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M168.65 110.5L161.07 113.93L161.07 107.07Z" fill="#5B6675"/>
+<path d="M628.65 110.5L655.34 110.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M660.65 110.5L653.07 113.93L653.07 107.07Z" fill="#5B6675"/>
+<path d="M818.65 110.5L849.34 110.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M854.65 110.5L847.07 113.93L847.07 107.07Z" fill="#5B6675"/>
+<path d="M974.65 110.5L1013.34 110.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M1018.65 110.5L1011.07 113.93L1011.07 107.07Z" fill="#5B6675"/>
+<rect x="668.65" y="196.5" width="306" height="34" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="821.65" y="217.33" font-size="10.8" fill="#1E293B" text-anchor="middle">Keep what is in force; the reason is logged</text>
+<path d="M739.65 144.5L739.65 191.19" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M739.65 196.5L736.22 188.92L743.08 188.92Z" fill="#5B6675"/>
+<path d="M914.65 142.5L914.65 191.19" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M914.65 196.5L911.22 188.92L918.08 188.92Z" fill="#5B6675"/>
+<rect x="826.7" y="102.75" width="19.9" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="836.65" y="114.05" font-size="10" fill="#334155" text-anchor="middle">no</text>
+<rect x="984.38" y="102.75" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="996.65" y="114.05" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="727.38" y="162.75" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="739.65" y="174.05" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="904.7" y="161.75" width="19.9" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="914.65" y="173.05" font-size="10" fill="#334155" text-anchor="middle">no</text>
+</svg>

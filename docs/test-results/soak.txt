@@ -1,0 +1,45 @@
+IntentQoS 2.1.0 for days on end, on a real Linux 6.18.71 kernel (user mode, virtual time; systemsim/uml): python3 -m testbed.soak
+
+== 7 days of an ordinary home on the clean line (build of 30 December 2026, afternoon)
+  ok   engine: memory stays: at most 40.0 MB in the first quarter, 43.4 MB in the last
+  ok   helper: memory stays: at most 17.6 MB in the first quarter, 7.8 MB in the last
+  ok   probes: memory stays: at most 0.2 MB in the first quarter, 0.2 MB in the last
+  ok   watchdog: memory stays: at most 19.2 MB in the first quarter, 19.2 MB in the last
+  ok   slab: memory stays: at most 13.7 MB in the first quarter, 14.1 MB in the last
+  ok   fds stay the same: 17, later 17
+  ok   threads stay the same: 3, later 3
+  ok   queues stay the same: 18, later 18
+  ok   files stay small: at most 39 kB
+  ok   nothing is left in the packet rules at night: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ok   one helper, one prober, one engine at every look: [(1, 1, 1)]
+  ok   counting inside the kernel began: after 6.5 hours
+  ok   the same way of counting from the moment the kernel took over: ["kernel flow engine (eBPF; LAN round trips include this interface's queue)"]
+  ok   the line's speed is right again every day: afternoons: 90.0 to 90.0 Mbit/s
+  ok   calls on the good line stay good: p99 10 to 10 ms one way, 48 measurements
+  ok   calls while the line is slow (after the first 15 s) stay good: p99 10 to 10 ms one way, 13 measurements
+  ok   no errors in the log: none
+17 of 17 as they should be
+
+== 24 hours on the city evening's line, IPv4 and IPv6 mixed (the build that results-2.1 was measured with, 31 December 2026, 03:00)
+  ok   engine: memory stays: at most 36.6 MB in the first quarter, 39.6 MB in the last
+  ok   helper: memory stays: at most 5.5 MB in the first quarter, 2.3 MB in the last
+  ok   probes: memory stays: at most 1.9 MB in the first quarter, 1.9 MB in the last
+  ok   watchdog: memory stays: at most 19.3 MB in the first quarter, 19.4 MB in the last
+  ok   slab: memory stays: at most 14.1 MB in the first quarter, 14.1 MB in the last
+  ok   fds stay the same: 17, later 17
+  ok   threads stay the same: 3, later 3
+  ok   queues stay the same: 18, later 18
+  ok   files stay small: at most 10 kB
+  ok   nothing is left in the packet rules at night: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ok   one helper, one prober, one engine at every look: [(1, 1, 1)]
+  ok   counting inside the kernel began: after 0.5 hours
+  ok   the same way of counting from the moment the kernel took over: ["kernel flow engine (eBPF; LAN round trips include this interface's queue)"]
+  ok   the line's speed is right again every day: afternoons: 90.0 to 90.0 Mbit/s
+  ok   calls on the good line stay good: p99 12 to 13 ms one way, 7 measurements
+  ok   calls while the line is slow (after the first 15 s) stay good: p99 12 to 16 ms one way, 2 measurements
+  ok   no errors in the log: none
+17 of 17 as they should be
+
+The build delivered was finished later on 31 December. What changed after these runs is how the engine reads a line in special cases (a speed
+that keeps changing, few answers to its delay probes or none, a phone's 4G as the backup line) and the setup program; nothing that is kept or
+written down.

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790.65 278.9" width="790.65" height="278.9" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="A quiet evening can be a bad one">
+<rect width="790.65" height="278.9" fill="#FFFFFF"/>
+<path d="M162 34.57L162 224.57" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="162" y="241.12" font-size="10" fill="#556579" text-anchor="middle">0</text>
+<path d="M362 34.57L362 224.57" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="362" y="241.12" font-size="10" fill="#556579" text-anchor="middle">50</text>
+<path d="M562 34.57L562 224.57" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="562" y="241.12" font-size="10" fill="#556579" text-anchor="middle">100</text>
+<path d="M762 34.57L762 224.57" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="762" y="241.12" font-size="10" fill="#556579" text-anchor="middle">150 ms</text>
+<text x="152" y="57.58" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">No QoS</text>
+<path d="M340.23 53.57L727.19 53.57" fill="none" stroke="#6B7480" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="340.23" cy="53.57" rx="5" ry="5" fill="#FFFFFF" stroke="#6B7480" stroke-width="2.2"/>
+<ellipse cx="727.19" cy="53.57" rx="6.8" ry="6.8" fill="#FFFFFF"/>
+<ellipse cx="727.19" cy="53.57" rx="5.4" ry="5.4" fill="#6B7480"/>
+<text x="739.19" y="57.65" font-size="11.5" font-weight="700" fill="#1E293B">141 ms</text>
+<text x="152" y="95.58" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">SQM (CAKE)</text>
+<path d="M202.54 91.57L671.81 91.57" fill="none" stroke="#00B894" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="202.54" cy="91.57" rx="5" ry="5" fill="#FFFFFF" stroke="#00B894" stroke-width="2.2"/>
+<ellipse cx="671.81" cy="91.57" rx="6.8" ry="6.8" fill="#FFFFFF"/>
+<ellipse cx="671.81" cy="91.57" rx="5.4" ry="5.4" fill="#00B894"/>
+<text x="683.81" y="95.65" font-size="11.5" font-weight="700" fill="#1E293B">127 ms</text>
+<text x="152" y="133.58" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">cake-autorate</text>
+<path d="M202.53 129.57L673.17 129.57" fill="none" stroke="#F47230" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="202.53" cy="129.57" rx="5" ry="5" fill="#FFFFFF" stroke="#F47230" stroke-width="2.2"/>
+<ellipse cx="673.17" cy="129.57" rx="6.8" ry="6.8" fill="#FFFFFF"/>
+<ellipse cx="673.17" cy="129.57" rx="5.4" ry="5.4" fill="#F47230"/>
+<text x="685.17" y="133.65" font-size="11.5" font-weight="700" fill="#1E293B">128 ms</text>
+<text x="152" y="171.58" font-size="11.3" font-weight="500" fill="#1E293B" text-anchor="end">IntentQoS 2.0</text>
+<path d="M204.14 167.57L254.56 167.57" fill="none" stroke="#84B9F3" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="204.14" cy="167.57" rx="5" ry="5" fill="#FFFFFF" stroke="#84B9F3" stroke-width="2.2"/>
+<ellipse cx="254.56" cy="167.57" rx="6.8" ry="6.8" fill="#FFFFFF"/>
+<ellipse cx="254.56" cy="167.57" rx="5.4" ry="5.4" fill="#84B9F3"/>
+<text x="266.56" y="171.65" font-size="11.5" font-weight="700" fill="#1E293B">23 ms</text>
+<text x="152" y="209.58" font-size="11.3" font-weight="700" fill="#1E293B" text-anchor="end">IntentQoS 2.1</text>
+<path d="M202.01 205.57L202.01 205.57" fill="none" stroke="#1B64BE" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="202.01" cy="205.57" rx="5" ry="5" fill="#FFFFFF" stroke="#1B64BE" stroke-width="2.2"/>
+<ellipse cx="202.01" cy="205.57" rx="6.8" ry="6.8" fill="#FFFFFF"/>
+<ellipse cx="202.01" cy="205.57" rx="5.4" ry="5.4" fill="#1B64BE"/>
+<text x="214.01" y="209.65" font-size="11.5" font-weight="700" fill="#1E293B">10 ms</text>
+<ellipse cx="168" cy="18.57" rx="4.6" ry="4.6" fill="#FFFFFF" stroke="#6B7480" stroke-width="2.2"/>
+<text x="178" y="22.34" font-size="10.6" font-weight="500" fill="#1E293B">line carries all of its 100 Mbit/s</text>
+<ellipse cx="388" cy="18.57" rx="5" ry="5" fill="#6B7480"/>
+<text x="398" y="22.34" font-size="10.6" font-weight="500" fill="#1E293B">line carries only 40 of them</text>
+<text x="12" y="264.19" font-size="10.2" fill="#556579">Worst delay of the call. Nothing looks busy, so programs that wait for a busy line do nothing. We read the line's speed from the pieces of the film.</text>
+</svg>

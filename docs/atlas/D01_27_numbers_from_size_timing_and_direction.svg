@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1049.15 309.52" width="1049.15" height="309.52" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="27 numbers from size, timing and direction">
+<rect width="1049.15" height="309.52" fill="#FFFFFF"/>
+<rect x="12.5" y="12.5" width="262" height="262" rx="12" fill="#F5F7FA" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="24.5" y="30.76" font-size="12" font-weight="700" fill="#1E293B">27 numbers</text>
+<text x="102.09" y="30.05" font-size="10" fill="#556579">from the last 2 s</text>
+<rect x="24.5" y="46.5" width="238" height="32" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="143.5" y="60.32" font-size="10.8" font-weight="700" fill="#0A3F39" text-anchor="middle">Kind and age</text>
+<text x="143.5" y="72.7" font-size="9.4" fill="#0A3F39" text-anchor="middle">UDP or not, age, bytes so far</text>
+<ellipse cx="250.5" cy="62.5" rx="0.1" ry="0.1" fill="#FFFFFF"/>
+<rect x="24.5" y="83.5" width="238" height="32" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="143.5" y="97.32" font-size="10.8" font-weight="700" fill="#0A3F39" text-anchor="middle">Speed</text>
+<text x="143.5" y="109.7" font-size="9.4" fill="#0A3F39" text-anchor="middle">packets and kbit/s, up and down</text>
+<ellipse cx="250.5" cy="99.5" rx="0.1" ry="0.1" fill="#FFFFFF"/>
+<rect x="24.5" y="120.5" width="238" height="32" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="143.5" y="134.32" font-size="10.8" font-weight="700" fill="#0A3F39" text-anchor="middle">Packet sizes</text>
+<text x="143.5" y="146.69" font-size="9.4" fill="#0A3F39" text-anchor="middle">mean, largest, spread; share of small, large</text>
+<ellipse cx="250.5" cy="136.5" rx="0.1" ry="0.1" fill="#FFFFFF"/>
+<rect x="24.5" y="157.5" width="238" height="32" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="143.5" y="171.32" font-size="10.8" font-weight="700" fill="#0A3F39" text-anchor="middle">Rhythm</text>
+<text x="143.5" y="183.69" font-size="9.4" fill="#0A3F39" text-anchor="middle">gaps and how even they are, up and down</text>
+<ellipse cx="250.5" cy="173.5" rx="0.1" ry="0.1" fill="#FFFFFF"/>
+<rect x="24.5" y="194.5" width="238" height="32" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="143.5" y="208.32" font-size="10.8" font-weight="700" fill="#0A3F39" text-anchor="middle">Shape</text>
+<text x="143.5" y="220.69" font-size="9.4" fill="#0A3F39" text-anchor="middle">down to up, pauses, bursts, share of time active</text>
+<ellipse cx="250.5" cy="210.5" rx="0.1" ry="0.1" fill="#FFFFFF"/>
+<rect x="24.5" y="231.5" width="238" height="32" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="143.5" y="245.32" font-size="10.8" font-weight="700" fill="#0A3F39" text-anchor="middle">First 16 packets</text>
+<text x="143.5" y="257.69" font-size="9.4" fill="#0A3F39" text-anchor="middle">mean and largest size, share up, gap</text>
+<ellipse cx="250.5" cy="247.5" rx="0.1" ry="0.1" fill="#FFFFFF"/>
+<path d="M346.5 116.5L420.5 116.5L442.5 143.5L420.5 170.5L346.5 170.5L324.5 143.5Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="383.5" y="140.86" font-size="11.5" font-weight="700" fill="#0B2A4A" text-anchor="middle">How old?</text>
+<text x="383.5" y="154.53" font-size="10.5" fill="#0B2A4A" text-anchor="middle">the connection</text>
+<rect x="498.5" y="46.5" width="156" height="50" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="576.5" y="69.04" font-size="12" font-weight="700" fill="#2E2260" text-anchor="middle">Forest for beginners</text>
+<text x="576.5" y="82.85" font-size="10.5" fill="#2E2260" text-anchor="middle">up to 2 s old</text>
+<rect x="498.5" y="118.5" width="156" height="50" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="576.5" y="141.04" font-size="12" font-weight="700" fill="#2E2260" text-anchor="middle">Forest</text>
+<text x="576.5" y="154.85" font-size="10.5" fill="#2E2260" text-anchor="middle">2 to 10 s</text>
+<rect x="498.5" y="190.5" width="156" height="50" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="576.5" y="213.04" font-size="12" font-weight="700" fill="#2E2260" text-anchor="middle">Forest</text>
+<text x="576.5" y="226.85" font-size="10.5" fill="#2E2260" text-anchor="middle">older</text>
+<path d="M274.5 143.5L319.19 143.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M324.5 143.5L316.92 146.93L316.92 140.07Z" fill="#5B6675"/>
+<path d="M442.5 143.5L463.5 143.5C467.35 143.5 470.5 140.35 470.5 136.5L470.5 78.5C470.5 74.65 473.65 71.5 477.5 71.5L493.19 71.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M498.5 71.5L490.92 74.93L490.92 68.07Z" fill="#5B6675"/>
+<path d="M442.5 143.5L463.5 143.5C467.35 143.5 473.65 143.5 477.5 143.5L493.19 143.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M498.5 143.5L490.92 146.93L490.92 140.07Z" fill="#5B6675"/>
+<path d="M442.5 143.5L463.5 143.5C467.35 143.5 470.5 146.65 470.5 150.5L470.5 208.5C470.5 212.35 473.65 215.5 477.5 215.5L493.19 215.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M498.5 215.5L490.92 218.93L490.92 212.07Z" fill="#5B6675"/>
+<rect x="706.5" y="110.5" width="132" height="66" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="772.5" y="134.14" font-size="11.5" font-weight="700" fill="#0B2A4A" text-anchor="middle">Honest numbers</text>
+<text x="772.5" y="147.81" font-size="10.5" fill="#0B2A4A" text-anchor="middle">raw votes turned into</text>
+<text x="772.5" y="161.25" font-size="10.5" fill="#0B2A4A" text-anchor="middle">real probabilities</text>
+<path d="M654.5 71.5L673.5 71.5C677.35 71.5 680.5 74.65 680.5 78.5L680.5 136.5C680.5 140.35 683.65 143.5 687.5 143.5L701.19 143.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M706.5 143.5L698.92 146.93L698.92 140.07Z" fill="#5B6675"/>
+<path d="M654.5 143.5L673.5 143.5C677.35 143.5 683.65 143.5 687.5 143.5L701.19 143.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M706.5 143.5L698.92 146.93L698.92 140.07Z" fill="#5B6675"/>
+<path d="M654.5 215.5L673.5 215.5C677.35 215.5 680.5 212.35 680.5 208.5L680.5 150.5C680.5 146.65 683.65 143.5 687.5 143.5L701.19 143.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M706.5 143.5L698.92 146.93L698.92 140.07Z" fill="#5B6675"/>
+<rect x="886.5" y="110.5" width="150" height="66" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="961.5" y="134.14" font-size="11.5" font-weight="700" fill="#173F19" text-anchor="middle">Every label that fits</text>
+<text x="961.5" y="147.81" font-size="10.5" fill="#173F19" text-anchor="middle">the true one is in the</text>
+<text x="961.5" y="161.25" font-size="10.5" fill="#173F19" text-anchor="middle">list 9 times out of 10</text>
+<path d="M838.5 143.5L881.19 143.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M886.5 143.5L878.92 146.93L878.92 140.07Z" fill="#5B6675"/>
+<rect x="498.5" y="254.5" width="538" height="42.37" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="509.5" y="272.75" font-size="10.3" fill="#1E293B">60 trees, pure Python on the router. A connection younger than 10 s is judged every half second, then</text>
+<text x="509.5" y="285.93" font-size="10.3" fill="#1E293B">every second, after 30 s every 2 s if its manner changed, else every 10 s.</text>
+</svg>

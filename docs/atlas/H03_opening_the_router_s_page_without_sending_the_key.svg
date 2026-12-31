@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 781.73 421.93" width="781.73" height="421.93" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Opening the router&#x27;s page without sending the key">
+<rect width="781.73" height="421.93" fill="#FFFFFF"/>
+<path d="M96.61 54.33L96.61 409.43" fill="none" stroke="#A3ADB9" stroke-width="1.1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M396.61 54.33L396.61 409.43" fill="none" stroke="#A3ADB9" stroke-width="1.1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M696.61 54.33L696.61 409.43" fill="none" stroke="#A3ADB9" stroke-width="1.1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<rect x="12.5" y="243.83" width="756.73" height="101" rx="6" fill="none" stroke="#9AA6B4" stroke-width="1"/>
+<rect x="12.5" y="243.83" width="145.76" height="17" rx="6" fill="#E6EBF1" stroke="#9AA6B4" stroke-width="1"/>
+<text x="20.5" y="255.98" font-size="10" font-weight="600" fill="#1E293B">every request from now on</text>
+<path d="M99.61 89.83L389.37 89.83" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M394.61 89.83L387.12 93.21L387.12 86.45Z" fill="#334155"/>
+<path d="M399.61 116.33L689.37 116.33" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M694.61 116.33L687.12 119.71L687.12 112.95Z" fill="#334155"/>
+<path d="M693.61 142.83L403.86 142.83" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M398.61 142.83L406.11 139.45L406.11 146.21Z" fill="#334155"/>
+<path d="M398.61 158.83L416.61 158.83L416.61 179.33L404.8 179.33" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M399.61 179.33L407.02 176L407.02 182.67Z" fill="#334155"/>
+<path d="M399.61 206.33L689.37 206.33" fill="none" stroke="#2E7D32" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M694.61 206.33L687.12 209.71L687.12 202.95Z" fill="#2E7D32"/>
+<path d="M693.61 232.83L403.86 232.83" fill="none" stroke="#2E7D32" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M398.61 232.83L406.11 229.45L406.11 236.21Z" fill="#2E7D32"/>
+<path d="M399.61 295.83L689.37 295.83" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M694.61 295.83L687.12 299.21L687.12 292.45Z" fill="#334155"/>
+<path d="M694.61 311.83L676.61 311.83L676.61 332.33L688.43 332.33" fill="none" stroke="#334155" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M693.61 332.33L686.2 335.66L686.2 329Z" fill="#334155"/>
+<rect x="376.61" y="354.83" width="340" height="39.6" rx="5" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="546.61" y="370.78" font-size="10" fill="#4D3B00" text-anchor="middle">The Test Kit gets a key of its own that opens the test calls only</text>
+<text x="546.61" y="383.58" font-size="10" fill="#4D3B00" text-anchor="middle">and ends after a week. Too many wrong tries: locked for a while.</text>
+<rect x="38.5" y="12.65" width="116.23" height="41.68" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="96.61" y="31.03" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">Person</text>
+<text x="96.61" y="44.84" font-size="10.5" fill="#1E293B" text-anchor="middle">types the key once</text>
+<rect x="353.59" y="12.65" width="86.04" height="41.68" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="396.61" y="31.03" font-size="12" font-weight="700" fill="#0B2A4A" text-anchor="middle">Browser</text>
+<text x="396.61" y="44.84" font-size="10.5" fill="#0B2A4A" text-anchor="middle">or a program</text>
+<rect x="650" y="12.65" width="93.23" height="41.68" rx="9" fill="#0B2A4A" stroke="#0B2A4A" stroke-width="1.3"/>
+<text x="696.61" y="31.03" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Router</text>
+<text x="696.61" y="44.84" font-size="10.5" fill="#FFFFFF" text-anchor="middle">knows the key</text>
+<rect x="188.4" y="72.83" width="116.42" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="246.61" y="84.13" font-size="10" fill="#1E293B" text-anchor="middle">router key (on its label)</text>
+<rect x="505.53" y="99.33" width="82.16" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="546.61" y="110.63" font-size="10" fill="#1E293B" text-anchor="middle">I want to sign in</text>
+<rect x="474.02" y="125.83" width="145.19" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="546.61" y="137.13" font-size="10" fill="#1E293B" text-anchor="middle">a random number, valid once</text>
+<rect x="418.61" y="155.08" width="160.23" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="422.61" y="166.38" font-size="10" fill="#1E293B">proof = HMAC(key, number)</text>
+<text x="422.61" y="178.88" font-size="10" fill="#1E293B">session key = derived from both</text>
+<rect x="486.57" y="189.33" width="120.1" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="546.61" y="200.63" font-size="10" fill="#2E7D32" text-anchor="middle">the proof, never the key</text>
+<rect x="521.34" y="215.83" width="50.56" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="546.61" y="227.13" font-size="10" fill="#2E7D32" text-anchor="middle">welcome</text>
+<rect x="436.63" y="266.33" width="219.97" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="546.61" y="277.63" font-size="10" fill="#1E293B" text-anchor="middle">method, path, body, time, number used once</text>
+<text x="546.61" y="290.13" font-size="10" fill="#1E293B" text-anchor="middle">+ signature with the session key</text>
+<rect x="536.36" y="308.08" width="138.25" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="670.61" y="319.38" font-size="10" fill="#1E293B" text-anchor="end">changed, repeated, too old:</text>
+<text x="670.61" y="331.88" font-size="10" fill="#1E293B" text-anchor="end">refused</text>
+</svg>

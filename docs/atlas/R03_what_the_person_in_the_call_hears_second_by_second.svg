@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1002.97 249.33" width="1002.97" height="249.33" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="What the person in the call hears, second by second">
+<rect width="1002.97" height="249.33" fill="#FFFFFF"/>
+<path d="M60.47 182.69L230.47 182.69" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="54.47" y="186.24" font-size="10" fill="#556579" text-anchor="end">10</text>
+<path d="M60.47 117.5L230.47 117.5" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="54.47" y="121.05" font-size="10" fill="#556579" text-anchor="end">100</text>
+<path d="M60.47 52.31L230.47 52.31" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="54.47" y="55.86" font-size="10" fill="#556579" text-anchor="end">1,000 ms</text>
+<path d="M60.47 189.01L230.47 189.01" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<path d="M94.47 189.01L94.47 193.01" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="94.47" y="205.56" font-size="10" fill="#556579" text-anchor="middle">0</text>
+<path d="M151.14 189.01L151.14 193.01" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="151.14" y="205.56" font-size="10" fill="#556579" text-anchor="middle">10</text>
+<path d="M207.8 189.01L207.8 193.01" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="207.8" y="205.56" font-size="10" fill="#556579" text-anchor="middle">20 s</text>
+<path d="M94.47 39.01L94.47 189.01" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M60.47 106.02L230.47 106.02" fill="none" stroke="#D9B07A" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M61.4 97.82L64.23 133.93L67.07 130.35L69.9 128.83L72.73 138.64L75.57 141.95L78.4 135.91L81.23 122.81L84.07 101.73L86.9 116.19L89.73 121.65L92.57 102.11L95.4 58.72L98.23 61.15L101.07 54.96L103.9 68.05L106.73 47.92L109.57 59.89L112.4 52.05L115.23 51.88L118.07 64.38L120.9 53.18L123.73 63.72L126.57 77.2L129.4 67.79L132.23 109.9L135.07 65.11L137.9 78.84L140.73 64.19L143.57 66.05L146.4 68.48L149.23 56.33L152.07 66.51L154.9 52.53L157.73 65.65L160.57 53.9L163.4 54.84L166.23 68.93L169.07 51.38L171.9 59.41L174.73 77.74L177.57 69.73L180.4 93.15L183.23 65.83L186.07 62.11L188.9 69.56L191.73 49.33L194.57 60.1L197.4 46.32L200.23 52.66L203.07 60.4L205.9 63.14L208.73 48.02L211.57 51.75L214.4 58.74L217.23 60.31L220.07 73.4L222.9 50.56L225.73 57.31L228.57 57.71" fill="none" stroke="#6B7480" stroke-width="2.4" stroke-linejoin="round"/>
+<ellipse cx="65.47" cy="19.01" rx="4.5" ry="4.5" fill="#6B7480"/>
+<text x="74.47" y="23.02" font-size="11.3" font-weight="700" fill="#1E293B">No QoS</text>
+<path d="M250.47 182.69L420.47 182.69" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<path d="M250.47 117.5L420.47 117.5" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<path d="M250.47 52.31L420.47 52.31" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<path d="M250.47 189.01L420.47 189.01" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<path d="M284.47 189.01L284.47 193.01" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="284.47" y="205.56" font-size="10" fill="#556579" text-anchor="middle">0</text>
+<path d="M341.14 189.01L341.14 193.01" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="341.14" y="205.56" font-size="10" fill="#556579" text-anchor="middle">10</text>
+<path d="M397.8 189.01L397.8 193.01" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="397.8" y="205.56" font-size="10" fill="#556579" text-anchor="middle">20 s</text>
+<path d="M284.47 39.01L284.47 189.01" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M250.47 106.02L420.47 106.02" fill="none" stroke="#D9B07A" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M251.4 182.52L254.23 182.46L257.07 182.43L259.9 182.52L262.73 182.49L265.57 182.52L268.4 182.49L271.23 182.52L274.07 182.46L276.9 182.46L279.73 182.49L282.57 182.38L285.4 182.69L288.23 182.69L291.07 182.69L293.9 182.69L296.73 176.01L299.57 177.65L302.4 172.86L305.23 177.41L308.07 181.31L310.9 173.18L313.73 182.69L316.57 169.72L319.4 170.97L322.23 137.82L325.07 124.38L327.9 116.8L330.73 109.28L333.57 104.69L336.4 99.22L339.23 93.6L342.07 87.48L344.9 86.83L347.73 81.74L350.57 78.94L353.4 74.02L356.23 70.94L359.07 65.23L361.9 64.24L364.73 60.15L367.57 51.2L370.4 48.33L373.23 46.13L376.07 45.88L378.9 46.11L381.73 46.08L384.57 49.2L387.4 52.13L390.23 46.47L393.07 46.46L395.9 48.91L398.73 46.84L401.57 46.5L404.4 48.66L407.23 52.31L410.07 52.45L412.9 53.35L415.73 56.83L418.57 63.46" fill="none" stroke="#00B894" stroke-width="2.4" stroke-linejoin="round"/>
+<ellipse cx="255.47" cy="19.01" rx="4.5" ry="4.5" fill="#00B894"/>
+<text x="264.47" y="23.02" font-size="11.3" font-weight="700" fill="#1E293B">SQM (CAKE)</text>
+<path d="M440.47 182.69L610.47 182.69" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<path d="M440.47 117.5L610.47 117.5" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<path d="M440.47 52.31L610.47 52.31" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<path d="M440.47 189.01L610.47 189.01" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<path d="M474.47 189.01L474.47 193.01" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="474.47" y="205.56" font-size="10" fill="#556579" text-anchor="middle">0</text>
+<path d="M531.14 189.01L531.14 193.01" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="531.14" y="205.56" font-size="10" fill="#556579" text-anchor="middle">10</text>
+<path d="M587.8 189.01L587.8 193.01" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="587.8" y="205.56" font-size="10" fill="#556579" text-anchor="middle">20 s</text>
+<path d="M474.47 39.01L474.47 189.01" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M440.47 106.02L610.47 106.02" fill="none" stroke="#D9B07A" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M441.4 182.46L444.23 182.35L447.07 163.45L449.9 182.43L452.73 182.52L455.57 181.42L458.4 153.68L461.23 150.79L464.07 161.72L466.9 156.98L469.73 141.98L472.57 139.96L475.4 84.45L478.23 84.5L481.07 84.44L483.9 87.47L486.73 98.05L489.57 179.86L492.4 180.25L495.23 180.15L498.07 180.91L500.9 180.43L503.73 179.96L506.57 180.93L509.4 181.2L512.23 181.58L515.07 181.55L517.9 181.42L520.73 182.04L523.57 181.96L526.4 182.3L529.23 181.99L532.07 181.99L534.9 181.52L537.73 181.04L540.57 181.17L543.4 181.23L546.23 181.42L549.07 182.1L551.9 181.61L554.73 181.96L557.57 181.99L560.4 182.04L563.23 181.5L566.07 181.5L568.9 181.63L571.73 181.23L574.57 181.58L577.4 181.52L580.23 181.96L583.07 181.69L585.9 182.38L588.73 181.99L591.57 181.93L594.4 181.82L597.23 181.61L600.07 181.12L602.9 181.15L605.73 181.47L608.57 181.07" fill="none" stroke="#F47230" stroke-width="2.4" stroke-linejoin="round"/>
+<ellipse cx="445.47" cy="19.01" rx="4.5" ry="4.5" fill="#F47230"/>
+<text x="454.47" y="23.02" font-size="11.3" font-weight="700" fill="#1E293B">cake-autorate</text>
+<path d="M630.47 182.69L800.47 182.69" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<path d="M630.47 117.5L800.47 117.5" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<path d="M630.47 52.31L800.47 52.31" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<path d="M630.47 189.01L800.47 189.01" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<path d="M664.47 189.01L664.47 193.01" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="664.47" y="205.56" font-size="10" fill="#556579" text-anchor="middle">0</text>
+<path d="M721.14 189.01L721.14 193.01" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="721.14" y="205.56" font-size="10" fill="#556579" text-anchor="middle">10</text>
+<path d="M777.8 189.01L777.8 193.01" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="777.8" y="205.56" font-size="10" fill="#556579" text-anchor="middle">20 s</text>
+<path d="M664.47 39.01L664.47 189.01" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M630.47 106.02L800.47 106.02" fill="none" stroke="#D9B07A" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M631.4 182.52L634.23 182.46L637.07 182.46L639.9 182.55L642.73 182.46L645.57 182.46L648.4 182.46L651.23 182.41L654.07 182.43L656.9 182.46L659.73 182.49L662.57 182.52L665.4 182.69L668.23 182.69L671.07 182.69L673.9 182.69L676.73 176.12L679.57 135.37L682.4 104.39L685.23 97.18L688.07 96.13L690.9 95.58L693.73 95.69L696.57 94.05L699.4 90.71L702.23 87.61L705.07 84.62L707.9 80.51L710.73 77.11L713.57 73.55L716.4 69.56L719.23 66.04L722.07 61.97L724.9 57.94L727.73 55L730.57 51.29L733.4 47.92L736.23 45.89L739.07 46.18L741.9 45.86L744.73 48.58L747.57 51.13L750.4 50.04L753.23 48.12L756.07 47.96L758.9 46.88L761.73 45.98L764.57 45.85L767.4 45.83L770.23 46.54L773.07 48.89L775.9 51.3L778.73 52.03L781.57 52.25L784.4 52.23L787.23 51.8L790.07 51.02L792.9 50.09L795.73 49.43L798.57 48.98" fill="none" stroke="#84B9F3" stroke-width="2.4" stroke-linejoin="round"/>
+<ellipse cx="635.47" cy="19.01" rx="4.5" ry="4.5" fill="#84B9F3"/>
+<text x="644.47" y="23.02" font-size="11.3" font-weight="700" fill="#1E293B">IntentQoS 2.0</text>
+<path d="M820.47 182.69L990.47 182.69" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<path d="M820.47 117.5L990.47 117.5" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<path d="M820.47 52.31L990.47 52.31" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<path d="M820.47 189.01L990.47 189.01" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<path d="M854.47 189.01L854.47 193.01" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="854.47" y="205.56" font-size="10" fill="#556579" text-anchor="middle">0</text>
+<path d="M911.14 189.01L911.14 193.01" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="911.14" y="205.56" font-size="10" fill="#556579" text-anchor="middle">10</text>
+<path d="M967.8 189.01L967.8 193.01" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="967.8" y="205.56" font-size="10" fill="#556579" text-anchor="middle">20 s</text>
+<path d="M854.47 39.01L854.47 189.01" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M820.47 106.02L990.47 106.02" fill="none" stroke="#D9B07A" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M821.4 182.69L824.23 182.69L827.07 182.69L829.9 182.69L832.73 182.69L835.57 182.69L838.4 182.69L841.23 182.69L844.07 182.69L846.9 182.69L849.73 182.69L852.57 182.69L855.4 182.69L858.23 182.69L861.07 182.69L863.9 182.69L866.73 182.69L869.57 182.69L872.4 182.69L875.23 168.53L878.07 182.69L880.9 182.69L883.73 182.69L886.57 182.69L889.4 182.69L892.23 182.69L895.07 182.69L897.9 182.69L900.73 182.69L903.57 182.69L906.4 182.69L909.23 182.69L912.07 182.69L914.9 182.69L917.73 182.69L920.57 182.69L923.4 182.69L926.23 182.69L929.07 182.69L931.9 165.58L934.73 182.69L937.57 180.04L940.4 182.69L943.23 182.69L946.07 182.69L948.9 182.69L951.73 175.07L954.57 182.69L957.4 182.69L960.23 182.69L963.07 182.69L965.9 182.69L968.73 182.69L971.57 182.69L974.4 182.69L977.23 182.69L980.07 170.67L982.9 182.69L985.73 182.69L988.57 182.69" fill="none" stroke="#1B64BE" stroke-width="2.4" stroke-linejoin="round"/>
+<ellipse cx="825.47" cy="19.01" rx="4.5" ry="4.5" fill="#1B64BE"/>
+<text x="834.47" y="23.02" font-size="11.3" font-weight="700" fill="#1E293B">IntentQoS 2.1</text>
+<text x="60.47" y="234.63" font-size="10.2" fill="#556579">Dashed upright: the line falls from 100 to 20 Mbit/s. Dashed level: 150 ms, above which people start to talk over each other. Logarithmic scale.</text>
+</svg>

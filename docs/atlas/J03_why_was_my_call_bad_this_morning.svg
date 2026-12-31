@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995.3 339.47" width="995.3" height="339.47" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="&quot;Why was my call bad this morning?&quot;">
+<rect width="995.3" height="339.47" fill="#FFFFFF"/>
+<path d="M26.93 29L260.37 29L274.65 46L260.37 63L26.93 63L12.65 46Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="143.65" y="49.83" font-size="10.8" font-weight="700" fill="#0B2A4A" text-anchor="middle">No internet at all?</text>
+<rect x="316.65" y="29" width="166" height="34" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="399.65" y="49.91" font-size="11" fill="#5E1A12" text-anchor="middle">The line was down</text>
+<path d="M274.65 46L311.34 46" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M316.65 46L309.07 49.43L309.07 42.57Z" fill="#5B6675"/>
+<path d="M26.93 79L260.37 79L274.65 96L260.37 113L26.93 113L12.65 96Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="143.65" y="99.83" font-size="10.8" font-weight="700" fill="#0B2A4A" text-anchor="middle">Switched off for a test?</text>
+<rect x="316.65" y="79" width="166" height="34" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="399.65" y="99.91" font-size="11" fill="#1E293B" text-anchor="middle">IntentQoS was off</text>
+<path d="M274.65 96L311.34 96" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M316.65 96L309.07 99.43L309.07 92.57Z" fill="#5B6675"/>
+<path d="M143.65 63L143.65 73.69" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M143.65 79L140.22 71.42L147.08 71.42Z" fill="#5B6675"/>
+<text x="155.65" y="73.41" font-size="9.6" fill="#556579" text-anchor="middle">no</text>
+<path d="M26.93 129L260.37 129L274.65 146L260.37 163L26.93 163L12.65 146Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="143.65" y="149.83" font-size="10.8" font-weight="700" fill="#0B2A4A" text-anchor="middle">On the backup line?</text>
+<rect x="316.65" y="129" width="166" height="34" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="399.65" y="149.91" font-size="11" fill="#5A3600" text-anchor="middle">4G is slower</text>
+<path d="M274.65 146L311.34 146" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M316.65 146L309.07 149.43L309.07 142.57Z" fill="#5B6675"/>
+<path d="M143.65 113L143.65 123.69" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M143.65 129L140.22 121.42L147.08 121.42Z" fill="#5B6675"/>
+<text x="155.65" y="123.41" font-size="9.6" fill="#556579" text-anchor="middle">no</text>
+<path d="M26.93 179L260.37 179L274.65 196L260.37 213L26.93 213L12.65 196Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="143.65" y="199.83" font-size="10.8" font-weight="700" fill="#0B2A4A" text-anchor="middle">Processor above 95 %?</text>
+<rect x="316.65" y="179" width="166" height="34" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="399.65" y="199.91" font-size="11" fill="#1E293B" text-anchor="middle">The router itself</text>
+<path d="M274.65 196L311.34 196" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M316.65 196L309.07 199.43L309.07 192.57Z" fill="#5B6675"/>
+<path d="M143.65 163L143.65 173.69" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M143.65 179L140.22 171.42L147.08 171.42Z" fill="#5B6675"/>
+<text x="155.65" y="173.41" font-size="9.6" fill="#556579" text-anchor="middle">no</text>
+<path d="M26.93 229L260.37 229L274.65 246L260.37 263L26.93 263L12.65 246Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="143.65" y="249.83" font-size="10.8" font-weight="700" fill="#0B2A4A" text-anchor="middle">Names not found, or late?</text>
+<rect x="316.65" y="229" width="166" height="34" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="399.65" y="249.91" font-size="11" fill="#2E2260" text-anchor="middle">DNS (pages and films)</text>
+<path d="M274.65 246L311.34 246" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M316.65 246L309.07 249.43L309.07 242.57Z" fill="#5B6675"/>
+<path d="M143.65 213L143.65 223.69" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M143.65 229L140.22 221.42L147.08 221.42Z" fill="#5B6675"/>
+<text x="155.65" y="223.41" font-size="9.6" fill="#556579" text-anchor="middle">no</text>
+<path d="M526.93 29L760.37 29L774.65 46L760.37 63L526.93 63L512.65 46Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="643.65" y="49.83" font-size="10.8" font-weight="700" fill="#0B2A4A" text-anchor="middle">This device's Wi-Fi slow?</text>
+<rect x="816.65" y="29" width="166" height="34" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="899.65" y="49.91" font-size="11" fill="#5A3600" text-anchor="middle">The Wi-Fi</text>
+<path d="M774.65 46L811.34 46" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M816.65 46L809.07 49.43L809.07 42.57Z" fill="#5B6675"/>
+<path d="M526.93 79L760.37 79L774.65 96L760.37 113L526.93 113L512.65 96Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="643.65" y="99.83" font-size="10.8" font-weight="700" fill="#0B2A4A" text-anchor="middle">Nothing waits here, yet the way is slow?</text>
+<rect x="816.65" y="79" width="166" height="34" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="899.65" y="99.91" font-size="11" fill="#2E2260" text-anchor="middle">Beyond the home</text>
+<path d="M774.65 96L811.34 96" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M816.65 96L809.07 99.43L809.07 92.57Z" fill="#5B6675"/>
+<path d="M643.65 63L643.65 73.69" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M643.65 79L640.22 71.42L647.08 71.42Z" fill="#5B6675"/>
+<text x="655.65" y="73.41" font-size="9.6" fill="#556579" text-anchor="middle">no</text>
+<path d="M526.93 129L760.37 129L774.65 146L760.37 163L526.93 163L512.65 146Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="643.65" y="149.83" font-size="10.8" font-weight="700" fill="#0B2A4A" text-anchor="middle">Line full below 70 % of the plan?</text>
+<rect x="816.65" y="129" width="166" height="34" rx="9" fill="#FDEBEB" stroke="#C0392B" stroke-width="1.3"/>
+<text x="899.65" y="149.91" font-size="11" fill="#5E1A12" text-anchor="middle">The provider's line</text>
+<path d="M774.65 146L811.34 146" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M816.65 146L809.07 149.43L809.07 142.57Z" fill="#5B6675"/>
+<path d="M643.65 113L643.65 123.69" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M643.65 129L640.22 121.42L647.08 121.42Z" fill="#5B6675"/>
+<text x="655.65" y="123.41" font-size="9.6" fill="#556579" text-anchor="middle">no</text>
+<path d="M526.93 179L760.37 179L774.65 196L760.37 213L526.93 213L512.65 196Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="643.65" y="199.83" font-size="10.8" font-weight="700" fill="#0B2A4A" text-anchor="middle">Line full, or a queue?</text>
+<rect x="816.65" y="179" width="166" height="34" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="899.65" y="199.91" font-size="11" fill="#0B2A4A" text-anchor="middle">Somebody filled it: who</text>
+<path d="M774.65 196L811.34 196" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M816.65 196L809.07 199.43L809.07 192.57Z" fill="#5B6675"/>
+<path d="M643.65 163L643.65 173.69" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M643.65 179L640.22 171.42L647.08 171.42Z" fill="#5B6675"/>
+<text x="655.65" y="173.41" font-size="9.6" fill="#556579" text-anchor="middle">no</text>
+<rect x="512.65" y="229" width="262" height="34" rx="17" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="643.65" y="249.83" font-size="10.8" font-weight="700" fill="#1E293B" text-anchor="middle">None of these</text>
+<rect x="816.65" y="229" width="166" height="34" rx="9" fill="#FFFFFF" stroke="#8C96A3" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="899.65" y="249.91" font-size="11" fill="#1E293B" text-anchor="middle">The service itself</text>
+<path d="M774.65 246L811.34 246" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M816.65 246L809.07 249.43L809.07 242.57Z" fill="#5B6675"/>
+<path d="M643.65 213L643.65 223.69" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M643.65 229L640.22 221.42L647.08 221.42Z" fill="#5B6675"/>
+<text x="655.65" y="223.41" font-size="9.6" fill="#556579" text-anchor="middle">no</text>
+<path d="M143.65 263L143.65 272C143.65 275.85 146.8 279 150.65 279L489.65 279C493.5 279 496.65 275.85 496.65 272L496.65 22C496.65 18.15 499.8 15 503.65 15L636.65 15C640.5 15 643.65 18.15 643.65 22L643.65 23.69" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M643.65 29L640.22 21.42L647.08 21.42Z" fill="#5B6675"/>
+<rect x="12.65" y="297" width="970" height="29.82" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="23.65" y="315.75" font-size="10.8" fill="#1E293B">The answer: what it was, for how many minutes, what to do. "The line was full. TV used most of it (24 Mbit/s). Boost the call next time, or pause the TV." In English or Hindi, as asked.</text>
+<rect x="283.38" y="38.25" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="295.65" y="49.55" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="283.38" y="88.25" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="295.65" y="99.55" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="283.38" y="138.25" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="295.65" y="149.55" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="283.38" y="188.25" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="295.65" y="199.55" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="283.38" y="238.25" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="295.65" y="249.55" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="783.38" y="38.25" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="795.65" y="49.55" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="783.38" y="88.25" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="795.65" y="99.55" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="783.38" y="138.25" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="795.65" y="149.55" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+<rect x="783.38" y="188.25" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="795.65" y="199.55" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+</svg>

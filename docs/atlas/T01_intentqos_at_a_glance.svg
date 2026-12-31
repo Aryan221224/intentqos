@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1025 404.75" width="1025" height="404.75" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="IntentQoS at a glance">
+<rect width="1025" height="404.75" fill="#FFFFFF"/>
+<rect x="12.5" y="42.25" width="330" height="350" rx="12" fill="#F5F7FA" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="24.5" y="61.22" font-size="14" font-weight="700" fill="#1E293B">At home</text>
+<rect x="30.5" y="78.25" width="158" height="41" rx="9" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1.1"/>
+<g transform="translate(40.5 87.25) scale(0.9583)" fill="none" stroke="#1B64BE" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14v10.5h-14z"/><path d="M2 19h20l-1.6 -4h-16.8z"/></g>
+<text x="74.5" y="103.15" font-size="12.4" font-weight="600" fill="#1E293B">Work call</text>
+<path d="M188.5 98.75C238.5 98.75 246.5 217.25 286.5 217.25" fill="none" stroke="#1B64BE" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="30.5" y="129.25" width="158" height="41" rx="9" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1.1"/>
+<g transform="translate(40.5 138.25) scale(0.9583)" fill="none" stroke="#2E7D32" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a5 5 0 0 1 5 5v1.5a3 3 0 0 1 -5.5 1.7l-1.2 -1.7h-6.6l-1.2 1.7a3 3 0 0 1 -5.5 -1.7v-1.5a5 5 0 0 1 5 -5z"/><path d="M7 11v3"/><path d="M5.5 12.5h3"/><path d="M16 11.6h.1"/><path d="M18 13.4h.1"/></g>
+<text x="74.5" y="154.15" font-size="12.4" font-weight="600" fill="#1E293B">Game</text>
+<path d="M188.5 149.75C238.5 149.75 246.5 217.25 286.5 217.25" fill="none" stroke="#2E7D32" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="30.5" y="180.25" width="158" height="41" rx="9" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1.1"/>
+<g transform="translate(40.5 189.25) scale(0.9583)" fill="none" stroke="#6B4BB8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5h19v12h-19z"/><path d="M8 20.5h8"/><path d="M12 16.5v4"/></g>
+<text x="74.5" y="205.15" font-size="12.4" font-weight="600" fill="#1E293B">Film in 4K</text>
+<path d="M188.5 200.75C238.5 200.75 246.5 217.25 286.5 217.25" fill="none" stroke="#6B4BB8" stroke-width="3" stroke-linejoin="round"/>
+<rect x="30.5" y="231.25" width="158" height="41" rx="9" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1.1"/>
+<g transform="translate(40.5 240.25) scale(0.9583)" fill="none" stroke="#0F8B7E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2.5h10a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1 -1.5 1.5h-10a1.5 1.5 0 0 1 -1.5 -1.5v-16a1.5 1.5 0 0 1 1.5 -1.5z"/><path d="M10.5 18.5h3"/></g>
+<text x="74.5" y="256.15" font-size="12.4" font-weight="600" fill="#1E293B">Web pages</text>
+<path d="M188.5 251.75C238.5 251.75 246.5 217.25 286.5 217.25" fill="none" stroke="#0F8B7E" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="30.5" y="282.25" width="158" height="41" rx="9" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1.1"/>
+<g transform="translate(40.5 291.25) scale(0.9583)" fill="none" stroke="#6B7480" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.500 11l4.500 4.500l4.500 -4.500"/><path d="M4 20.500h16"/></g>
+<text x="74.5" y="307.15" font-size="12.4" font-weight="600" fill="#1E293B">Update, backup</text>
+<path d="M188.5 302.75C238.5 302.75 246.5 217.25 286.5 217.25" fill="none" stroke="#6B7480" stroke-width="3" stroke-linejoin="round"/>
+<rect x="30.5" y="333.25" width="158" height="41" rx="9" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1.1"/>
+<g transform="translate(40.5 342.25) scale(0.9583)" fill="none" stroke="#C77700" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.500h13v9.500h-13z"/><path d="M16 11l5 -3v8.500l-5 -3z"/></g>
+<text x="74.5" y="358.15" font-size="12.4" font-weight="600" fill="#1E293B">Camera</text>
+<path d="M188.5 353.75C238.5 353.75 246.5 217.25 286.5 217.25" fill="none" stroke="#C77700" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="286.5" y="140.25" width="272" height="154" rx="14" fill="#0B2A4A"/>
+<g transform="translate(306.5 158.25) scale(1.4167)" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h18v6h-18z"/><path d="M7 13v-8"/><path d="M17 13v-8"/><path d="M7 16h.1"/><path d="M10 16h.1"/><path d="M13.5 16h4.5"/></g>
+<text x="352.5" y="174.28" font-size="17" font-weight="700" fill="#FFFFFF">IntentQoS</text>
+<text x="352.5" y="190.16" font-size="11" fill="#B9CDE3">on the home router</text>
+<ellipse cx="314.5" cy="214.25" rx="3" ry="3" fill="#6AABF1"/>
+<text x="325.5" y="218.3" font-size="11.4" font-weight="500" fill="#FFFFFF">Knows the app, reads no contents</text>
+<ellipse cx="314.5" cy="233.25" rx="3" ry="3" fill="#6AABF1"/>
+<text x="325.5" y="237.3" font-size="11.4" font-weight="500" fill="#FFFFFF">Reads the line's speed from delay</text>
+<ellipse cx="314.5" cy="252.25" rx="3" ry="3" fill="#6AABF1"/>
+<text x="325.5" y="256.3" font-size="11.4" font-weight="500" fill="#FFFFFF">Calls and games first, all get a share</text>
+<ellipse cx="314.5" cy="271.25" rx="3" ry="3" fill="#6AABF1"/>
+<text x="325.5" y="275.3" font-size="11.4" font-weight="500" fill="#FFFFFF">Watches itself, repairs, explains</text>
+<path d="M558.5 197.25L702.5 197.25" fill="none" stroke="#2E7D32" stroke-width="6" stroke-linejoin="round"/>
+<path d="M558.5 252.25C622.5 252.25 632.5 304.25 702.5 304.25" fill="none" stroke="#C77700" stroke-width="3" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<text x="630.5" y="186.33" font-size="11.5" font-weight="700" fill="#2E7D32" text-anchor="middle">fibre</text>
+<text x="630.5" y="308.33" font-size="11.5" font-weight="700" fill="#C77700" text-anchor="end">4G by itself</text>
+<g transform="translate(718.5 162.25) scale(2.7500)" fill="none" stroke="#334155" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 1 0 18a9 9 0 0 1 0 -18z"/><path d="M3 12h18"/><path d="M12 3c3 3 3.800 6 3.800 9s-.8 6 -3.800 9c-3 -3 -3.800 -6 -3.800 -9s.8 -6 3.800 -9z"/></g>
+<text x="751.5" y="250.87" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">Internet</text>
+<g transform="translate(724.5 282.25) scale(1.9167)" fill="none" stroke="#C77700" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-4 11.500"/><path d="M12 10l4 11.500"/><path d="M9.600 17h4.800"/><path d="M12 8a1.500 1.500 0 0 1 0 3a1.500 1.500 0 0 1 0 -3z"/><path d="M7.800 13.500a6 6 0 0 1 0 -8"/><path d="M16.200 13.500a6 6 0 0 0 0 -8"/><path d="M5 15.800a10 10 0 0 1 0 -12.600"/><path d="M19 15.800a10 10 0 0 0 0 -12.600"/></g>
+<text x="747.5" y="346.08" font-size="10.8" font-weight="500" fill="#556579" text-anchor="middle">phone on USB</text>
+<rect x="818.5" y="42.25" width="194" height="350" rx="12" fill="#F5F7FA" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="830.5" y="61.22" font-size="14" font-weight="700" fill="#1E293B">At the provider</text>
+<g transform="translate(834.5 84.25) scale(1.1667)" fill="none" stroke="#1B64BE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12c2.6 -4.4 5.8 -6.6 9.5 -6.6s6.900 2.2 9.5 6.600c-2.6 4.4 -5.800 6.6 -9.5 6.6s-6.9 -2.2 -9.5 -6.6z"/><path d="M12 9a3 3 0 0 1 0 6a3 3 0 0 1 0 -6z"/></g>
+<text x="874.5" y="93.86" font-size="13" font-weight="700" fill="#1E293B">Sees</text>
+<text x="874.5" y="111.08" font-size="10.8" fill="#1E293B">how well homes</text>
+<text x="874.5" y="125.58" font-size="10.8" fill="#1E293B">work, not what</text>
+<text x="874.5" y="140.08" font-size="10.8" fill="#1E293B">people do</text>
+<g transform="translate(834.5 184.25) scale(1.1667)" fill="none" stroke="#1B64BE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 6.200a4.500 4.500 0 0 1 5.8 -2.2l-2.9 2.900l.4 2.300l2.300 .4l2.9 -2.900a4.500 4.500 0 0 1 -6.200 5.600l-8.200 8.200a2 2 0 0 1 -2.900 -2.900l8.200 -8.200a4.500 4.500 0 0 1 .6 -3.200z"/></g>
+<text x="874.5" y="193.87" font-size="13" font-weight="700" fill="#1E293B">Helps</text>
+<text x="874.5" y="211.08" font-size="10.8" fill="#1E293B">with consent,</text>
+<text x="874.5" y="225.58" font-size="10.8" fill="#1E293B">orders are signed</text>
+<g transform="translate(834.5 284.25) scale(1.1667)" fill="none" stroke="#1B64BE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h12v12h-12z"/><path d="M16 8v-4h-12v12h4"/></g>
+<text x="874.5" y="293.87" font-size="13" font-weight="700" fill="#1E293B">Updates</text>
+<text x="874.5" y="311.08" font-size="10.8" fill="#1E293B">a few homes first,</text>
+<text x="874.5" y="325.58" font-size="10.8" fill="#1E293B">back by itself</text>
+<path d="M422.5 134.47L422.5 20.25L915.5 20.25L915.5 36.47" fill="none" stroke="#1B64BE" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M915.5 42.25L911.69 33.99L919.31 33.99Z" fill="#1B64BE"/>
+<path d="M422.5 140.25L418.69 131.99L426.31 131.99Z" fill="#1B64BE"/>
+<rect x="542.87" y="12" width="219.26" height="16.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="652.5" y="24.08" font-size="10.8" font-weight="600" fill="#1B64BE" text-anchor="middle">encrypted, always called from the router</text>
+</svg>

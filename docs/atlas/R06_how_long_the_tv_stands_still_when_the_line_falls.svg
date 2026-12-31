@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 729.17 175.82" width="729.17" height="175.82" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="How long the TV stands still when the line falls">
+<rect width="729.17" height="175.82" fill="#FFFFFF"/>
+<path d="M132 12.5L132 140.5" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="123" y="28.41" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">No QoS</text>
+<rect x="132" y="15.5" width="100.08" height="18" rx="4" fill="#6B7480"><title>No QoS: 3.3 s</title></rect>
+<rect x="132" y="15.5" width="4" height="18" fill="#6B7480"><title>No QoS: 3.3 s</title></rect>
+<text x="239.08" y="28.41" font-size="11" font-weight="700" fill="#1E293B">3.3 s</text>
+<text x="123" y="54.41" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">SQM (CAKE)</text>
+<rect x="132" y="41.5" width="540.81" height="18" rx="4" fill="#00B894"><title>SQM (CAKE): 18 s</title></rect>
+<rect x="132" y="41.5" width="4" height="18" fill="#00B894"><title>SQM (CAKE): 18 s</title></rect>
+<text x="679.81" y="54.41" font-size="11" font-weight="700" fill="#1E293B">18 s</text>
+<text x="123" y="80.41" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">cake-autorate</text>
+<rect x="132" y="67.5" width="257.7" height="18" rx="4" fill="#F47230"><title>cake-autorate: 8.6 s</title></rect>
+<rect x="132" y="67.5" width="4" height="18" fill="#F47230"><title>cake-autorate: 8.6 s</title></rect>
+<text x="396.7" y="80.41" font-size="11" font-weight="700" fill="#1E293B">8.6 s</text>
+<text x="123" y="106.41" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">IntentQoS 2.0</text>
+<rect x="132" y="93.5" width="447.14" height="18" rx="4" fill="#84B9F3"><title>IntentQoS 2.0: 14.9 s</title></rect>
+<rect x="132" y="93.5" width="4" height="18" fill="#84B9F3"><title>IntentQoS 2.0: 14.9 s</title></rect>
+<text x="586.14" y="106.41" font-size="11" font-weight="700" fill="#1E293B">14.9 s</text>
+<text x="123" y="132.41" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">IntentQoS 2.1</text>
+<rect x="132" y="119.5" width="2" height="18" rx="1" fill="#1B64BE"><title>IntentQoS 2.1: 0 s</title></rect>
+<text x="141" y="132.41" font-size="11" font-weight="700" fill="#1E293B">0 s</text>
+<text x="12" y="161.12" font-size="10.2" fill="#556579">Films have a lane of their own in 2.1, sized for the next lower picture that still fits. Without any QoS the film takes what it can and the call pays for it.</text>
+</svg>

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1005 360.5" width="1005" height="360.5" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Eighteen checks, all held">
+<rect width="1005" height="360.5" fill="#FFFFFF"/>
+<rect x="12.5" y="12.5" width="480" height="335.5" rx="12" fill="#F5F7FA" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="24.5" y="30.76" font-size="12" font-weight="700" fill="#1E293B">Router</text>
+<text x="71.38" y="30.05" font-size="10" fill="#556579">11 checks</text>
+<rect x="24.5" y="46.5" width="456" height="23" rx="5" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="34.5" y="61.91" font-size="11" font-weight="700" fill="#1E293B">With the right key</text>
+<text x="218.5" y="61.66" font-size="10.3" fill="#556579"></text>
+<ellipse cx="388.5" cy="58" rx="5.5" ry="5.5" fill="#2E7D32"/>
+<path d="M385.9 58.1L387.9 60.3L391.3 55.9" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="399.5" y="61.66" font-size="10.3" font-weight="600" fill="#2E7D32">opens</text>
+<rect x="24.5" y="73" width="456" height="23" rx="5" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="34.5" y="88.41" font-size="11" font-weight="700" fill="#1E293B">Read without a key</text>
+<text x="218.5" y="88.16" font-size="10.3" fill="#556579">7 calls</text>
+<ellipse cx="388.5" cy="84.5" rx="5.5" ry="5.5" fill="#2E7D32"/>
+<path d="M385.9 84.6L387.9 86.8L391.3 82.4" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="399.5" y="88.16" font-size="10.3" font-weight="600" fill="#2E7D32">refused</text>
+<rect x="24.5" y="99.5" width="456" height="23" rx="5" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="34.5" y="114.91" font-size="11" font-weight="700" fill="#1E293B">Change something without one</text>
+<text x="218.5" y="114.66" font-size="10.3" fill="#556579">8 calls</text>
+<ellipse cx="388.5" cy="111" rx="5.5" ry="5.5" fill="#2E7D32"/>
+<path d="M385.9 111.1L387.9 113.3L391.3 108.9" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="399.5" y="114.66" font-size="10.3" font-weight="600" fill="#2E7D32">refused</text>
+<rect x="24.5" y="126" width="456" height="23" rx="5" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="34.5" y="141.41" font-size="11" font-weight="700" fill="#1E293B">Repeat a captured request</text>
+<text x="218.5" y="141.16" font-size="10.3" fill="#556579">the same bytes again</text>
+<ellipse cx="388.5" cy="137.5" rx="5.5" ry="5.5" fill="#2E7D32"/>
+<path d="M385.9 137.6L387.9 139.8L391.3 135.4" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="399.5" y="141.16" font-size="10.3" font-weight="600" fill="#2E7D32">refused</text>
+<rect x="24.5" y="152.5" width="456" height="23" rx="5" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="34.5" y="167.91" font-size="11" font-weight="700" fill="#1E293B">Change a captured request</text>
+<text x="218.5" y="167.66" font-size="10.3" fill="#556579">path, body, an hour old</text>
+<ellipse cx="388.5" cy="164" rx="5.5" ry="5.5" fill="#2E7D32"/>
+<path d="M385.9 164.1L387.9 166.3L391.3 161.9" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="399.5" y="167.66" font-size="10.3" font-weight="600" fill="#2E7D32">refused</text>
+<rect x="24.5" y="179" width="456" height="23" rx="5" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="34.5" y="194.41" font-size="11" font-weight="700" fill="#1E293B">Send the key itself</text>
+<text x="218.5" y="194.16" font-size="10.3" fill="#556579">programs must never do it</text>
+<ellipse cx="388.5" cy="190.5" rx="5.5" ry="5.5" fill="#2E7D32"/>
+<path d="M385.9 190.6L387.9 192.8L391.3 188.4" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="399.5" y="194.16" font-size="10.3" font-weight="600" fill="#2E7D32">refused</text>
+<rect x="24.5" y="205.5" width="456" height="23" rx="5" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="34.5" y="220.91" font-size="11" font-weight="700" fill="#1E293B">Use the test key for more</text>
+<text x="218.5" y="220.66" font-size="10.3" fill="#556579">usage, safe mode, after its end</text>
+<ellipse cx="388.5" cy="217" rx="5.5" ry="5.5" fill="#2E7D32"/>
+<path d="M385.9 217.1L387.9 219.3L391.3 214.9" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="399.5" y="220.66" font-size="10.3" font-weight="600" fill="#2E7D32">refused</text>
+<rect x="24.5" y="232" width="456" height="23" rx="5" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="34.5" y="247.41" font-size="11" font-weight="700" fill="#1E293B">Broken, oversized requests</text>
+<text x="218.5" y="247.16" font-size="10.3" fill="#556579">100 MB, junk, bad length</text>
+<ellipse cx="388.5" cy="243.5" rx="5.5" ry="5.5" fill="#2E7D32"/>
+<path d="M385.9 243.6L387.9 245.8L391.3 241.4" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="399.5" y="247.16" font-size="10.3" font-weight="600" fill="#2E7D32">refused</text>
+<rect x="24.5" y="258.5" width="456" height="23" rx="5" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="34.5" y="273.9" font-size="11" font-weight="700" fill="#1E293B">Frame the page</text>
+<text x="218.5" y="273.66" font-size="10.3" fill="#556579">in somebody else's page</text>
+<ellipse cx="388.5" cy="270" rx="5.5" ry="5.5" fill="#2E7D32"/>
+<path d="M385.9 270.1L387.9 272.3L391.3 267.9" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="399.5" y="273.66" font-size="10.3" font-weight="600" fill="#2E7D32">not shown</text>
+<rect x="24.5" y="285" width="456" height="23" rx="5" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="34.5" y="300.4" font-size="11" font-weight="700" fill="#1E293B">Files outside the folder</text>
+<text x="218.5" y="300.16" font-size="10.3" fill="#556579">../ tricks</text>
+<ellipse cx="388.5" cy="296.5" rx="5.5" ry="5.5" fill="#2E7D32"/>
+<path d="M385.9 296.6L387.9 298.8L391.3 294.4" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="399.5" y="300.16" font-size="10.3" font-weight="600" fill="#2E7D32">not found</text>
+<rect x="24.5" y="311.5" width="456" height="23" rx="5" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="34.5" y="326.9" font-size="11" font-weight="700" fill="#1E293B">Connect and say nothing</text>
+<text x="218.5" y="326.66" font-size="10.3" fill="#556579">many at once</text>
+<ellipse cx="388.5" cy="323" rx="5.5" ry="5.5" fill="#2E7D32"/>
+<path d="M385.9 323.1L387.9 325.3L391.3 320.9" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="399.5" y="326.66" font-size="10.3" font-weight="600" fill="#2E7D32">others served</text>
+<rect x="512.5" y="12.5" width="480" height="335.5" rx="12" fill="#F5F7FA" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="524.5" y="30.76" font-size="12" font-weight="700" fill="#1E293B">Operator Console</text>
+<text x="635.7" y="30.05" font-size="10" fill="#556579">7 checks</text>
+<rect x="524.5" y="46.5" width="456" height="23" rx="5" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="534.5" y="61.91" font-size="11" font-weight="700" fill="#1E293B">Old TLS</text>
+<text x="718.5" y="61.66" font-size="10.3" fill="#556579">1.0 and 1.1</text>
+<ellipse cx="888.5" cy="58" rx="5.5" ry="5.5" fill="#2E7D32"/>
+<path d="M885.9 58.1L887.9 60.3L891.3 55.9" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="899.5" y="61.66" font-size="10.3" font-weight="600" fill="#2E7D32">refused</text>
+<rect x="524.5" y="73" width="456" height="23" rx="5" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="534.5" y="88.41" font-size="11" font-weight="700" fill="#1E293B">Without signing in</text>
+<text x="718.5" y="88.16" font-size="10.3" fill="#556579">staff, customer, partner</text>
+<ellipse cx="888.5" cy="84.5" rx="5.5" ry="5.5" fill="#2E7D32"/>
+<path d="M885.9 84.6L887.9 86.8L891.3 82.4" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="899.5" y="88.16" font-size="10.3" font-weight="600" fill="#2E7D32">refused</text>
+<rect x="524.5" y="99.5" width="456" height="23" rx="5" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="534.5" y="114.91" font-size="11" font-weight="700" fill="#1E293B">Speak as a router</text>
+<text x="718.5" y="114.66" font-size="10.3" fill="#556579">without its secret</text>
+<ellipse cx="888.5" cy="111" rx="5.5" ry="5.5" fill="#2E7D32"/>
+<path d="M885.9 111.1L887.9 113.3L891.3 108.9" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="899.5" y="114.66" font-size="10.3" font-weight="600" fill="#2E7D32">refused</text>
+<rect x="524.5" y="126" width="456" height="23" rx="5" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="534.5" y="141.41" font-size="11" font-weight="700" fill="#1E293B">Read the PIN</text>
+<text x="718.5" y="141.16" font-size="10.3" fill="#556579">from a foreign page</text>
+<ellipse cx="888.5" cy="137.5" rx="5.5" ry="5.5" fill="#2E7D32"/>
+<path d="M885.9 137.6L887.9 139.8L891.3 135.4" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="899.5" y="141.16" font-size="10.3" font-weight="600" fill="#2E7D32">refused</text>
+<rect x="524.5" y="152.5" width="456" height="23" rx="5" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="534.5" y="167.91" font-size="11" font-weight="700" fill="#1E293B">Pair with a wrong PIN</text>
+<text x="718.5" y="167.66" font-size="10.3" fill="#556579">or send it, or forge a value</text>
+<ellipse cx="888.5" cy="164" rx="5.5" ry="5.5" fill="#2E7D32"/>
+<path d="M885.9 164.1L887.9 166.3L891.3 161.9" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="899.5" y="167.66" font-size="10.3" font-weight="600" fill="#2E7D32">refused</text>
+<rect x="524.5" y="179" width="456" height="23" rx="5" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="534.5" y="194.41" font-size="11" font-weight="700" fill="#1E293B">Files outside the folder</text>
+<text x="718.5" y="194.16" font-size="10.3" fill="#556579">../ tricks</text>
+<ellipse cx="888.5" cy="190.5" rx="5.5" ry="5.5" fill="#2E7D32"/>
+<path d="M885.9 190.6L887.9 192.8L891.3 188.4" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="899.5" y="194.16" font-size="10.3" font-weight="600" fill="#2E7D32">not found</text>
+<rect x="524.5" y="205.5" width="456" height="23" rx="5" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="1"/>
+<text x="534.5" y="220.91" font-size="11" font-weight="700" fill="#1E293B">Connect and say nothing</text>
+<text x="718.5" y="220.66" font-size="10.3" fill="#556579">many at once</text>
+<ellipse cx="888.5" cy="217" rx="5.5" ry="5.5" fill="#2E7D32"/>
+<path d="M885.9 217.1L887.9 219.3L891.3 214.9" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="899.5" y="220.66" font-size="10.3" font-weight="600" fill="#2E7D32">others served</text>
+<text x="526.5" y="254.96" font-size="10.8" fill="#556579">Run it yourself: python3 scripts/security_check.py. It changes nothing in the home.</text>
+<text x="526.5" y="269.22" font-size="10.8" fill="#556579">Nobody from outside has audited the code yet.</text>
+</svg>

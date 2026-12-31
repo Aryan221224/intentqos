@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 869.22 233.98" width="869.22" height="233.98" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Why slow lines need small parcels">
+<rect width="869.22" height="233.98" fill="#FFFFFF"/>
+<text x="12.65" y="42.77" font-size="12" font-weight="700" fill="#1E293B">As the card makes them</text>
+<text x="12.65" y="58.2" font-size="10.4" fill="#556579">20 Mbit/s upload</text>
+<rect x="202.65" y="27.51" width="596.86" height="32" rx="3" fill="#CBD5E1"/>
+<rect x="801.51" y="27.51" width="12" height="32" rx="2" fill="#1F6FB2"/>
+<text x="809.51" y="22.24" font-size="10.5" font-weight="600" fill="#1F6FB2" text-anchor="end">the call's packet: after 26 ms</text>
+<text x="499.79" y="47.41" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">one parcel of a download, 64 kB</text>
+<text x="12.65" y="116.77" font-size="12" font-weight="700" fill="#1E293B">Cut to 2 ms of the line</text>
+<text x="12.65" y="132.2" font-size="10.4" fill="#556579">what IntentQoS sets</text>
+<rect x="202.65" y="101.51" width="43.71" height="32" rx="3" fill="#CBD5E1"/>
+<rect x="248.36" y="101.51" width="12" height="32" rx="2" fill="#1F6FB2"/>
+<text x="252.36" y="96.24" font-size="10.5" font-weight="600" fill="#1F6FB2">the call's packet: after 2 ms</text>
+<rect x="262.36" y="101.51" width="43.71" height="32" rx="3" fill="#CBD5E1"/>
+<rect x="308.08" y="101.51" width="43.71" height="32" rx="3" fill="#CBD5E1"/>
+<rect x="353.79" y="101.51" width="43.71" height="32" rx="3" fill="#CBD5E1"/>
+<rect x="399.51" y="101.51" width="43.71" height="32" rx="3" fill="#CBD5E1"/>
+<rect x="445.22" y="101.51" width="43.71" height="32" rx="3" fill="#CBD5E1"/>
+<rect x="490.94" y="101.51" width="43.71" height="32" rx="3" fill="#CBD5E1"/>
+<rect x="536.65" y="101.51" width="43.71" height="32" rx="3" fill="#CBD5E1"/>
+<rect x="582.36" y="101.51" width="43.71" height="32" rx="3" fill="#CBD5E1"/>
+<rect x="628.08" y="101.51" width="43.71" height="32" rx="3" fill="#CBD5E1"/>
+<rect x="673.79" y="101.51" width="43.71" height="32" rx="3" fill="#CBD5E1"/>
+<rect x="719.51" y="101.51" width="43.71" height="32" rx="3" fill="#CBD5E1"/>
+<rect x="765.22" y="101.51" width="43.71" height="32" rx="3" fill="#CBD5E1"/>
+<path d="M202.65 159.51L842.65 159.51" fill="none" stroke="#A3ADB9" stroke-width="1" stroke-linejoin="round"/>
+<path d="M202.65 159.51L202.65 164.51" fill="none" stroke="#A3ADB9" stroke-width="1" stroke-linejoin="round"/>
+<text x="202.65" y="177.06" font-size="10" fill="#556579" text-anchor="middle">0</text>
+<path d="M294.08 159.51L294.08 164.51" fill="none" stroke="#A3ADB9" stroke-width="1" stroke-linejoin="round"/>
+<text x="294.08" y="177.06" font-size="10" fill="#556579" text-anchor="middle">4</text>
+<path d="M385.51 159.51L385.51 164.51" fill="none" stroke="#A3ADB9" stroke-width="1" stroke-linejoin="round"/>
+<text x="385.51" y="177.06" font-size="10" fill="#556579" text-anchor="middle">8</text>
+<path d="M476.94 159.51L476.94 164.51" fill="none" stroke="#A3ADB9" stroke-width="1" stroke-linejoin="round"/>
+<text x="476.94" y="177.06" font-size="10" fill="#556579" text-anchor="middle">12</text>
+<path d="M568.36 159.51L568.36 164.51" fill="none" stroke="#A3ADB9" stroke-width="1" stroke-linejoin="round"/>
+<text x="568.36" y="177.06" font-size="10" fill="#556579" text-anchor="middle">16</text>
+<path d="M659.79 159.51L659.79 164.51" fill="none" stroke="#A3ADB9" stroke-width="1" stroke-linejoin="round"/>
+<text x="659.79" y="177.06" font-size="10" fill="#556579" text-anchor="middle">20</text>
+<path d="M751.22 159.51L751.22 164.51" fill="none" stroke="#A3ADB9" stroke-width="1" stroke-linejoin="round"/>
+<text x="751.22" y="177.06" font-size="10" fill="#556579" text-anchor="middle">24</text>
+<path d="M842.65 159.51L842.65 164.51" fill="none" stroke="#A3ADB9" stroke-width="1" stroke-linejoin="round"/>
+<text x="842.65" y="177.06" font-size="10" fill="#556579" text-anchor="middle">28 ms</text>
+<rect x="12.65" y="191.51" width="830" height="29.82" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="23.65" y="210.26" font-size="10.8" fill="#1E293B">The size follows the line's speed. On a fast line the parcels stay large, so the processor has less to do.</text>
+</svg>

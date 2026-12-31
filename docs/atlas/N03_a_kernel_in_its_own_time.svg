@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1017.65 272.09" width="1017.65" height="272.09" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="A kernel in its own time">
+<rect width="1017.65" height="272.09" fill="#FFFFFF"/>
+<text x="15" y="23.7" font-size="12" font-weight="700" fill="#1E293B">Ordinary emulator on a busy computer</text>
+<text x="15" y="117.7" font-size="12" font-weight="700" fill="#1E293B">Virtual time (Linux 6.18 in user mode)</text>
+<rect x="15" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="25" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="35" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="45" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="85" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="125" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="135" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="145" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="155" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="165" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="205" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="275" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="285" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="295" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="305" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="375" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="445" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="455" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="465" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="475" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="485" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="495" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="505" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="515" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="525" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="535" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="545" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="555" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="565" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="575" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="585" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<rect x="595" y="33.44" width="4" height="26" rx="1" fill="#1F6FB2"/>
+<text x="651" y="50.27" font-size="10.8" font-weight="500" fill="#C0392B">packets leave late: measured as delay that no line caused</text>
+<rect x="15" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="25" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="35" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="45" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="55" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="65" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="75" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="85" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="95" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="105" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="115" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="125" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="135" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="145" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="155" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="165" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="175" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="185" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="195" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="205" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="215" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="225" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="235" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="245" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="255" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="265" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="275" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="285" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="295" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="305" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="315" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="325" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="335" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="345" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="355" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="365" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="375" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="385" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="395" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="405" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="415" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="425" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="435" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="445" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="455" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="465" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="475" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="485" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="495" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="505" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="515" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="525" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="535" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="545" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="555" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="565" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="575" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="585" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="595" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="605" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="615" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<rect x="625" y="127.44" width="4" height="26" rx="1" fill="#2E7D32"/>
+<text x="651" y="144.27" font-size="10.8" font-weight="500" fill="#2E7D32">every packet at its time, whatever else the computer does</text>
+<path d="M15 75.44L629.69 75.44" fill="none" stroke="#8C96A3" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M635 75.44L627.42 78.87L627.42 72.01Z" fill="#8C96A3"/>
+<text x="635" y="90.99" font-size="10" fill="#556579" text-anchor="end">time on the wall</text>
+<path d="M15 169.44L629.69 169.44" fill="none" stroke="#8C96A3" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M635 169.44L627.42 172.87L627.42 166.01Z" fill="#8C96A3"/>
+<text x="635" y="184.99" font-size="10" fill="#556579" text-anchor="end">time inside the kernel</text>
+<rect x="15" y="205.44" width="320.67" height="54" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="175.33" y="229.97" font-size="11.8" font-weight="700" fill="#173F19" text-anchor="middle">Same result every time</text>
+<text x="175.33" y="243.62" font-size="10.4" fill="#173F19" text-anchor="middle">a run can be repeated exactly</text>
+<rect x="349.67" y="205.44" width="320.67" height="54" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="510" y="229.97" font-size="11.8" font-weight="700" fill="#2E2260" text-anchor="middle">Many at once</text>
+<text x="510" y="243.62" font-size="10.4" fill="#2E2260" text-anchor="middle">one per processor core, they do not disturb each other</text>
+<rect x="684.33" y="205.44" width="320.67" height="54" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="844.67" y="229.97" font-size="11.8" font-weight="700" fill="#5A3600" text-anchor="middle">Its price</text>
+<text x="844.67" y="243.62" font-size="10.4" fill="#5A3600" text-anchor="middle">it says nothing about how fast the router's processor is</text>
+</svg>

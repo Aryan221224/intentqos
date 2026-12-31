@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 931.3 259" width="931.3" height="259" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="The Test Kit: off, then on, on your own line">
+<rect width="931.3" height="259" fill="#FFFFFF"/>
+<rect x="12.65" y="16.5" width="266" height="38" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="145.65" y="33.2" font-size="11.2" font-weight="700" fill="#0A3F39" text-anchor="middle">Call + backup</text>
+<text x="145.65" y="46.09" font-size="9.8" fill="#0A3F39" text-anchor="middle">a call while a file goes up</text>
+<path d="M278.65 35.5L325.34 35.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M330.65 35.5L323.07 38.93L323.07 32.07Z" fill="#5B6675"/>
+<rect x="12.65" y="62.5" width="266" height="38" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="145.65" y="79.2" font-size="11.2" font-weight="700" fill="#0A3F39" text-anchor="middle">Game + downloads</text>
+<text x="145.65" y="92.09" font-size="9.8" fill="#0A3F39" text-anchor="middle">a game while files come down</text>
+<path d="M278.65 81.5L325.34 81.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M330.65 81.5L323.07 84.93L323.07 78.07Z" fill="#5B6675"/>
+<rect x="12.65" y="108.5" width="266" height="38" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="145.65" y="125.2" font-size="11.2" font-weight="700" fill="#0A3F39" text-anchor="middle">Busy home</text>
+<text x="145.65" y="138.09" font-size="9.8" fill="#0A3F39" text-anchor="middle">call, film, pages, downloads</text>
+<path d="M278.65 127.5L325.34 127.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M330.65 127.5L323.07 130.93L323.07 124.07Z" fill="#5B6675"/>
+<rect x="12.65" y="154.5" width="266" height="38" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="145.65" y="171.2" font-size="11.2" font-weight="700" fill="#0A3F39" text-anchor="middle">Responsiveness</text>
+<text x="145.65" y="184.09" font-size="9.8" fill="#0A3F39" text-anchor="middle">round trips a minute under full load (IETF)</text>
+<path d="M278.65 173.5L325.34 173.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M330.65 173.5L323.07 176.93L323.07 170.07Z" fill="#5B6675"/>
+<rect x="12.65" y="200.5" width="266" height="38" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="145.65" y="217.2" font-size="11.2" font-weight="700" fill="#0A3F39" text-anchor="middle">Home network</text>
+<text x="145.65" y="230.09" font-size="9.8" fill="#0A3F39" text-anchor="middle">Wi-Fi or cable alone</text>
+<path d="M278.65 219.5L325.34 219.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M330.65 219.5L323.07 222.93L323.07 216.07Z" fill="#5B6675"/>
+<rect x="330.65" y="12.5" width="236" height="234" rx="12" fill="#F5F7FA" stroke="#C3CAD3" stroke-width="1.1"/>
+<text x="342.65" y="30.76" font-size="12" font-weight="700" fill="#1E293B">Same test, twice</text>
+<rect x="346.65" y="50.5" width="204" height="62" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="448.65" y="72.7" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">IntentQoS off</text>
+<text x="448.65" y="86.21" font-size="10.2" fill="#1E293B" text-anchor="middle">the router as before,</text>
+<text x="448.65" y="99.27" font-size="10.2" fill="#1E293B" text-anchor="middle">said to the router, signed</text>
+<rect x="346.65" y="158.5" width="204" height="62" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="448.65" y="180.7" font-size="12" font-weight="700" fill="#173F19" text-anchor="middle">IntentQoS on</text>
+<text x="448.65" y="194.21" font-size="10.2" fill="#173F19" text-anchor="middle">the same traffic,</text>
+<text x="448.65" y="207.27" font-size="10.2" fill="#173F19" text-anchor="middle">the same servers</text>
+<path d="M448.65 112.5L448.65 153.19" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M448.65 158.5L445.22 150.92L452.08 150.92Z" fill="#5B6675"/>
+<rect x="618.65" y="36.5" width="300" height="92" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="629.65" y="59.45" font-size="11.5" font-weight="700" fill="#2E2260">Measured</text>
+<text x="629.65" y="73.21" font-size="10.6" fill="#2E2260">delay: usual, 95 %, 99 %, highest</text>
+<text x="629.65" y="86.78" font-size="10.6" fill="#2E2260">loss, jitter, speed</text>
+<text x="629.65" y="100.35" font-size="10.6" fill="#2E2260">Quality of Outcome per app</text>
+<text x="629.65" y="113.92" font-size="10.6" fill="#2E2260">where the delay comes from: home, line, far end</text>
+<path d="M566.65 82.5L613.34 82.5" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M618.65 82.5L611.07 85.93L611.07 79.07Z" fill="#5B6675"/>
+<rect x="618.65" y="150.5" width="300" height="78" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="629.65" y="173.23" font-size="11.5" font-weight="700" fill="#4D3B00">Report</text>
+<text x="629.65" y="187" font-size="10.6" fill="#4D3B00">one page, both runs side by side</text>
+<text x="629.65" y="200.57" font-size="10.6" fill="#4D3B00">says so when nothing got better</text>
+<text x="629.65" y="214.13" font-size="10.6" fill="#4D3B00">sent to the console, kept on the laptop</text>
+<path d="M768.65 128.5L768.65 145.19" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M768.65 150.5L765.22 142.92L772.08 142.92Z" fill="#5B6675"/>
+</svg>

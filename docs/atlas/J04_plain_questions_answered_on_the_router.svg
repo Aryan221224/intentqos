@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 885.3 297.3" width="885.3" height="297.3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Plain questions, answered on the router">
+<rect width="885.3" height="297.3" fill="#FFFFFF"/>
+<rect x="12.65" y="12.65" width="300" height="32" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="32.63" font-size="11.2" fill="#1E293B">"Why was my call bad this morning?"</text>
+<rect x="572.65" y="12.65" width="300" height="32" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="722.65" y="32.63" font-size="11.2" fill="#2E2260" text-anchor="middle">The diary</text>
+<path d="M312.65 28.65L357.34 28.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M362.65 28.65L355.07 32.08L355.07 25.22Z" fill="#5B6675"/>
+<path d="M522.65 28.65L567.34 28.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M572.65 28.65L565.07 32.08L565.07 25.22Z" fill="#5B6675"/>
+<rect x="12.65" y="52.65" width="300" height="32" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="72.63" font-size="11.2" fill="#1E293B">"मेरी कॉल क्यों अटक रही थी?"</text>
+<rect x="572.65" y="52.65" width="300" height="32" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="722.65" y="72.63" font-size="11.2" fill="#2E2260" text-anchor="middle">The diary</text>
+<path d="M312.65 68.65L357.34 68.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M362.65 68.65L355.07 72.08L355.07 65.22Z" fill="#5B6675"/>
+<path d="M522.65 68.65L567.34 68.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M572.65 68.65L565.07 72.08L565.07 65.22Z" fill="#5B6675"/>
+<rect x="12.65" y="92.65" width="300" height="32" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="112.63" font-size="11.2" fill="#1E293B">"Can I watch a film in 4K?"</text>
+<rect x="572.65" y="92.65" width="300" height="32" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="722.65" y="112.63" font-size="11.2" fill="#0B2A4A" text-anchor="middle">The trial copy of the home</text>
+<path d="M312.65 108.65L357.34 108.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M362.65 108.65L355.07 112.08L355.07 105.22Z" fill="#5B6675"/>
+<path d="M522.65 108.65L567.34 108.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M572.65 108.65L565.07 112.08L565.07 105.22Z" fill="#5B6675"/>
+<rect x="12.65" y="132.65" width="300" height="32" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="152.63" font-size="11.2" fill="#1E293B">"Who is downloading?"</text>
+<rect x="572.65" y="132.65" width="300" height="32" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="722.65" y="152.63" font-size="11.2" fill="#0A3F39" text-anchor="middle">The connections right now</text>
+<path d="M312.65 148.65L357.34 148.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M362.65 148.65L355.07 152.08L355.07 145.22Z" fill="#5B6675"/>
+<path d="M522.65 148.65L567.34 148.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M572.65 148.65L565.07 152.08L565.07 145.22Z" fill="#5B6675"/>
+<rect x="12.65" y="172.65" width="300" height="32" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="192.63" font-size="11.2" fill="#1E293B">"How fast is my internet?"</text>
+<rect x="572.65" y="172.65" width="300" height="32" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="722.65" y="192.63" font-size="11.2" fill="#0B2A4A" text-anchor="middle">The estimator, no speed test</text>
+<path d="M312.65 188.65L357.34 188.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M362.65 188.65L355.07 192.08L355.07 185.22Z" fill="#5B6675"/>
+<path d="M522.65 188.65L567.34 188.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M572.65 188.65L565.07 192.08L565.07 185.22Z" fill="#5B6675"/>
+<rect x="12.65" y="212.65" width="300" height="32" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="232.63" font-size="11.2" fill="#1E293B">"Is my router all right?"</text>
+<rect x="572.65" y="212.65" width="300" height="32" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="722.65" y="232.63" font-size="11.2" fill="#5A3600" text-anchor="middle">The doctor's readings</text>
+<path d="M312.65 228.65L357.34 228.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M362.65 228.65L355.07 232.08L355.07 225.22Z" fill="#5B6675"/>
+<path d="M522.65 228.65L567.34 228.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M572.65 228.65L565.07 232.08L565.07 225.22Z" fill="#5B6675"/>
+<rect x="12.65" y="252.65" width="300" height="32" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="272.63" font-size="11.2" fill="#1E293B">"Pause the kids' TV for an hour"</text>
+<rect x="572.65" y="252.65" width="300" height="32" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="722.65" y="272.63" font-size="11.2" fill="#173F19" text-anchor="middle">A draft: nothing happens before a yes</text>
+<path d="M312.65 268.65L357.34 268.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M362.65 268.65L355.07 272.08L355.07 265.22Z" fill="#5B6675"/>
+<path d="M522.65 268.65L567.34 268.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M572.65 268.65L565.07 272.08L565.07 265.22Z" fill="#5B6675"/>
+<rect x="362.65" y="12.65" width="160" height="272" rx="10" fill="#0B2A4A"/>
+<text x="442.65" y="121.09" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">On the router</text>
+<text x="442.65" y="142.41" font-size="10.6" fill="#D6E3F1" text-anchor="middle">words to one of a</text>
+<text x="442.65" y="157.41" font-size="10.6" fill="#D6E3F1" text-anchor="middle">few questions it</text>
+<text x="442.65" y="172.41" font-size="10.6" fill="#D6E3F1" text-anchor="middle">can really answer;</text>
+<text x="442.65" y="187.41" font-size="10.6" fill="#D6E3F1" text-anchor="middle">English, Hindi,</text>
+<text x="442.65" y="202.41" font-size="10.6" fill="#D6E3F1" text-anchor="middle">or a mix</text>
+</svg>

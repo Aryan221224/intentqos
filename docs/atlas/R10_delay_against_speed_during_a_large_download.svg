@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 963.29 328.4" width="963.29" height="328.4" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Delay against speed, during a large download">
+<rect width="963.29" height="328.4" fill="#FFFFFF"/>
+<path d="M54.64 251.79L614.64 251.79" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="47.64" y="255.34" font-size="10" fill="#556579" text-anchor="end">10</text>
+<path d="M54.64 186.39L614.64 186.39" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="47.64" y="189.94" font-size="10" fill="#556579" text-anchor="end">30</text>
+<path d="M54.64 114.72L614.64 114.72" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="47.64" y="118.27" font-size="10" fill="#556579" text-anchor="end">100</text>
+<path d="M54.64 49.33L614.64 49.33" fill="none" stroke="#E6EAEF" stroke-width="1" stroke-linejoin="round"/>
+<text x="47.64" y="52.88" font-size="10" fill="#556579" text-anchor="end">300 ms</text>
+<text x="54.64" y="21.75" font-size="10" font-weight="500" fill="#556579">worst delay of the call, logarithmic</text>
+<path d="M54.64 282.2L54.64 286.2" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="54.64" y="298.75" font-size="10" fill="#556579" text-anchor="middle">80</text>
+<path d="M241.31 282.2L241.31 286.2" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="241.31" y="298.75" font-size="10" fill="#556579" text-anchor="middle">85</text>
+<path d="M427.98 282.2L427.98 286.2" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="427.98" y="298.75" font-size="10" fill="#556579" text-anchor="middle">90</text>
+<path d="M614.64 282.2L614.64 286.2" fill="none" stroke="#9AA6B4" stroke-width="1" stroke-linejoin="round"/>
+<text x="614.64" y="298.75" font-size="10" fill="#556579" text-anchor="middle">95 Mbit/s</text>
+<text x="614.64" y="313.75" font-size="10" fill="#556579" text-anchor="end">speed of the download</text>
+<ellipse cx="374.9" cy="58.17" rx="8.4" ry="8.4" fill="#FFFFFF"/>
+<ellipse cx="374.9" cy="58.17" rx="7" ry="7" fill="#6B7480"/>
+<ellipse cx="159.54" cy="250.64" rx="10.9" ry="10.9" fill="#FFFFFF"/>
+<ellipse cx="159.54" cy="250.64" rx="9.5" ry="9.5" fill="#00B894"/>
+<ellipse cx="517.19" cy="134.15" rx="8.4" ry="8.4" fill="#FFFFFF"/>
+<ellipse cx="517.19" cy="134.15" rx="7" ry="7" fill="#F47230"/>
+<ellipse cx="166.64" cy="239.52" rx="8.4" ry="8.4" fill="#FFFFFF"/>
+<ellipse cx="166.64" cy="239.52" rx="7" ry="7" fill="#84B9F3"/>
+<ellipse cx="160.7" cy="251.78" rx="6.9" ry="6.9" fill="#FFFFFF"/>
+<ellipse cx="160.7" cy="251.78" rx="5.5" ry="5.5" fill="#1B64BE"/>
+<rect x="650.64" y="32.2" width="300" height="58.25" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="661.64" y="51.59" font-size="11.5" font-weight="700" fill="#173F19">On the clean line</text>
+<text x="661.64" y="65.55" font-size="10.8" fill="#173F19">SQM and IntentQoS are equal here: the line never</text>
+<text x="661.64" y="79.38" font-size="10.8" fill="#173F19">changes, so a fixed limit is right.</text>
+<rect x="650.64" y="104.2" width="300" height="72.08" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="661.64" y="123.58" font-size="11.5" font-weight="700" fill="#1E293B">The price</text>
+<text x="661.64" y="137.55" font-size="10.8" fill="#1E293B">83 instead of 89 to 92 Mbit/s. The router has to stay a</text>
+<text x="661.64" y="151.38" font-size="10.8" fill="#1E293B">little slower than the line, or the queue forms at the</text>
+<text x="661.64" y="165.2" font-size="10.8" fill="#1E293B">provider.</text>
+<rect x="317.07" y="49.67" width="48.83" height="17" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="361.9" y="62.15" font-size="11.2" font-weight="500" fill="#1E293B" text-anchor="end">No QoS</text>
+<rect x="72.87" y="242.14" width="75.67" height="17" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="144.54" y="254.62" font-size="11.2" font-weight="500" fill="#1E293B" text-anchor="end">SQM (CAKE)</text>
+<rect x="425" y="125.65" width="83.19" height="17" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="504.19" y="138.12" font-size="11.2" font-weight="500" fill="#1E293B" text-anchor="end">cake-autorate</text>
+<rect x="175.64" y="223.02" width="81.44" height="17" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="179.64" y="235.49" font-size="11.2" font-weight="500" fill="#1E293B">IntentQoS 2.0</text>
+<rect x="168.7" y="255.28" width="80.03" height="17" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="172.7" y="267.76" font-size="11.2" font-weight="700" fill="#1E293B">IntentQoS 2.1</text>
+</svg>

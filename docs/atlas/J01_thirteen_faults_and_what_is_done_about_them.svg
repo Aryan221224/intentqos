@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 871.3 437.88" width="871.3" height="437.88" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Thirteen faults and what is done about them">
+<rect width="871.3" height="437.88" fill="#FFFFFF"/>
+<text x="12.65" y="23.51" font-size="11.8" font-weight="700" fill="#1E293B">What is wrong</text>
+<text x="264.65" y="23.51" font-size="11.8" font-weight="700" fill="#1E293B">First step</text>
+<text x="452.65" y="23.51" font-size="11.8" font-weight="700" fill="#1E293B">Second step</text>
+<text x="644.65" y="23.51" font-size="11.8" font-weight="700" fill="#1E293B">Then a person</text>
+<rect x="12.65" y="31.32" width="232" height="24" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="47.15" font-size="10.8" fill="#1E293B">Shaping removed by another program</text>
+<rect x="264.65" y="31.32" width="168" height="24" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="348.65" y="47.01" font-size="10.4" fill="#173F19" text-anchor="middle">put it back</text>
+<path d="M244.65 43.32L259.58 43.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M264.65 43.32L257.41 46.56L257.41 40.08Z" fill="#5B6675"/>
+<rect x="644.65" y="31.32" width="214" height="24" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="751.65" y="47.01" font-size="10.4" fill="#5A3600" text-anchor="middle">see the log</text>
+<path d="M432.65 43.32L639.58 43.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M644.65 43.32L637.41 46.56L637.41 40.08Z" fill="#5B6675"/>
+<rect x="12.65" y="60.32" width="232" height="24" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="76.15" font-size="10.8" fill="#1E293B">Names are not found (DNS)</text>
+<rect x="264.65" y="60.32" width="168" height="24" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="348.65" y="76.01" font-size="10.4" fill="#173F19" text-anchor="middle">restart the service</text>
+<path d="M244.65 72.32L259.58 72.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M264.65 72.32L257.41 75.56L257.41 69.08Z" fill="#5B6675"/>
+<rect x="452.65" y="60.32" width="168" height="24" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="536.65" y="76.01" font-size="10.4" fill="#173F19" text-anchor="middle">ask 1.1.1.1, 9.9.9.9</text>
+<path d="M432.65 72.32L447.58 72.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M452.65 72.32L445.41 75.56L445.41 69.08Z" fill="#5B6675"/>
+<rect x="644.65" y="60.32" width="214" height="24" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="751.65" y="76.01" font-size="10.4" fill="#5A3600" text-anchor="middle">call the provider</text>
+<path d="M620.65 72.32L639.58 72.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M644.65 72.32L637.41 75.56L637.41 69.08Z" fill="#5B6675"/>
+<rect x="12.65" y="89.32" width="232" height="24" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="105.15" font-size="10.8" fill="#1E293B">Signal, but no internet</text>
+<rect x="264.65" y="89.32" width="168" height="24" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="348.65" y="105.01" font-size="10.4" fill="#173F19" text-anchor="middle">ask for a new connection</text>
+<path d="M244.65 101.32L259.58 101.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M264.65 101.32L257.41 104.56L257.41 98.08Z" fill="#5B6675"/>
+<rect x="452.65" y="89.32" width="168" height="24" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="536.65" y="105.01" font-size="10.4" fill="#173F19" text-anchor="middle">port off and on</text>
+<path d="M432.65 101.32L447.58 101.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M452.65 101.32L445.41 104.56L445.41 98.08Z" fill="#5B6675"/>
+<rect x="644.65" y="89.32" width="214" height="24" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="751.65" y="105.01" font-size="10.4" fill="#5A3600" text-anchor="middle">restart the provider's box</text>
+<path d="M620.65 101.32L639.58 101.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M644.65 101.32L637.41 104.56L637.41 98.08Z" fill="#5B6675"/>
+<rect x="12.65" y="118.32" width="232" height="24" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="134.15" font-size="10.8" fill="#1E293B">Wi-Fi off, though switched on</text>
+<rect x="264.65" y="118.32" width="168" height="24" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="348.65" y="134.01" font-size="10.4" fill="#173F19" text-anchor="middle">start it</text>
+<path d="M244.65 130.32L259.58 130.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M264.65 130.32L257.41 133.56L257.41 127.08Z" fill="#5B6675"/>
+<rect x="644.65" y="118.32" width="214" height="24" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="751.65" y="134.01" font-size="10.4" fill="#5A3600" text-anchor="middle">restart the router</text>
+<path d="M432.65 130.32L639.58 130.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M644.65 130.32L637.41 133.56L637.41 127.08Z" fill="#5B6675"/>
+<rect x="12.65" y="147.32" width="232" height="24" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="163.15" font-size="10.8" fill="#1E293B">A service has stopped</text>
+<rect x="264.65" y="147.32" width="168" height="24" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="348.65" y="163.01" font-size="10.4" fill="#173F19" text-anchor="middle">start it</text>
+<path d="M244.65 159.32L259.58 159.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M264.65 159.32L257.41 162.56L257.41 156.08Z" fill="#5B6675"/>
+<rect x="644.65" y="147.32" width="214" height="24" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="751.65" y="163.01" font-size="10.4" fill="#5A3600" text-anchor="middle">update the router</text>
+<path d="M432.65 159.32L639.58 159.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M644.65 159.32L637.41 162.56L637.41 156.08Z" fill="#5B6675"/>
+<rect x="12.65" y="176.32" width="232" height="24" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="192.15" font-size="10.8" fill="#1E293B">Connection table almost full</text>
+<rect x="264.65" y="176.32" width="168" height="24" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="348.65" y="192.01" font-size="10.4" fill="#173F19" text-anchor="middle">make it larger</text>
+<path d="M244.65 188.32L259.58 188.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M264.65 188.32L257.41 191.56L257.41 185.08Z" fill="#5B6675"/>
+<rect x="644.65" y="176.32" width="214" height="24" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="751.65" y="192.01" font-size="10.4" fill="#5A3600" text-anchor="middle">look for a torrent, malware</text>
+<path d="M432.65 188.32L639.58 188.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M644.65 188.32L637.41 191.56L637.41 185.08Z" fill="#5B6675"/>
+<rect x="12.65" y="205.32" width="232" height="24" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="221.15" font-size="10.8" fill="#1E293B">Clock is wrong</text>
+<rect x="264.65" y="205.32" width="168" height="24" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="348.65" y="221.01" font-size="10.4" fill="#173F19" text-anchor="middle">ask the time servers</text>
+<path d="M244.65 217.32L259.58 217.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M264.65 217.32L257.41 220.56L257.41 214.08Z" fill="#5B6675"/>
+<rect x="644.65" y="205.32" width="214" height="24" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="751.65" y="221.01" font-size="10.4" fill="#5A3600" text-anchor="middle">set the time server</text>
+<path d="M432.65 217.32L639.58 217.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M644.65 217.32L637.41 220.56L637.41 214.08Z" fill="#5B6675"/>
+<rect x="12.65" y="234.32" width="232" height="24" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="250.15" font-size="10.8" fill="#1E293B">Out of memory</text>
+<rect x="264.65" y="234.32" width="168" height="24" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="348.65" y="250.01" font-size="10.4" fill="#173F19" text-anchor="middle">drop old history, caches</text>
+<path d="M244.65 246.32L259.58 246.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M264.65 246.32L257.41 249.56L257.41 243.08Z" fill="#5B6675"/>
+<rect x="644.65" y="234.32" width="214" height="24" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="751.65" y="250.01" font-size="10.4" fill="#5A3600" text-anchor="middle">remove add-ons</text>
+<path d="M432.65 246.32L639.58 246.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M644.65 246.32L637.41 249.56L637.41 243.08Z" fill="#5B6675"/>
+<rect x="12.65" y="263.32" width="232" height="24" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="279.15" font-size="10.8" fill="#1E293B">Backup phone gives nothing</text>
+<rect x="264.65" y="263.32" width="168" height="24" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="348.65" y="279.01" font-size="10.4" fill="#173F19" text-anchor="middle">start its connection</text>
+<path d="M244.65 275.32L259.58 275.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M264.65 275.32L257.41 278.56L257.41 272.08Z" fill="#5B6675"/>
+<rect x="644.65" y="263.32" width="214" height="24" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="751.65" y="279.01" font-size="10.4" fill="#5A3600" text-anchor="middle">USB tethering off and on</text>
+<path d="M432.65 275.32L639.58 275.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M644.65 275.32L637.41 278.56L637.41 272.08Z" fill="#5B6675"/>
+<rect x="12.65" y="292.32" width="232" height="24" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="308.15" font-size="10.8" fill="#1E293B">Processor full with packets</text>
+<rect x="264.65" y="292.32" width="168" height="24" rx="9" fill="#E7F4E8" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="348.65" y="308.01" font-size="10.4" fill="#173F19" text-anchor="middle">queues that need less work</text>
+<path d="M244.65 304.32L259.58 304.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M264.65 304.32L257.41 307.56L257.41 301.08Z" fill="#5B6675"/>
+<rect x="644.65" y="292.32" width="214" height="24" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="751.65" y="308.01" font-size="10.4" fill="#5A3600" text-anchor="middle">a faster router</text>
+<path d="M432.65 304.32L639.58 304.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M644.65 304.32L637.41 307.56L637.41 301.08Z" fill="#5B6675"/>
+<rect x="12.65" y="321.32" width="232" height="24" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="337.15" font-size="10.8" fill="#1E293B">No signal on the cable</text>
+<rect x="644.65" y="321.32" width="214" height="24" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="751.65" y="337.01" font-size="10.4" fill="#5A3600" text-anchor="middle">check the plug</text>
+<path d="M244.65 333.32L639.58 333.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M644.65 333.32L637.41 336.56L637.41 330.08Z" fill="#5B6675"/>
+<rect x="12.65" y="350.32" width="232" height="24" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="366.15" font-size="10.8" fill="#1E293B">Cable damages packets</text>
+<rect x="644.65" y="350.32" width="214" height="24" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="751.65" y="366.01" font-size="10.4" fill="#5A3600" text-anchor="middle">replace the cable</text>
+<path d="M244.65 362.32L639.58 362.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M644.65 362.32L637.41 365.56L637.41 359.08Z" fill="#5B6675"/>
+<rect x="12.65" y="379.32" width="232" height="24" rx="9" fill="#FFFFFF" stroke="#C3CAD3" stroke-width="1.3"/>
+<text x="23.65" y="395.15" font-size="10.8" fill="#1E293B">Router very hot</text>
+<rect x="644.65" y="379.32" width="214" height="24" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="751.65" y="395.01" font-size="10.4" fill="#5A3600" text-anchor="middle">more air, no sun</text>
+<path d="M244.65 391.32L639.58 391.32" fill="none" stroke="#5B6675" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M644.65 391.32L637.41 394.56L637.41 388.08Z" fill="#5B6675"/>
+<text x="12.65" y="423.07" font-size="10.6" fill="#556579">A look every 10 s. Three looks in a row must agree before anything is done (shaping: one, internet: four). After the last step: an hour of rest.</text>
+</svg>

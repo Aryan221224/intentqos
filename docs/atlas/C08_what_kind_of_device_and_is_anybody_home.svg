@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 925.3 295.3" width="925.3" height="295.3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="What kind of device, and is anybody home?">
+<rect width="925.3" height="295.3" fill="#FFFFFF"/>
+<rect x="12.65" y="12.65" width="226" height="40" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="125.65" y="30.16" font-size="11" font-weight="700" fill="#0A3F39" text-anchor="middle">What it asks for</text>
+<text x="125.65" y="43.18" font-size="10" fill="#0A3F39" text-anchor="middle">list of settings in its address request</text>
+<rect x="12.65" y="60.65" width="226" height="40" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="125.65" y="78.16" font-size="11" font-weight="700" fill="#0A3F39" text-anchor="middle">What it calls itself</text>
+<text x="125.65" y="91.19" font-size="10" fill="#0A3F39" text-anchor="middle">host name, vendor class</text>
+<rect x="12.65" y="108.65" width="226" height="40" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="125.65" y="126.16" font-size="11" font-weight="700" fill="#0A3F39" text-anchor="middle">What its maker says</text>
+<text x="125.65" y="139.19" font-size="10" fill="#0A3F39" text-anchor="middle">link to a description (RFC 8520)</text>
+<rect x="12.65" y="156.65" width="226" height="40" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="125.65" y="174.16" font-size="11" font-weight="700" fill="#0A3F39" text-anchor="middle">Its hardware address</text>
+<text x="125.65" y="187.19" font-size="10" fill="#0A3F39" text-anchor="middle">private or a known maker</text>
+<rect x="292.65" y="72.65" width="152" height="66" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="368.65" y="90.53" font-size="11.5" font-weight="700" fill="#2E2260" text-anchor="middle">Small set of rules</text>
+<text x="368.65" y="103.7" font-size="10" fill="#2E2260" text-anchor="middle">best evidence wins;</text>
+<text x="368.65" y="116.5" font-size="10" fill="#2E2260" text-anchor="middle">the household's word</text>
+<text x="368.65" y="129.3" font-size="10" fill="#2E2260" text-anchor="middle">always counts more</text>
+<path d="M238.65 32.65L258.65 32.65C262.5 32.65 265.65 35.8 265.65 39.65L265.65 98.65C265.65 102.5 268.8 105.65 272.65 105.65L287.34 105.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M292.65 105.65L285.07 109.08L285.07 102.22Z" fill="#5B6675"/>
+<path d="M238.65 80.65L258.65 80.65C262.5 80.65 265.65 83.8 265.65 87.65L265.65 98.65C265.65 102.5 268.8 105.65 272.65 105.65L287.34 105.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M292.65 105.65L285.07 109.08L285.07 102.22Z" fill="#5B6675"/>
+<path d="M238.65 128.65L258.65 128.65C262.5 128.65 265.65 125.5 265.65 121.65L265.65 112.65C265.65 108.8 268.8 105.65 272.65 105.65L287.34 105.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M292.65 105.65L285.07 109.08L285.07 102.22Z" fill="#5B6675"/>
+<path d="M238.65 176.65L258.65 176.65C262.5 176.65 265.65 173.5 265.65 169.65L265.65 112.65C265.65 108.8 268.8 105.65 272.65 105.65L287.34 105.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M292.65 105.65L285.07 109.08L285.07 102.22Z" fill="#5B6675"/>
+<rect x="490.65" y="72.65" width="158" height="66" rx="9" fill="#FFF8DC" stroke="#B08900" stroke-width="1.3"/>
+<text x="569.65" y="96.93" font-size="11.5" font-weight="700" fill="#4D3B00" text-anchor="middle">Type of device</text>
+<text x="569.65" y="110.1" font-size="10" fill="#4D3B00" text-anchor="middle">phone, laptop, TV, console,</text>
+<text x="569.65" y="122.9" font-size="10" fill="#4D3B00" text-anchor="middle">camera, speaker, printer</text>
+<path d="M444.65 105.65L485.34 105.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M490.65 105.65L483.07 109.08L483.07 102.22Z" fill="#5B6675"/>
+<rect x="702.65" y="12.65" width="210" height="46" rx="9" fill="#EEEAFB" stroke="#6B4FBB" stroke-width="1.3"/>
+<text x="807.65" y="33.33" font-size="11.5" font-weight="700" fill="#2E2260" text-anchor="middle">Labels</text>
+<text x="807.65" y="46.5" font-size="10" fill="#2E2260" text-anchor="middle">a TV fills its buffer: a film</text>
+<path d="M648.65 105.65L668.65 105.65C672.5 105.65 675.65 102.5 675.65 98.65L675.65 42.65C675.65 38.8 678.8 35.65 682.65 35.65L697.34 35.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M702.65 35.65L695.07 39.08L695.07 32.22Z" fill="#5B6675"/>
+<rect x="702.65" y="78.65" width="210" height="46" rx="9" fill="#E6F0FA" stroke="#1F6FB2" stroke-width="1.3"/>
+<text x="807.65" y="99.33" font-size="11.5" font-weight="700" fill="#0B2A4A" text-anchor="middle">Offers</text>
+<text x="807.65" y="112.5" font-size="10" fill="#0B2A4A" text-anchor="middle">a call on the work laptop</text>
+<path d="M648.65 105.65L673.65 105.65C674.75 105.65 675.65 104.75 675.65 103.65L675.65 103.65C675.65 102.55 676.55 101.65 677.65 101.65L697.34 101.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M702.65 101.65L695.07 105.08L695.07 98.22Z" fill="#5B6675"/>
+<rect x="702.65" y="144.65" width="210" height="46" rx="9" fill="#F1F3F6" stroke="#4A5566" stroke-width="1.3"/>
+<text x="807.65" y="165.33" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">App</text>
+<text x="807.65" y="178.5" font-size="10" fill="#1E293B" text-anchor="middle">names and pictures</text>
+<path d="M648.65 105.65L668.65 105.65C672.5 105.65 675.65 108.8 675.65 112.65L675.65 160.65C675.65 164.5 678.8 167.65 682.65 167.65L697.34 167.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M702.65 167.65L695.07 171.08L695.07 164.22Z" fill="#5B6675"/>
+<rect x="12.65" y="226.65" width="226" height="56" rx="9" fill="#E3F4F1" stroke="#0F8B7E" stroke-width="1.3"/>
+<text x="125.65" y="245.93" font-size="11.5" font-weight="700" fill="#0A3F39" text-anchor="middle">Known phones</text>
+<text x="125.65" y="259.1" font-size="10" fill="#0A3F39" text-anchor="middle">on the Wi-Fi, answering, or sending</text>
+<text x="125.65" y="271.9" font-size="10" fill="#0A3F39" text-anchor="middle">anything; looked for every 30 s</text>
+<path d="M314.65 226.65L448.65 226.65L470.65 254.65L448.65 282.65L314.65 282.65L292.65 254.65Z" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="381.65" y="252.33" font-size="11.5" font-weight="700" fill="#0B2A4A" text-anchor="middle">All gone for</text>
+<text x="381.65" y="265.5" font-size="10" fill="#0B2A4A" text-anchor="middle">a quarter of an hour?</text>
+<rect x="524.65" y="226.65" width="388" height="56" rx="9" fill="#FDF1E1" stroke="#C77700" stroke-width="1.3"/>
+<text x="718.65" y="245.93" font-size="11.5" font-weight="700" fill="#5A3600" text-anchor="middle">Nobody is home</text>
+<text x="718.65" y="259.1" font-size="10" fill="#5A3600" text-anchor="middle">cameras count as live video, new devices are reported;</text>
+<text x="718.65" y="271.9" font-size="10" fill="#5A3600" text-anchor="middle">this fact never leaves the router</text>
+<path d="M238.65 254.65L287.34 254.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M292.65 254.65L285.07 258.08L285.07 251.22Z" fill="#5B6675"/>
+<path d="M470.65 254.65L519.34 254.65" fill="none" stroke="#5B6675" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M524.65 254.65L517.07 258.08L517.07 251.22Z" fill="#5B6675"/>
+<rect x="485.38" y="246.9" width="24.53" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="497.65" y="258.2" font-size="10" fill="#334155" text-anchor="middle">yes</text>
+</svg>

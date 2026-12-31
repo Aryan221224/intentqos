@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 671 371.73" width="671" height="371.73" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Why the first speed on 4G matters most">
+<rect width="671" height="371.73" fill="#FFFFFF"/>
+<text x="212" y="23.21" font-size="11.5" font-weight="700" fill="#1E293B">Upload speed right after the switch, Mbit/s</text>
+<text x="12" y="48.32" font-size="11.8" font-weight="700" fill="#1E293B">Fibre's speed kept</text>
+<text x="12" y="63.75" font-size="10.2" fill="#556579">20 Mbit/s into a 4G upload of 3</text>
+<rect x="212" y="39.13" width="420" height="24" rx="3" fill="#C0392B"/>
+<text x="222" y="54.89" font-size="10.6" font-weight="500" fill="#FFFFFF">fills the phone's buffer at once: seconds of delay</text>
+<text x="12" y="92.32" font-size="11.8" font-weight="700" fill="#1E293B">30 % of the plan</text>
+<text x="12" y="107.75" font-size="10.2" fill="#556579">what version 2.0 did at first</text>
+<rect x="212" y="83.13" width="126" height="24" rx="3" fill="#C77700"/>
+<text x="378" y="98.89" font-size="10.6" fill="#1E293B">still twice what a weak 4G carries</text>
+<text x="12" y="136.32" font-size="11.8" font-weight="700" fill="#1E293B">2 Mbit/s, first time</text>
+<text x="12" y="151.75" font-size="10.2" fill="#556579">what 2.1 does</text>
+<rect x="212" y="127.13" width="42" height="24" rx="3" fill="#2E7D32"/>
+<text x="294" y="142.89" font-size="10.6" fill="#1E293B">below what almost every phone gives; then up in seconds</text>
+<text x="12" y="180.32" font-size="11.8" font-weight="700" fill="#1E293B">80 % of last time</text>
+<text x="12" y="195.75" font-size="10.2" fill="#556579">every later switch</text>
+<rect x="212" y="171.13" width="50.4" height="24" rx="3" fill="#2E7D32"/>
+<text x="302.4" y="186.89" font-size="10.6" fill="#1E293B">remembers what this phone showed under load</text>
+<path d="M275 29.13L275 217.13" fill="none" stroke="#64748B" stroke-width="1.3" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<text x="275" y="230.68" font-size="10" font-weight="500" fill="#556579" text-anchor="middle">an example 4G upload: 3</text>
+<text x="12" y="259.21" font-size="11.5" font-weight="700" fill="#1E293B">City evening, line falls over to 4G during a call: seconds until the call is good again</text>
+<text x="202" y="282.03" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">IntentQoS 2.1</text>
+<rect x="212" y="269.13" width="26.4" height="18" rx="3" fill="#2E7D32"/>
+<text x="246.4" y="282.03" font-size="11" font-weight="700" fill="#1E293B">2.4 s</text>
+<text x="202" y="306.03" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">cake-autorate</text>
+<rect x="212" y="293.13" width="37.4" height="18" rx="3" fill="#64748B"/>
+<text x="257.4" y="306.03" font-size="11" font-weight="700" fill="#1E293B">3.4 s</text>
+<text x="202" y="330.03" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">IntentQoS 2.0</text>
+<rect x="212" y="317.13" width="41.8" height="18" rx="3" fill="#64748B"/>
+<text x="261.8" y="330.03" font-size="11" font-weight="700" fill="#1E293B">3.8 s</text>
+<text x="202" y="354.03" font-size="11" font-weight="500" fill="#1E293B" text-anchor="end">SQM, no QoS</text>
+<rect x="212" y="341.13" width="386.1" height="18" rx="3" fill="#C0392B"/>
+<text x="606.1" y="354.03" font-size="11" font-weight="700" fill="#1E293B">35.1 s</text>
+<rect x="636" y="42.44" width="23" height="17.38" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="640" y="55.21" font-size="11.5" font-weight="700" fill="#1E293B">20</text>
+<rect x="342" y="86.44" width="15.47" height="17.38" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="346" y="99.21" font-size="11.5" font-weight="700" fill="#1E293B">6</text>
+<rect x="258" y="130.44" width="15.24" height="17.38" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="262" y="143.21" font-size="11.5" font-weight="700" fill="#1E293B">2</text>
+<rect x="266.4" y="174.44" width="26.86" height="17.38" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="270.4" y="187.21" font-size="11.5" font-weight="700" fill="#1E293B">2.4</text>
+</svg>
