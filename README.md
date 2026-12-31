@@ -1,7 +1,7 @@
 # IntentQoS 2.1
 
 [![Tests](https://github.com/Aryan221224/intentqos/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Aryan221224/intentqos/actions/workflows/ci.yml)
-[![Version 2.1.0](https://img.shields.io/badge/version-2.1.0-1d5fbf)](https://github.com/Aryan221224/intentqos/releases/tag/v2.1.0)
+[![Version 2.1.0](https://img.shields.io/badge/version-2.1.0-1d5fbf)](docs/INNOVATIONS.md)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-2e7d32)](LICENSE)
 
 **An intent-aware, adaptive QoS engine for mixed home broadband traffic, packaged the way an ISP
