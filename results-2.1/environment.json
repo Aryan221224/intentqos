@@ -1,0 +1,22 @@
+{
+ "testbed": {
+  "down_mbit": 100,
+  "up_mbit": 20,
+  "isp_buffer_ms": 250,
+  "base_rtt_ms": 20,
+  "netem": true,
+  "cake": true,
+  "fq_codel": true,
+  "kernel": "6.18.71-iq",
+  "ipv6": true,
+  "tcp_cc": "cubic",
+  "delay_method": "netem"
+ },
+ "started": "2026-12-31 01:20:14",
+ "kernel": "6.18.71-iq",
+ "python": "3.13.18",
+ "profile": null,
+ "cpu_budget": false,
+ "reflectors": "internet",
+ "traffic": "IPv4"
+}
